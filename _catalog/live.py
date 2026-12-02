@@ -1,0 +1,93 @@
+"""Check the live sitemap, course links and launch markers after a website release."""
+
+import argparse
+import concurrent.futures
+import json
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+
+sys.dont_write_bytecode = True
+
+from build import ORIGIN, ROOT, course_path, read_catalog, referral_url
+
+
+class LivePage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonical = None
+        self.links = {}
+
+    def handle_starttag(self, name, attrs):
+        values = dict(attrs)
+        if name == "link" and values.get("rel") == "canonical":
+            self.canonical = values["href"]
+        if name == "a" and "data-cta-position" in values:
+            self.links[values["data-cta-position"]] = values["href"]
+
+
+def get(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "KI-Pflichtschulung-Websitecheck/1.0", "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(request, timeout=16) as response:
+        if response.geturl() != url:
+            raise ValueError(f"{url} leitet weiter auf {response.geturl()}")
+        return response.read()
+
+
+def check_course(course):
+    url = ORIGIN + course_path(course)
+    page = LivePage()
+    page.feed(get(url).decode("utf-8"))
+    expected = referral_url(course)
+    if page.canonical != url or page.links != dict.fromkeys(("hero", "course_end", "mobile"), expected):
+        raise ValueError(f"Live-Kanonisierung oder Empfehlungslink weicht ab: {url}")
+    return url
+
+
+def sitemap_urls(payload):
+    root = ET.fromstring(payload)
+    return {element.text for element in root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+
+
+def write_indexnow(paths, sitemap):
+    found = list(ROOT.glob("*.txt"))
+    keys = [path for path in found if re.fullmatch(r"[a-f0-9]{32}", path.stem)]
+    if len(keys) != 1 or keys[0].read_text().strip() != keys[0].stem:
+        raise ValueError("Keine eindeutige IndexNow-Schlüsseldatei")
+    key = keys[0].stem
+    urls = list(dict.fromkeys(ORIGIN + path for path in paths))
+    if not set(urls) <= sitemap:
+        raise ValueError("IndexNow erwartet geprüfte kanonische Pfade aus der Live-Sitemap")
+    key_url = ORIGIN + "/" + key + ".txt"
+    if get(key_url).decode().strip() != key:
+        raise ValueError("Schlüsseldatei auf der Live-Domain stimmt nicht überein")
+    print(json.dumps({"host": urlsplit(ORIGIN).hostname, "key": key, "keyLocation": key_url, "urlList": urls}))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--indexnow", nargs="+", metavar="/PFAD/", help="JSON für geänderte Live-Pfade ausgeben")
+    args = parser.parse_args()
+    live_sitemap = sitemap_urls(get(ORIGIN + "/sitemap.xml"))
+    if args.indexnow:
+        write_indexnow(args.indexnow, live_sitemap)
+        return
+    local_sitemap = sitemap_urls((ROOT / "sitemap.xml").read_bytes())
+    if live_sitemap != local_sitemap:
+        raise ValueError("Live-Sitemap entspricht noch nicht dem geprüften Stand")
+    courses, _, _ = read_catalog()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        checked = list(pool.map(check_course, courses))
+    for url in sorted(live_sitemap - set(checked)):
+        page = LivePage()
+        page.feed(get(url).decode("utf-8"))
+        if page.canonical != url:
+            raise ValueError(f"Kanonische URL fehlt oder weicht ab: {url}")
+    print(f"{len(checked)} Empfehlungsziele und {len(live_sitemap)} kanonische Live-URLs geprüft.")
+
+
+if __name__ == "__main__":
+    main()

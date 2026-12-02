@@ -1,0 +1,16 @@
+# Website-Änderungen und Messstand
+
+| Datum | Veröffentlichung | Prüfung |
+| --- | --- | --- |
+| 2026-12-02 | Udemy-Katalog mit 34 Kursen, fünf Themen, drei Übungen und 54 Sitemap-Adressen | Kurs- und Empfehlungslinks sowie Sitemap überprüft |
+| 2026-12-02 | Klickmessung mit Einwilligung, mobile Buchung, Kursvergleich, drei Videos und sieben Praxisanleitungen | 34 Kursseiten, 54 Vorlagenseiten und 62 Sitemap-Adressen lokal geprüft |
+
+## Ausgangswert vom 2. Dezember 2026
+
+- Google-Suche, 3.–30. November: 127 Impressionen und 0 Klicks.
+- Google Seitenindexierung: 7 indexiert, 2 gefunden und zurzeit nicht indexiert, 3 Weiterleitungen.
+- Website-Sitzungen, Udemy-Klicks und Udemy-Promo-Buchungen erfordern jeweils eigene Berichtszeiträume. Fehlende Messwerte als fehlend kennzeichnen.
+
+## Nächste Auswertung
+
+Kurse und Anleitungen zu Gemini Notebook, Codex/Python und ChatGPT/CSV getrennt betrachten. Pro Monatsstand die Suchklicks aus Google und Bing, die Länder DE/AT/CH, eingewilligte Website-Sitzungen, Udemy-Klicks pro Kurs und Position sowie die Udemy-Promo-Buchungen aktualisieren. KI-Sichtbarkeit an denselben Fragen zu Quellenprüfung, Python-Regressionstests und CSV-Gegenproben nachvollziehen. Nur beobachtete Quellenverweise erfassen.

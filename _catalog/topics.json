@@ -1,9 +1,9 @@
 {
   "chatgpt": {
     "slug": "chatgpt-und-notebooklm",
-    "label": "ChatGPT & NotebookLM",
-    "title": "ChatGPT- und NotebookLM-Kurse auf Deutsch",
-    "description": "Lerne, ChatGPT im Alltag zu nutzen, Projekte mit eigenen Dateien aufzusetzen und Aussagen aus mehreren Dokumenten mit NotebookLM zu prüfen.",
+    "label": "ChatGPT & Gemini Notebook",
+    "title": "ChatGPT- und Gemini-Notebook-Kurse auf Deutsch",
+    "description": "Lerne ChatGPT im Alltag, baue Projekte mit eigenen Dateien und prüfe Aussagen aus mehreren Dokumenten mit Gemini Notebook, früher NotebookLM.",
     "short": "Mit ChatGPT loslegen, eigene Projekte aufsetzen und Quellen prüfen.",
     "pathway": [
       [

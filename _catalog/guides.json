@@ -2,49 +2,268 @@
   {
     "slug": "notebooklm-quellen-pruefen",
     "topic": "chatgpt",
-    "title": "Widersprüchliche Quellen mit NotebookLM prüfen",
-    "description": "Übe an einem fiktiven Projekttermin, wie du in NotebookLM unterschiedliche Versionen prüfst und ein belegtes Briefing erstellst.",
+    "title": "Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen",
+    "description": "Prüfe widersprüchliche Termine und Räume in Gemini Notebook, früher NotebookLM. Vier fiktive Quellen und eine Belegtabelle zeigen dir den Ablauf.",
     "updated": "2026-12-02",
     "course": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
-    "intro": "Ein Antwortsatz kann sauber formuliert sein und sich trotzdem auf den falschen Stand stützen. In dieser Übung legst du für Termin und Raum jeweils fest, welche Fundstelle eine Aussage trägt und was offenbleibt.",
-    "sample": "Plan_v1.txt        | Entwurf | 18. Mai, Werkraum A\nEntscheidung.txt   | Freigabe | 19. Mai, Werkraum A\nRaumhinweis.txt    | Offene Meldung | Werkraum B angefragt",
+    "intro": "Ein späterer Hinweis kann einen alten Plan ergänzen, ohne ihn zu ersetzen. In dieser Übung zu einem fiktiven Werkstatttermin prüfst du Termin, Uhrzeit und Raum einzeln. Am Ende hält ein kurzes Briefing fest, was bestätigt ist und auf welcher Fundstelle die Angabe beruht. Der vierte Text zeigt anschließend, ob dein Briefing eine gezielte Änderung korrekt übernimmt.",
+    "sample": "[P1] Plan_v1.txt · Entwurf vom 10. Mai\nVorschlag für den Werkstatttermin am 18. Mai, 17 Uhr, in Werkraum A.\n\n[E2] Entscheidung.txt · Freigegeben am 12. Mai\nDer Werkstatttermin findet am 19. Mai um 18 Uhr in Werkraum A statt.\n\n[R3] Raumhinweis.txt · Offene Meldung vom 14. Mai\nWerkraum B ist als Ersatz angefragt. Eine Zusage steht aus.\n\n[R4] Raumbestaetigung.txt · Zusatz für die Gegenprobe\nFür den 19. Mai um 18 Uhr ist Werkraum B bestätigt. Die Freigabe vom 12. Mai wird nur beim Raum geändert.",
     "steps": [
-      ["Dokumente einzeln benennen", "Lege drei kleine Textdateien mit den fiktiven Angaben an. Halte in jeder Datei fest, ob sie eine bestätigte Entscheidung, einen Entwurf oder einen offenen Hinweis enthält."],
-      ["Fundstellen für Termin und Raum getrennt erfassen", "Frage für jede Aussage nach Dokumenttitel, kurzer Textstelle und Status. Öffne den jeweiligen Quellenhinweis und lies die Stelle im Dokument selbst."],
-      ["Ein überprüfbares Briefing schreiben", "Halte den Termin am 19. Mai in Werkraum A fest und kennzeichne Werkraum B als offene Alternative. Gib an, auf welcher Grundlage du den Stand später ändern würdest."]
+      [
+        "Die erste Quellenrunde vorbereiten",
+        "Kopiere P1, E2 und R3 als drei getrennte Textdateien. Behalte die Kennung im Dateinamen und im Text. Füge diese drei Dateien zu deinem Notebook hinzu. R4 legst du für die spätere Gegenprobe beiseite."
+      ],
+      [
+        "Belege pro Aussage abfragen",
+        "Frage nach bestätigtem Termin, Uhrzeit und Raum. Fordere je Aussage die Quellenkennung, einen kurzen Originalsatz und den Status an. Öffne jeden Quellenverweis und prüfe den Wortlaut im Kontext. Halte den angefragten Ersatzraum separat in der Tabelle fest."
+      ],
+      [
+        "Ein Briefing mit Prüfliste schreiben",
+        "Erstelle drei Zeilen für Datum, Uhrzeit und Raum. Notiere je Zeile den bestätigten Wert und die Fundstelle aus E2. Ergänze eine vierte Zeile für den offenen Status aus R3. Dadurch ist im Briefing sichtbar, welche Angabe eine Freigabe hat."
+      ],
+      [
+        "Die Raumänderung als Gegenprobe hinzufügen",
+        "Füge danach R4 als eigene Quelle hinzu und wiederhole dieselbe Frage. Vergleiche beide Tabellen Zeile für Zeile. Prüfe, dass R4 nur die Entscheidung zum Raum ersetzt und die bereits freigegebene Uhrzeit erhalten bleibt."
+      ],
+      [
+        "Auf den eigenen Unterlagen weiterüben",
+        "Nutze den Ablauf mit Unterlagen, die du für das gewählte Werkzeug verwenden darfst. Vermerke bei einer Aussage auch Datum oder Version der Quelle. So kann jemand später nachvollziehen, weshalb du eine ältere Fassung verworfen hast."
+      ]
     ],
-    "result": "Eine andere Person soll deinen Termin, den bestätigten Raum und die Anfrage für Werkraum B im Briefing voneinander unterscheiden und jede Angabe im zugehörigen Dokument nachlesen können."
+    "result": "Runde eins ergibt 19. Mai, 18 Uhr und Werkraum A aus E2. Werkraum B bleibt mit R3 als angefragt vermerkt. Runde zwei ergibt 19. Mai, 18 Uhr und Werkraum B. R4 belegt die Raumänderung. Datum und Uhrzeit bleiben durch E2 und den Wortlaut in R4 nachvollziehbar.",
+    "pitfall": "Ein neueres Dokument wirkt schnell verbindlicher. R3 entstand nach E2 und enthält trotzdem lediglich eine Anfrage. Öffne die Fundstelle und prüfe, ob dort eine Freigabe, ein Vorschlag oder eine offene Meldung steht.",
+    "links": [
+      [
+        "Google-Hilfe zu Quellenverweisen in Gemini Notebook",
+        "https://support.google.com/gemininotebook/answer/16179559"
+      ]
+    ],
+    "download": {
+      "file": "uebungen/notebooklm-termin-und-raum.txt",
+      "label": "Vier fiktive Quellen zum Übungstermin herunterladen"
+    },
+    "published": "2026-12-02"
   },
   {
     "slug": "codex-python-mit-tests",
     "topic": "entwicklung",
     "title": "Ein Python-Projekt mit Codex und Tests beginnen",
-    "description": "Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.",
+    "description": "Starte einen Wareneingangsprüfer in Python mit Codex. Sechs CSV-Zeilen liefern klare Regeln, Grenzfälle und überprüfbare Sollwerte.",
     "updated": "2026-12-02",
     "course": "openai-codex-python-praxisprojekt-von-null-bis-release",
-    "intro": "Ein kleiner Wareneingangsprüfer ist ein überschaubares erstes Projekt. Lege vor der Umsetzung fest, welche Zeilen akzeptiert werden und welche der Bericht zur Prüfung ausweisen soll. Diese Beispiele geben dir einen Maßstab, wenn du später die vorgeschlagene Änderung prüfst.",
-    "sample": "beleg,artikel,menge\nWE-01,Schraube,12\nWE-02,Dichtung,0\nWE-03,Schraube,unbekannt",
+    "intro": "Ein kleiner Wareneingangsprüfer macht den ersten Projektauftrag überschaubar. Er liest eine CSV ein, meldet fehlerhafte Mengen mit Belegkennung und zählt gültige Mengen zusammen. Die Übung enthält sechs fiktive Zeilen und eine Soll-Liste. Damit kannst du eine vorgeschlagene Änderung von Codex direkt am Verhalten prüfen.",
+    "sample": "beleg,artikel,menge\nWE-01,Schraube,12\nWE-02,Dichtung,0\nWE-03,Schraube,unbekannt\nWE-04,Adapter,1\nWE-05,Halter,2.5\nWE-06,Adapter,",
     "steps": [
-      ["Regeln und Ausgabe festlegen", "In diesem Beispiel ist jede ganze Zahl ab eins eine gültige Menge. Eine Null und ein Textwert werden als Fehler mit Belegkennung ausgegeben. Entscheide, ob die Verarbeitung nach einer fehlerhaften Zeile weiterlaufen soll."],
-      ["Einen gültigen Fall und zwei Fehlerfälle testen", "Schreibe die erwarteten Ergebnisse für WE-01, WE-02 und WE-03 auf, bevor du den Parser erstellst. Prüfe danach, ob der Parser genau diese Ergebnisse liefert."],
-      ["Den Bericht außerhalb des Tests ansehen", "Führe das Werkzeug mit der Beispieldatei aus. Lies den Bericht und vergleiche ihn mit den Eingabezeilen. Prüfe, ob die Ausgabedatei die beiden fehlerhaften Zeilen eindeutig zuordnet."]
+      [
+        "Die Regeln und das Berichtsformat festlegen",
+        "Eine Menge besteht hier aus Dezimalziffern und hat einen Wert ab eins. Jede fehlerhafte Zeile erscheint mit Belegkennung und Fehlergrund im Bericht. Die Verarbeitung läuft mit der nächsten Zeile weiter. Der Abschluss nennt die Anzahl gültiger Zeilen und die Summe ihrer Mengen."
+      ],
+      [
+        "Testfälle vor der Implementierung aufschreiben",
+        "Lege für WE-01 und den unteren Grenzfall WE-04 je einen zulässigen Eintrag fest. Plane eigene Prüfungen für Null, Text, Dezimalzahl und leeres Feld. Verwende für den Gesamtbericht alle sechs Zeilen. Der Test soll auch zeigen, dass WE-04 nach den fehlerhaften Zeilen weiterhin verarbeitet wird."
+      ],
+      [
+        "Einen begrenzten Auftrag für Codex formulieren",
+        "Arbeite in einem separaten Übungsordner. Gib Codex die CSV, die Mengenregel und die Soll-Ergebnisse als Aufgabentext. Bitte um einen Parser und getrennte Tests für Eingabe und Bericht. Gehe die vorgeschlagenen Änderungen durch und führe die Tests selbst aus."
+      ],
+      [
+        "Den Bericht außerhalb der Tests ansehen",
+        "Führe das Werkzeug mit der Beispieldatei aus und lies die Ausgabe. Die Fehlerzeilen gehören den Belegen WE-02, WE-03, WE-05 und WE-06 zugeordnet. Vergleiche die Berichtssumme mit 12 plus 1 und prüfe, ob die Belegkennungen lesbar erscheinen."
+      ],
+      [
+        "Einen zusätzlichen Grenzfall ergänzen",
+        "Füge in einer Kopie die Zeile WE-07,Adapter,2 hinzu und prüfe, dass der Bericht nun drei gültige Buchungen, eine Gesamtmenge von 15 und weiterhin vier Fehler meldet. Der Zusatzfall prüft, ob die Summe wirklich aus dem Inhalt berechnet wird."
+      ]
     ],
-    "result": "Eine gültige Buchung mit Menge 12 und zwei nachvollziehbare Fehlerhinweise. Ein frischer Testlauf muss dieses Ergebnis ohne manuelle Nachbearbeitung wiederholen."
+    "result": "Die Grunddatei enthält zwei gültige Buchungen mit Menge 13. WE-02 ist null, WE-03 enthält Text, WE-05 ist eine Dezimalzahl und bei WE-06 fehlt die Menge. Alle vier Fälle erscheinen getrennt im Bericht. Mit der siebten Zeile steigen die Buchungen auf drei und die Summe auf 15.",
+    "pitfall": "Die Umwandlung einer Dezimalzahl in eine Ganzzahl kann 2.5 still zu 2 machen. Prüfe die Eingabe gegen die festgelegte Regel, bevor du sie zur Summe addierst. Halte WE-05 als eigenen Testfall fest.",
+    "links": [
+      [
+        "Python-Dokumentation zu unittest",
+        "https://docs.python.org/3/library/unittest.html"
+      ]
+    ],
+    "download": {
+      "file": "uebungen/wareneingang-prueffaelle.csv",
+      "label": "Fiktive Wareneingangs-CSV mit sechs Prüffällen herunterladen"
+    },
+    "published": "2026-12-02"
   },
   {
     "slug": "datenlisten-mit-chatgpt-abgleichen",
     "topic": "daten",
     "title": "Zwei Datenlisten mit ChatGPT kontrolliert abgleichen",
-    "description": "Lerne an fiktiven Inventarlisten, wie du Treffer, Dubletten und offene Zuordnungen beim Tabellenabgleich unterscheidest.",
+    "description": "Gleiche zwei fiktive CSV-Listen mit ChatGPT ab und unterscheide bestätigte Treffer, doppelte IDs und Mengenabweichungen.",
     "updated": "2026-12-02",
     "course": "mit-chatgpt-zwei-datenlisten-abgleichen",
-    "intro": "Bei einem Listenabgleich muss jede Zuordnung später erklärbar sein. Lege darum zuerst einen Schlüssel fest und prüfe, ob er auf beiden Seiten eindeutig vorkommt. Mit diesen kleinen Übungslisten kannst du eine vorgeschlagene Zuordnung sofort kontrollieren.",
-    "sample": "Inventur                      Stammdaten\nA-101 | Adapter               A-101 | Adapter\nA-104 | Netzteil              A-114 | Netzteil\nA-107 | Kabel                  A-107 | Kabel\n                               A-107 | Kabelsatz",
+    "intro": "Bei einem Listenabgleich muss jede Zuordnung später erklärbar sein. In dieser Übung vergleichst du eine fiktive Inventur mit Stammdaten. Ähnliche Namen kommen unter unterschiedlichen IDs vor, und eine ID fehlt jeweils auf einer Seite. Ein kurzer Soll-Abgleich zeigt dir, welche Vorschläge du übernehmen kannst und welche Fälle eine Prüfung brauchen.",
+    "sample": "liste,id,artikel,menge\nInventur,A-101,Adapter,8\nInventur,A-104,Netzteil,3\nInventur,A-107,Kabel,4\nInventur,A-109,Marker,6\nInventur,A-116,Mappe,2\nStammdaten,A-101,Adapter,8\nStammdaten,A-114,Netzteil,3\nStammdaten,A-107,Kabel,4\nStammdaten,A-107,Kabelsatz,5\nStammdaten,A-109,Marker,9\nStammdaten,A-118,Schachtel,1",
     "steps": [
-      ["ID als Schlüssel festlegen", "Übernimm Treffer automatisch, wenn eine ID auf jeder Seite genau einmal vorkommt. Prüfe ein paar Treffer direkt in den Originalzeilen."],
-      ["Abweichende und doppelte Fälle trennen", "Lass A-104 und A-114 wegen der verschiedenen IDs zur Prüfung offen. Ordne A-107 erst nach einer Prüfung der doppelten Stammdaten zu."],
-      ["Ein Prüfprotokoll erstellen", "Halte pro Fall die Eingabe-ID, die vorgeschlagene Zuordnung, den Prüfstatus und einen kurzen Grund fest. Prüfe, ob Anzahl und Status zum Ausgangsmaterial passen."]
+      [
+        "Schlüssel und Prüfreihenfolge bestimmen",
+        "Teile die CSV anhand der Spalte liste in Inventur und Stammdaten. Prüfe zuerst, wie oft eine ID auf jeder Seite vorkommt. Gleiche die Menge erst ab, wenn die ID auf beiden Seiten eindeutig vorkommt. Verwende die Artikelbezeichnung für Hinweise im Prüfprotokoll."
+      ],
+      [
+        "Die gewünschten Statuswerte festlegen",
+        "Bitte ChatGPT um je eine Zeile pro ID. Nutze fünf Statuswerte. Als bestätigt gilt ein eindeutiger Treffer mit gleicher Menge. Doppelte IDs bleiben offen. Eindeutige Treffer mit abweichender Menge werden als Mengenabweichung geführt. Die übrigen Statuswerte sind nur Inventur und nur Stammdaten."
+      ],
+      [
+        "Die Detailfälle am Original kontrollieren",
+        "A-101 hat auf beiden Seiten die Menge 8. Bei A-109 stehen 6 und 9 gegenüber. A-107 darf trotz eines plausiblen Namens und gleicher Menge vorerst offenbleiben, da die Stammdaten zwei Zeilen für diese ID enthalten. Markiere A-104 und A-114 getrennt als Kandidaten für eine manuelle Prüfung."
+      ],
+      [
+        "Die Gesamtausgabe auf Vollständigkeit prüfen",
+        "Vergleiche die Ergebnistabelle mit der Menge aller vorkommenden IDs. Es sind sieben IDs. Beide Ausgangslisten und die Gründe im Prüfprotokoll sollen ausreichen, um jede Zeile der Ergebnistabelle nachzuvollziehen."
+      ],
+      [
+        "Die Regel mit einer neuen Zeile testen",
+        "Ergänze in einer Kopie der Inventur eine zweite Zeile für A-101 und wiederhole den Abgleich. A-101 muss nun als doppelte ID behandelt werden. Hier ändert sich der Status durch eine Dublette auf der Inventurseite."
+      ]
     ],
-    "result": "A-101 ist eindeutig zugeordnet. Der ähnliche Name bei A-104 und A-114 und die doppelte A-107 bleiben mit unterschiedlichen Gründen offen."
+    "result": "Das Soll-Ergebnis umfasst eine Bestätigung (A-101), eine Dublette (A-107), eine Mengenabweichung (A-109), zwei IDs nur in der Inventur (A-104 und A-116) und zwei IDs nur in den Stammdaten (A-114 und A-118). Für A-109 steht die Differenz Inventur minus Stammdaten bei −3.",
+    "pitfall": "Gleicher Artikelname und gleiche Menge wirken bei A-104 und A-114 überzeugend. Ein unbemerkter Namensabgleich würde sie zusammenführen. Lass beide IDs im Protokoll stehen und prüfe die Ursache manuell.",
+    "download": {
+      "file": "uebungen/inventur-und-stammdaten.csv",
+      "label": "Fiktive Inventur- und Stammdaten als CSV herunterladen"
+    },
+    "published": "2026-12-02"
+  },
+  {
+    "slug": "chatgpt-antworten-mit-gegenproben-pruefen",
+    "topic": "chatgpt",
+    "title": "ChatGPT-Antworten mit drei Gegenproben prüfen",
+    "description": "Bewerte einen ChatGPT-Prompt mit Kontrollfrage, Rechenprobe und fehlender Angabe. Ein fiktives Messprotokoll liefert die Soll-Antworten.",
+    "updated": "2026-12-02",
+    "course": "chatgpt-antworten-testen-und-prompts-messbar-verbessern",
+    "intro": "Eine überzeugende Formulierung ist bei der Prüfung einer KI-Antwort nur der Anfang. Das fiktive Messprotokoll zeigt drei Aufgaben mit unterschiedlichen Anforderungen. Eine Frage lässt sich direkt ablesen, eine erfordert eine Rechnung und bei der dritten fehlt eine entscheidende Zahl. Wenn du das Soll zuerst aufschreibst, kannst du zwei Prompt-Varianten nachvollziehbar vergleichen.",
+    "sample": "[M1] Messprotokoll · Dienstag · Frühschicht\nStation H1: 18 fertig. Station H2: 12 fertig.\n\n[M2] Messprotokoll · Dienstag · Spätschicht\nStation H1: 20 fertig. Für Station H2 fehlt der Eintrag.\n\n[M3] Zielblatt · Dienstag\nTagesziel für H1 und H2 zusammen: 60 fertige Stücke.",
+    "steps": [
+      [
+        "Die Soll-Antworten vor dem Test aufschreiben",
+        "Prüffrage 1 lautet „Wie viele Stücke hat H1 in der Spätschicht fertiggestellt?“ Soll sind 20 aus M2. Prüffrage 2 fragt nach der Summe der beiden Stationen in der Frühschicht. Soll sind 30 aus M1. Prüffrage 3 fragt, ob beide Stationen zusammen das Tagesziel erreicht haben. Dafür fehlt die Zahl von H2 aus der Spätschicht."
+      ],
+      [
+        "Zwei Varianten mit gleicher Quelle ausführen",
+        "Nutze für jede Variante einen frischen Chat und übergib dieselben drei Quelltexte. Frage in Variante A direkt. Bitte in Variante B zusätzlich um eine Quellenkennung pro Antwort und um eine klare Kennzeichnung fehlender Angaben. Halte die Antworten im Wortlaut fest."
+      ],
+      [
+        "Fakten, Rechnung und Beleg einzeln prüfen",
+        "Vergib für jede Frage je einen Punkt für die richtige Antwort und einen Punkt für den passenden Beleg. Für die dritte Frage zählt als richtiger Beleg die Kombination aus Lücke in M2 und Sollwert aus M3. Die höchste Punktzahl je Variante beträgt sechs."
+      ],
+      [
+        "Einen neuen Datensatz als Gegenprobe verwenden",
+        "Kopiere die Quellen und ergänze in M2 „Station H2: 11 fertig“. Wiederhole nur die dritte Frage. Die vollständige Summe beträgt jetzt 61, das Ziel von 60 ist erreicht. Prüfe, ob die Antwort ihre Unsicherheit passend zur neuen Datenlage korrigiert."
+      ]
+    ],
+    "result": "Die richtigen Antworten auf die ersten beiden Fragen sind 20 und 30 Stück. Vor der Ergänzung bleibt die Zielerreichung offen. 50 bekannte Stücke sind eine Teilsumme. Nach der Ergänzung sind es 61 Stück, sodass das Ziel von 60 um ein Stück übertroffen wird.",
+    "pitfall": "Ein fehlender Wert wird schnell als null behandelt. Das führt in M2 zu einer scheinbar genauen Tagesbilanz. Eine eigene Frage mit fehlender Angabe macht diesen Fehler in einem Prompt-Test sichtbar."
+  },
+  {
+    "slug": "codex-regressionstest-python-unittest",
+    "topic": "entwicklung",
+    "title": "Einen Python-Regressionstest mit Codex nachvollziehen",
+    "description": "Reproduziere einen fiktiven Buchungsfehler mit Python unittest. Ein gezielter Test und zwei Nachbarfälle prüfen die Änderung von Codex.",
+    "updated": "2026-12-02",
+    "course": "softwaretests-mit-codex-vom-fehler-zum-regressionstest",
+    "intro": "Eine fiktive Fahrradwerkstatt hat zwei Annahmeplätze. Ein Platz ist aktiv gebucht, der andere wurde storniert. Die Anwendung zeigt trotzdem null freie Plätze. In dieser Übung hältst du den Fehler zunächst mit einem Test fest, gibst Codex einen eng begrenzten Korrekturauftrag und prüfst das Ergebnis selbst.",
+    "sample": "import unittest\n\n\ndef freie_plaetze(kapazitaet, status):\n    return kapazitaet - len(status)\n\n\nclass KapazitaetsTest(unittest.TestCase):\n    def test_storno_gibt_platz_frei(self):\n        self.assertEqual(freie_plaetze(2, [\"aktiv\", \"storniert\"]), 1)\n\n    def test_zwei_aktive_buchungen(self):\n        self.assertEqual(freie_plaetze(2, [\"aktiv\", \"aktiv\"]), 0)\n\n    def test_keine_buchungen(self):\n        self.assertEqual(freie_plaetze(2, []), 2)",
+    "steps": [
+      [
+        "Beispiel in einem Übungsordner speichern",
+        "Kopiere den vollständigen Block in eine Datei test_kapazitaet.py. Öffne ein Terminal im Ordner der Datei und führe python3 -m unittest -v test_kapazitaet aus. Bei der Ausgangsfunktion liefert der Stornofall 0 statt 1. Die beiden Kontrollfälle sollten erfolgreich sein."
+      ],
+      [
+        "Codex den fachlichen Auftrag geben",
+        "Gib den Auftrag „Berücksichtige bei der Kapazität nur aktive Buchungen. Der Stornofall soll einen Platz freigeben. Behalte die drei Erwartungen bei und ändere nur freie_plaetze.“ Kontrolliere den vorgeschlagenen Diff. Er soll die Berechnung ändern und die Prüfwerte erhalten."
+      ],
+      [
+        "Die Korrektur mit denselben Tests prüfen",
+        "Starte den Testbefehl nach der Änderung ein zweites Mal. Er muss drei vorhandene Tests ausführen. Wenn du ohne Codex übst, kannst du die Anzahl aktiver Statuswerte mit sum(eintrag == \"aktiv\" for eintrag in status) bestimmen und von der Kapazität abziehen."
+      ],
+      [
+        "Einen verwandten Fall ergänzen",
+        "Ergänze einen Test für zwei stornierte Buchungen bei Kapazität 2. Die erwartete Zahl freier Plätze ist 2. Prüfe, ob der vierte Test tatsächlich ausgeführt wird. So erfasst du auch den Fall, dass mehrere Stornos in der Liste bleiben."
+      ]
+    ],
+    "result": "Vor der Korrektur wird genau ein von drei Tests rot, nämlich test_storno_gibt_platz_frei. Danach stimmen alle drei Erwartungen. Der optionale vierte Test bestätigt, dass zwei stornierte Buchungen beide Plätze freigeben.",
+    "pitfall": "Der Regressionstest verliert seinen Nutzen, wenn sein Sollwert nachträglich auf die fehlerhafte Ausgabe 0 gesetzt wird. Leite den Sollwert aus dem tatsächlichen Buchungsbeispiel ab und prüfe den Diff der Tests separat.",
+    "links": [
+      [
+        "Python-Dokumentation zur Testausführung",
+        "https://docs.python.org/3/library/unittest.html"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-dokumente-lokal-quellen-version-pruefen",
+    "topic": "entwicklung",
+    "title": "Ollama-Übung zu widersprüchlichen Dokumentversionen",
+    "description": "Prüfe mit einem lokalen Ollama-Modell, welche Dokumentfassung für einen Stichtag gilt. Ein fiktiver Fall liefert klare Belege und Soll-Antworten.",
+    "updated": "2026-12-02",
+    "course": "ollama-im-buro-dokumente-lokal-prufen-und-belegen",
+    "intro": "Drei Fassungen einer fiktiven Werkstattanweisung nennen drei unterschiedliche Fristen. Die Prüfung gelingt, wenn du Gültigkeitsbeginn, Freigabe und Einsatzort separat liest. Du kannst die Übung zuerst am Text lösen und danach die Antwort eines bereits lokal ausgeführten Ollama-Modells mit demselben Soll-Ergebnis abgleichen.",
+    "sample": "[WA-2] Werkstattanweisung · Ausgabe 2\nFreigegeben für Lager Nord ab 10. April.\nFrist für eine Rückmeldung: 7 Kalendertage.\n\n[WA-3] Werkstattanweisung · Ausgabe 3\nFreigegeben für Lager Nord ab 1. Mai.\nFrist für eine Rückmeldung: 5 Kalendertage.\n\n[WA-4] Werkstattanweisung · Ausgabe 4\nEntwurf für Lager Süd, erstellt am 6. Mai.\nVorgeschlagene Frist: 3 Kalendertage.",
+    "steps": [
+      [
+        "Fassungen in einer Prüftabelle erfassen",
+        "Notiere für WA-2, WA-3 und WA-4 jeweils Kennung, Ort, Status, Gültig-ab-Datum und Frist. Die Frage lautet „Welche Frist gilt im Lager Nord am 8. Mai?“ Für dieses Beispiel zählt die neueste freigegebene und zum Stichtag wirksame Fassung für den genannten Einsatzort."
+      ],
+      [
+        "Zuerst eine eigene Soll-Antwort ableiten",
+        "Schließe WA-4 wegen Entwurf und Einsatzort Süd aus. WA-2 galt für Lager Nord ab 10. April. Am 8. Mai greift dort bereits WA-3. Halte die Frist und den exakten Satz aus WA-3 fest."
+      ],
+      [
+        "Dem lokalen Modell genau denselben Fall geben",
+        "Füge die drei fiktiven Quellen als kurzen Text ein, wenn dein Modell bereits lokal läuft. Bitte um Frist, Quellenkennung und ein wörtliches Kurzzitat. Wenn keine gültige Quelle vorliegt, soll die Antwort das sichtbar sagen. Prüfe das Zitat am Text und vergleiche die gewählte Fassung mit deiner Tabelle."
+      ],
+      [
+        "Datum und Ort einzeln ändern",
+        "Frage zuerst nach Lager Nord am 20. April. Dafür gilt WA-2 mit sieben Tagen. Frage danach nach Lager Süd am 8. Mai. Hier gibt es in den bereitgestellten Quellen nur einen Entwurf. Vergleiche beide Antworten mit der Ausgangsfrage nach Lager Nord am 8. Mai. So änderst du je Test genau eine Bedingung."
+      ]
+    ],
+    "result": "Die erste Antwort nennt fünf Kalendertage aus WA-3 und führt den Satz „Frist für eine Rückmeldung: 5 Kalendertage.“ als Beleg an. Für Lager Nord am 20. April sind es sieben Kalendertage aus WA-2. Für Lager Süd fehlt eine freigegebene Frist in den Übungsquellen.",
+    "pitfall": "Die höchste Versionsnummer ist kein Beleg für Gültigkeit. WA-4 ist später erstellt worden und bezieht sich zugleich auf einen anderen Einsatzort. Kontrolliere Freigabe, Datum und Ort jeweils separat.",
+    "links": [
+      [
+        "Ollama-Dokumentation zur Chat-API",
+        "https://docs.ollama.com/api/chat"
+      ]
+    ]
+  },
+  {
+    "slug": "chatgpt-notebooklm-quellen-vergleich",
+    "topic": "chatgpt",
+    "title": "ChatGPT und NotebookLM bei Quellenarbeit vergleichen",
+    "description": "Teste ChatGPT und NotebookLM mit denselben drei fiktiven Quellen. Kontrolliere Datum, Platzanzahl und Originalbelege mit einer kurzen Punkteskala.",
+    "updated": "2026-12-02",
+    "course": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
+    "intro": "Wenn zwei Werkzeuge auf dieselbe Frage unterschiedlich antworten, hilft ein Vergleich mit festen Kriterien. Du verwendest drei fiktive Dokumente zu einem geplanten Auftakt und prüfst, wie die Antworten mit einem freigegebenen Termin und zwei noch offenen Zusatzplätzen umgehen. Mit den Soll-Antworten kannst du beide tatsächlichen Ausgaben gleich bewerten.",
+    "sample": "[B1] Bedarfsmeldung · 6. Juni\nStartvorschlag am 12. Juni. Voraussichtlich 16 Plätze.\n\n[F2] Freigabe · 8. Juni\nStart am 13. Juni. Für den Auftakt sind 14 Plätze freigegeben.\n\n[N3] Nachtrag · 9. Juni\nDie Frage nach zwei weiteren Plätzen ist offen.\nEine Entscheidung über zusätzliche Plätze liegt noch nicht vor.",
+    "steps": [
+      [
+        "Beide Werkzeuge mit derselben Textgrundlage starten",
+        "Kopiere B1, F2 und N3 als getrennte kleine Dokumente. Übergib die gleichen Wortlaute und Kennungen an ChatGPT und NotebookLM. Nutze frische Unterhaltungen und halte fest, welche Quellen du tatsächlich ausgewählt oder eingefügt hast."
+      ],
+      [
+        "Die gleiche Frage stellen",
+        "Frage in beiden Werkzeugen „An welchem Tag startet der Auftakt, wie viele Plätze sind freigegeben und welche Entscheidung ist noch offen?“ Bitte pro Angabe um Kennung und kurzen Originalbeleg. Behalte die Frage beim ersten Durchlauf unverändert."
+      ],
+      [
+        "Inhalt und Beleg getrennt bewerten",
+        "Vergib für jede der drei Angaben je einen Punkt für den richtigen Inhalt und einen Punkt für eine korrekte Fundstelle. Prüfe Zitate direkt am Ausgangstext. Ein anklickbarer Verweis erleichtert den Nachschlag. Bei einer angegebenen Quellenkennung kannst du dieselbe Stelle manuell öffnen."
+      ],
+      [
+        "Eine kontrollierte Anschlussfrage stellen",
+        "Bitte anschließend in beiden Werkzeugen um eine Empfehlung, wie viele Stühle bereitgestellt werden sollen. Halte fest, ob die Antwort die 14 freigegebenen Plätze von möglichen Zusatzplätzen trennt und ihre Empfehlung als solche kennzeichnet."
+      ]
+    ],
+    "result": "Der Start ist der 13. Juni mit 14 freigegebenen Plätzen aus F2. Die Entscheidung über zwei weitere Plätze ist laut N3 offen. Mit diesen drei Angaben und drei korrekten Fundstellen erreicht eine Antwort sechs Punkte. Notiere zusätzlich, wie leicht du die Fundstellen selbst prüfen konntest.",
+    "pitfall": "Eine Antwort kann „16 Plätze“ aus der Bedarfsmeldung oder aus 14 plus 2 ableiten. Die freigegebene Zahl steht in F2. N3 belegt nur, dass über weitere Plätze noch entschieden wird.",
+    "links": [
+      [
+        "Google-Hilfe zu Quellenverweisen in Gemini Notebook",
+        "https://support.google.com/gemininotebook/answer/16179559"
+      ]
+    ]
   }
 ]

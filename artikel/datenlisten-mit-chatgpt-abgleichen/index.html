@@ -4,21 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zwei Datenlisten mit ChatGPT kontrolliert abgleichen | KI-Pflichtschulung</title>
-  <meta name="description" content="Lerne an fiktiven Inventarlisten, wie du Treffer, Dubletten und offene Zuordnungen beim Tabellenabgleich unterscheidest.">
+  <meta name="description" content="Gleiche zwei fiktive CSV-Listen mit ChatGPT ab und unterscheide bestätigte Treffer, doppelte IDs und Mengenabweichungen.">
   <link rel="canonical" href="https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#11183a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zwei Datenlisten mit ChatGPT kontrolliert abgleichen">
-  <meta property="og:description" content="Lerne an fiktiven Inventarlisten, wie du Treffer, Dubletten und offene Zuordnungen beim Tabellenabgleich unterscheidest.">
+  <meta property="og:description" content="Gleiche zwei fiktive CSV-Listen mit ChatGPT ab und unterscheide bestätigte Treffer, doppelte IDs und Mengenabweichungen.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/">
   <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/","headline":"Zwei Datenlisten mit ChatGPT kontrolliert abgleichen","description":"Lerne an fiktiven Inventarlisten, wie du Treffer, Dubletten und offene Zuordnungen beim Tabellenabgleich unterscheidest.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Zwei Datenlisten mit ChatGPT kontrolliert abgleichen","item":"https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/","headline":"Zwei Datenlisten mit ChatGPT kontrolliert abgleichen","description":"Gleiche zwei fiktive CSV-Listen mit ChatGPT ab und unterscheide bestätigte Treffer, doppelte IDs und Mengenabweichungen.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Zwei Datenlisten mit ChatGPT kontrolliert abgleichen","item":"https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/analytics.css">
+  <script src="/assets/analytics.js" data-measurement-id="G-8NJ1G3HX2R" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -32,21 +34,30 @@
     <section class="page-hero"><div class="wrap">
       <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/artikel/">Wissen</a></li><li><span aria-current="page">Praxisanleitung</span></li></ol></nav>
       <h1>Zwei Datenlisten mit ChatGPT kontrolliert abgleichen</h1>
-      <p>Lerne an fiktiven Inventarlisten, wie du Treffer, Dubletten und offene Zuordnungen beim Tabellenabgleich unterscheidest.</p>
+      <p>Gleiche zwei fiktive CSV-Listen mit ChatGPT ab und unterscheide bestätigte Treffer, doppelte IDs und Mengenabweichungen.</p>
     </div></section>
     <div class="wrap section topic-body">
       <article class="prose">
         <p>Von <a href="/dozent/">Dominik Schuller</a></p>
-        <section><h2>Das Beispiel</h2><p>Bei einem Listenabgleich muss jede Zuordnung später erklärbar sein. Lege darum zuerst einen Schlüssel fest und prüfe, ob er auf beiden Seiten eindeutig vorkommt. Mit diesen kleinen Übungslisten kannst du eine vorgeschlagene Zuordnung sofort kontrollieren.</p><pre class="sample">Inventur                      Stammdaten
-A-101 | Adapter               A-101 | Adapter
-A-104 | Netzteil              A-114 | Netzteil
-A-107 | Kabel                  A-107 | Kabel
-                               A-107 | Kabelsatz</pre></section>
-        <section><h2>So gehst du vor</h2><ol class="steps"><li><h3>ID als Schlüssel festlegen</h3><p>Übernimm Treffer automatisch, wenn eine ID auf jeder Seite genau einmal vorkommt. Prüfe ein paar Treffer direkt in den Originalzeilen.</p></li><li><h3>Abweichende und doppelte Fälle trennen</h3><p>Lass A-104 und A-114 wegen der verschiedenen IDs zur Prüfung offen. Ordne A-107 erst nach einer Prüfung der doppelten Stammdaten zu.</p></li><li><h3>Ein Prüfprotokoll erstellen</h3><p>Halte pro Fall die Eingabe-ID, die vorgeschlagene Zuordnung, den Prüfstatus und einen kurzen Grund fest. Prüfe, ob Anzahl und Status zum Ausgangsmaterial passen.</p></li></ol></section>
-        <section><h2>So prüfst du dein Ergebnis</h2><p>A-101 ist eindeutig zugeordnet. Der ähnliche Name bei A-104 und A-114 und die doppelte A-107 bleiben mit unterschiedlichen Gründen offen.</p></section>
+        <section><h2>Das Beispiel</h2><p>Bei einem Listenabgleich muss jede Zuordnung später erklärbar sein. In dieser Übung vergleichst du eine fiktive Inventur mit Stammdaten. Ähnliche Namen kommen unter unterschiedlichen IDs vor, und eine ID fehlt jeweils auf einer Seite. Ein kurzer Soll-Abgleich zeigt dir, welche Vorschläge du übernehmen kannst und welche Fälle eine Prüfung brauchen.</p><p><a href="/assets/uebungen/inventur-und-stammdaten.csv" download>Fiktive Inventur- und Stammdaten als CSV herunterladen</a></p><pre class="sample">liste,id,artikel,menge
+Inventur,A-101,Adapter,8
+Inventur,A-104,Netzteil,3
+Inventur,A-107,Kabel,4
+Inventur,A-109,Marker,6
+Inventur,A-116,Mappe,2
+Stammdaten,A-101,Adapter,8
+Stammdaten,A-114,Netzteil,3
+Stammdaten,A-107,Kabel,4
+Stammdaten,A-107,Kabelsatz,5
+Stammdaten,A-109,Marker,9
+Stammdaten,A-118,Schachtel,1</pre></section>
+        <section><h2>So gehst du vor</h2><ol class="steps"><li><h3>Schlüssel und Prüfreihenfolge bestimmen</h3><p>Teile die CSV anhand der Spalte liste in Inventur und Stammdaten. Prüfe zuerst, wie oft eine ID auf jeder Seite vorkommt. Gleiche die Menge erst ab, wenn die ID auf beiden Seiten eindeutig vorkommt. Verwende die Artikelbezeichnung für Hinweise im Prüfprotokoll.</p></li><li><h3>Die gewünschten Statuswerte festlegen</h3><p>Bitte ChatGPT um je eine Zeile pro ID. Nutze fünf Statuswerte. Als bestätigt gilt ein eindeutiger Treffer mit gleicher Menge. Doppelte IDs bleiben offen. Eindeutige Treffer mit abweichender Menge werden als Mengenabweichung geführt. Die übrigen Statuswerte sind nur Inventur und nur Stammdaten.</p></li><li><h3>Die Detailfälle am Original kontrollieren</h3><p>A-101 hat auf beiden Seiten die Menge 8. Bei A-109 stehen 6 und 9 gegenüber. A-107 darf trotz eines plausiblen Namens und gleicher Menge vorerst offenbleiben, da die Stammdaten zwei Zeilen für diese ID enthalten. Markiere A-104 und A-114 getrennt als Kandidaten für eine manuelle Prüfung.</p></li><li><h3>Die Gesamtausgabe auf Vollständigkeit prüfen</h3><p>Vergleiche die Ergebnistabelle mit der Menge aller vorkommenden IDs. Es sind sieben IDs. Beide Ausgangslisten und die Gründe im Prüfprotokoll sollen ausreichen, um jede Zeile der Ergebnistabelle nachzuvollziehen.</p></li><li><h3>Die Regel mit einer neuen Zeile testen</h3><p>Ergänze in einer Kopie der Inventur eine zweite Zeile für A-101 und wiederhole den Abgleich. A-101 muss nun als doppelte ID behandelt werden. Hier ändert sich der Status durch eine Dublette auf der Inventurseite.</p></li></ol></section>
+        <section><h2>So prüfst du dein Ergebnis</h2><p>Das Soll-Ergebnis umfasst eine Bestätigung (A-101), eine Dublette (A-107), eine Mengenabweichung (A-109), zwei IDs nur in der Inventur (A-104 und A-116) und zwei IDs nur in den Stammdaten (A-114 und A-118). Für A-109 steht die Differenz Inventur minus Stammdaten bei −3.</p><p><strong>Häufiger Fehler.</strong> Gleicher Artikelname und gleiche Menge wirken bei A-104 und A-114 überzeugend. Ein unbemerkter Namensabgleich würde sie zusammenführen. Lass beide IDs im Protokoll stehen und prüfe die Ursache manuell.</p></section>
+
       </article>
       <aside class="guide"><h2>Hier kannst du weiterüben</h2>
         <p><a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Mit ChatGPT zwei Datenlisten abgleichen</a></p>
+        <a class="button button-dark" href="https://www.udemy.com/course/mit-chatgpt-zwei-datenlisten-abgleichen/?referralCode=D2F90E251A61D5318162" rel="sponsored" data-udemy-course="mit-chatgpt-zwei-datenlisten-abgleichen" data-cta-position="guide">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
         <a class="action-link" href="/themen/datenanalyse-mit-ki/">Kurse zum Thema vergleichen</a>
       </aside>
     </div>
@@ -57,6 +68,7 @@ A-107 | Kabel                  A-107 | Kabel
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/dozent/">Dozent</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>
     </div>
   </footer>

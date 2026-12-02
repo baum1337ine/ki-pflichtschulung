@@ -1,0 +1,14 @@
+{
+  "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {"level": "praxis"},
+  "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {"level": "praxis"},
+  "openai-codex-python-praxisprojekt-von-null-bis-release": {"level": "praxis"},
+  "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {"level": "praxis", "tools": ["chatgpt"]},
+  "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {"level": "praxis"},
+  "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {"level": "praxis"},
+  "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {"level": "praxis"},
+  "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {"level": "praxis"},
+  "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {"level": "praxis"},
+  "ki-fur-customer-success-abwanderung-fruh-erkennen": {"tools": ["chatgpt"]},
+  "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {"tools": ["chatgpt"]},
+  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {"tools": ["codex"]}
+}

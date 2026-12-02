@@ -1,12 +1,13 @@
 """Check generated routes, discoverability, assets and Udemy referral links."""
 import sys
+import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import ORIGIN, ROOT, course_path, generate, read_catalog, referral_url
+from build import ORIGIN, ROOT, course_path, generate, read_catalog, referral_url, watch_path
 
 
 class Page(HTMLParser):
@@ -18,6 +19,7 @@ class Page(HTMLParser):
         self.title = ""
         self.in_title = False
         self.headlines = 0
+        self.booking_positions = {}
 
     def handle_starttag(self, name, attributes):
         attributes = dict(attributes)
@@ -25,8 +27,16 @@ class Page(HTMLParser):
             self.ids.add(attributes["id"])
         if name == "a" and "href" in attributes:
             self.links.append((attributes["href"], attributes.get("rel", "")))
-        if name in ("img", "script") and "src" in attributes:
+            if "data-cta-position" in attributes:
+                marker = (attributes["data-udemy-course"], attributes["data-cta-position"])
+                assert marker not in self.booking_positions, marker
+                self.booking_positions[marker] = attributes["href"]
+        if name in ("img", "script", "source", "track") and "src" in attributes:
             self.links.append((attributes["src"], ""))
+        if name == "video" and "poster" in attributes:
+            self.links.append((attributes["poster"], ""))
+        if name == "img" and "srcset" in attributes:
+            self.links.extend((candidate.strip().split()[0], "") for candidate in attributes["srcset"].split(","))
         if name == "link" and attributes.get("rel") == "stylesheet":
             self.links.append((attributes["href"], ""))
         if name == "link" and attributes.get("rel") == "canonical":
@@ -62,6 +72,7 @@ def main():
         route = "/" + filename.removesuffix("index.html")
         assert page.canonical == ORIGIN + route and page.canonical in locations, filename
         assert page.headlines == 1 and page.title.strip(), filename
+        assert not re.search(r'<script[^>]+src="https://[^"]*(?:googletagmanager|google-analytics)', contents), filename
         pages[route] = page
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
 
@@ -77,12 +88,23 @@ def main():
                 assert target.fragment in pages[target.path].ids, f"{route} führt zu {link}"
 
     catalog_links = {link for link, _ in pages["/kurse/"].links}
+    by_slug = {course["slug"]: course for course in courses}
+    for route, page in pages.items():
+        for (slug, position), link in page.booking_positions.items():
+            assert link == referral_url(by_slug[slug]), (route, position)
+            assert any(link == anchor and "sponsored" in rel.split() for anchor, rel in page.links), route
     for course in courses:
         path = course_path(course)
         assert path in catalog_links and "praxisbeispiel" in pages[path].ids, path
         bookings = [(link, rel) for link, rel in pages[path].links if link.startswith("https://www.udemy.com/course/")]
-        assert len(bookings) == 2 and all(link == referral_url(course) and "sponsored" in rel.split()
+        assert len(bookings) == 3 and all(link == referral_url(course) and "sponsored" in rel.split()
                                           for link, rel in bookings), path
+        assert set(pages[path].booking_positions) == {
+            (course["slug"], position) for position in ("hero", "course_end", "mobile")
+        }, path
+        if course["video"]:
+            assert watch_path(course) in {link for link, _ in pages[path].links}, path
+            assert "vorschau" in pages[path].ids, path
         assert ORIGIN + path in expected["llms.txt"], path
 
     print(f"{len(courses)} Kursseiten und Empfehlungslinks, {len(pages)} Vorlagenseiten und "

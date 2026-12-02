@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einen Python-Regressionstest mit Codex nachvollziehen | KI-Pflichtschulung</title>
+  <meta name="description" content="Reproduziere einen fiktiven Buchungsfehler mit Python unittest. Ein gezielter Test und zwei Nachbarfälle prüfen die Änderung von Codex.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/artikel/codex-regressionstest-python-unittest/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Einen Python-Regressionstest mit Codex nachvollziehen">
+  <meta property="og:description" content="Reproduziere einen fiktiven Buchungsfehler mit Python unittest. Ein gezielter Test und zwei Nachbarfälle prüfen die Änderung von Codex.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/artikel/codex-regressionstest-python-unittest/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/codex-regressionstest-python-unittest/","headline":"Einen Python-Regressionstest mit Codex nachvollziehen","description":"Reproduziere einen fiktiven Buchungsfehler mit Python unittest. Ein gezielter Test und zwei Nachbarfälle prüfen die Änderung von Codex.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Einen Python-Regressionstest mit Codex nachvollziehen","item":"https://ki-pflichtschulung.online/artikel/codex-regressionstest-python-unittest/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/analytics.css">
+  <script src="/assets/analytics.js" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+    <section class="page-hero"><div class="wrap">
+      <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/artikel/">Wissen</a></li><li><span aria-current="page">Praxisanleitung</span></li></ol></nav>
+      <h1>Einen Python-Regressionstest mit Codex nachvollziehen</h1>
+      <p>Reproduziere einen fiktiven Buchungsfehler mit Python unittest. Ein gezielter Test und zwei Nachbarfälle prüfen die Änderung von Codex.</p>
+    </div></section>
+    <div class="wrap section topic-body">
+      <article class="prose">
+        <p>Von <a href="/dozent/">Dominik Schuller</a></p>
+        <section><h2>Das Beispiel</h2><p>Eine fiktive Fahrradwerkstatt hat zwei Annahmeplätze. Ein Platz ist aktiv gebucht, der andere wurde storniert. Die Anwendung zeigt trotzdem null freie Plätze. In dieser Übung hältst du den Fehler zunächst mit einem Test fest, gibst Codex einen eng begrenzten Korrekturauftrag und prüfst das Ergebnis selbst.</p><pre class="sample">import unittest
+
+
+def freie_plaetze(kapazitaet, status):
+    return kapazitaet - len(status)
+
+
+class KapazitaetsTest(unittest.TestCase):
+    def test_storno_gibt_platz_frei(self):
+        self.assertEqual(freie_plaetze(2, [&quot;aktiv&quot;, &quot;storniert&quot;]), 1)
+
+    def test_zwei_aktive_buchungen(self):
+        self.assertEqual(freie_plaetze(2, [&quot;aktiv&quot;, &quot;aktiv&quot;]), 0)
+
+    def test_keine_buchungen(self):
+        self.assertEqual(freie_plaetze(2, []), 2)</pre></section>
+        <section><h2>So gehst du vor</h2><ol class="steps"><li><h3>Beispiel in einem Übungsordner speichern</h3><p>Kopiere den vollständigen Block in eine Datei test_kapazitaet.py. Öffne ein Terminal im Ordner der Datei und führe python3 -m unittest -v test_kapazitaet aus. Bei der Ausgangsfunktion liefert der Stornofall 0 statt 1. Die beiden Kontrollfälle sollten erfolgreich sein.</p></li><li><h3>Codex den fachlichen Auftrag geben</h3><p>Gib den Auftrag „Berücksichtige bei der Kapazität nur aktive Buchungen. Der Stornofall soll einen Platz freigeben. Behalte die drei Erwartungen bei und ändere nur freie_plaetze.“ Kontrolliere den vorgeschlagenen Diff. Er soll die Berechnung ändern und die Prüfwerte erhalten.</p></li><li><h3>Die Korrektur mit denselben Tests prüfen</h3><p>Starte den Testbefehl nach der Änderung ein zweites Mal. Er muss drei vorhandene Tests ausführen. Wenn du ohne Codex übst, kannst du die Anzahl aktiver Statuswerte mit sum(eintrag == &quot;aktiv&quot; for eintrag in status) bestimmen und von der Kapazität abziehen.</p></li><li><h3>Einen verwandten Fall ergänzen</h3><p>Ergänze einen Test für zwei stornierte Buchungen bei Kapazität 2. Die erwartete Zahl freier Plätze ist 2. Prüfe, ob der vierte Test tatsächlich ausgeführt wird. So erfasst du auch den Fall, dass mehrere Stornos in der Liste bleiben.</p></li></ol></section>
+        <section><h2>So prüfst du dein Ergebnis</h2><p>Vor der Korrektur wird genau ein von drei Tests rot, nämlich test_storno_gibt_platz_frei. Danach stimmen alle drei Erwartungen. Der optionale vierte Test bestätigt, dass zwei stornierte Buchungen beide Plätze freigeben.</p><p><strong>Häufiger Fehler.</strong> Der Regressionstest verliert seinen Nutzen, wenn sein Sollwert nachträglich auf die fehlerhafte Ausgabe 0 gesetzt wird. Leite den Sollwert aus dem tatsächlichen Buchungsbeispiel ab und prüfe den Diff der Tests separat.</p></section>
+        <section><h2>Offizielle Quellen</h2><ul class="text-links"><li><a href="https://docs.python.org/3/library/unittest.html">Python-Dokumentation zur Testausführung</a></li></ul></section>
+      </article>
+      <aside class="guide"><h2>Hier kannst du weiterüben</h2>
+        <p><a href="/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/">Softwaretests mit Codex: Vom Fehler zum Regressionstest</a></p>
+        <a class="button button-dark" href="https://www.udemy.com/course/softwaretests-mit-codex-vom-fehler-zum-regressionstest/?referralCode=EC00A425CCFC22B3B96D" rel="sponsored" data-udemy-course="softwaretests-mit-codex-vom-fehler-zum-regressionstest" data-cta-position="guide">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
+        <a class="action-link" href="/themen/codex-und-python/">Kurse zum Thema vergleichen</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/dozent/">Dozent</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

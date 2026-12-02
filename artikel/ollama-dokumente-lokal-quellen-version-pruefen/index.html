@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollama-Übung zu widersprüchlichen Dokumentversionen | KI-Pflichtschulung</title>
+  <meta name="description" content="Prüfe mit einem lokalen Ollama-Modell, welche Dokumentfassung für einen Stichtag gilt. Ein fiktiver Fall liefert klare Belege und Soll-Antworten.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/artikel/ollama-dokumente-lokal-quellen-version-pruefen/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ollama-Übung zu widersprüchlichen Dokumentversionen">
+  <meta property="og:description" content="Prüfe mit einem lokalen Ollama-Modell, welche Dokumentfassung für einen Stichtag gilt. Ein fiktiver Fall liefert klare Belege und Soll-Antworten.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/artikel/ollama-dokumente-lokal-quellen-version-pruefen/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/ollama-dokumente-lokal-quellen-version-pruefen/","headline":"Ollama-Übung zu widersprüchlichen Dokumentversionen","description":"Prüfe mit einem lokalen Ollama-Modell, welche Dokumentfassung für einen Stichtag gilt. Ein fiktiver Fall liefert klare Belege und Soll-Antworten.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Ollama-Übung zu widersprüchlichen Dokumentversionen","item":"https://ki-pflichtschulung.online/artikel/ollama-dokumente-lokal-quellen-version-pruefen/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/analytics.css">
+  <script src="/assets/analytics.js" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+    <section class="page-hero"><div class="wrap">
+      <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/artikel/">Wissen</a></li><li><span aria-current="page">Praxisanleitung</span></li></ol></nav>
+      <h1>Ollama-Übung zu widersprüchlichen Dokumentversionen</h1>
+      <p>Prüfe mit einem lokalen Ollama-Modell, welche Dokumentfassung für einen Stichtag gilt. Ein fiktiver Fall liefert klare Belege und Soll-Antworten.</p>
+    </div></section>
+    <div class="wrap section topic-body">
+      <article class="prose">
+        <p>Von <a href="/dozent/">Dominik Schuller</a></p>
+        <section><h2>Das Beispiel</h2><p>Drei Fassungen einer fiktiven Werkstattanweisung nennen drei unterschiedliche Fristen. Die Prüfung gelingt, wenn du Gültigkeitsbeginn, Freigabe und Einsatzort separat liest. Du kannst die Übung zuerst am Text lösen und danach die Antwort eines bereits lokal ausgeführten Ollama-Modells mit demselben Soll-Ergebnis abgleichen.</p><pre class="sample">[WA-2] Werkstattanweisung · Ausgabe 2
+Freigegeben für Lager Nord ab 10. April.
+Frist für eine Rückmeldung: 7 Kalendertage.
+
+[WA-3] Werkstattanweisung · Ausgabe 3
+Freigegeben für Lager Nord ab 1. Mai.
+Frist für eine Rückmeldung: 5 Kalendertage.
+
+[WA-4] Werkstattanweisung · Ausgabe 4
+Entwurf für Lager Süd, erstellt am 6. Mai.
+Vorgeschlagene Frist: 3 Kalendertage.</pre></section>
+        <section><h2>So gehst du vor</h2><ol class="steps"><li><h3>Fassungen in einer Prüftabelle erfassen</h3><p>Notiere für WA-2, WA-3 und WA-4 jeweils Kennung, Ort, Status, Gültig-ab-Datum und Frist. Die Frage lautet „Welche Frist gilt im Lager Nord am 8. Mai?“ Für dieses Beispiel zählt die neueste freigegebene und zum Stichtag wirksame Fassung für den genannten Einsatzort.</p></li><li><h3>Zuerst eine eigene Soll-Antwort ableiten</h3><p>Schließe WA-4 wegen Entwurf und Einsatzort Süd aus. WA-2 galt für Lager Nord ab 10. April. Am 8. Mai greift dort bereits WA-3. Halte die Frist und den exakten Satz aus WA-3 fest.</p></li><li><h3>Dem lokalen Modell genau denselben Fall geben</h3><p>Füge die drei fiktiven Quellen als kurzen Text ein, wenn dein Modell bereits lokal läuft. Bitte um Frist, Quellenkennung und ein wörtliches Kurzzitat. Wenn keine gültige Quelle vorliegt, soll die Antwort das sichtbar sagen. Prüfe das Zitat am Text und vergleiche die gewählte Fassung mit deiner Tabelle.</p></li><li><h3>Datum und Ort einzeln ändern</h3><p>Frage zuerst nach Lager Nord am 20. April. Dafür gilt WA-2 mit sieben Tagen. Frage danach nach Lager Süd am 8. Mai. Hier gibt es in den bereitgestellten Quellen nur einen Entwurf. Vergleiche beide Antworten mit der Ausgangsfrage nach Lager Nord am 8. Mai. So änderst du je Test genau eine Bedingung.</p></li></ol></section>
+        <section><h2>So prüfst du dein Ergebnis</h2><p>Die erste Antwort nennt fünf Kalendertage aus WA-3 und führt den Satz „Frist für eine Rückmeldung: 5 Kalendertage.“ als Beleg an. Für Lager Nord am 20. April sind es sieben Kalendertage aus WA-2. Für Lager Süd fehlt eine freigegebene Frist in den Übungsquellen.</p><p><strong>Häufiger Fehler.</strong> Die höchste Versionsnummer ist kein Beleg für Gültigkeit. WA-4 ist später erstellt worden und bezieht sich zugleich auf einen anderen Einsatzort. Kontrolliere Freigabe, Datum und Ort jeweils separat.</p></section>
+        <section><h2>Offizielle Quellen</h2><ul class="text-links"><li><a href="https://docs.ollama.com/api/chat">Ollama-Dokumentation zur Chat-API</a></li></ul></section>
+      </article>
+      <aside class="guide"><h2>Hier kannst du weiterüben</h2>
+        <p><a href="/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/">Ollama im Büro: Dokumente lokal prüfen und belegen</a></p>
+        <a class="button button-dark" href="https://www.udemy.com/course/ollama-im-buro-dokumente-lokal-prufen-und-belegen/?referralCode=40CD59CADEB08FF10B29" rel="sponsored" data-udemy-course="ollama-im-buro-dokumente-lokal-prufen-und-belegen" data-cta-position="guide">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
+        <a class="action-link" href="/themen/codex-und-python/">Kurse zum Thema vergleichen</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/dozent/">Dozent</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

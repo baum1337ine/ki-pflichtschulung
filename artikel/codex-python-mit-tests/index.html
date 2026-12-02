@@ -4,21 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ein Python-Projekt mit Codex und Tests beginnen | KI-Pflichtschulung</title>
-  <meta name="description" content="Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.">
+  <meta name="description" content="Starte einen Wareneingangsprüfer in Python mit Codex. Sechs CSV-Zeilen liefern klare Regeln, Grenzfälle und überprüfbare Sollwerte.">
   <link rel="canonical" href="https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#11183a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ein Python-Projekt mit Codex und Tests beginnen">
-  <meta property="og:description" content="Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.">
+  <meta property="og:description" content="Starte einen Wareneingangsprüfer in Python mit Codex. Sechs CSV-Zeilen liefern klare Regeln, Grenzfälle und überprüfbare Sollwerte.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/">
   <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/","headline":"Ein Python-Projekt mit Codex und Tests beginnen","description":"Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Ein Python-Projekt mit Codex und Tests beginnen","item":"https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/","headline":"Ein Python-Projekt mit Codex und Tests beginnen","description":"Starte einen Wareneingangsprüfer in Python mit Codex. Sechs CSV-Zeilen liefern klare Regeln, Grenzfälle und überprüfbare Sollwerte.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Ein Python-Projekt mit Codex und Tests beginnen","item":"https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/analytics.css">
+  <script src="/assets/analytics.js" data-measurement-id="G-8NJ1G3HX2R" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -32,20 +34,25 @@
     <section class="page-hero"><div class="wrap">
       <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/artikel/">Wissen</a></li><li><span aria-current="page">Praxisanleitung</span></li></ol></nav>
       <h1>Ein Python-Projekt mit Codex und Tests beginnen</h1>
-      <p>Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.</p>
+      <p>Starte einen Wareneingangsprüfer in Python mit Codex. Sechs CSV-Zeilen liefern klare Regeln, Grenzfälle und überprüfbare Sollwerte.</p>
     </div></section>
     <div class="wrap section topic-body">
       <article class="prose">
         <p>Von <a href="/dozent/">Dominik Schuller</a></p>
-        <section><h2>Das Beispiel</h2><p>Ein kleiner Wareneingangsprüfer ist ein überschaubares erstes Projekt. Lege vor der Umsetzung fest, welche Zeilen akzeptiert werden und welche der Bericht zur Prüfung ausweisen soll. Diese Beispiele geben dir einen Maßstab, wenn du später die vorgeschlagene Änderung prüfst.</p><pre class="sample">beleg,artikel,menge
+        <section><h2>Das Beispiel</h2><p>Ein kleiner Wareneingangsprüfer macht den ersten Projektauftrag überschaubar. Er liest eine CSV ein, meldet fehlerhafte Mengen mit Belegkennung und zählt gültige Mengen zusammen. Die Übung enthält sechs fiktive Zeilen und eine Soll-Liste. Damit kannst du eine vorgeschlagene Änderung von Codex direkt am Verhalten prüfen.</p><p><a href="/assets/uebungen/wareneingang-prueffaelle.csv" download>Fiktive Wareneingangs-CSV mit sechs Prüffällen herunterladen</a></p><pre class="sample">beleg,artikel,menge
 WE-01,Schraube,12
 WE-02,Dichtung,0
-WE-03,Schraube,unbekannt</pre></section>
-        <section><h2>So gehst du vor</h2><ol class="steps"><li><h3>Regeln und Ausgabe festlegen</h3><p>In diesem Beispiel ist jede ganze Zahl ab eins eine gültige Menge. Eine Null und ein Textwert werden als Fehler mit Belegkennung ausgegeben. Entscheide, ob die Verarbeitung nach einer fehlerhaften Zeile weiterlaufen soll.</p></li><li><h3>Einen gültigen Fall und zwei Fehlerfälle testen</h3><p>Schreibe die erwarteten Ergebnisse für WE-01, WE-02 und WE-03 auf, bevor du den Parser erstellst. Prüfe danach, ob der Parser genau diese Ergebnisse liefert.</p></li><li><h3>Den Bericht außerhalb des Tests ansehen</h3><p>Führe das Werkzeug mit der Beispieldatei aus. Lies den Bericht und vergleiche ihn mit den Eingabezeilen. Prüfe, ob die Ausgabedatei die beiden fehlerhaften Zeilen eindeutig zuordnet.</p></li></ol></section>
-        <section><h2>So prüfst du dein Ergebnis</h2><p>Eine gültige Buchung mit Menge 12 und zwei nachvollziehbare Fehlerhinweise. Ein frischer Testlauf muss dieses Ergebnis ohne manuelle Nachbearbeitung wiederholen.</p></section>
+WE-03,Schraube,unbekannt
+WE-04,Adapter,1
+WE-05,Halter,2.5
+WE-06,Adapter,</pre></section>
+        <section><h2>So gehst du vor</h2><ol class="steps"><li><h3>Die Regeln und das Berichtsformat festlegen</h3><p>Eine Menge besteht hier aus Dezimalziffern und hat einen Wert ab eins. Jede fehlerhafte Zeile erscheint mit Belegkennung und Fehlergrund im Bericht. Die Verarbeitung läuft mit der nächsten Zeile weiter. Der Abschluss nennt die Anzahl gültiger Zeilen und die Summe ihrer Mengen.</p></li><li><h3>Testfälle vor der Implementierung aufschreiben</h3><p>Lege für WE-01 und den unteren Grenzfall WE-04 je einen zulässigen Eintrag fest. Plane eigene Prüfungen für Null, Text, Dezimalzahl und leeres Feld. Verwende für den Gesamtbericht alle sechs Zeilen. Der Test soll auch zeigen, dass WE-04 nach den fehlerhaften Zeilen weiterhin verarbeitet wird.</p></li><li><h3>Einen begrenzten Auftrag für Codex formulieren</h3><p>Arbeite in einem separaten Übungsordner. Gib Codex die CSV, die Mengenregel und die Soll-Ergebnisse als Aufgabentext. Bitte um einen Parser und getrennte Tests für Eingabe und Bericht. Gehe die vorgeschlagenen Änderungen durch und führe die Tests selbst aus.</p></li><li><h3>Den Bericht außerhalb der Tests ansehen</h3><p>Führe das Werkzeug mit der Beispieldatei aus und lies die Ausgabe. Die Fehlerzeilen gehören den Belegen WE-02, WE-03, WE-05 und WE-06 zugeordnet. Vergleiche die Berichtssumme mit 12 plus 1 und prüfe, ob die Belegkennungen lesbar erscheinen.</p></li><li><h3>Einen zusätzlichen Grenzfall ergänzen</h3><p>Füge in einer Kopie die Zeile WE-07,Adapter,2 hinzu und prüfe, dass der Bericht nun drei gültige Buchungen, eine Gesamtmenge von 15 und weiterhin vier Fehler meldet. Der Zusatzfall prüft, ob die Summe wirklich aus dem Inhalt berechnet wird.</p></li></ol></section>
+        <section><h2>So prüfst du dein Ergebnis</h2><p>Die Grunddatei enthält zwei gültige Buchungen mit Menge 13. WE-02 ist null, WE-03 enthält Text, WE-05 ist eine Dezimalzahl und bei WE-06 fehlt die Menge. Alle vier Fälle erscheinen getrennt im Bericht. Mit der siebten Zeile steigen die Buchungen auf drei und die Summe auf 15.</p><p><strong>Häufiger Fehler.</strong> Die Umwandlung einer Dezimalzahl in eine Ganzzahl kann 2.5 still zu 2 machen. Prüfe die Eingabe gegen die festgelegte Regel, bevor du sie zur Summe addierst. Halte WE-05 als eigenen Testfall fest.</p></section>
+        <section><h2>Offizielle Quellen</h2><ul class="text-links"><li><a href="https://docs.python.org/3/library/unittest.html">Python-Dokumentation zu unittest</a></li></ul></section>
       </article>
       <aside class="guide"><h2>Hier kannst du weiterüben</h2>
         <p><a href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/">OpenAI Codex: Python-Praxisprojekt von Null bis Release</a></p>
+        <a class="button button-dark" href="https://www.udemy.com/course/openai-codex-python-praxisprojekt-von-null-bis-release/?referralCode=58559D12B97BD5141EF7" rel="sponsored" data-udemy-course="openai-codex-python-praxisprojekt-von-null-bis-release" data-cta-position="guide">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
         <a class="action-link" href="/themen/codex-und-python/">Kurse zum Thema vergleichen</a>
       </aside>
     </div>
@@ -56,6 +63,7 @@ WE-03,Schraube,unbekannt</pre></section>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/dozent/">Dozent</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>
     </div>
   </footer>
