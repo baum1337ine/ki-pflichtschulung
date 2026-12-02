@@ -24,7 +24,9 @@ function setup(url, session = new Map(), choice = undefined) {
     document:dom, window,sessionStorage:storage,localStorage:{getItem(){return choice;},setItem(){}}});
   return {
     session, head, window, choose:index=>buttons[index].click(),
-    click:()=>handlers.click({type:'click',target:{closest(){return link;}}}),
+    click:()=>handlers.click({type:'click',target:{closest:s=>s.includes('data-udemy-course')?link:null}}),
+    practice:(url)=>handlers.click({type:'click',target:{closest:s=>s.includes('data-practice-course')?
+      {origin:url,dataset:{practiceCourse:'codex',practicePosition:'hero'}}:null}}),
     event:(name,detail)=>handlers[name]({detail}),
     fields:name=>(window.dataLayer??[]).find(x=>x[0]==='event'&&x[1]===name)?.[2],
     settings:()=>window.dataLayer?.find(x=>x[0]==='config')?.[2]
@@ -34,9 +36,15 @@ const origin='https://ki-pflichtschulung.online';
 const tagged=origin+coursePath+'?video=yt-000001&q=fiktive-private-anfrage';
 const a=setup(tagged);
 a.click();
+a.practice(origin);
 assert.equal(a.head.length,0);
 assert.equal(a.session.size,0);
+a.practice('https://example.invalid');
+assert.equal(a.fields('course_practice_click'),undefined);
 a.choose(1);
+a.practice(origin);
+assert.equal(a.fields('course_practice_click').course_slug,'codex');
+assert.equal(a.fields('course_practice_click').cta_position,'hero');
 assert.equal(a.head.length,1);
 assert.equal(a.fields('youtube_landing').youtube_video,'yt-000001');
 assert.equal(a.settings().campaign_content,'yt-000001');

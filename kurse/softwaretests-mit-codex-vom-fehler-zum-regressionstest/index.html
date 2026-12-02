@@ -17,12 +17,12 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css">
-  <link rel="stylesheet" href="/assets/navigation.css">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=cfac9f4f50">
+  <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/#kurs","name":"Softwaretests mit Codex: Vom Fehler zum Regressionstest","description":"Reproduziere einen Buchungsfehler, schreibe einen Python-Regressionstest und prüfe den Fix mit Datenvertrag und Browserprobe.","url":"https://ki-pflichtschulung.online/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/","inLanguage":"de","sameAs":"https://www.udemy.com/course/softwaretests-mit-codex-vom-fehler-zum-regressionstest/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Aus einem Bugreport ein reproduzierbares Soll ableiten","Einen gezielten Regressionstest mit Python unittest schreiben und vor dem Fix ausführen","Eine Codex-Änderung anhand von Diff, Nachbarfällen und Browserprobe abnehmen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT65M"},"image":"https://ki-pflichtschulung.online/assets/codex-regression-gegenproben.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Softwaretests mit Codex: Vom Fehler zum Regressionstest","item":"https://ki-pflichtschulung.online/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/"}]}]}</script>
-  <link rel="stylesheet" href="/assets/analytics.css">
-  <script src="/assets/analytics.js" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/kurse/buchung.js" defer></script>
+  <link rel="stylesheet" href="/assets/analytics.css?v=a29a2c1982">
+  <script src="/assets/analytics.js?v=7abbd4398b" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/kurse/buchung.js?v=028a972b44" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -39,11 +39,11 @@
         <a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a>
         <h1>Softwaretests mit Codex: Vom Fehler zum Regressionstest</h1>
         <p>Reproduziere einen Buchungsfehler, schreibe einen Python-Regressionstest und prüfe den Fix mit Datenvertrag und Browserprobe.</p>
-        <ul class="facts"><li>Deutsch</li><li>Udemy</li><li>1 Std. 5 Min. Video</li><li>32 Lektionen</li></ul>
+        <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>1 Std. 5 Min. Video</li><li>32 Lektionen</li></ul>
         <p class="hero-outcome"><strong>Dein Lernziel.</strong> Aus einem Bugreport ein reproduzierbares Soll ableiten</p><p class="hero-prerequisites"><strong>Werkzeug.</strong> OpenAI Codex <span aria-hidden="true">·</span> <strong>Voraussetzungen.</strong> Erste Python-Kenntnisse zu Funktionen, Listen und Bedingungen sowie eine lokale Python-3-Installation und ein Terminal</p>
         <div class="hero-booking" data-inline-booking><a class="button buy" href="https://www.udemy.com/course/softwaretests-mit-codex-vom-fehler-zum-regressionstest/?referralCode=EC00A425CCFC22B3B96D" rel="sponsored" data-udemy-course="softwaretests-mit-codex-vom-fehler-zum-regressionstest" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         <div class="course-jump">
-          <a class="hero-text-link" href="#praxisbeispiel">Praxisbeispiel ansehen</a>
+          <a class="hero-text-link" data-practice-course="softwaretests-mit-codex-vom-fehler-zum-regressionstest" data-practice-position="hero" href="#praxisbeispiel">Praxisbeispiel ansehen</a>
 
         </div>
       </div>
@@ -54,23 +54,27 @@
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Beim fiktiven Fahrradservice bleibt ein Annahmefenster ausgebucht, obwohl eine Reservierung storniert wurde. Die Buchungshistorie zeigt das Storno bereits korrekt an. Du hältst Ausgangsdaten, Schritte und das fachlich erwartete Ergebnis fest und prüfst, weshalb die vorhandenen Tests den Fehler nicht zeigen.</p>
 <p>Schritt für Schritt machst du das fehlerhafte Verhalten mit Python unittest sichtbar, formulierst einen begrenzten Auftrag für Codex und kontrollierst die Änderung im Diff. Anschließend prüfst du verwandte Buchungsfälle, die Daten der Terminübersicht und den Ablauf im Browser. Deine Ergebnisse ergeben ein Protokoll, das sich unabhängig nachprüfen lässt.</p><ul class="goals"><li>Aus einem Bugreport ein reproduzierbares Soll ableiten</li><li>Einen gezielten Regressionstest mit Python unittest schreiben und vor dem Fix ausführen</li><li>Eine Codex-Änderung anhand von Diff, Nachbarfällen und Browserprobe abnehmen</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Entwicklerinnen, Entwickler und QA-Einsteigende mit ersten Python-Kenntnissen.</p></section>
+        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Erste Python-Kenntnisse zu Funktionen, Listen und Bedingungen sowie eine lokale Python-3-Installation und ein Terminal</li><li>Browser für die lokale Übungs-App und OpenAI-Codex-Zugang für eigene KI-Aufträge</li></ul></section>
         <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-einen-bugreport-reproduzierbar-machen"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-einen-bugreport-reproduzierbar-machen">Einen Bugreport reproduzierbar machen</a></h3><p>Lege Startdaten, Handlungen und Sollwerte für das Storno fest. Halte den Zustand der Buchungshistorie und die angezeigte Kapazität getrennt fest.</p></li><li><h3 id="kursabschnitt-die-regression-vor-dem-fix-belegen"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-die-regression-vor-dem-fix-belegen">Die Regression vor dem Fix belegen</a></h3><p>Schreibe einen klaren Test für die freie Kapazität nach dem Storno. Prüfe vor der Korrektur, ob der Test am erwarteten Wert scheitert.</p></li><li><h3 id="kursabschnitt-den-fix-und-die-nachbarfaelle-pruefen"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-den-fix-und-die-nachbarfaelle-pruefen">Den Fix und die Nachbarfälle prüfen</a></h3><p>Lies den Codex-Diff und prüfe, ob die kleinste Änderung die Kapazität richtig berechnet. Teste auch wiederholtes Stornieren und einen zu großen Buchungsversuch.</p></li><li><h3 id="kursabschnitt-datenvertrag-und-browserablauf-abnehmen"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-datenvertrag-und-browserablauf-abnehmen">Datenvertrag und Browserablauf abnehmen</a></h3><p>Kontrolliere die erwarteten Felder der Terminübersicht und wiederhole den Ablauf mit einer frischen Übungsbuchung im Browser.</p></li></ol></section>
         <section class="exercise" id="praxisbeispiel">
           <p class="section-label">Praxisbeispiel</p>
           <h2>Freie Annahmeplätze nach einem Storno überprüfen</h2><p>In einem fiktiven Servicefenster gibt es drei Plätze. Zwei davon sind gebucht. Nach einem Storno steht die Reservierung in der Historie auf storniert, die Übersicht zeigt aber weiterhin nur einen freien Platz.</p>
+
           <figure class="exercise-figure"><img src="/assets/codex-regression-gegenproben.png" width="1760" height="372" srcset="/assets/codex-regression-gegenproben-480.png 480w, /assets/codex-regression-gegenproben.png 1760w" sizes="(max-width: 700px) 90vw, 650px" alt="Gegenprobe mit zwölf Softwaretests an einer Referenzfassung und drei fehlerhaften Reparaturen" loading="lazy" decoding="async"><figcaption>Aus dem Kurs. Dieselben zwölf Tests bestehen in der Referenzfassung und decken drei fehlerhafte Änderungen der fiktiven Buchungs-App auf.</figcaption></figure>
           <details><summary>Aufgabe ansehen</summary>
             <ol class="goals"><li>Schreibe die erwartete Zahl freier Plätze vor und nach dem Storno auf und lege eine frische Ausgangsbuchung an.</li><li>Sichere die Erwartung mit einem Test. Wiederhole ihn nach der Korrektur und teste anschließend ein zweites Storno derselben Buchung.</li><li>Vergleiche angezeigte Kapazität und Status im Browser mit den Ergebnissen des Tests.</li></ol>
           </details>
           <p id="praxis-ergebnis"><strong>So prüfst du dein Ergebnis.</strong> Ein kurzer Vorher-nachher-Nachweis zeigt den Fehler und belegt, dass derselbe Storno-Vorgang die Kapazität nur einmal ändert.</p>
-
+          <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
+            <p>Wiederhole den Storno einer bereits stornierten Buchung bei ansonsten identischen Beispieldaten.</p>
+            <p><strong>Erwartetes Ergebnis.</strong> Die Zahl freier Plätze bleibt nach dem zweiten Aufruf bei zwei. Ein zusätzlicher freier Platz würde denselben Storno doppelt zählen.</p>
+          </section>
           <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-den-fix-und-die-nachbarfaelle-pruefen">Den Fix und die Nachbarfälle prüfen</a></p>
         </section>
-        <section><h2>Was du brauchst</h2><ul class="goals"><li>Erste Python-Kenntnisse zu Funktionen, Listen und Bedingungen sowie eine lokale Python-3-Installation und ein Terminal</li><li>Browser für die lokale Übungs-App und OpenAI-Codex-Zugang für eigene KI-Aufträge</li></ul></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Was ist der Datenvertrag der Terminübersicht?</summary><p>Die Übung hält fest, welche Felder und Werte ein Abnehmer der Terminübersicht erwarten darf. Der Test kontrolliert diese Vereinbarung getrennt von der Darstellung im Browser.</p></details>
 <details><summary>Warum zählt ein wiederholtes Storno als eigener Testfall?</summary><p>Beim ersten Storno wird die reservierte Kapazität wieder verfügbar. Wird dieselbe Aktion erneut ausgeführt, müssen freie Plätze und Buchungshistorie unverändert bleiben.</p></details></section>
         <section><h2>Zum Nachlesen</h2><ul class="text-links"><li><a href="/artikel/codex-regressionstest-python-unittest/">Einen Python-Regressionstest mit Codex nachvollziehen</a></li></ul></section>
-        <section><h2>Ähnliche Kurse</h2><ul class="text-links"><li><a href="/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/">Ein bestehendes Python-Projekt mit Codex übernehmen</a></li><li><a href="/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">Einen lokalen MCP-Server mit OpenAI Codex verbinden</a></li><li><a href="/kurse/mit-agents-dateien-verlassliche-codex-auftrage-bauen/">Mit AGENTS-Dateien verlässliche Codex-Aufträge bauen</a></li></ul></section>
+        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 17 Min. Video</div><h3><a href="/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/">Ein bestehendes Python-Projekt mit Codex übernehmen</a></h3><p>Datenfluss in einem unübersichtlichen Projekt nachvollziehen</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 4 Min. Video</div><h3><a href="/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">Einen lokalen MCP-Server mit OpenAI Codex verbinden</a></h3><p>Einen Python-Dienst über STDIO mit Codex verbinden</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=softwaretests-mit-codex-vom-fehler-zum-regressionstest,ein-bestehendes-python-projekt-mit-codex-ubernehmen,einen-lokalen-mcp-server-mit-openai-codex-verbinden">Diese Kurse im Detail vergleichen</a></p></section>
         <section class="course-end" data-inline-booking><h2>Auf Udemy weiterlernen</h2><a class="button button-dark" href="https://www.udemy.com/course/softwaretests-mit-codex-vom-fehler-zum-regressionstest/?referralCode=EC00A425CCFC22B3B96D" rel="sponsored" data-udemy-course="softwaretests-mit-codex-vom-fehler-zum-regressionstest" data-cta-position="course_end">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></section>
       </div>
       <aside class="booking">
@@ -78,7 +82,7 @@
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">Dominik Schuller</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" data-practice-course="softwaretests-mit-codex-vom-fehler-zum-regressionstest" data-practice-position="aside" href="#praxisbeispiel">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>

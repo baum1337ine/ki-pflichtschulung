@@ -33,8 +33,9 @@ function normalize(text, spellOutUmlauts = false) {
 function synonyms(text) {
   return text.replace(/\bchat gpt\b/g, 'chatgpt')
     .replace(/\bgemini notebook\b|\bnotebook lm\b/g, 'notebooklm')
-    .replace(/\bki verordnung\b/g, 'eu ai act')
-    .replace(/\btabellendatei\b|\bexcel datei\b/g, 'csv');
+    .replace(/\bki verordnung\b|\bki vo\b/g, 'eu ai act')
+    .replace(/\btabellendatei\b|\bexcel datei\b|\btabellenkalkulation\b/g, 'csv')
+    .replace(/\bregression test\b/g, 'regressionstest');
 }
 
 function searchable(text) {

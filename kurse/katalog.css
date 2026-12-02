@@ -379,3 +379,25 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .course-finder li + li { margin-top: .5rem; }
 .chapter-link { color: inherit; text-decoration-thickness: .075em; text-underline-offset: .15em; }
 [id^="kursabschnitt-"], #mitmach-ergebnis, #praxis-ergebnis { scroll-margin-top: 5rem; }
+.hero-main-actions { align-items: center; margin-block: 1.3rem .85rem; }
+.hero-main-actions .button { flex: 0 1 auto; justify-content: center; text-align: center; }
+.hero-main-actions .hero-link { text-underline-offset: .24em; }
+.course-options { margin-block: 1.2rem 3rem; }
+.course-options > p { margin-top: .9rem; }
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.option-grid > li { padding: .95rem; border: 1px solid var(--line); border-radius: .65rem; background: #fff; }
+.option-grid h3 { margin: .25rem 0 .4rem; overflow-wrap: anywhere; }
+.option-grid p, .option-facts { color: var(--muted); }
+.option-facts { font-size: .9rem; font-weight: 650; }
+.exercise-note { border-inline-start: .2rem solid #6574b5; padding-inline-start: .75rem; }
+#gegenprobe, #voraussetzungen { scroll-margin-top: 5rem; }
+@media (max-width: 440px) {
+  .hero-main-actions { row-gap: .15rem; }
+}
