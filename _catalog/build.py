@@ -565,7 +565,8 @@ def render_topic(key, topic, courses, topics):
       <ul class="course-grid">{cards(matching, topics, child_heading="h3")}</ul>
     </div></section>"""
     return page(topic["title"], topic["description"], path, body,
-                [item_list(matching), crumb_data([*ancestors, (topic["label"], path)])])
+                [item_list(matching), crumb_data([*ancestors, (topic["label"], path)])],
+                image=TOPIC_PREVIEWS.get(key, ""))
 
 
 def referral_url(course):
@@ -921,6 +922,10 @@ def render_instructor(portrait, courses, topics):
           <p><a href="{PROFILE}">Dozentenprofil auf Udemy</a> · <a href="{YOUTUBE_CHANNEL}">Kursdemos auf YouTube</a></p>
         </section>
         <section><h2>So sehen die Kursaufgaben aus</h2>{samples}</section>
+        <section id="vor-ort"><h2>Vor-Ort-Schulung auf Anfrage</h2>
+          <p>Für größere Unternehmen sind Vor-Ort-Termine nach individueller Vereinbarung möglich. Schreib uns, in welcher Stadt, für wie viele Teilnehmende und zu welchen Aufgaben ihr eine Schulung sucht.</p>
+          <p><a href="/anfrage/">Anfrage für einen Vor-Ort-Termin stellen</a></p>
+        </section>
       </div>
     </div>
     <section class="featured"><div class="wrap section"><h2>Über diese Themen unterrichte ich</h2>
@@ -933,7 +938,8 @@ def render_instructor(portrait, courses, topics):
     }
     return page(INSTRUCTOR + " – Dozent für KI-Kurse", description, path, body,
                 [data, {"@type": "ProfilePage", "mainEntity": {"@id": PERSON}},
-                 crumb_data([*ancestors, ("Dozent", path)])])
+                 crumb_data([*ancestors, ("Dozent", path)])],
+                image="/assets/" + portrait["file"])
 
 
 def replace_generated(text, start, end, content):
