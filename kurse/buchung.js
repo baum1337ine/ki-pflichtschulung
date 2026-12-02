@@ -22,15 +22,14 @@
       return;
     }
 
-    // Treat the area reserved for the lower bar as unavailable for inline buttons.
-    const bottom = parseFloat(getComputedStyle(bar).getPropertyValue('--booking-reserve')) || 104;
+    // The full viewport is available as soon as the fixed button is hidden.
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.isIntersecting && entry.intersectionRatio >= .98) visible.add(entry.target);
         else visible.delete(entry.target);
       }
       refresh();
-    }, {rootMargin: '0px 0px -' + bottom + 'px 0px', threshold: .98});
+    }, {threshold: .98});
     for (const button of buttons) observer.observe(button);
   }
 

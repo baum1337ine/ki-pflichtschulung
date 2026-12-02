@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import LEGACY_ROUTES, ORIGIN, ROOT, course_booking_positions, course_path, generate, read_catalog, referral_url, site_header, watch_path
+from build import LEGACY_ROUTES, ORIGIN, ROOT, VIDEO_SITEMAP_PATH, course_booking_positions, course_path, generate, read_catalog, referral_url, site_header, watch_path
 
 
 class Page(HTMLParser):
@@ -64,6 +64,23 @@ def main():
     locations = [element.text for element in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     assert len(locations) == len(set(locations)), "Sitemap enthält doppelte URLs"
 
+    video_namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                       "v": "http://www.google.com/schemas/sitemap-video/1.1"}
+    videos = ET.fromstring(expected[VIDEO_SITEMAP_PATH.lstrip("/")])
+    video_urls = []
+    for entry in videos.findall("s:url", video_namespace):
+        url = entry.findtext("s:loc", namespaces=video_namespace)
+        assert url in locations and url.startswith(ORIGIN + "/vorschauen/"), url
+        video_urls.append(url)
+        payload = entry.find("v:video", video_namespace)
+        for field in ("thumbnail_loc", "content_loc"):
+            media = payload.findtext(f"v:{field}", namespaces=video_namespace)
+            assert media.startswith(ORIGIN + "/assets/") and (ROOT / media.removeprefix(ORIGIN + "/")).is_file(), media
+        assert 0 < int(payload.findtext("v:duration", namespaces=video_namespace)) <= 28800, url
+    assert sorted(video_urls) == sorted(ORIGIN + watch_path(c) for c in courses if c["video"])
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    assert f"Sitemap: {ORIGIN}{VIDEO_SITEMAP_PATH}" in robots.splitlines()
+
     pages = {}
     for filename, contents in expected.items():
         assert (ROOT / filename).read_text(encoding="utf-8") == contents, f"Veraltete Ausgabe: {filename}"
@@ -118,7 +135,7 @@ def main():
         assert ORIGIN + path in expected["llms.txt"], path
 
     print(f"{len(courses)} Kursseiten und Empfehlungslinks, {len(pages)} Vorlagenseiten und "
-          f"{len(locations)} Sitemap-URLs geprüft.")
+          f"{len(locations)} Sitemap-URLs und {len(video_urls)} Videoeinträge geprüft.")
 
 
 if __name__ == "__main__":

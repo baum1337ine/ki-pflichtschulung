@@ -345,7 +345,6 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
   .comparison tbody td:has(.comparison-key) { display: block; }
 }
 @media (max-width: 700px) {
-  .mobile-booking { --booking-reserve: 116px; }
   html:has(.mobile-booking:not([hidden])) { scroll-padding-block-end: calc(116px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {

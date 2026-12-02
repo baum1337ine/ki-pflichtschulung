@@ -7,7 +7,12 @@
   const landingKey = 'kip-analytics-entry';
   const videoKey = 'kip-youtube-campaign';
   const campaignTimeout = 30 * 60 * 1000;
-  const lastVideoNumber = 10;
+  const lastVideoNumber = 17;
+  const acquisitionKey = 'kip-traffic-channel';
+  const acquisitionChannels = {
+    google_business: {campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'unternehmensprofil'},
+    chatgpt_search: {campaign_source: 'chatgpt.com', campaign_medium: 'referral', campaign_name: 'ki-suche'},
+  };
   const disabled = 'ga-disable-' + id;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = location.origin + path;
@@ -54,6 +59,34 @@
     return null;
   }
 
+  function acquisitionOnCurrentPage() {
+    const params = new URLSearchParams(location.search);
+    const exactly = (key, value) => params.getAll(key).length === 1 && params.get(key) === value;
+    if (exactly('utm_source', 'chatgpt.com')) return 'chatgpt_search';
+    if (exactly('utm_source', 'google') && exactly('utm_medium', 'organic')
+        && exactly('utm_campaign', 'unternehmensprofil')) return 'google_business';
+    return null;
+  }
+
+  let pageAcquisition;
+
+  function rememberAcquisition(channel) {
+    if (!channel) return;
+    pageAcquisition = {channel, until: Date.now() + campaignTimeout};
+    try {
+      sessionStorage.setItem(acquisitionKey, JSON.stringify(pageAcquisition));
+    } catch { /* The campaign still applies on the current page. */ }
+  }
+
+  function continuingAcquisition() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(acquisitionKey));
+      if (saved && Object.hasOwn(acquisitionChannels, saved.channel) && saved.until > Date.now()) return saved.channel;
+      sessionStorage.removeItem(acquisitionKey);
+    } catch { /* An invalid or unavailable entry has no attribution. */ }
+    return pageAcquisition?.until > Date.now() ? pageAcquisition.channel : null;
+  }
+
   function start() {
     window[disabled] = false;
     active = true;
@@ -61,8 +94,16 @@
     const previousVideo = continuingVideo();
     const firstVideoVisit = arrival && arrival !== previousVideo;
     rememberVideo(arrival || previousVideo);
+    const acquisition = acquisitionOnCurrentPage();
+    if (arrival) {
+      pageAcquisition = null;
+      try { sessionStorage.removeItem(acquisitionKey); } catch { /* Optional storage. */ }
+    } else if (acquisition) {
+      try { sessionStorage.removeItem(videoKey); } catch { /* Optional storage. */ }
+      rememberAcquisition(acquisition);
+    }
     try {
-      entry = sessionStorage.getItem(landingKey) || path;
+      entry = firstVideoVisit || acquisition ? path : sessionStorage.getItem(landingKey) || path;
       sessionStorage.setItem(landingKey, entry);
     } catch { /* Report the current page if storage is unavailable. */ }
     if (loaded) {
@@ -77,13 +118,15 @@
     const campaign = arrival ? {
       campaign_source: 'youtube', campaign_medium: 'video',
       campaign_name: 'ki-kurse', campaign_content: arrival
-    } : {};
+    } : (acquisitionChannels[acquisition] || {});
     gtag('config', id, {
       send_page_view: false, page_location: page, page_referrer: referrer,
       allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000,
       ...campaign
     });
-    gtag('event', 'page_view', {page_location: page, page_referrer: referrer});
+    const channel = continuingAcquisition();
+    gtag('event', 'page_view', {page_location: page, page_referrer: referrer,
+      ...(channel ? {traffic_channel: channel} : {})});
     if (firstVideoVisit) {
       gtag('event', 'youtube_landing', {youtube_video: arrival, page_location: page, page_referrer: referrer});
     }
@@ -96,10 +139,12 @@
 
   function stop() {
     active = false;
+    pageAcquisition = null;
     window[disabled] = true;
     try {
       sessionStorage.removeItem(landingKey);
       sessionStorage.removeItem(videoKey);
+      sessionStorage.removeItem(acquisitionKey);
     } catch { /* Optional storage. */ }
     for (const item of document.cookie.split(';')) {
       const name = item.split('=')[0].trim();
@@ -115,7 +160,7 @@
   panel.setAttribute('aria-labelledby', 'analytics-heading');
   panel.hidden = true;
   panel.innerHTML = '<div><h2 id="analytics-heading" tabindex="-1">Optionale Statistik</h2>'
-    + '<p>Wenn du zustimmst, messen wir mit Google Analytics Seitenaufrufe und Klicks zu Udemy. '
+    + '<p>Mit deiner Einwilligung zählen wir Seitenaufrufe und Udemy-Klicks. Bekannte Kampagnen von YouTube, dem Google-Unternehmensprofil und ChatGPT ordnen wir bis zu 30 Minuten im selben Tab zu. '
     + '<a href="/datenschutz.html#statistik">Datenschutz</a></p></div>'
     + '<div class="analytics-actions"><button type="button" value="declined">Ablehnen</button>'
     + '<button type="button" value="accepted">Erlauben</button></div>';
@@ -162,8 +207,11 @@
     const link = event.target.closest('a[data-udemy-course][data-cta-position]');
     if (!link || link.hostname !== 'www.udemy.com') return;
     const attributedVideo = continuingVideo();
-    const attribution = attributedVideo ? {youtube_video: attributedVideo} : {};
+    const channel = continuingAcquisition();
+    const attribution = attributedVideo ? {youtube_video: attributedVideo}
+      : channel ? {traffic_channel: channel} : {};
     rememberVideo(attributedVideo);
+    if (!attributedVideo) rememberAcquisition(channel);
     gtag('event', 'udemy_click', {
       course_slug: link.dataset.udemyCourse, cta_position: link.dataset.ctaPosition,
       entry_page: entry, page_location: page, page_referrer: referrer,

@@ -80,6 +80,7 @@ let expanded = false;
 let recommendation;
 let reportTimer;
 let lastReport = '';
+let urlTimer;
 
 function renderFilters() {
   chips.replaceChildren();
@@ -149,13 +150,21 @@ function reportSearch() {
 }
 
 function saveState() {
-  const selected = Object.fromEntries(filters.map(({select}) => [select.name, select.value]));
-  history.replaceState({...history.state, catalog: {...selected, q: query.value, expanded, scroll: window.scrollY}}, '');
+  clearTimeout(urlTimer);
+  const url = new URL(location.href);
+  for (const control of [query, ...filters.map(({select}) => select)]) {
+    const value = control.value.trim();
+    if (value) url.searchParams.set(control.name, value);
+    else url.searchParams.delete(control.name);
+  }
+  history.replaceState({...history.state, catalog: {expanded, scroll: window.scrollY}}, '', url);
 }
 
 function update(debounce = false) {
   filterCourses();
-  saveState();
+  clearTimeout(urlTimer);
+  if (debounce) urlTimer = setTimeout(saveState, 220);
+  else saveState();
   clearTimeout(reportTimer);
   if (debounce) reportTimer = setTimeout(reportSearch, 700);
   else reportSearch();
@@ -169,9 +178,9 @@ function showFilterPanel() {
 
 const params = new URLSearchParams(location.search);
 const saved = history.state?.catalog;
-query.value = (saved?.q ?? params.get('q') ?? '').slice(0, 160);
+query.value = (params.get('q') ?? saved?.q ?? '').slice(0, 160);
 for (const {select} of filters) {
-  const value = saved?.[select.name] ?? params.get(select.name);
+  const value = params.get(select.name) ?? saved?.[select.name];
   if ([...select.options].some(option => option.value === value)) select.value = value;
 }
 expanded = Boolean(saved?.expanded);
@@ -195,14 +204,14 @@ form.addEventListener('reset', event => {
   lastReport = '';
   query.value = '';
   for (const {select} of filters) select.value = '';
-  const url = new URL(location.href);
-  for (const control of [query, ...filters.map(({select}) => select)]) url.searchParams.delete(control.name);
-  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
   update();
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
   update();
+});
+list.addEventListener('click', event => {
+  if (event.target.closest('a')) saveState();
 });
 window.addEventListener('pagehide', saveState);
 if (Number.isFinite(saved?.scroll) && saved.scroll > 0) {
