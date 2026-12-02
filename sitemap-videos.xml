@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-python-vorschau.jpg</video:thumbnail_loc>
+      <video:title>Vom Briefing zum Python-Release</video:title>
+      <video:description>Die Vorschau zeigt die Ausgabe eines Python-Prüfers für einen fiktiven Wareneingang. Der Bericht weist passende Mengen, Fehlmengen und offene Positionen aus.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-python-vorschau.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-02</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-zwei-datenlisten-abgleichen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-listenabgleich-vorschau.jpg</video:thumbnail_loc>
+      <video:title>Zwei Datenlisten mit ChatGPT abgleichen</video:title>
+      <video:description>Die Vorschau führt in den fiktiven Werkstattfall ein. Zwei CSV-Dateien bilden die Grundlage für den Abgleich von doppelten Nummern, fehlenden Mengen und ähnlich benannten Artikeln.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-listenabgleich-vorschau.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-12-02</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/notebooklm-quellen-vorschau.jpg</video:thumbnail_loc>
+      <video:title>NotebookLM-Vorschau zum Quellencheck</video:title>
+      <video:description>Drei Dokumente nennen unterschiedliche Uhrzeiten und Räume für denselben Samstag. Die Vorschau zeigt den erfundenen Quellenkonflikt, mit dem der Kurs einsteigt.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/notebooklm-quellen-vorschau.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-02</video:publication_date>
+    </video:video>
+  </url>
+</urlset>

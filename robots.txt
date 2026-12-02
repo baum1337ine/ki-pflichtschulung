@@ -39,3 +39,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://ki-pflichtschulung.online/sitemap.xml
+Sitemap: https://ki-pflichtschulung.online/sitemap-videos.xml

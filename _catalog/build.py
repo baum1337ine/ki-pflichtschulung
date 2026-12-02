@@ -24,7 +24,9 @@ FEATURED = (
 )
 CSV_COURSE = "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht"
 COMPARISON = "/kurse/vergleichen/"
-GROWTH_DATE = "2026-12-02"
+SITE_STRUCTURE_UPDATED = "2026-12-02"
+VIDEO_SITEMAP_PATH = "/sitemap-videos.xml"
+YOUTUBE_CHANNEL = "https://www.youtube.com/@KI-Pflichtschulung"
 TOOLS = {"chatgpt": "ChatGPT", "gemini-notebook": "Gemini Notebook (NotebookLM)",
          "codex": "OpenAI Codex", "ollama": "Ollama", "andere": "Weitere Themen und Werkzeuge"}
 LEVELS = {"einstieg": "Einstieg", "praxis": "Praxis mit Vorkenntnissen"}
@@ -382,17 +384,17 @@ def render_home(courses, topics, portrait):
     body = f"""    <section class="home-hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1>KI-Kurse auf Deutsch.<br><em>Für deinen Alltag.</em></h1>
-          <p>Prüfe Quellen mit Gemini Notebook (NotebookLM), analysiere CSV-Dateien mit ChatGPT oder setze mit Codex ein Python-Projekt um. Die Kurse buchst du auf Udemy.</p>
+          <h1>KI-Kurse auf Deutsch.<br><em>Mit Aufgaben zum Ausprobieren.</em></h1>
+          <p>Prüfe Quellen, werte CSV-Dateien aus oder baue ein Python-Projekt. Probiere eine Aufgabe mit nachvollziehbarem Ergebnis aus, bevor du den passenden Kurs auf Udemy buchst.</p>
           <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get">
             <label class="sr-only" for="startsuche">Kurs oder Thema suchen</label>
             <input id="startsuche" name="q" type="search" placeholder="Kurs oder Thema suchen" maxlength="160">
             <button type="submit" class="button">Suchen</button>
           </form>
           <nav class="course-shortcuts" aria-label="Kurse nach Werkzeug">
-            <a href="/kurse/?werkzeug=chatgpt">ChatGPT</a>
-            <a href="/kurse/?werkzeug=gemini-notebook">Gemini Notebook</a>
-            <a href="/kurse/?werkzeug=codex">Codex</a>
+            <a href="/themen/chatgpt-und-notebooklm/">Quellen prüfen</a>
+            <a href="/themen/datenanalyse-mit-ki/">CSV auswerten</a>
+            <a href="/themen/codex-und-python/">Python-Projekt bauen</a>
           </nav>
           <div class="hero-links">
             <a class="hero-link" href="/kurse/">Alle {len(courses)} Kurse entdecken</a>
@@ -424,7 +426,9 @@ def render_home(courses, topics, portrait):
       <div class="resource-panel">
         <h3>Beispiele und Hintergründe</h3>
         <ul class="text-links">
+          <li><a href="/artikel/">Wissen und Übungen zum Nachmachen</a></li>
           <li><a href="/artikel/ist-ki-schulung-pflicht/">Wann eine KI-Schulung Pflicht ist</a></li>
+          <li><a href="/selbsttest/">Den eigenen KI-Einsatz einordnen</a></li>
           <li><a href="/artikel/notebooklm-quellen-pruefen/">Widersprüchliche Quellen mit NotebookLM prüfen</a></li>
           <li><a href="/checkliste.pdf">Checkliste zur KI-Kompetenz herunterladen (PDF)</a></li>
         </ul>
@@ -439,7 +443,7 @@ def render_home(courses, topics, portrait):
         {"@type": "WebSite", "@id": SITE, "url": ORIGIN + "/", "name": BRAND, "inLanguage": "de",
          "publisher": {"@id": ORG}},
         {"@type": "Organization", "@id": ORG, "url": ORIGIN + "/", "name": BRAND,
-         "logo": ORIGIN + "/icon-512.png"},
+         "logo": ORIGIN + "/icon-512.png", "sameAs": [YOUTUBE_CHANNEL]},
     ]
     return page("KI-Kurse auf Deutsch für Beruf und Alltag", description, "/", body, schema)
 
@@ -558,9 +562,13 @@ def booking_link(course, position, css="button buy"):
 DISCLOSURE = '<p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>'
 
 
+def video_poster(video):
+    return f'/assets/vorschauen/{video["file"].removesuffix(".mp4")}.jpg'
+
+
 def video_player(course, *, transcript=False):
     video = course["video"]
-    poster = f'/assets/vorschauen/{video["file"].removesuffix(".mp4")}.jpg'
+    poster = video_poster(video)
     if not (ROOT / poster.lstrip("/")).is_file():
         raise ValueError(f"Vorschaubild fehlt: {poster}")
     src = "/assets/vorschauen/"
@@ -819,7 +827,7 @@ def render_watch(course):
     path = watch_path(course)
     title = video["title"]
     description = video["description"]
-    poster = "/assets/vorschauen/" + video["file"].removesuffix(".mp4") + ".jpg"
+    poster = video_poster(video)
     ancestors = [("Startseite", "/"), ("Kurse", "/kurse/"), (course["title"], course_path(course))]
     seconds = round(video["durationSeconds"])
     schema = {"@type": "VideoObject", "name": title, "description": description,
@@ -857,7 +865,7 @@ def render_instructor(portrait, courses, topics):
           <p>Ich baue die Kurse um Aufgaben, die du mit eigenen Ergebnissen abschließen kannst. Bei ChatGPT kann das ein anhand von Belegen geprüfter Monatsbericht sein. Bei Codex ist es ein Python-Werkzeug, dessen Fehlerfälle du mit Tests nachvollziehst.</p>
           <p>In den Kursen zur KI-Kompetenz geht es darum, Chancen und Risiken einzuordnen und KI-Ausgaben sorgfältig zu prüfen. Einige Lehrvideos stellen mich mit einem Kursavatar dar. Die Kursseiten zeigen dir Lernziele, Voraussetzungen und ein Beispiel für die Arbeitsweise.</p>
           <a class="button button-dark" href="/kurse/">Alle Kurse entdecken</a>
-          <p><a href="{PROFILE}">Dozentenprofil auf Udemy</a></p>
+          <p><a href="{PROFILE}">Dozentenprofil auf Udemy</a> · <a href="{YOUTUBE_CHANNEL}">Kursdemos auf YouTube</a></p>
         </section>
         <section><h2>So sehen die Kursaufgaben aus</h2>{samples}</section>
       </div>
@@ -867,7 +875,7 @@ def render_instructor(portrait, courses, topics):
     </div></section>"""
     data = {
         "@type": "Person", "@id": PERSON, "name": INSTRUCTOR, "url": ORIGIN + path,
-        "image": ORIGIN + "/assets/" + portrait["file"], "sameAs": PROFILE,
+        "image": ORIGIN + "/assets/" + portrait["file"], "sameAs": [PROFILE],
         "knowsAbout": ["KI-Kompetenz", "ChatGPT", "NotebookLM", "OpenAI Codex"],
     }
     return page(INSTRUCTOR + " – Dozent für KI-Kurse", description, path, body,
@@ -889,7 +897,7 @@ def legacy_page(filename, route):
 
 def render_knowledge(guides):
     path = "/artikel/"
-    title = "KI-Praxis und EU AI Act"
+    title = "KI-Wissen und Übungen für den Arbeitsalltag"
     description = "Erprobe KI an konkreten Aufgaben und lies nach, was die EU-KI-Verordnung für den beruflichen Alltag bedeutet."
     legal = (
         ("Ist eine KI-Schulung Pflicht?", "Für wen Artikel 4 gilt und welche Maßnahmen zur KI-Kompetenz zum konkreten Einsatz passen.",
@@ -915,6 +923,11 @@ def render_knowledge(guides):
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Wissen")}
       <h1>{title}</h1><p>{description}</p>
+      <nav class="hero-links" aria-label="Wissenseinstiege">
+        <a class="action-link" href="/selbsttest/">KI-Einsatz einordnen</a>
+        <a class="action-link" href="/artikel/notebooklm-quellen-pruefen/">Quellen überprüfen</a>
+        <a class="action-link" href="/artikel/datenlisten-mit-chatgpt-abgleichen/">Mit Daten üben</a>
+      </nav>
     </div></section>
     <section class="wrap section" id="praxisanleitungen">
       <div class="section-head"><h2>Praxisanleitungen</h2><a class="action-link" href="/kurse/vergleichen/">Kurse vergleichen</a></div>
@@ -967,6 +980,10 @@ def render_guide(guide, course, topic):
         f'<p><strong>Passender Kursabschnitt.</strong> {outline_link(course, chapter, from_guide=True)}</p>'
         if chapter else ""
     )
+    preview = (
+        f'<p><a class="action-link" href="{watch_path(course)}">Passende Videovorschau mit Transkript</a></p>'
+        if course["video"] else ""
+    )
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Praxisanleitung")}
       <h1>{escape(title)}</h1>
@@ -975,9 +992,11 @@ def render_guide(guide, course, topic):
     <div class="wrap section topic-body">
       <article class="prose">
         <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Stand {visible_date(guide["updated"], include_year=True)}</p>
-        <section><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{download}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}</section>
-        <section><h2>So gehst du vor</h2>{steps}</section>
-        <section><h2>So prüfst du dein Ergebnis</h2><p>{escape(guide["result"])}</p>{pitfall}{guide_followup}</section>
+        <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
+        <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{download}{preview}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}</section>
+        <section id="durchfuehrung"><h2>So gehst du vor</h2>{steps}</section>
+        <section id="soll-ergebnis"><h2>So prüfst du dein Ergebnis</h2><p>{escape(guide["result"])}</p>{pitfall}{guide_followup}
+          {booking_link(course, "guide_result", "button button-dark")}{DISCLOSURE}</section>
         {sources}
       </article>
       <aside class="guide"><h2>Hier kannst du weiterüben</h2>
@@ -993,6 +1012,28 @@ def render_guide(guide, course, topic):
     return page(title, guide["description"], path, body,
                 [article, crumb_data([*ancestors, (title, path)])],
                 script="/assets/uebung.js", image=TOPIC_PREVIEWS.get(guide["topic"], ""))
+
+
+def render_video_sitemap(courses):
+    entries = []
+    for course in courses:
+        video = course["video"]
+        fields = {
+            "thumbnail_loc": ORIGIN + video_poster(video),
+            "title": video["title"],
+            "description": video["description"],
+            "content_loc": ORIGIN + "/assets/vorschauen/" + video["file"],
+            "duration": str(round(video["durationSeconds"])),
+            "publication_date": video["uploadedOn"],
+        }
+        tags = "\n".join(f"      <video:{key}>{escape(value)}</video:{key}>" for key, value in fields.items())
+        entries.append(f"  <url>\n    <loc>{ORIGIN}{watch_path(course)}</loc>\n    <video:video>\n{tags}\n    </video:video>\n  </url>")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
+        + "\n".join(entries) + "\n</urlset>\n"
+    )
 
 
 def generate(courses, topics, portrait):
@@ -1030,12 +1071,12 @@ def generate(courses, topics, portrait):
         )
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     top_paths = ["/kurse/", "/themen/", "/dozent/", *(topic_path(topic) for topic in topics.values())]
-    latest = max(GROWTH_DATE, *(course["updated"] for course in courses))
+    latest = max(SITE_STRUCTURE_UPDATED, *(course["updated"] for course in courses))
     urls = [f"  <url><loc>{ORIGIN}/kurse/</loc><lastmod>{latest}</lastmod></url>"]
-    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{GROWTH_DATE}</lastmod></url>" for path in top_paths[1:])
-    urls.append(f"  <url><loc>{ORIGIN}{COMPARISON}</loc><lastmod>{GROWTH_DATE}</lastmod></url>")
+    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{SITE_STRUCTURE_UPDATED}</lastmod></url>" for path in top_paths[1:])
+    urls.append(f"  <url><loc>{ORIGIN}{COMPARISON}</loc><lastmod>{SITE_STRUCTURE_UPDATED}</lastmod></url>")
     urls.extend(
-        f"  <url><loc>{ORIGIN}{course_path(c)}</loc><lastmod>{max(GROWTH_DATE, c['updated'])}</lastmod></url>"
+        f"  <url><loc>{ORIGIN}{course_path(c)}</loc><lastmod>{c['updated']}</lastmod></url>"
         for c in courses
     )
     urls.extend(
@@ -1049,6 +1090,7 @@ def generate(courses, topics, portrait):
     outputs["sitemap.xml"] = replace_generated(
         sitemap, "  <!-- Kurskatalog Start -->", "  <!-- Kurskatalog Ende -->", "\n".join(urls)
     )
+    outputs[VIDEO_SITEMAP_PATH.lstrip("/")] = render_video_sitemap(videos)
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     course_links = [
         "## KI-Kurse auf Deutsch", "",
