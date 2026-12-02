@@ -181,6 +181,47 @@ function showFilterPanel() {
   toggle.textContent = expanded ? 'Filter schließen' : 'Filter öffnen';
 }
 
+const finder = document.querySelector('#kurswahl');
+const finderForm = document.querySelector('#kurswahl-form');
+const finderResults = document.querySelector('#kurswahl-ergebnis');
+const finderStatus = document.querySelector('#kurswahl-status');
+const finderList = document.querySelector('#kurswahl-vorschlaege');
+const finderFilter = document.querySelector('#kurswahl-filter');
+let finderChoices = {};
+
+finderForm.addEventListener('submit', event => {
+  event.preventDefault();
+  finderChoices = Object.fromEntries(new FormData(finderForm));
+  const matching = cards.filter(({element}) => filters.every(({select, matches}) =>
+    !finderChoices[select.name] || matches(element.dataset, finderChoices[select.name])
+  ));
+  const suggestions = matching.slice(0, 2).map(({element}) => {
+    const item = document.createElement('li');
+    const link = element.querySelector('h2 a').cloneNode(true);
+    const goal = element.querySelector('.card-outcome').textContent.trim();
+    item.append(link, document.createTextNode(' · ' + goal));
+    return item;
+  });
+  finderList.replaceChildren(...suggestions);
+  finderStatus.textContent = suggestions.length
+    ? (suggestions.length === 1 ? 'Dieser Kurs passt zu deiner Auswahl.' : 'Diese zwei Kurse passen zu deiner Auswahl.')
+    : 'Für diese Kombination gibt es keinen Kurs. Wähle eine flexiblere Videozeit oder ein anderes Niveau.';
+  finderFilter.hidden = matching.length <= suggestions.length;
+  finderResults.hidden = false;
+  finderResults.focus();
+});
+
+finderForm.addEventListener('change', () => { finderResults.hidden = true; });
+finderFilter.addEventListener('click', () => {
+  query.value = '';
+  sorting.value = '';
+  for (const {select} of filters) select.value = finderChoices[select.name] || '';
+  update();
+  count.focus();
+});
+if (location.hash === '#kurswahl') finder.open = true;
+finder.hidden = false;
+
 const params = new URLSearchParams(location.search);
 const saved = history.state?.catalog;
 query.value = (params.get('q') ?? saved?.q ?? '').slice(0, 160);

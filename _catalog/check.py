@@ -1,4 +1,5 @@
 """Check generated routes, discoverability, assets and Udemy referral links."""
+import json
 import sys
 import re
 import xml.etree.ElementTree as ET
@@ -20,11 +21,16 @@ class Page(HTMLParser):
         self.in_title = False
         self.headlines = 0
         self.booking_positions = {}
+        self.structured_data = []
+        self.json_ld = None
 
     def handle_starttag(self, name, attributes):
         attributes = dict(attributes)
         if "id" in attributes:
+            assert attributes["id"] not in self.ids, f"Doppelte ID: {attributes['id']}"
             self.ids.add(attributes["id"])
+        if name == "script" and attributes.get("type") == "application/ld+json":
+            self.json_ld = []
         if name == "a" and "href" in attributes:
             self.links.append((attributes["href"], attributes.get("rel", "")))
             if "data-cta-position" in attributes:
@@ -51,10 +57,17 @@ class Page(HTMLParser):
     def handle_endtag(self, name):
         if name == "title":
             self.in_title = False
+        if name == "script" and self.json_ld is not None:
+            record = json.loads("".join(self.json_ld))
+            assert record["@context"] == "https://schema.org", record.get("@context")
+            self.structured_data.extend(record["@graph"] if "@graph" in record else [record])
+            self.json_ld = None
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if self.json_ld is not None:
+            self.json_ld.append(data)
 
 
 def main():
@@ -68,11 +81,13 @@ def main():
                        "v": "http://www.google.com/schemas/sitemap-video/1.1"}
     videos = ET.fromstring(expected[VIDEO_SITEMAP_PATH.lstrip("/")])
     video_urls = []
+    video_payloads = {}
     for entry in videos.findall("s:url", video_namespace):
         url = entry.findtext("s:loc", namespaces=video_namespace)
         assert url in locations and url.startswith(ORIGIN + "/vorschauen/"), url
         video_urls.append(url)
         payload = entry.find("v:video", video_namespace)
+        video_payloads[url] = payload
         for field in ("thumbnail_loc", "content_loc"):
             media = payload.findtext(f"v:{field}", namespaces=video_namespace)
             assert media.startswith(ORIGIN + "/assets/") and (ROOT / media.removeprefix(ORIGIN + "/")).is_file(), media
@@ -96,6 +111,14 @@ def main():
         assert contents.count('aria-label="Hauptnavigation"') == 1 and site_header(route) in contents, filename
         assert contents.count('aria-label="Fußnavigation"') == 1, filename
         assert page.headlines == 1 and page.title.strip(), filename
+        for item in page.structured_data:
+            if item["@type"] == "BreadcrumbList":
+                crumbs = item["itemListElement"]
+                assert crumbs[-1]["item"] == page.canonical, route
+                assert all(crumb["position"] == i and crumb["name"].strip() and crumb["item"] in locations
+                           for i, crumb in enumerate(crumbs, 1)), route
+            if item["@type"] == "Article":
+                assert item["headline"].strip() and item["datePublished"] <= item["dateModified"], route
         assert not re.search(r'<script[^>]+src="https://[^"]*(?:googletagmanager|google-analytics)', contents), filename
         pages[route] = page
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
@@ -112,6 +135,7 @@ def main():
                 assert target.fragment in pages[target.path].ids, f"{route} führt zu {link}"
 
     catalog_links = {link for link, _ in pages["/kurse/"].links}
+    assert {"kurswahl", "kurswahl-vorschlaege", "kurswahl-status"} <= pages["/kurse/"].ids
     by_slug = {course["slug"]: course for course in courses}
     for route, page in pages.items():
         for (slug, position), link in page.booking_positions.items():
@@ -119,7 +143,14 @@ def main():
             assert any(link == anchor and "sponsored" in rel.split() for anchor, rel in page.links), route
     for course in courses:
         path = course_path(course)
-        assert path in catalog_links and "praxisbeispiel" in pages[path].ids, path
+        course_page = pages[path]
+        assert path in catalog_links and {"praxisbeispiel", "praxis-ergebnis"} <= course_page.ids, path
+        for chapter in course["detail"]["outline"]:
+            assert chapter["anchor"] in course_page.ids, path
+            assert chapter.get("legacyAnchor", chapter["anchor"]) in course_page.ids, path
+        course_record, = [item for item in course_page.structured_data if item["@type"] == "Course"]
+        assert course_record["url"] == course_page.canonical and course_record["name"] == course["title"], path
+        assert course_record["teaches"] == course["goals"] and course_record["inLanguage"] == "de", path
         bookings = [(link, rel) for link, rel in pages[path].links if link.startswith("https://www.udemy.com/course/")]
         positions = course_booking_positions(course)
         assert len(bookings) == len(positions) and all(link == referral_url(course) and "sponsored" in rel.split()
@@ -128,10 +159,15 @@ def main():
             (course["slug"], position) for position in positions
         }, path
         if course["lesson_example"]:
-            assert "mitmachbeispiel" in pages[path].ids, path
+            assert {"mitmachbeispiel", "mitmach-ergebnis"} <= course_page.ids, path
         if course["video"]:
-            assert watch_path(course) in {link for link, _ in pages[path].links}, path
-            assert "vorschau" in pages[path].ids, path
+            preview = watch_path(course)
+            assert preview in {link for link, _ in course_page.links} and "vorschau" in course_page.ids, path
+            media, = [item for item in pages[preview].structured_data if item["@type"] == "VideoObject"]
+            payload = video_payloads[ORIGIN + preview]
+            assert media["name"] == payload.findtext("v:title", namespaces=video_namespace), preview
+            assert media["contentUrl"] == payload.findtext("v:content_loc", namespaces=video_namespace), preview
+            assert media["thumbnailUrl"] == payload.findtext("v:thumbnail_loc", namespaces=video_namespace), preview
         assert ORIGIN + path in expected["llms.txt"], path
 
     print(f"{len(courses)} Kursseiten und Empfehlungslinks, {len(pages)} Vorlagenseiten und "

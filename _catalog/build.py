@@ -94,6 +94,12 @@ def validate_detail(slug, detail):
     practice = detail["practice"]
     if len(detail["outline"]) < 3 or len(practice["steps"]) < 3 or len(detail["faq"]) < 2:
         raise ValueError(f"Kursinhalt unvollständig: {slug}")
+    anchors = [item["anchor"] for item in detail["outline"]]
+    legacy_anchors = [item["legacyAnchor"] for item in detail["outline"] if "legacyAnchor" in item]
+    if (len(set(anchors + legacy_anchors)) != len(anchors + legacy_anchors)
+        or not all(re.fullmatch(r"kursabschnitt-[a-z][a-z0-9]*(?:-[a-z0-9]+)*", anchor) for anchor in anchors)
+        or not all(re.fullmatch(r"kursabschnitt-[1-9][0-9]*", anchor) for anchor in legacy_anchors)):
+        raise ValueError(f"Ungültige Kapitelanker: {slug}")
     required = [
         practice["title"], practice["brief"], practice["result"], *practice["steps"],
         *(value for item in detail["outline"] for value in (item["title"], item["copy"])),
@@ -326,6 +332,7 @@ def card(course, topics, heading="h2"):
             <div class="card-meta"><a class="topic-label {topic_key}" href="{topic_path(topic)}">{escape(topic['label'])}</a>{duration_label}<span>{LEVELS[course['level']]}</span></div>
             <{heading}><a href="{path}">{escape(course['title'])}</a></{heading}>
             <p>{escape(course['description'])}</p>
+            <p class="card-outcome"><strong>Praxisaufgabe.</strong> {escape(course["goals"][0])}</p>
           </div>
         </li>"""
 
@@ -399,6 +406,7 @@ def render_home(courses, topics, portrait):
           <div class="hero-links">
             <a class="hero-link" href="/kurse/">Alle {len(courses)} Kurse entdecken</a>
             <a class="hero-link" href="{COMPARISON}">Kurse vergleichen</a>
+            <a class="hero-link" href="/kurse/#kurswahl">Kurs finden lassen</a>
           </div>
         </div>
         <figure class="hero-portrait">
@@ -465,6 +473,21 @@ def render_catalog(courses, topics):
       </div>
     </section>
     <section class="wrap section catalog" aria-label="Kurskatalog">
+      <details class="course-finder compare-picker" id="kurswahl" hidden>
+        <summary>Welcher Kurs passt zu mir?</summary>
+        <form id="kurswahl-form">
+          <div class="compare-fields">
+            <div><label for="kurswahl-aufgabe">Was möchtest du üben?</label><select id="kurswahl-aufgabe" name="thema" required><option value="">Bitte wählen</option>{options}</select></div>
+            <div><label for="kurswahl-niveau">Welche Vorkenntnisse bringst du mit?</label><select id="kurswahl-niveau" name="niveau"><option value="">Beides passt</option>{level_options}</select></div>
+            <div><label for="kurswahl-zeit">Wie viel Videozeit hast du?</label><select id="kurswahl-zeit" name="dauer"><option value="">Flexibel</option><option value="kurz">Bis 60 Min.</option><option value="lang">Mehr als 60 Min.</option></select></div>
+          </div>
+          <button type="submit" class="button button-dark">Kurse vorschlagen</button>
+        </form>
+        <div id="kurswahl-ergebnis" tabindex="-1" hidden>
+          <p id="kurswahl-status" role="status"></p><ul id="kurswahl-vorschlaege"></ul>
+          <button type="button" class="reset-button" id="kurswahl-filter" hidden>Alle passenden Kurse anzeigen</button>
+        </div>
+      </details>
       <form class="filters" role="search" aria-label="Kurssuche" hidden>
         <div><label for="kurssuche">Kurs suchen</label><input id="kurssuche" name="q" type="search" placeholder="z. B. ChatGPT, EU AI Act oder Python" maxlength="160"></div>
         <button type="button" class="reset-button filter-toggle" aria-expanded="false" aria-controls="kursfilter">Filter öffnen</button>
@@ -479,7 +502,7 @@ def render_catalog(courses, topics):
       </form>
       <div class="result-bar">
         <p class="result-count" id="kursanzahl" role="status" tabindex="-1">{len(courses)} Kurse</p>
-        <a class="action-link" href="{COMPARISON}">Einstiegskurse vergleichen</a>
+        <a class="action-link" href="{COMPARISON}">Kurse vergleichen</a>
       </div>
       <ul class="filter-chips" id="aktive-filter" aria-label="Aktive Filter" hidden></ul>
       <div class="empty" id="keine-kurse" hidden>
@@ -596,10 +619,9 @@ def copyable_data(data, target_id):
 
 
 def outline_link(course, title, *, from_guide=False):
-    outline = [item["title"] for item in course["detail"]["outline"]]
-    index = outline.index(title) + 1
+    chapter = next(item for item in course["detail"]["outline"] if item["title"] == title)
     prefix = course_path(course) if from_guide else ""
-    return f'<a href="{prefix}#kursabschnitt-{index}">{escape(title)}</a>'
+    return f'<a href="{prefix}#{chapter["anchor"]}">{escape(title)}</a>'
 
 
 def render_lesson_example(course):
@@ -620,7 +642,7 @@ def render_lesson_example(course):
           <h2>{escape(example["title"])}</h2><p>{escape(example["intro"])}</p>
           <h3>Ausgangsdaten</h3>{copyable_data(example["input"], "kurs-ausgangsdaten")}
           <h3>Aufgabe</h3>{plain_list(example["steps"], "ol", "goals")}
-          <details><summary>Soll-Ergebnis anzeigen</summary><p>{escape(example["result"])}</p></details>
+          <h3 id="mitmach-ergebnis">Soll-Ergebnis</h3><p>{escape(example["result"])}</p>
           <h3>Gegenprobe</h3><p>{escape(example["counterexample"])}</p>
           {guide_link}
           {chapter_note}
@@ -660,6 +682,8 @@ def render_course(course, courses, topics, guides):
         facts.append(f'{detail["lessonCount"]} Lektionen')
     facts_list = plain_list(facts, css="facts")
     outcome = f'<p class="hero-outcome"><strong>Dein Lernziel.</strong> {escape(course["goals"][0])}</p>'
+    if course["lesson_example"]:
+        outcome += '<p class="hero-prerequisites"><strong>Beispielergebnis.</strong> ' + escape(course["lesson_example"]["heroResult"]) + ' <a class="hero-text-link" href="#mitmach-ergebnis">Zur Lösung</a></p>'
     prerequisite = detail.get("requirements", [])
     tools = " · ".join(TOOLS[key] for key in course["tools"] if key != "andere")
     tool_text = f'<strong>Werkzeug.</strong> {escape(tools)}' if tools else ""
@@ -667,11 +691,15 @@ def render_course(course, courses, topics, guides):
     essentials = " <span aria-hidden=\"true\">·</span> ".join(filter(None, (tool_text, requirement_text)))
     short_prerequisite = f'<p class="hero-prerequisites">{essentials}</p>' if essentials else ""
     intro = "\n".join(f"<p>{escape(paragraph)}</p>" for paragraph in detail["intro"])
-    outline = as_list(
-        [f'<h3 id="kursabschnitt-{i}">{escape(item["title"])}</h3><p>{escape(item["copy"])}</p>'
-         for i, item in enumerate(detail["outline"], 1)],
-        "ol", "steps",
-    )
+    chapters = []
+    for item in detail["outline"]:
+        anchor = item["anchor"]
+        previous = f'<span id="{item["legacyAnchor"]}"></span>' if "legacyAnchor" in item else ""
+        chapters.append(
+            f'<h3 id="{anchor}">{previous}<a class="chapter-link" href="#{anchor}">{escape(item["title"])}</a></h3>'
+            f'<p>{escape(item["copy"])}</p>'
+        )
+    outline = as_list(chapters, "ol", "steps")
     practice = detail["practice"]
     extension = practice.get("extension")
     extended_exercise = ""
@@ -740,10 +768,11 @@ def render_course(course, courses, topics, guides):
           <p class="section-label">Praxisbeispiel</p>
           <h2>{escape(practice["title"])}</h2><p>{escape(practice["brief"])}</p>
           {example_image}
-          <details><summary>Aufgabe und Prüfergebnis ansehen</summary>
+          <details><summary>Aufgabe ansehen</summary>
             {plain_list(practice["steps"], "ol", "goals")}
-            <p><strong>So prüfst du dein Ergebnis.</strong> {escape(practice["result"])}</p>
-          </details>{extended_exercise}
+          </details>
+          <p id="praxis-ergebnis"><strong>So prüfst du dein Ergebnis.</strong> {escape(practice["result"])}</p>
+          {extended_exercise}
           {practice_followup}
         </section>
         {requirements}
