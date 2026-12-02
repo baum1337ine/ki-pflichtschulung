@@ -29,6 +29,23 @@ TOOLS = {"chatgpt": "ChatGPT", "gemini-notebook": "Gemini Notebook (NotebookLM)"
          "codex": "OpenAI Codex", "ollama": "Ollama", "andere": "Weitere Themen und Werkzeuge"}
 LEVELS = {"einstieg": "Einstieg", "praxis": "Praxis mit Vorkenntnissen"}
 NAV = (("Kurse", "/kurse/"), ("Themen", "/themen/"), ("Wissen", "/artikel/"), ("Dozent", "/dozent/"))
+LEGACY_ROUTES = {
+    "404.html": "/404.html",
+    "ai-act-fristen/index.html": "/ai-act-fristen/",
+    "anfrage/index.html": "/anfrage/",
+    "artikel/ai-act-risikoklassen/index.html": "/artikel/ai-act-risikoklassen/",
+    "artikel/ist-ki-schulung-pflicht/index.html": "/artikel/ist-ki-schulung-pflicht/",
+    "artikel/ki-schulungsnachweis/index.html": "/artikel/ki-schulungsnachweis/",
+    "artikel/kundendaten-in-chatgpt/index.html": "/artikel/kundendaten-in-chatgpt/",
+    "artikel/verbotene-ki-praktiken/index.html": "/artikel/verbotene-ki-praktiken/",
+    "datenschutz.html": "/datenschutz.html",
+    "impressum.html": "/impressum.html",
+    "selbsttest/index.html": "/selbsttest/",
+}
+HEADER_START = "<!-- Navigation Kopf Start -->"
+HEADER_END = "<!-- Navigation Kopf Ende -->"
+FOOTER_START = "<!-- Navigation Fuß Start -->"
+FOOTER_END = "<!-- Navigation Fuß Ende -->"
 MONTHS = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
           "September", "Oktober", "November", "Dezember")
 TOPIC_PREVIEWS = {
@@ -150,6 +167,46 @@ def logo():
     )
 
 
+def navigation_links(path):
+    section = path
+    if path.startswith("/vorschauen/"):
+        section = "/kurse/"
+    elif path in ("/ai-act-fristen/", "/selbsttest/"):
+        section = "/artikel/"
+    links = []
+    for label, url in NAV:
+        current = ""
+        if path == url:
+            current = ' aria-current="page"'
+        elif section.startswith(url):
+            current = ' aria-current="location"'
+        links.append(f'<a href="{url}"{current}>{label}</a>')
+    return "".join(links)
+
+
+def site_header(path):
+    return f"""  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      {logo()}
+      <nav aria-label="Hauptnavigation">{navigation_links(path)}</nav>
+    </div>
+  </header>"""
+
+
+def site_footer():
+    return f"""  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      {logo()}
+      <nav aria-label="Fußnavigation">
+        {navigation_links("")}
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>"""
+
+
 def page(title, description, path, body, data, *, script="", image=""):
     canonical = ORIGIN + path
     schema = json.dumps(
@@ -160,10 +217,6 @@ def page(title, description, path, body, data, *, script="", image=""):
     scripts = (script,) if isinstance(script, str) else script
     script_tag = "".join(f'  <script src="{src}" defer></script>\n' for src in scripts if src)
     analytics = analytics_tags()
-    nav_links = []
-    for label, url in NAV:
-        current = ' aria-current="page"' if path == url else ""
-        nav_links.append(f'<a href="{url}"{current}>{label}</a>')
     return f"""<!doctype html>
 <html lang="de">
 <head>
@@ -184,29 +237,15 @@ def page(title, description, path, body, data, *, script="", image=""):
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css">
+  <link rel="stylesheet" href="/assets/navigation.css">
   <script type="application/ld+json">{schema}</script>
 {analytics}{script_tag}</head>
 <body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      {logo()}
-      <nav aria-label="Hauptnavigation">{''.join(nav_links)}</nav>
-    </div>
-  </header>
+{site_header(path)}
   <main id="inhalt">
 {body}
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      {logo()}
-      <nav aria-label="Fußnavigation">
-        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/dozent/">Dozent</a>
-        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
-        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
-      </nav>
-    </div>
-  </footer>
+{site_footer()}
 </body>
 </html>
 """
@@ -842,6 +881,60 @@ def replace_generated(text, start, end, content):
     return f"{before}{start}\n{content}\n{end}{after}"
 
 
+def legacy_page(filename, route):
+    source = (ROOT / filename).read_text(encoding="utf-8")
+    source = replace_generated(source, HEADER_START, HEADER_END, site_header(route))
+    return replace_generated(source, FOOTER_START, FOOTER_END, site_footer())
+
+
+def render_knowledge(guides):
+    path = "/artikel/"
+    title = "KI-Praxis und EU AI Act"
+    description = "Erprobe KI an konkreten Aufgaben und lies nach, was die EU-KI-Verordnung für den beruflichen Alltag bedeutet."
+    legal = (
+        ("Ist eine KI-Schulung Pflicht?", "Für wen Artikel 4 gilt und welche Maßnahmen zur KI-Kompetenz zum konkreten Einsatz passen.",
+         "/artikel/ist-ki-schulung-pflicht/"),
+        ("Die Risikoklassen des EU AI Act", "Ordne KI-Anwendungen anhand praktischer Beispiele ein.",
+         "/artikel/ai-act-risikoklassen/"),
+        ("Kundendaten in ChatGPT", "Prüfe, welche Anforderungen beim Umgang mit vertraulichen Angaben gelten.",
+         "/artikel/kundendaten-in-chatgpt/"),
+        ("Verbotene KI-Praktiken", "Lerne die Verbote nach Artikel 5 der KI-Verordnung kennen.",
+         "/artikel/verbotene-ki-praktiken/"),
+        ("Maßnahmen zur KI-Kompetenz dokumentieren", "Halte Einsatzfälle, Zielgruppen und Maßnahmen nachvollziehbar fest.",
+         "/artikel/ki-schulungsnachweis/"),
+    )
+    practice = [(g["title"], g["description"], f'/artikel/{g["slug"]}/') for g in guides]
+
+    def article_cards(entries):
+        return as_list([
+            f'<div class="resource-card"><h3><a href="{url}">{escape(label)}</a></h3>'
+            f'<p>{escape(copy)}</p></div>' for label, copy, url in entries
+        ], css="course-grid")
+
+    ancestors = [("Startseite", "/")]
+    body = f"""    <section class="page-hero"><div class="wrap">
+      {breadcrumb(ancestors, "Wissen")}
+      <h1>{title}</h1><p>{description}</p>
+    </div></section>
+    <section class="wrap section" id="praxisanleitungen">
+      <div class="section-head"><h2>Praxisanleitungen</h2><a class="action-link" href="/kurse/vergleichen/">Kurse vergleichen</a></div>
+      {article_cards(practice)}
+    </section>
+    <section class="featured" id="eu-ai-act"><div class="wrap section">
+      <div class="section-head"><h2>EU AI Act</h2><a class="action-link" href="/ai-act-fristen/">Fristen zur EU-KI-Verordnung</a></div>
+      {article_cards(legal)}
+    </div></section>
+    <section class="wrap section">
+      <h2>Checkliste zur KI-Kompetenz</h2>
+      <p>27 Prüfpunkte für Bestandsaufnahme, Maßnahmen und Dokumentation.</p>
+      <p><a class="action-link" href="/checkliste.pdf">Checkliste als PDF herunterladen</a></p>
+    </section>"""
+    return page(title, description, path, body, [
+        {"@type": "CollectionPage", "name": title, "url": ORIGIN + path, "inLanguage": "de"},
+        crumb_data([*ancestors, ("Wissen", path)]),
+    ])
+
+
 def render_guide(guide, course, topic):
     path = "/artikel/" + guide["slug"] + "/"
     ancestors = [("Startseite", "/"), ("Wissen", "/artikel/")]
@@ -918,7 +1011,9 @@ def generate(courses, topics, portrait):
         "themen/index.html": render_topics(topics, courses),
         "dozent/index.html": render_instructor(portrait, courses, topics),
         "kurse/vergleichen/index.html": render_comparison(by_slug),
+        "artikel/index.html": render_knowledge(guides),
     }
+    outputs.update({filename: legacy_page(filename, route) for filename, route in LEGACY_ROUTES.items()})
     outputs.update({
         f"kurse/{course['slug']}/index.html": render_course(course, courses, topics, guides)
         for course in courses

@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import ORIGIN, ROOT, course_booking_positions, course_path, generate, read_catalog, referral_url, watch_path
+from build import LEGACY_ROUTES, ORIGIN, ROOT, course_booking_positions, course_path, generate, read_catalog, referral_url, site_header, watch_path
 
 
 class Page(HTMLParser):
@@ -71,8 +71,13 @@ def main():
             continue
         page = Page()
         page.feed(contents)
-        route = "/" + filename.removesuffix("index.html")
-        assert page.canonical == ORIGIN + route and page.canonical in locations, filename
+        route = LEGACY_ROUTES.get(filename, "/" + filename.removesuffix("index.html"))
+        if page.canonical is not None:
+            assert page.canonical == ORIGIN + route and page.canonical in locations, filename
+        else:
+            assert filename in LEGACY_ROUTES and re.search(r'name="robots" content="noindex', contents), filename
+        assert contents.count('aria-label="Hauptnavigation"') == 1 and site_header(route) in contents, filename
+        assert contents.count('aria-label="Fußnavigation"') == 1, filename
         assert page.headlines == 1 and page.title.strip(), filename
         assert not re.search(r'<script[^>]+src="https://[^"]*(?:googletagmanager|google-analytics)', contents), filename
         pages[route] = page
