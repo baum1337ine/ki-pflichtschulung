@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ein Python-Projekt mit Codex und Tests beginnen | KI-Pflichtschulung</title>
+  <meta name="description" content="Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ein Python-Projekt mit Codex und Tests beginnen">
+  <meta property="og:description" content="Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/","headline":"Ein Python-Projekt mit Codex und Tests beginnen","description":"Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Ein Python-Projekt mit Codex und Tests beginnen","item":"https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+    <section class="page-hero"><div class="wrap">
+      <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/artikel/">Wissen</a></li><li><span aria-current="page">Praxisanleitung</span></li></ol></nav>
+      <h1>Ein Python-Projekt mit Codex und Tests beginnen</h1>
+      <p>Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.</p>
+    </div></section>
+    <div class="wrap section topic-body">
+      <article class="prose">
+        <p>Von <a href="/dozent/">Dominik Schuller</a></p>
+        <section><h2>Das Beispiel</h2><p>Ein kleiner Wareneingangsprüfer ist ein überschaubares erstes Projekt. Lege vor der Umsetzung fest, welche Zeilen akzeptiert werden und welche der Bericht zur Prüfung ausweisen soll. Diese Beispiele geben dir einen Maßstab, wenn du später die vorgeschlagene Änderung prüfst.</p><pre class="sample">beleg,artikel,menge
+WE-01,Schraube,12
+WE-02,Dichtung,0
+WE-03,Schraube,unbekannt</pre></section>
+        <section><h2>So gehst du vor</h2><ol class="steps"><li><h3>Regeln und Ausgabe festlegen</h3><p>In diesem Beispiel ist jede ganze Zahl ab eins eine gültige Menge. Eine Null und ein Textwert werden als Fehler mit Belegkennung ausgegeben. Entscheide, ob die Verarbeitung nach einer fehlerhaften Zeile weiterlaufen soll.</p></li><li><h3>Einen gültigen Fall und zwei Fehlerfälle testen</h3><p>Schreibe die erwarteten Ergebnisse für WE-01, WE-02 und WE-03 auf, bevor du den Parser erstellst. Prüfe danach, ob der Parser genau diese Ergebnisse liefert.</p></li><li><h3>Den Bericht außerhalb des Tests ansehen</h3><p>Führe das Werkzeug mit der Beispieldatei aus. Lies den Bericht und vergleiche ihn mit den Eingabezeilen. Prüfe, ob die Ausgabedatei die beiden fehlerhaften Zeilen eindeutig zuordnet.</p></li></ol></section>
+        <section><h2>So prüfst du dein Ergebnis</h2><p>Eine gültige Buchung mit Menge 12 und zwei nachvollziehbare Fehlerhinweise. Ein frischer Testlauf muss dieses Ergebnis ohne manuelle Nachbearbeitung wiederholen.</p></section>
+      </article>
+      <aside class="guide"><h2>Hier kannst du weiterüben</h2>
+        <p><a href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/">OpenAI Codex: Python-Praxisprojekt von Null bis Release</a></p>
+        <a class="action-link" href="/themen/codex-und-python/">Kurse zum Thema vergleichen</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/dozent/">Dozent</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

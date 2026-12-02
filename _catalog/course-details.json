@@ -1,0 +1,1722 @@
+{
+  "eu-ai-act-ki-schulung-pflichtwissen-praxis": {
+    "seoTitle": "EU AI Act Schulung für den KI-Alltag mit Abschlusstest",
+    "intro": [
+      "Du willst ChatGPT, Copilot oder Claude bei der Arbeit einsetzen und wissen, welche Informationen in einen Prompt gehören und welche Prüfungen vor der Nutzung einer Antwort sinnvoll sind. Der Kurs erklärt die Grundlagen der EU-KI-Verordnung anhand von Fragen, die beim Schreiben, Recherchieren und Prüfen tatsächlich aufkommen.",
+      "Du lernst, KI-Anwendungen im Arbeitsumfeld einzuordnen, vertrauliche Informationen zu erkennen und fragwürdige Ausgaben an ihren Quellen zu prüfen. Am Ende kannst du dein Wissen im Abschlusstest überprüfen. Die mitgelieferten Vorlagen helfen dabei, die eigene Schulung und den Einsatz von KI-Werkzeugen nachvollziehbar zu dokumentieren."
+    ],
+    "outline": [
+      {
+        "title": "Grundbegriffe verstehen",
+        "copy": "Ordne ein, wie generative KI Antworten erzeugt und warum flüssige Formulierungen auch bei sachlichen Fehlern überzeugend klingen können."
+      },
+      {
+        "title": "Risiken im Arbeitsalltag einordnen",
+        "copy": "Lerne die Risikobegriffe der EU-KI-Verordnung kennen und arbeite mit Beispielen zu KI-Kompetenz, verbotenen Praktiken und Transparenz."
+      },
+      {
+        "title": "Prompts und Ergebnisse prüfen",
+        "copy": "Übe, personenbezogene Daten und vertrauliche Informationen zu erkennen. Überprüfe anschließend Quellen, Aktualität und mögliche Verzerrungen einer Antwort."
+      },
+      {
+        "title": "Wissen testen und festhalten",
+        "copy": "Nutze den Abschlusstest zur eigenen Standortbestimmung und sieh dir die Vorlagen für Richtlinie, Schulungsnachweis und Werkzeugübersicht an."
+      }
+    ],
+    "practice": {
+      "title": "Eine fiktive Kundenanfrage für einen sicheren KI-Test vorbereiten",
+      "brief": "Eine Beispieltabelle enthält Namen, Bestellnummern und drei Beschwerden. Du möchtest daraus einen Textentwurf für die interne Bearbeitung erstellen.",
+      "steps": [
+        "Markiere im Ausgangsmaterial alle Angaben, die für einen reinen Textentwurf entbehrlich sind.",
+        "Formuliere mit vollständig fiktiven Platzhaltern einen Arbeitsauftrag und kennzeichne die erwartete Ausgabe als Entwurf.",
+        "Notiere zwei Aussagen, die vor einer Weitergabe am Original oder durch eine zuständige Person geprüft werden müssen."
+      ],
+      "result": "Du erhältst einen kurzen Prüfvermerk mit Eingabe, Verwendungszweck und nächsten Prüfschritten."
+    },
+    "requirements": [
+      "Für die Schulung brauchst du keine technischen Vorkenntnisse."
+    ],
+    "faq": [
+      {
+        "question": "Wie viel Zeit soll ich für den Kurs einplanen?",
+        "answer": "Die Videolektionen dauern laut Udemy rund 32 Minuten. Rechne zusätzlich Zeit für Quiz, Abschlusstest und die Arbeit mit den Vorlagen ein."
+      },
+      {
+        "question": "Was kann ich mit dem Abschluss dokumentieren?",
+        "answer": "Der Kurs bietet einen Abschlusstest und ein Zertifikat. Ob weitere Maßnahmen für eine konkrete Organisation erforderlich sind, hängt von den eingesetzten KI-Systemen und dem Anwendungskontext ab."
+      }
+    ],
+    "durationMinutes": 32,
+    "lessonCount": 14
+  },
+  "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {
+    "seoTitle": "Datenkompetenz mit KI und ChatGPT praktisch lernen",
+    "intro": [
+      "Ob eine interne Service-Warteschlange in den Regelbetrieb gehen sollte, lässt sich an einer einzigen Quote kaum ablesen. In diesem Kurs arbeitest du mit fiktiven Auftragsdaten und untersuchst, wie Dubletten, fehlende Zeitwerte und unterschiedliche Zählregeln die Aussage einer Auswertung verändern.",
+      "Du prüfst Auswertungen von ChatGPT mit eigenen Rechnungen, vergleichst ein Diagramm mit den zugrunde liegenden Daten und formulierst am Ende eine Entscheidung mit konkreten Bedingungen. Das hilft dir auch bei anderen Tabellen, aus denen Empfehlungen für den Arbeitsalltag abgeleitet werden."
+    ],
+    "outline": [
+      {
+        "title": "Eine Frage an die Daten formulieren",
+        "copy": "Definiere, worüber entschieden werden soll, welche Fälle zählen und wer für Erhebung, Auswertung und Entscheidung zuständig ist."
+      },
+      {
+        "title": "Rohdaten für die Auswertung prüfen",
+        "copy": "Identifiziere doppelte Anfragen und fehlende Messwerte. Trenne Rohzeilen, eindeutige Anfragen und auswertbare Beobachtungen."
+      },
+      {
+        "title": "KI-Ausgabe und Diagramm gegenrechnen",
+        "copy": "Vergleiche verwendete Nenner und Beschriftungen mit festgelegten Sollwerten und beobachte im Kennzahlenlabor, was andere Grenzwerte verändern."
+      },
+      {
+        "title": "Eine Entscheidung mit Bedingungen begründen",
+        "copy": "Halte fest, welche Kennzahl deine Empfehlung stützt und welche offenen Beobachtungen die Entscheidung später ändern könnten."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Quoten aus denselben Auftragsdaten berechnen",
+      "brief": "In einer fiktiven Liste stehen zehn erledigte Aufträge. Ein Auftrag ist doppelt eingetragen, bei einem weiteren fehlt die gemessene Dauer. Die Frage lautet, wie viele eindeutige Fälle innerhalb von 100 Minuten bearbeitet wurden.",
+      "steps": [
+        "Trenne in deiner Notiz Rohzeilen, eindeutige Aufträge und Aufträge mit gültiger Zeitmessung.",
+        "Berechne die Quote mit einem klar benannten Nenner und beschrifte das Diagramm mit demselben Bezugswert.",
+        "Formuliere unter dem Diagramm, was der fehlende Wert für deine Schlussfolgerung bedeutet."
+      ],
+      "result": "Ein kleines Kennzahlenblatt macht sichtbar, welche Zahlen deine Entscheidung tragen und wo du nacherheben müsstest."
+    },
+    "requirements": [
+      "Browser für die Übungen",
+      "Für eigene KI-Durchläufe benötigst du Zugang zu ChatGPT."
+    ],
+    "faq": [
+      {
+        "question": "Muss ich für den Kennzahlenvergleich programmieren?",
+        "answer": "Die Kernübung arbeitet mit Tabellen, eigenen Sollrechnungen und einem Browserlabor. Im Vordergrund steht das Nachvollziehen der Berechnung."
+      },
+      {
+        "question": "Woran erkenne ich, dass eine KI-Auswertung die falsche Quote nutzt?",
+        "answer": "Vergleiche in der Ausgabe zuerst Grundgesamtheit, Ausschlüsse und Zähler mit deiner Referenz. Eine korrekt gerechnete Quote kann zur falschen Frage gehören, wenn die Auswahl der Datensätze abweicht."
+      }
+    ],
+    "durationMinutes": 95,
+    "lessonCount": 30
+  },
+  "openai-codex-python-praxisprojekt-von-null-bis-release": {
+    "seoTitle": "OpenAI Codex und Python: Vom Projektstart zum Release",
+    "intro": [
+      "Du beginnst mit einem leeren Git-Ordner und baust einen lokalen Prüfer für Wareneingänge. Das Programm verarbeitet fiktive Belegdaten, meldet Auffälligkeiten und liefert über die Kommandozeile ein Ergebnis, das sich an denselben Eingabedateien wiederholen lässt.",
+      "Codex unterstützt bei Planung und Umsetzung. Die Abnahmekriterien kommen aus den Eingabefällen und deinen Tests. Eine fehlerhafte Stornoregel zeigt, weshalb du auch plausibel wirkenden Code mit einem unabhängigen Test prüfen solltest. Die letzte Etappe führt vom funktionsfähigen Projekt zum erneut prüfbaren Release-Archiv."
+    ],
+    "outline": [
+      {
+        "title": "Wareneingänge modellieren",
+        "copy": "Lege fest, welche Felder ein Vorgang benötigt und wie sich Hinweise, gültige Positionen und Stornos in den Ergebnissen unterscheiden."
+      },
+      {
+        "title": "Parser und Kommandozeile entwickeln",
+        "copy": "Lies Übungsdaten ein, leite erkennbare Probleme in klare Meldungen um und führe den Prüfer mit verschiedenen Eingaben lokal aus."
+      },
+      {
+        "title": "Den Stornofehler reproduzieren",
+        "copy": "Sichere einen fehlerhaften Ablauf mit einem Test ab und prüfe nach der Korrektur denselben Fall erneut."
+      },
+      {
+        "title": "Die Archivfassung unabhängig abnehmen",
+        "copy": "Erzeuge ein Release-Artefakt, entpacke es in einem frischen Verzeichnis und vergleiche die Resultate mit dem erwarteten Bericht."
+      }
+    ],
+    "practice": {
+      "title": "Festlegen, wann ein Storno verarbeitet werden darf",
+      "brief": "In einem fiktiven Beleg steht ein Storno noch vor der Wareneingangsposition, auf die es verweist. Eine zweite Datei enthält dieselben Zeilen in gültiger Reihenfolge.",
+      "steps": [
+        "Schreibe für beide Dateien auf, welches Ergebnis und welchen Hinweis du erwartest.",
+        "Führe den Prüfer für beide Varianten aus und halte jede Abweichung vom Sollzustand fest.",
+        "Wiederhole den Vergleich mit einer frisch entpackten Kopie und notiere die verwendeten Dateinamen und Befehle."
+      ],
+      "result": "Eine kurze Abnahmeliste zeigt, welcher Eingabefall welches Verhalten nachweist und ob das Archiv eigenständig funktioniert."
+    },
+    "requirements": [
+      "Python, Git und ein Terminal für die lokalen Übungen",
+      "Codex-Zugang für eigene Codex-Durchläufe"
+    ],
+    "faq": [
+      {
+        "question": "Mit welchem Projekt übe ich Python und Codex?",
+        "answer": "Du baust einen kleinen Wareneingangsprüfer mit Parser, Datenmodell, Kommandozeile, Tests und einem Release-Archiv. Die Eingabedaten sind fiktiv."
+      },
+      {
+        "question": "Wie wird überprüft, ob die Release-Fassung funktioniert?",
+        "answer": "Du entpackst das gebaute Archiv in einen frischen Ordner und führst die Abnahmeschritte dort erneut gegen festgelegte Erwartungen aus."
+      }
+    ],
+    "durationMinutes": 114,
+    "lessonCount": 37
+  },
+  "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {
+    "seoTitle": "Prozesskarte mit ChatGPT: Rollen und Freigaben planen",
+    "intro": [
+      "Eine Geräterückgabe wirkt im ersten Entwurf einfach. Fehlen Angaben oder wird ein Schaden gemeldet, muss aber klar sein, wer nachfragt, welche Fassung freigegeben wurde und wann das Lager den Vorgang abschließen darf. Du übersetzt genau solche Entscheidungen in eine nachvollziehbare Prozesskarte.",
+      "Im Kurs vergleichst du Vorschläge von ChatGPT und gehst Normal- und Sonderfälle selbst durch. Du prüfst, wohin eine Rückfrage führt und wie eine Ablehnung den Entwurf verändert. Die dazugehörige Rollenmatrix zeigt, welche Schritte eine KI vorbereiten kann und wo Menschen Verantwortung übernehmen."
+    ],
+    "outline": [
+      {
+        "title": "Den Ablauf in beobachtbare Schritte teilen",
+        "copy": "Ordne Eingang, Prüfung, Rückfrage und Abschluss und benenne für jede Übergabe die verantwortliche Rolle."
+      },
+      {
+        "title": "Rückfragen und Schadensfälle ergänzen",
+        "copy": "Zeichne, wohin der Vorgang nach einer fehlenden Angabe oder einem Schaden zurückgeht. Gib an, unter welcher Bedingung er weiterlaufen darf."
+      },
+      {
+        "title": "Die Freigabe an eine Fassung binden",
+        "copy": "Prüfe, welche Version freigegeben ist und was passiert, wenn der Inhalt später korrigiert wird."
+      },
+      {
+        "title": "Prozesspfade an Fallkarten testen",
+        "copy": "Spiele reguläre Rückgabe, Rückfrage und Ablehnung durch. Korrigiere Übergänge, die im Diagramm funktionieren, im konkreten Fall aber unklar bleiben."
+      }
+    ],
+    "practice": {
+      "title": "Eine Geräterückgabe mit fehlendem Zubehör durchspielen",
+      "brief": "Ein Gerät ist zurück im Lager. Die Rückgabeliste führt das Netzteil als abgegeben, bei der Sichtprüfung ist es aber nicht vorhanden.",
+      "steps": [
+        "Markiere den Schritt, an dem die beiden Angaben auffallen, und ordne einer Rolle die Rückfrage zu.",
+        "Notiere, welche Fassung der Rückgabeliste nach der Klärung neu vorgelegt werden muss.",
+        "Lass den Rückfragefall und einen vollständig geklärten Vergleichsfall durch das Diagramm laufen."
+      ],
+      "result": "Du hast eine kleine Prozesskarte mit eindeutiger Zuständigkeit, Wartepunkt und überprüfbarer Abschlussbedingung."
+    },
+    "requirements": [
+      "ChatGPT-Zugang für eigene Modellierungsschritte",
+      "Browser oder eine einfache Möglichkeit, eine Ablaufkarte festzuhalten"
+    ],
+    "faq": [
+      {
+        "question": "Muss ich die Prozesskarte nach einer bestimmten Notation zeichnen?",
+        "answer": "Der Kurs legt den Schwerpunkt auf klare Rollen, Übergaben und Prüfbedingungen. Im Übungsfall ist vor allem entscheidend, dass eine andere Person dieselben Pfade nachvollziehen kann."
+      },
+      {
+        "question": "Wann muss ich nach einer Änderung erneut freigeben?",
+        "answer": "In der Übung zählt die Freigabe für eine bestimmte Fassung. Wenn die zugrunde liegenden Angaben geändert werden, überprüfst du deshalb, ob die vorliegende Fassung überhaupt noch der freigegebenen entspricht."
+      }
+    ],
+    "durationMinutes": 39,
+    "lessonCount": 14
+  },
+  "neuronale-netze-verstehen-und-im-browser-trainieren": {
+    "seoTitle": "Neuronale Netze im Browser trainieren und verstehen",
+    "intro": [
+      "Lerne an einem kleinen Modell, warum eine gute Trainingskurve noch wenig darüber sagt, wie ein neuronales Netz auf neue Daten reagiert. Das Browserlabor zeigt den Lernprozess auf synthetischen Punkten, sodass du Lage der Entscheidungsgrenze und Testfehler selbst beobachten kannst.",
+      "Du vergleichst eine leicht trennbare Punktwolke mit einem XOR-Muster und schaust dir anschließend an, wie Rauschen und Lernrate das Ergebnis verändern. Mit vergleichbaren Startbedingungen kannst du erklären, welche Einstellung einen Unterschied gemacht hat."
+    ],
+    "outline": [
+      {
+        "title": "Training und Test auseinanderhalten",
+        "copy": "Verfolge zunächst einen Trainingslauf an einer leicht trennbaren Punktwolke und notiere zusätzlich, wie das Netz bei zurückgehaltenen Daten abschneidet."
+      },
+      {
+        "title": "Ein XOR-Muster untersuchen",
+        "copy": "Beobachte, warum eine einzelne gerade Grenze das XOR-Muster verfehlt und wie ein kleines Netz ein anderes Trennmuster lernt."
+      },
+      {
+        "title": "Eine Lernrate nach der anderen testen",
+        "copy": "Halte Datensatz und Startwert fest, tausche nur die Lernrate und vergleiche Testtreffer sowie den angezeigten Verlust."
+      },
+      {
+        "title": "Anzeichen von Überanpassung erkennen",
+        "copy": "Vergleiche Training und Test bei verrauschten Beispielen. Prüfe, wann ein besserer Trainingswert mit schwächeren Testergebnissen einhergeht."
+      }
+    ],
+    "practice": {
+      "title": "Zwei XOR-Läufe fair vergleichen",
+      "brief": "Du hast ein Browserlabor mit einem XOR-Datensatz und möchtest herausfinden, ob zwei unterschiedliche Lernraten sichtbar verschiedene Testwerte ergeben.",
+      "steps": [
+        "Wähle für beide Läufe denselben Startwert, dasselbe Netz und denselben Messpunkt.",
+        "Ändere nur die Lernrate und notiere für beide Läufe Testtreffer und Verlust.",
+        "Schreibe zu den Ergebnissen, welche Aussage der Vergleich trägt und welche Einstellungen noch ungetestet sind."
+      ],
+      "result": "Ein kurzer Beobachtungsbogen macht deinen Vergleich wiederholbar und erklärt die Ursache statt nur den Unterschied."
+    },
+    "requirements": [
+      "Ein Browser zum Öffnen des lokalen Labors"
+    ],
+    "faq": [
+      {
+        "question": "Brauche ich eine Grafikkarte oder einen Cloud-Dienst?",
+        "answer": "Das mitgelieferte Lernexperiment trainiert ein kleines Modell im Browser auf synthetischen Daten. Für dieses Experiment ist kein Cloud-Training erforderlich."
+      },
+      {
+        "question": "Was bedeutet XOR in dieser Übung?",
+        "answer": "XOR liefert bei zwei unterschiedlichen Eingaben eine andere Klasse als bei zwei gleichen. Die vier Kombinationen lassen sich als Muster darstellen, das mit einer einzigen geraden Grenze nicht sauber trennbar ist."
+      }
+    ],
+    "durationMinutes": 48,
+    "lessonCount": 15
+  },
+  "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {
+    "seoTitle": "Belege mit ChatGPT prüfen und als CSV vorbereiten",
+    "intro": [
+      "Du bereitest Unterlagen für die Buchhaltung vor und willst sehen, welche Positionen vollständig sind und wo Rückfragen nötig bleiben. An fiktiven PDF-Belegen lernst du, Beträge, Daten und Belegnummern mit ChatGPT zu erfassen und die Ergebnisse am Original zu prüfen.",
+      "Du unterscheidest Gesamtsummen von Teilbeträgen, prüfst wiederholte Einträge und kennzeichnest fehlende Unterlagen. Am Ende exportierst du eine CSV mit einheitlichen Statuswerten und einer nachvollziehbaren Auswahl für die Übergabe."
+    ],
+    "outline": [
+      {
+        "title": "Die Erfassung vorbereiten",
+        "copy": "Gib der KI dieselben Spalten für jeden Beleg vor und lege fest, wie fehlende Angaben in der Liste erscheinen."
+      },
+      {
+        "title": "Teilbeträge am Original erkennen",
+        "copy": "Unterscheide etwa eine Anzahlung vom Gesamtbetrag. Trage einen offenen Status ein, wenn nur ein Teilbetrag belegt ist."
+      },
+      {
+        "title": "Dubletten und fehlende Endbelege prüfen",
+        "copy": "Vergleiche die KI-Tabelle mit den Originaldateien und markiere widersprüchliche Einträge vor der Übergabe."
+      },
+      {
+        "title": "Den CSV-Export abnehmen",
+        "copy": "Öffne die exportierte Datei und vergleiche IDs, Statuswerte und die Auswahl der freigegebenen Zeilen mit deiner Prüfliste."
+      }
+    ],
+    "practice": {
+      "title": "Doppelte und unvollständige Belege aus einer Übergabe nehmen",
+      "brief": "In einer fiktiven Eingangsmappe liegen zwei Kopien derselben Rechnung, eine Anzahlungsbestätigung für 48 Euro und eine gesonderte Schlussrechnung.",
+      "steps": [
+        "Lege für jede Datei eine Zeile mit Dokumentart, Nummer, Betrag und Prüfstatus an.",
+        "Vergleiche die Kopien am Original und halte getrennt fest, welcher Beleg die Anzahlung und welcher den Gesamtbetrag belegt.",
+        "Erstelle eine Übergabeliste, in der nur die geprüften Zeilen als vollständig markiert sind."
+      ],
+      "result": "Eine CSV mit nachvollziehbarer Belegauswahl zeigt, welche Fälle weitergegeben werden können und welche Rückfragen offen sind."
+    },
+    "requirements": [
+      "ChatGPT-Zugang für die Übung mit fiktiven Dateien",
+      "Ein Tabellenprogramm oder Editor zum Prüfen der CSV"
+    ],
+    "faq": [
+      {
+        "question": "Kann ChatGPT entscheiden, wie ich eine Ausgabe buche?",
+        "answer": "Der Kurs trainiert die Vorbereitung und Kontrolle von Belegen. Die CSV dient der Übergabe. Fachliche Buchungs- und Steuerentscheidungen bleiben bei der zuständigen Stelle."
+      },
+      {
+        "question": "Was mache ich mit einer Zahl, die im Beleg nur als Teilbetrag erscheint?",
+        "answer": "Halte den belegten Wert, seine Bedeutung und die fehlende Information getrennt fest. Übernimm einen Teilbetrag erst nach der Prüfung in das passende Feld."
+      }
+    ],
+    "durationMinutes": 35,
+    "lessonCount": 14
+  },
+  "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {
+    "seoTitle": "RAG mit Python und SQLite am lokalen Handbuch lernen",
+    "intro": [
+      "Eine RAG-Antwort kann eine konkrete Quelle nennen und trotzdem eine alte Vorschrift wiedergeben. In diesem Kurs baust du die Suche an einem fiktiven Handbuch selbst nach und kontrollierst, welche Abschnitte als Kontext für eine Antwort ausgewählt werden.",
+      "Du führst die Volltextsuche lokal mit Python und SQLite aus und gibst ausgewählte Treffer an ChatGPT weiter. Aktuelle und archivierte Abschnitte liefern absichtlich unterschiedliche Auskünfte. An ihnen lernst du, einen unpassenden Treffer von einer fehlerhaften Auslegung eines passenden Treffers zu unterscheiden."
+    ],
+    "outline": [
+      {
+        "title": "Suchbare Abschnitte vorbereiten",
+        "copy": "Erfasse Abschnitts-IDs, Versionsstand und Status, damit du jeden Treffer im Handbuch wiederfinden und einordnen kannst."
+      },
+      {
+        "title": "Volltexttreffer mit FTS5 vergleichen",
+        "copy": "Führe Anfragen mit und ohne Statusfilter aus und kontrolliere, ob der passende Abschnitt in der Ergebnisliste auftaucht."
+      },
+      {
+        "title": "Treffer als Kontext übergeben",
+        "copy": "Gib die gefundenen Passagen mit ihren Kennungen an ChatGPT weiter. Prüfe die Antwort Satz für Satz an den mitgegebenen Abschnitten."
+      },
+      {
+        "title": "Such- und Antwortfehler getrennt prüfen",
+        "copy": "Erzeuge Fälle mit alten Treffern, fehlenden Angaben und bewusst knappem Kontext und protokolliere, an welcher Stelle die Belegkette bricht."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Abgabezeiten auf die richtige Fassung zurückführen",
+      "brief": "Eine Archivfassung des fiktiven Handbuchs nennt 17 Uhr. Im aktuellen Abschnitt steht 16 Uhr. Bei der Volltextsuche tauchen beide Treffer auf.",
+      "steps": [
+        "Suche nach dem Begriff Abgabe und notiere Abschnitts-ID, Status und Uhrzeit der Treffer.",
+        "Stelle dieselbe Frage einmal mit gemischtem Kontext und einmal nur mit den aktuellen Treffern.",
+        "Prüfe, ob die Antwort die richtige Uhrzeit und den tatsächlich mitgegebenen Abschnitt nennt."
+      ],
+      "result": "Dein Protokoll zeigt, ob der falsche Stand schon in der Suche auftaucht oder erst bei der Auslegung der Treffer zum Problem wird."
+    },
+    "requirements": [
+      "Python-Grundlagen und eine lokale Umgebung mit SQLite FTS5",
+      "Für Antwortversuche benötigst du Zugang zu ChatGPT."
+    ],
+    "faq": [
+      {
+        "question": "Automatisiert der Kurs die Übergabe an ein Modell per API?",
+        "answer": "Die Beispielsuche läuft lokal. Im demonstrierten Ablauf übergibst du die gefundenen Passagen anschließend manuell an ChatGPT, um die beiden Schritte einzeln prüfen zu können."
+      },
+      {
+        "question": "Woran erkenne ich einen Suchfehler?",
+        "answer": "Wenn die maßgebliche Passage unter den gefundenen Treffern fehlt, kann die Antwort sich nicht auf sie stützen. Steht die passende Passage in der Kontextliste, prüfst du als Nächstes ihre Auslegung in der Antwort."
+      }
+    ],
+    "durationMinutes": 37,
+    "lessonCount": 12
+  },
+  "mit-codex-eine-webseite-auf-barrieren-prufen": {
+    "seoTitle": "Barrierefreiheit einer Webseite mit OpenAI Codex prüfen",
+    "intro": [
+      "Auf der lokalen Übungsseite lässt sich ein Hinweis mit der Maus öffnen. Wer mit Tab navigiert, erreicht den Schalter im Ausgangszustand jedoch nicht. An solchen konkreten Beobachtungen lernst du, Barrieren zu dokumentieren und KI-Vorschläge im Browser zu prüfen.",
+      "Mit Codex überarbeitest du die Tastaturbedienung, den sichtbaren Fokus, einen schwer lesbaren Hinweis und die Struktur der Überschriften. Anschließend wiederholst du denselben Prüfweg und hältst fest, woran die Verbesserung zu erkennen ist."
+    ],
+    "outline": [
+      {
+        "title": "Den Tastaturpfad protokollieren",
+        "copy": "Gehe die vorgesehenen Bedienelemente mit Tab und Umschalt+Tab durch und markiere fehlende Stopps oder schlecht sichtbaren Fokus."
+      },
+      {
+        "title": "Das Bedienelement verständlich machen",
+        "copy": "Prüfe, ob sich der Hinweis per Eingabe- und Leertaste bedienen lässt und ob der technische Zustand zum sichtbaren Inhalt passt."
+      },
+      {
+        "title": "Kontrast und Überschriften prüfen",
+        "copy": "Miss die tatsächlich angezeigten Textfarben und gleiche die Überschriftenreihenfolge mit der sichtbaren Seitenstruktur ab."
+      },
+      {
+        "title": "Änderungen unter denselben Bedingungen nachtesten",
+        "copy": "Vergleiche die lokale Vorher- und Nachher-Version. Nutze dieselben Schritte, um jede korrigierte Barriere eindeutig zu belegen."
+      }
+    ],
+    "practice": {
+      "title": "Einen Hinweis ohne Maus erreichen und bedienen",
+      "brief": "Auf einer fiktiven Veranstaltungsseite öffnet ein anklickbarer Text den Raumhinweis. Der Fokus springt bei der Tab-Navigation vom vorherigen Link direkt zum nächsten.",
+      "steps": [
+        "Notiere für den Ausgangszustand die Reihenfolge der erreichbaren Elemente und die sichtbaren Fokusmarkierungen.",
+        "Stelle in einer lokalen Kopie ein per Tastatur bedienbares Bedienelement bereit.",
+        "Wiederhole den Prüfweg in beide Richtungen und kontrolliere, ob Öffnen und Schließen den Fokus an einer sinnvollen Stelle belassen."
+      ],
+      "result": "Ein Vorher-nachher-Protokoll verbindet die Änderung mit sichtbarem Verhalten im Browser."
+    },
+    "requirements": [
+      "Browser und Tastatur zum Nachprüfen",
+      "Codex-Zugang, wenn du den Änderungsschritt selbst mit Codex ausführen möchtest"
+    ],
+    "faq": [
+      {
+        "question": "Welche Barrieren kann ich nach dem Kurs selbst prüfen?",
+        "answer": "Die Übungsseite behandelt Tastaturbedienung, sichtbaren Fokus, Textkontrast und Überschriften. An diesen Beispielen baust du einen wiederholbaren Prüfablauf auf."
+      },
+      {
+        "question": "Ist eine erfolgreich geprüfte Übung eine vollständige Barrierefreiheitsprüfung?",
+        "answer": "Der Kurs untersucht konkrete Einstiegstests an einer kleinen Seite. Eine vollständige Prüfung umfasst weitere Kriterien und je nach Vorhaben auch Tests mit Nutzenden."
+      }
+    ],
+    "durationMinutes": 36,
+    "lessonCount": 12
+  },
+  "produktfeedback-mit-chatgpt-priorisieren-und-belegen": {
+    "seoTitle": "Produktfeedback mit ChatGPT auswerten und priorisieren",
+    "intro": [
+      "Viele Meldungen bedeuten nicht automatisch, dass ein Problem für das Produkt am dringendsten ist. Du arbeitest mit fiktiven Rückmeldungen zu einem Terminwerkzeug und unterscheidest, welche Teams betroffen sind und wie stark die jeweilige Einschränkung den Arbeitsablauf beeinflusst.",
+      "ChatGPT hilft dir beim Bündeln der Meldungen und beim Entwurf einer Prioritätenliste. Du kontrollierst die Zuordnungen anhand der ursprünglichen Texte, prüfst Gegenbeispiele und belegst deine Entscheidung mit Meldungs-IDs."
+    ],
+    "outline": [
+      {
+        "title": "Regeln für die Gruppierung festlegen",
+        "copy": "Entscheide, welche Merkmale eine Meldung zu einem Problem machen und wie du positive oder unklare Beobachtungen markierst."
+      },
+      {
+        "title": "Unterschiedliche Teams zählen",
+        "copy": "Vergleiche Zahl der Meldungen und Zahl der betroffenen Teams. Prüfe, welche Wiederholungen nicht als weitere Teams gewertet werden dürfen."
+      },
+      {
+        "title": "Auswirkungen in die Rangfolge einbeziehen",
+        "copy": "Vergleiche verlorene Arbeit, eine blockierte Übergabe und zusätzlichen Klickaufwand als unterschiedliche Konsequenzen."
+      },
+      {
+        "title": "Die Zuordnung am Original belegen",
+        "copy": "Kontrolliere jede auffällige ID und korrigiere den Export, wenn die KI eine Meldung falsch interpretiert oder ein Gegenbeispiel als Fehler zählt."
+      }
+    ],
+    "practice": {
+      "title": "Eine Rangfolge mit Reichweite und Auswirkung begründen",
+      "brief": "In einer fiktiven Rückmeldeliste beklagen vier Teams einen zusätzlichen Klick. Zwei andere Teams verlieren beim Speichern einen Entwurf. Eine weitere Meldung bestätigt, dass Speichern in ihrem Fall funktioniert hat.",
+      "steps": [
+        "Markiere für jede Meldung Team, Thema und beobachtete Auswirkung.",
+        "Zähle die eindeutigen Teams je Problem und notiere das positive Gegenbeispiel separat.",
+        "Schreibe eine Entscheidung, welche Verbesserung zuerst bearbeitet werden sollte, und benenne die Meldungen, auf die sie sich stützt."
+      ],
+      "result": "Die begründete Rangfolge zeigt, warum die Anzahl der Beschwerden und der tatsächliche Schaden zu unterschiedlichen Ergebnissen führen können."
+    },
+    "requirements": [
+      "ChatGPT-Zugang zum Ausprobieren der Gruppierung",
+      "Tabellenprogramm oder Editor zur unabhängigen Kontrolle"
+    ],
+    "faq": [
+      {
+        "question": "Welche Zahlen soll ich bei mehrfachen Meldungen vergleichen?",
+        "answer": "Zähle die Meldungszeilen und die eindeutigen Teams getrennt. Damit kannst du transparent machen, wann mehrere Einträge vom selben Team stammen."
+      },
+      {
+        "question": "Was zählt als Gegenbeispiel?",
+        "answer": "Eine Meldung ist etwa dann ein Gegenbeispiel, wenn sie den betreffenden Ablauf als funktionierend beschreibt. Das wird als eigener Befund festgehalten und nicht als zusätzliche Fehlermeldung gezählt."
+      }
+    ],
+    "durationMinutes": 34,
+    "lessonCount": 12
+  },
+  "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {
+    "seoTitle": "SQLite und SQL-Abfragen mit OpenAI Codex prüfen",
+    "intro": [
+      "Deine Bestandsabfrage liefert sechs Zeilen. Trotzdem kann eine Artikelnummer doppelt vorkommen, während eine andere ganz fehlt. Mit einer fiktiven SQLite-Datenbank übst du, solche Fehler anhand von Sollzeilen, Kennungen und Summen zu finden.",
+      "Du lässt Codex Leseabfragen formulieren und überprüfst sie mit eigenen Erwartungen. So siehst du, wie Zeitfilter einen Artikel aus der Ausgabe entfernen, wie JOINs Bewegungen vervielfachen und warum ein pauschaler Ersatzwert fehlende Mengen verdecken kann."
+    ],
+    "outline": [
+      {
+        "title": "Sollzeilen und Zeitraum definieren",
+        "copy": "Kläre vor der ersten Abfrage, welche Artikel im Bericht erwartet werden und welche Lagerbewegungen in den Zeitraum fallen."
+      },
+      {
+        "title": "Filtern und Aggregieren kontrollieren",
+        "copy": "Prüfe Abfragen gegen Artikel ohne verwertbare Bewegungen und gegen Mengen, deren Wert im Ursprung unbekannt ist."
+      },
+      {
+        "title": "Mehrfachzählung durch JOINs aufdecken",
+        "copy": "Vergleiche Bewegungen vor und nach einer Verknüpfung. Zeige am Ergebnis, welche Zusammenfassung korrekt ist und welche die Menge künstlich erhöht."
+      },
+      {
+        "title": "Jede Ergebniszeile abnehmen",
+        "copy": "Teste Ausgabe, IDs, Reihenfolge und Werte an einer Referenz. Wiederhole die Prüfung mit einem ergänzten Übungsbestand."
+      }
+    ],
+    "practice": {
+      "title": "Sechs Zeilen mit einer doppelten Artikel-ID untersuchen",
+      "brief": "Im fiktiven Bestandsbericht erscheinen sechs Zeilen. Zwei davon gehören zu A10. C30 fehlt, obwohl alle sechs Artikel im Bericht vorkommen sollen.",
+      "steps": [
+        "Schreibe die erwarteten Artikel-IDs auf und vergleiche sie mit den tatsächlichen IDs.",
+        "Prüfe anhand der Ursprungstabellen, wo der doppelte Treffer entsteht und warum C30 ausgefiltert wird.",
+        "Kontrolliere die neue Abfrage an der Referenz für IDs, Summen und Artikel ohne Bewegungen."
+      ],
+      "result": "Du erhältst eine überprüfbare Solltabelle, mit der auch ein scheinbar korrekter Bericht mit passender Zeilenzahl auffällt."
+    },
+    "requirements": [
+      "SQLite und ein Terminal zum Ausführen der Übungsabfragen",
+      "Codex-Zugang für eigene Abfragevorschläge"
+    ],
+    "faq": [
+      {
+        "question": "Warum reicht es nicht, nur sechs Ergebniszeilen zu zählen?",
+        "answer": "Eine doppelt enthaltene Artikelnummer kann eine fehlende Nummer ausgleichen. Erst ein Vergleich der eindeutigen IDs und der einzelnen Werte zeigt, ob das Ergebnis vollständig ist."
+      },
+      {
+        "question": "Werden die Daten bei den Prüfungen verändert?",
+        "answer": "Die Beispiele arbeiten mit Leseabfragen gegen die Übungsdatenbank oder eine getrennte Kopie. Die Arbeit konzentriert sich auf reproduzierbare Ergebnisse."
+      }
+    ],
+    "durationMinutes": 34,
+    "lessonCount": 15
+  },
+  "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {
+    "seoTitle": "Lokalen MCP-Server mit OpenAI Codex verbinden",
+    "intro": [
+      "Du verbindest Codex mit einem kleinen Python-Dienst, der einen fiktiven Ersatzteilkatalog durchsucht. Die Übung macht sichtbar, welche Werkzeuge in Codex tatsächlich verfügbar sind und wie ein Werkzeugaufruf mit einem Treffer, einer fehlenden Nummer oder einem ungültigen Argument aussieht.",
+      "Der Dienst läuft lokal über Standardeingabe und Standardausgabe. Du überprüfst ihn zunächst unabhängig, verbindest dann Codex mit der Übungskonfiguration und führst Vergleichsfälle aus. Ein falscher Startpfad zeigt, wie du Anschlussprobleme von Fehlern bei der Datenabfrage trennst."
+    ],
+    "outline": [
+      {
+        "title": "Die Protokollprobe ohne Codex ausführen",
+        "copy": "Starte den Python-Dienst lokal und kontrolliere Werkzeugliste und Antworten mit den bekannten Testeingaben."
+      },
+      {
+        "title": "Codex an den lokalen Dienst anschließen",
+        "copy": "Nutze die Projektkonfiguration und prüfe, ob Codex die vereinbarten Lesefunktionen auflisten und aufrufen kann."
+      },
+      {
+        "title": "Treffer und Fehlerfälle unterscheiden",
+        "copy": "Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format."
+      },
+      {
+        "title": "Startpfad und Werkzeugliste nachprüfen",
+        "copy": "Untersuche einen fehlerhaften Startpfad und kontrolliere nach der Korrektur erneut Aufruf und Ergebnis."
+      }
+    ],
+    "practice": {
+      "title": "Treffer, fehlende Nummer und ungültige Eingabe auseinanderhalten",
+      "brief": "Ein fiktiver Ersatzteilkatalog enthält ET-103. ET-999 existiert nicht und die Eingabe 103 entspricht nicht dem erwarteten Format.",
+      "steps": [
+        "Lege fest, welches Ergebnis jede der drei Eingaben liefern soll.",
+        "Rufe den lokalen Dienst für alle drei Fälle auf und halte Rückgabestatus und Antwort fest.",
+        "Vergleiche denselben Aufruf in Codex und markiere, wenn eine Antwort einen Fehler mit einem leeren Treffer verwechselt."
+      ],
+      "result": "Drei überprüfbare Beispiele zeigen, ob die Verbindung funktioniert und wie Werkzeugantworten korrekt gelesen werden."
+    },
+    "requirements": [
+      "Grundlagen in Python und dem Terminal",
+      "Codex-Zugang und eine lokale Python-Umgebung"
+    ],
+    "faq": [
+      {
+        "question": "Brauche ich einen externen Dienst für den Übungsserver?",
+        "answer": "Der fiktive Katalog und der lokale Python-Dienst laufen mit der Standardbibliothek. Die Verbindung zu Codex demonstriert der Kurs über STDIO."
+      },
+      {
+        "question": "Was passiert, wenn ich eine nicht vorhandene Artikelnummer anfrage?",
+        "answer": "Du vergleichst die Antwort mit einem Bestand von null und einem Formatfehler. Ein fehlender Eintrag ist ein eigener Ausgang und wird nicht als Bestand null behandelt."
+      }
+    ],
+    "durationMinutes": 64,
+    "lessonCount": 20
+  },
+  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {
+    "seoTitle": "KI-Agenten mit Freigabepunkten im Büro steuern",
+    "intro": [
+      "Ein KI-Agent kann eine Anfrage sichten und die offenen Angaben benennen. Daraus folgt noch keine Freigabe, eine Datei zu schreiben oder eine überholte Fassung weiterzugeben. An fiktiven Materialanfragen lernst du, die Vorbereitung von der fachlichen Freigabe zu trennen.",
+      "Du beobachtest lesende und ausdrücklich begrenzte Codex-Läufe und vergleichst die Dateibestände. Der Übungsfall zeigt, wie der Agent mit bestätigten Leihboxen, einem offenen Transport und einem Wiederholungsauftrag umgehen soll. Am Ende überträgst du diese Regeln auf eine andere Fassung der Anfrage."
+    ],
+    "outline": [
+      {
+        "title": "Den Auftrag und die Grenze festlegen",
+        "copy": "Formuliere vor dem Start, welche Unterlagen der Agent lesen und welche Arbeit er vorbereiten darf."
+      },
+      {
+        "title": "Fachlich prüfen und gezielt freigeben",
+        "copy": "Dokumentiere Fallnummer, Fassung, Zielgruppe und den konkreten Dateipfad, für den eine Freigabe erteilt wurde."
+      },
+      {
+        "title": "Entwurf und Dateibestand kontrollieren",
+        "copy": "Vergleiche die Dateien vor und nach dem Durchlauf. Prüfe, ob offene Punkte sichtbar sind und ausschließlich das erlaubte Ergebnis entstanden ist."
+      },
+      {
+        "title": "Ablehnung und Wiederholung durchspielen",
+        "copy": "Teste, wie der Ablauf auf fehlende Freigaben, geänderte Angaben und einen bereits vorhandenen Entwurf reagiert."
+      }
+    ],
+    "practice": {
+      "title": "Einen Wiederholungsauftrag mit veralteter Freigabe prüfen",
+      "brief": "Eine fiktive Materialanfrage war für Fassung 2 freigegeben. Jetzt liegt Fassung 3 mit einem geänderten Abholort vor und der alte interne Entwurf ist noch vorhanden.",
+      "steps": [
+        "Notiere Fallnummer, Freigabefassung und vorhandenen Entwurf und gleiche sie mit dem neuen Auftrag ab.",
+        "Trenne bestätigte Angaben von Änderungen, die jemand erneut fachlich prüfen muss.",
+        "Formuliere, welche Ausgabe der Agent bis zur Klärung liefern darf und welche Dateien bei diesem Durchlauf gleich bleiben sollen."
+      ],
+      "result": "Du hast eine überprüfbare Freigaberegel für vorhandene Entwürfe und geänderte Auftragsfassungen."
+    },
+    "requirements": [
+      "Browser für den Kurs",
+      "Für eigene Agentenläufe benötigst du Zugang zu Codex."
+    ],
+    "faq": [
+      {
+        "question": "Was ist der Unterschied zwischen technischem Zugriff und fachlicher Freigabe?",
+        "answer": "Der technische Zugriff regelt, was das Werkzeug ausführen kann. Die fachliche Freigabe entscheidet, welche konkrete Änderung in diesem Fall und dieser Fassung erlaubt ist."
+      },
+      {
+        "question": "Wie verhindere ich im Übungsfall einen zweiten Entwurf?",
+        "answer": "Prüfe vor der Ausführung, ob für dieselbe Fassung bereits ein Entwurf vorliegt, und ergänze im Auftrag eine klare Anweisung für diesen Fall."
+      }
+    ],
+    "durationMinutes": 44,
+    "lessonCount": 15
+  },
+  "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
+    "seoTitle": "Widersprüchliche Dokumente mit ChatGPT prüfen",
+    "intro": [
+      "Drei interne Anleitungen nennen unterschiedliche Fristen und Rückgaberegeln. Welche Information gilt, hängt im Übungsfall von Fassung, Raum und Anwendungsbereich ab. Du lässt ChatGPT die Dokumente vergleichen und kontrollierst jede wichtige Aussage am Original.",
+      "Mit einem Belegregister hältst du Absatz, Dokumentversion und Geltungsbereich zusammen. Bei einer offenen Rückgabe oder einem unklaren Eingangsdatum trainierst du, eine Rückfrage begründet offen zu lassen. So entsteht ein Prüfergebnis, das andere Personen auch ohne deinen Chat nachvollziehen können."
+    ],
+    "outline": [
+      {
+        "title": "Dokumente nach Versionsstand sortieren",
+        "copy": "Unterscheide Archivfassung, aktuelle Hausrichtlinie und örtliche Ergänzung. Markiere, für welchen Bereich jede Regel überhaupt gilt."
+      },
+      {
+        "title": "Aussagen mit Fundstellen verbinden",
+        "copy": "Fordere konkrete Absätze an und überprüfe im Original, ob sie den genannten Sachverhalt wirklich belegen."
+      },
+      {
+        "title": "Eingang und Erfassung getrennt beurteilen",
+        "copy": "Vergleiche im Übungsfall den belegten Erfassungstag mit der möglicherweise offenen Eingangszeit."
+      },
+      {
+        "title": "Entscheidbare und offene Fälle dokumentieren",
+        "copy": "Halte Datum, Version, Geltungsbereich und Status fest. Formuliere für ungeklärte Fälle eine Rückfrage an die zuständige Stelle."
+      }
+    ],
+    "practice": {
+      "title": "Eine Ausnahme für einen einzelnen Raum belegen",
+      "brief": "Im fiktiven Kulturhaus gilt hausweit eine allgemeine Rückgaberegel. Eine gültige Ergänzung setzt nur für den Lesesaal einen anderen Abgabeort fest. Ein archivierter Hinweis nennt wiederum eine andere Uhrzeit.",
+      "steps": [
+        "Vergleiche Status und Anwendungsbereich der drei Texte.",
+        "Halte für Lesesaal und übrige Räume jeweils eine Fundstelle mit Dokument und Absatz fest.",
+        "Trage für eine Behauptung ohne eindeutigen Beleg den Status offen ein und formuliere die fehlende Information."
+      ],
+      "result": "Ein Belegregister trennt allgemeine Regel, örtliche Ausnahme und offene Rückfrage."
+    },
+    "requirements": [
+      "ChatGPT-Zugang für die Dokumentenabgleiche",
+      "Eine Tabelle oder ein Textdokument zum Festhalten der Fundstellen"
+    ],
+    "faq": [
+      {
+        "question": "Wie merke ich, ob der neueste Text wirklich Vorrang hat?",
+        "answer": "Prüfe mit dem Versionsstand immer auch den Geltungsbereich. Eine neuere örtliche Ergänzung kann für genau einen Raum gelten, während die Hausregel in den anderen Bereichen weiter maßgeblich ist."
+      },
+      {
+        "question": "Was mache ich, wenn ChatGPT ein Eingangsdatum behauptet, aber nur ein Erfassungsdatum belegt ist?",
+        "answer": "Übernimm nur das tatsächlich belegte Ereignis. Halte die Eingangszeit als offen fest und dokumentiere die Quelle, in der die Erfassung genannt wird."
+      }
+    ],
+    "durationMinutes": 39,
+    "lessonCount": 12
+  },
+  "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {
+    "seoTitle": "Einen 30-Tage-Onboardingplan mit ChatGPT erstellen",
+    "intro": [
+      "Du erstellst einen 30-Tage-Plan für eine fiktive Projektassistenz. Zwei Arbeitsgrundlagen widersprechen sich und ein entscheidender Systemzugang steht frühestens an Tag 4 zur Verfügung. Damit kannst du üben, welche Aufgaben schon möglich sind und welche Bedingungen vorher geklärt werden müssen.",
+      "ChatGPT hilft dir beim Strukturieren der Aufgaben. Du ergänzt Verantwortlichkeiten, Check-ins und überprüfbare Arbeitsergebnisse. In der zweiten Kursübung verschiebt sich der frühestmögliche Zugang auf Tag 8 und du prüfst, wie sich das auf den gesamten Plan auswirkt."
+    ],
+    "outline": [
+      {
+        "title": "Arbeitsgrundlagen und Konflikte prüfen",
+        "copy": "Sammle für die Rolle die bestätigten Informationen und markiere Stellen, die sich widersprechen oder von einer späteren Freigabe abhängen."
+      },
+      {
+        "title": "Einen 30-Tage-Plan festhalten",
+        "copy": "Ordne Aufgaben und Orientierungsschritte den ersten Tagen und Wochen zu. Ergänze jeweils zuständige Rollen und erwartete Ergebnisse."
+      },
+      {
+        "title": "Drei Prüfpunkte einbauen",
+        "copy": "Lege fest, wann Rückmeldungen eingeholt und welche Aufgaben zu den vereinbarten Zeitpunkten überprüft werden."
+      },
+      {
+        "title": "Den Plan bei verschobenem Zugang aktualisieren",
+        "copy": "Identifiziere betroffene Aufgaben, ziehe eine geeignete Aufgabe ohne Systemzugang vor und markiere den geänderten Stand sichtbar."
+      }
+    ],
+    "practice": {
+      "title": "Eine Einarbeitungswoche mit verzögertem Zugang planen",
+      "brief": "In einem fiktiven Betrieb kann eine neue Projektassistenz den Systemzugang frühestens an Tag 8 erhalten. Der aktuelle Plan sieht eine Systemaufgabe an Tag 5 vor.",
+      "steps": [
+        "Markiere die Aufgaben, die verbindlich einen bereits eingerichteten Zugang benötigen.",
+        "Setze eine vorbereitende Aufgabe ohne Systemzugang an Tag 5 ein und halte ihr Arbeitsergebnis fest.",
+        "Passe den nächsten Check-in an und benenne die Rolle, die den tatsächlichen Zugang bestätigt."
+      ],
+      "result": "Der überarbeitete Plan bleibt auch bei der Verzögerung ausführbar und zeigt, welche Aufgaben unter Vorbehalt stehen."
+    },
+    "requirements": [
+      "ChatGPT-Zugang zum Mitmachen",
+      "Eine Tabelle oder ein Textdokument für den Einarbeitungsplan"
+    ],
+    "faq": [
+      {
+        "question": "Woran halte ich mich bei widersprüchlichen Arbeitsgrundlagen?",
+        "answer": "Vergleiche die Unterlagen und nutze bestätigte Angaben. Für offene Punkte setzt du eine Rückfrage oder Bedingung in den Plan, bis die zuständige Stelle entschieden hat."
+      },
+      {
+        "question": "Kann der Plan auch bei Aufgaben ohne Softwarezugang helfen?",
+        "answer": "Ja. In der Übung planst du bewusst Aufgaben ohne Systemzugang ein, damit Orientierung und Vorbereitung weitergehen und die späteren Schritte trotzdem einen klaren Startpunkt haben."
+      }
+    ],
+    "durationMinutes": 48,
+    "lessonCount": 20
+  },
+  "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
+    "seoTitle": "Bestehendes Python-Projekt mit OpenAI Codex übernehmen",
+    "intro": [
+      "Du steigst in ein vorhandenes Python-Projekt für einen fiktiven Verleihpool ein. Der Bericht lässt zwei gültige Buchungen am ersten Tag eines Auswertungszeitraums aus, obwohl die bisherigen Tests erfolgreich laufen. Du verfolgst den Datenfluss und machst die Lücke im Testsatz sichtbar.",
+      "Mit Codex untersuchst du zuerst den Zustand des Projekts. Anschließend legst du einen Regressionstest für die Datumsgrenze an und prüfst die kleinste passende Korrektur im Git-Diff. Nach der Änderung vergleichst du Bericht, neue Grenzfälle und bisherige Tests."
+    ],
+    "outline": [
+      {
+        "title": "Projekt und Datenfluss kartieren",
+        "copy": "Finde Eingabedatei, Berichtsaufruf und zuständige Funktion. Reproduziere den fehlerhaften Bericht, bevor du Änderungen übernimmst."
+      },
+      {
+        "title": "Erwartetes Ergebnis aus der Eingabe ableiten",
+        "copy": "Prüfe die fiktiven Buchungen an der Zeitgrenze direkt in der CSV und dokumentiere die erwartete Anzahl und Summe."
+      },
+      {
+        "title": "Einen Regressionstest für die Grenze schreiben",
+        "copy": "Ergänze einen Test für den ersten gültigen Tag. Führe ihn vor der Korrektur aus und sichere mindestens einen Vergleichsfall."
+      },
+      {
+        "title": "Die Korrektur unabhängig abnehmen",
+        "copy": "Lies den Git-Diff, wiederhole die Tests und prüfe, ob der Bericht mit den Originaldaten übereinstimmt."
+      }
+    ],
+    "practice": {
+      "title": "Eine fehlende Buchung am ersten Tag als Test festhalten",
+      "brief": "Im fiktiven Verleihpool beginnt der Berichtszeitraum am 1. April. Zwei gültige April-Buchungen fehlen im Bericht, die bestehende Testsammlung meldet Erfolg.",
+      "steps": [
+        "Suche beide Buchungen in der CSV und notiere ihre IDs und Mengen als Sollwerte.",
+        "Schreibe einen Test, der für den ersten gültigen Tag fehlschlägt, solange der Fehler im Projekt vorhanden ist.",
+        "Führe nach der Korrektur den neuen Test und die bisherige Sammlung aus und gleiche den Bericht erneut mit der CSV ab."
+      ],
+      "result": "Ein fehlgeschlagener Test und sein erfolgreicher Wiederholungslauf machen die Änderung nachvollziehbar."
+    },
+    "requirements": [
+      "Python-Grundlagen sowie ein Terminal mit Python und Git",
+      "Codex-Zugang für eigene Lese- und Änderungsaufträge"
+    ],
+    "faq": [
+      {
+        "question": "Wodurch unterscheidet sich dieser Kurs vom Codex-Projekt von Null bis Release?",
+        "answer": "Hier beginnst du mit einem vorhandenen Projekt und fokussierst dich auf Orientierung, Fehlersuche und eine begrenzte Änderung. Das andere Projekt beginnt mit einem leeren Ordner und führt bis zum Release-Archiv."
+      },
+      {
+        "question": "Warum sollte der neue Test vor der Korrektur fehlschlagen?",
+        "answer": "Der fehlgeschlagene Lauf zeigt, dass dein Test den tatsächlichen Fehler erfasst. Nach der Korrektur kannst du mit derselben Prüfung belegen, dass die Änderung das Problem behebt."
+      }
+    ],
+    "durationMinutes": 77,
+    "lessonCount": 26
+  },
+  "json-ausgaben-mit-chatgpt-erzeugen-und-prufen": {
+    "seoTitle": "JSON mit ChatGPT erzeugen und prüfen",
+    "intro": [
+      "Wenn aus einem Text automatisch Daten werden sollen, reicht sauber aussehendes JSON allein selten aus. Im Kurs nutzt du fiktive Materialanfragen einer Stadtteilbibliothek, um Felder wie Artikel und Menge kontrolliert aus Freitext zu übernehmen.",
+      "Du prüfst die Ausgabe auf drei Ebenen. Erst kontrollierst du, ob sie sich als JSON lesen lässt. Dann prüfst du Datentypen und Pflichtfelder. Zum Schluss vergleichst du die Werte mit der Anfrage. So kannst du bei einem Fehler gezielt die betroffene Stelle nachbessern."
+    ],
+    "outline": [
+      {
+        "title": "Materialanfragen in Felder übersetzen",
+        "copy": "Du legst fest, welche Angaben in die Datei gehören und wie das Format fehlende Werte abbilden soll."
+      },
+      {
+        "title": "Syntax, Datentyp und Inhalt prüfen",
+        "copy": "Du untersuchst die Datei auf gültiges JSON, erlaubte Werte und Übereinstimmung mit dem Originaltext."
+      },
+      {
+        "title": "Einen Eintrag gezielt korrigieren",
+        "copy": "Du beschränkst die Korrektur auf das beanstandete Feld und prüfst, ob alle übrigen Werte erhalten bleiben."
+      },
+      {
+        "title": "Die Prüfung an einem zweiten Fall wiederholen",
+        "copy": "Du setzt dieselben Feldregeln bei einer neuen Anfrage ein und vergleichst die Prüfmeldungen mit den erwarteten Fehlern."
+      }
+    ],
+    "practice": {
+      "title": "Eine Stückzahl im JSON kontrollieren",
+      "brief": "Die fiktive Materialanfrage ANF-042 nennt eine Stückzahl. In der JSON-Datei steht an dieser Stelle eine Zahl in Anführungszeichen. Die Feldregel erwartet einen Zahlenwert.",
+      "steps": [
+        "Lies die ursprüngliche Anfrage und markiere die Textstelle, aus der die Menge stammt.",
+        "Prüfe, ob die Datei syntaktisch gültig ist und welcher Datentyp tatsächlich im Mengenfeld steht.",
+        "Korrigiere ausschließlich das Mengenfeld und vergleiche die vollständige Ausgabe erneut mit der Anfrage und den Feldregeln."
+      ],
+      "result": "Du erhältst eine prüfbare JSON-Datei und kannst erklären, auf welcher Ebene der ursprüngliche Eintrag durchgefallen ist."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT für das Mitmachen in der Weboberfläche.",
+      "Für den gezeigten lokalen Prüflauf brauchst du Python."
+    ],
+    "faq": [
+      {
+        "question": "Warum kann gültiges JSON trotzdem falsch sein?",
+        "answer": "Eine Datei kann syntaktisch korrekt sein und beispielsweise eine Menge als Text enthalten. Selbst bei korrektem Typ kann die Zahl vom Original abweichen. Deshalb prüfst du Format, Regeln und Quelle getrennt."
+      },
+      {
+        "question": "Muss ich für den Kurs eine ChatGPT-API anbinden?",
+        "answer": "Die Beispiele zur Erzeugung laufen in der ChatGPT-Weboberfläche. Das Python-Skript dient dem unabhängigen lokalen Abgleich."
+      }
+    ],
+    "durationMinutes": 68,
+    "lessonCount": 24
+  },
+  "einen-ki-pilotversuch-im-team-auswerten": {
+    "seoTitle": "KI-Pilotversuch mit ChatGPT messbar auswerten",
+    "intro": [
+      "Ein KI-Pilot kann bei der ersten Bearbeitung Zeit sparen und trotzdem mehr Nacharbeit verursachen. In diesem Kurs vergleichst du für zwölf fiktive Arbeitsfälle jeweils die Zeiten vor und nach dem Einsatz der KI. Du kontrollierst auch die Qualität der Erstfassungen.",
+      "Mit ChatGPT erstellst du eine Übersicht der Fälle und prüfst die Zahlen danach unabhängig. Fehlende Zeiten und kritische Befunde fließen ausdrücklich in die Auswertung ein. Am Ende steht eine Entscheidungsvorlage mit begründetem Vorschlag für den nächsten Schritt."
+    ],
+    "outline": [
+      {
+        "title": "Vergleichbare Fälle vorbereiten",
+        "copy": "Du ordnest dieselben Aufgaben in beiden Varianten ein und erkennst, welche Paare sich tatsächlich vergleichen lassen."
+      },
+      {
+        "title": "Zeit und Nacharbeit berechnen",
+        "copy": "Du rechnest die gesamte Bearbeitungszeit nach und stellst sie den Qualitätsbefunden der einzelnen Fälle gegenüber."
+      },
+      {
+        "title": "Datenlücken sichtbar halten",
+        "copy": "Du kennzeichnest ein unvollständiges Wertepaar und prüfst, welche Kennzahlen sich dadurch ändern."
+      },
+      {
+        "title": "Eine Entscheidung begründen",
+        "copy": "Du prüfst feste Erfolgsschwellen und begründest, ob du den Pilotversuch fortführen, anpassen oder beenden würdest."
+      }
+    ],
+    "practice": {
+      "title": "Die Empfehlung bei einer höheren Erfolgsschwelle prüfen",
+      "brief": "Im fiktiven Fall sinkt die Gesamtzeit der vollständigen Paare von 187 auf 157 Minuten. Zwei Qualitätsbefunde bleiben kritisch.",
+      "steps": [
+        "Rechne die Zeitersparnis in Minuten und Prozent selbst nach.",
+        "Vergleiche das Ergebnis erst mit der Schwelle von 15 Prozent und danach mit einer Schwelle von 20 Prozent.",
+        "Berücksichtige die zwei kritischen Befunde und formuliere eine Empfehlung mit der Bedingung, unter der du sie später ändern würdest."
+      ],
+      "result": "Eine Entscheidungsvorlage zeigt nachvollziehbar, ob Zeit, Qualität und Vollständigkeit den empfohlenen nächsten Schritt tragen."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT und ein Tabellenprogramm zum Prüfen der mitgelieferten Arbeitsmappe."
+    ],
+    "faq": [
+      {
+        "question": "Wieso vergleicht der Kurs dieselben Aufgaben vor und nach dem Pilot?",
+        "answer": "So kannst du Zeit und Qualität fallweise vergleichen. Die Auswertung weist dennoch aus, welche Fallpaare und welche Werte tatsächlich vorliegen."
+      },
+      {
+        "question": "Kann ich das Verfahren auf einen kleinen Pilot übertragen?",
+        "answer": "Ja. Die Übung verwendet zwölf fiktive Arbeitspaare. Du legst die Erfolgsschwellen vor der Entscheidung fest und dokumentierst, wie aussagekräftig die Stichprobe ist."
+      }
+    ],
+    "durationMinutes": 49,
+    "lessonCount": 18
+  },
+  "mit-chatgpt-zwei-datenlisten-abgleichen": {
+    "seoTitle": "Zwei CSV-Listen mit ChatGPT abgleichen",
+    "intro": [
+      "Der gleiche Gegenstand kann in zwei Inventarlisten verschieden heißen. Umgekehrt können ähnlich geschriebene Namen auf unterschiedliche Gegenstände verweisen. Im Kurs übst du an zwei kleinen CSV-Dateien, wie du sichere Zuordnungen belegst und ungeklärte Fälle sichtbar hältst.",
+      "Du prüfst die von ChatGPT erzeugte Abgleichstabelle an den Originalzeilen. Die Übung deckt unter anderem einen doppelten Eintrag, eine fehlende Zuordnung und eine Artikel-ID mit führenden Nullen ab. Das Ergebnis ist ein Prüfprotokoll, das auch eine zweite Person nachvollziehen kann."
+    ],
+    "outline": [
+      {
+        "title": "Dateien und Zuordnungsregeln prüfen",
+        "copy": "Du legst fest, welche Spalten als Schlüssel dienen und wo eine Ähnlichkeit nur Anlass zur Rückfrage gibt."
+      },
+      {
+        "title": "ChatGPT den Abgleich vorschlagen lassen",
+        "copy": "Du forderst je Zuordnung einen Status und Verweise auf die Zeilen der beiden Quellen."
+      },
+      {
+        "title": "Dubletten und Auslassungen finden",
+        "copy": "Du zählst die berücksichtigten Quellzeilen nach und vergleichst fragliche IDs mit dem CSV-Original."
+      },
+      {
+        "title": "Das Ergebnis austauschbar machen",
+        "copy": "Du kontrollierst die exportierte Datei und dokumentierst offen, welche Zuordnungen noch geklärt werden müssen."
+      }
+    ],
+    "practice": {
+      "title": "Eine vierstellige Inventar-ID richtig abgleichen",
+      "brief": "Die Tabellenvorschau zeigt die Inventar-ID 0003 als 3. Im CSV-Original ist weiterhin 0003 gespeichert.",
+      "steps": [
+        "Öffne die CSV im Texteditor und prüfe den tatsächlich gespeicherten Wert.",
+        "Importiere die ID-Spalte als Text und kontrolliere, ob die vier Stellen beim Abgleich erhalten bleiben.",
+        "Markiere einen nur ähnlich benannten Treffer als offen und notiere daneben die beiden Originalzeilen."
+      ],
+      "result": "Die Tabelle enthält die unveränderte ID und eine begründete Rückfrage für den unsicheren Treffer."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT und ein Tabellenprogramm oder ein Texteditor für die CSV-Gegenprobe."
+    ],
+    "faq": [
+      {
+        "question": "Warum sollte ich eine Inventar-ID als Text importieren?",
+        "answer": "Sie dient als Kennung und kann führende Nullen enthalten. Beim automatischen Zahlenimport können diese Nullen in der Anzeige oder beim nächsten Export verloren gehen."
+      },
+      {
+        "question": "Wie erkenne ich, ob der Abgleich alle Zeilen berücksichtigt?",
+        "answer": "Du vergleichst die eindeutigen Quellzeilen und ihre Verweise mit dem Ergebnis. Eine fehlende und eine doppelt zugeordnete Zeile können sich in der bloßen Gesamtzahl gegenseitig verdecken."
+      }
+    ],
+    "durationMinutes": 54,
+    "lessonCount": 18
+  },
+  "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
+    "seoTitle": "AGENTS.md mit OpenAI Codex einsetzen und prüfen",
+    "intro": [
+      "Wenn du in Codex dieselben Projektregeln bei jedem Auftrag neu formulierst, können sie zwischen Aufgaben verloren gehen. Im Kurs legst du die Regeln in AGENTS.md-Dateien ab und probierst an einem lokalen Werkstattprojekt aus, welche Vorgaben in der Zentrale, im Service und im Lager greifen.",
+      "Du gibst dieselbe Aufgabe in frischen Durchläufen aus verschiedenen Ordnern. An der Ausgabe prüfst du, ob Codex die erwartete Regel übernommen hat. Danach setzt du eine bewusst abweichende Vorgabe im Unterordner und hältst fest, woran du ihre Wirkung erkennst."
+    ],
+    "outline": [
+      {
+        "title": "Gemeinsame Projektregeln formulieren",
+        "copy": "Du beschreibst Ausgabeformat, Prüfaufträge und zulässige Arbeitsbereiche so, dass sich ihre Einhaltung anhand eines Ergebnisses prüfen lässt."
+      },
+      {
+        "title": "Unterschiede für Service und Lager abbilden",
+        "copy": "Du legst für zwei Unterordner passende Ergänzungen an. Anschließend führst du denselben Auftrag in jedem der Bereiche aus."
+      },
+      {
+        "title": "Abweichende Vorgaben untersuchen",
+        "copy": "Du trennst eine gezielte Abweichung im Unterordner von einer ungewollten Kollision und prüfst die Wirkung in einem frischen Lauf."
+      },
+      {
+        "title": "Regeländerungen mit Kontrollfällen absichern",
+        "copy": "Du machst die erwartete Ausgabe vorab fest und vergleichst das tatsächliche Ergebnis nach einer kleinen Regeländerung."
+      }
+    ],
+    "practice": {
+      "title": "Eine Regel in drei Arbeitsverzeichnissen prüfen",
+      "brief": "In einem fiktiven Werkstattprojekt sollen Servicemeldungen eine Rückfrage enthalten. Im Lager soll derselbe Auftrag dagegen eine Bestandsangabe ausgeben.",
+      "steps": [
+        "Schreibe die gemeinsamen Vorgaben in die AGENTS.md der Projektwurzel und ergänze die beiden Bereichsregeln in den Unterordnern.",
+        "Starte denselben kurzen Auftrag separat in der Wurzel, im Service und im Lager. Notiere jeweils die erwartete Ausgabe.",
+        "Gleiche die drei Antworten mit den zugehörigen Regeldateien ab und wiederhole einen Lauf nach einer gezielten Änderung."
+      ],
+      "result": "Du kannst anhand der Ausgaben zeigen, welche Regel in welchem Ordner wirkt."
+    },
+    "requirements": [
+      "Zugang zur lokalen Codex CLI und ein Terminal.",
+      "Für die gezeigten Kontrollläufe verwendest du das lokale Übungsprojekt mit Git."
+    ],
+    "faq": [
+      {
+        "question": "Wieso steht AGENTS.md anders im Kurstitel als in den Übungen?",
+        "answer": "Im Kurstitel steht „AGENTS-Dateien“. In den Übungen verwendest du den tatsächlichen Dateinamen AGENTS.md."
+      },
+      {
+        "question": "Warum starte ich die Tests in frischen Läufen?",
+        "answer": "So kannst du die jeweils geladenen Projektregeln und den gewählten Arbeitsordner als Ausgangspunkt vergleichen, ohne dass frühere Aufgaben den Vergleich verzerren."
+      }
+    ],
+    "durationMinutes": 46,
+    "lessonCount": 20
+  },
+  "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
+    "seoTitle": "ChatGPT-Prompts testen und messbar verbessern",
+    "intro": [
+      "Ein Prompt kann am eigenen Lieblingsbeispiel überzeugen und bei der nächsten Aufgabe eine ungeklärte Entscheidung als bestätigt darstellen. In diesem Kurs prüfst du ChatGPT-Antworten an zwanzig fiktiven Fällen zur Organisation einer Werkstattveranstaltung.",
+      "Du legst Kriterien fest und vergleichst zwei Varianten an denselben Aufgaben. Für einen zweiten Durchlauf verwendest du Fälle, die du bei der Überarbeitung noch nicht eingesetzt hast. So kannst du erkennen, ob eine Änderung mehr Belege liefert oder lediglich eine andere Formulierung erzeugt."
+    ],
+    "outline": [
+      {
+        "title": "Ein überschaubares Testset vorbereiten",
+        "copy": "Du beschreibst zu jeder Aufgabe die erwartete Antwort und die Fundstelle, die sie stützen soll."
+      },
+      {
+        "title": "Zwei Promptvarianten unter denselben Bedingungen ausführen",
+        "copy": "Du hältst Eingaben und Ausgaben fest und vergleichst ihre Ergebnisse anhand derselben Kriterien."
+      },
+      {
+        "title": "Abdeckung und fachliche Qualität getrennt beurteilen",
+        "copy": "Du prüfst die genannten Belege, sinngleiche Formulierungen und mögliche Übertreibungen am Original."
+      },
+      {
+        "title": "Eine Verbesserung im zweiten Durchlauf prüfen",
+        "copy": "Du wiederholst den Vergleich an unabhängigen Fällen und benennst dabei auch unveränderte Fehler."
+      }
+    ],
+    "practice": {
+      "title": "Einen Worttreffer von einem fachlichen Fehler unterscheiden",
+      "brief": "Im fiktiven Datensatz zur Werkstattveranstaltung wurde graues Material bestellt. Blau steht ausschließlich in einer älteren Ideennotiz. Eine korrekte Antwort verwendet das erwartete Wort „bestätigt“ trotzdem nicht.",
+      "steps": [
+        "Prüfe die Bestellung und die ältere Notiz im Original.",
+        "Bewerte zuerst, ob die Antwort das gewünschte Wort enthält. Prüfe danach, ob sie die bestätigte Farbe und den Status korrekt wiedergibt.",
+        "Dokumentiere die beiden Bewertungen getrennt und überlege, welche Änderung am Bewertungsraster sinnvoll ist."
+      ],
+      "result": "Du kannst begründen, warum eine Antwort bei der Wortzählung einen Treffer verfehlt und inhaltlich trotzdem richtig ist."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT und eine Tabelle zum Festhalten deiner Bewertungen."
+    ],
+    "faq": [
+      {
+        "question": "Warum sind die zweiten zehn Fälle wichtig?",
+        "answer": "Die erste Gruppe dient dazu, den Prompt zu entwickeln. An den zurückgehaltenen Fällen siehst du, wie er auf Beispiele reagiert, an denen du ihn zuvor nicht verbessert hast."
+      },
+      {
+        "question": "Ist eine höhere Trefferquote schon ein verlässlicher Qualitätsgewinn?",
+        "answer": "Im Kurs prüfst du zusätzlich fachliche Richtigkeit und Belegstärke. Ein fehlendes Schlüsselwort kann gleichbedeutend ersetzt sein und ein Worttreffer kann eine falsche Aussage enthalten."
+      }
+    ],
+    "durationMinutes": 47,
+    "lessonCount": 20
+  },
+  "mit-openai-codex-ein-gepruftes-webformular-bauen": {
+    "seoTitle": "Ein Webformular mit OpenAI Codex bauen und testen",
+    "intro": [
+      "Du entwickelst ein lokales Formular für die fiktive Werkstatt Hain. Aus einem Briefing leitest du Regeln für Materialkennung, Artikel und Menge ab. Die erfassten Angaben werden zunächst angezeigt und lassen sich danach als Textdatei speichern.",
+      "Im Browser prüfst du die gültigen und ungültigen Fälle selbst. Besonders aufschlussreich ist eine Korrektur nach der ersten Ausgabe. Sobald eine zuvor gültige Menge auf null geändert wird, verschwindet der alte Download. Erst nach gültiger Eingabe wird eine aktuelle Ausgabe verfügbar."
+    ],
+    "outline": [
+      {
+        "title": "Aus dem Briefing prüfbare Regeln ableiten",
+        "copy": "Du übersetzt die Anforderungen an Kennung, Artikeltext und Menge in Aufgaben mit erwarteten Ergebnissen."
+      },
+      {
+        "title": "Formular und Vorschau lokal bauen",
+        "copy": "Du lässt Codex einen ersten Stand erstellen und prüfst im Browser, wie sich Eingaben auf die Ausgabe auswirken."
+      },
+      {
+        "title": "Grenzfälle und Bearbeitungszustände prüfen",
+        "copy": "Du testest leere Artikel, Mengen außerhalb des erlaubten Bereichs und veraltete Ausgaben nach einer Änderung."
+      },
+      {
+        "title": "Tastatur und Textdatei kontrollieren",
+        "copy": "Du prüfst die Reihenfolge der Felder und die Ausgabe per Eingabetaste. Danach vergleichst du die heruntergeladene Datei mit der Vorschau."
+      }
+    ],
+    "practice": {
+      "title": "Einen veralteten Download verhindern",
+      "brief": "Für eine Materialanfrage wurde Menge 3 erfolgreich ausgegeben. Danach wird der Wert auf 0 geändert.",
+      "steps": [
+        "Erzeuge eine gültige Vorschau und notiere, welche Werte in der Datei stehen.",
+        "Setze die Menge auf 0 und prüfe, ob die alte Ausgabe noch heruntergeladen werden kann.",
+        "Wiederhole den Test nach der Korrektur mit Menge 4 und vergleiche die drei Exportzeilen mit der neuen Vorschau."
+      ],
+      "result": "Der Export ist nur bei einer gültigen aktuellen Anfrage möglich. Die gespeicherte Datei zeigt exakt die dazugehörigen Werte."
+    },
+    "requirements": [
+      "Zugang zu OpenAI Codex sowie ein lokaler Übungsordner, ein Terminal und ein Browser."
+    ],
+    "faq": [
+      {
+        "question": "Wird das Formular online bereitgestellt?",
+        "answer": "Die Beispiele verwenden ein lokal geöffnetes Formular. Du prüfst die Validierung, die Vorschau und den Download im Browser."
+      },
+      {
+        "question": "Warum prüfe ich die exportierte Datei separat?",
+        "answer": "Ein sichtbarer Vorschaustand beweist noch nicht, dass die Datei tatsächlich dieselben Werte enthält. Der Kurs zeigt den Abgleich an einem vollständigen Materialfall."
+      }
+    ],
+    "durationMinutes": 47,
+    "lessonCount": 14
+  },
+  "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {
+    "seoTitle": "KI-Änderungen mit Codex und Git prüfen und zurücknehmen",
+    "intro": [
+      "Codex ändert einen Bericht wie gewünscht, doch eine spätere Änderung blendet dabei gültige Zeilen aus. In diesem Kurs untersuchst du einen solchen Fall in einem lokalen Übungsrepository. Du liest den Diff, prüfst die Ausgabe und erkennst, welcher Commit den Fehler eingeführt hat.",
+      "Danach nimmst du den unerwünschten Commit gezielt zurück. Deine Tests zeigen, ob die zuvor gewünschte Sortierung im Ergebnis erhalten bleibt. Ein zweites Übungsrepository lässt dich den Ablauf an einem anderen Fehler selbst wiederholen."
+    ],
+    "outline": [
+      {
+        "title": "Einen sauberen Git-Ausgangsstand festhalten",
+        "copy": "Du kontrollierst Status, vorhandene Ausgaben und die erwartete fachliche Funktion vor einer Änderung."
+      },
+      {
+        "title": "Den Diff und die Testausgabe lesen",
+        "copy": "Du erkennst, welche Zeilen sich geändert haben und ob neue Filter eine gültige Ausgabe versehentlich entfernen."
+      },
+      {
+        "title": "Einen fehlerhaften Commit gezielt zurücknehmen",
+        "copy": "Du führst die Rücknahme im lokalen Übungsrepository durch und prüfst, welche Änderungen im Verlauf sichtbar werden."
+      },
+      {
+        "title": "Das gewünschte Verhalten nach der Rücknahme nachweisen",
+        "copy": "Du testest die wiederhergestellten Zeilen und die Sortierung getrennt."
+      }
+    ],
+    "practice": {
+      "title": "Einen Artikel mit Bestand null wieder sichtbar machen",
+      "brief": "Ein fiktiver Bestandsreport wurde zuerst richtig sortiert. Ein späterer Commit hat einen Filter hinzugefügt, der einen Artikel mit Bestand null ausblendet.",
+      "steps": [
+        "Führe die Tests aus und identifiziere im Diff, welche Änderung die Zeile unterdrückt.",
+        "Nimm im Übungsrepository gezielt den Filter-Commit zurück.",
+        "Prüfe, dass alle drei erwarteten Artikel erscheinen und die zuvor gewünschte Sortierung stimmt."
+      ],
+      "result": "Du kannst anhand des Verlaufs und der Tests zeigen, dass der Fehler behoben und die gewünschte Änderung erhalten wurde."
+    },
+    "requirements": [
+      "Installiertes Git, Zugang zur lokalen Codex CLI und ein Terminal."
+    ],
+    "faq": [
+      {
+        "question": "Warum prüfe ich hier zwei Änderungen getrennt?",
+        "answer": "Eine Änderung soll bleiben, die andere soll weg. Getrennte Tests zeigen, ob bei der Rücknahme sowohl die fehlende Zeile wieder erscheint als auch die gewünschte Sortierung erhalten bleibt."
+      },
+      {
+        "question": "Kann ich die Übungen im eigenen Arbeitsprojekt machen?",
+        "answer": "Der Kurs liefert dafür lokale Übungsrepositorys. So kannst du die Git-Schritte und absichtlich eingebauten Fehler am vorgesehenen Material ausprobieren."
+      }
+    ],
+    "durationMinutes": 52,
+    "lessonCount": 19
+  },
+  "ki-im-team-einfuhren-kommunikation-mit-chatgpt": {
+    "seoTitle": "KI-Pilot im Team mit ChatGPT ankündigen",
+    "intro": [
+      "Ein KI-Pilot braucht eine verständliche Ankündigung und klare Grenzen. Du erarbeitest im Kurs für den fiktiven Büroservice Uferweg drei Dinge, die zusammenpassen sollen. Eine Nachricht erklärt den Versuch, eine FAQ nimmt Rückfragen auf und ein kurzer Auftakt macht die nächsten Schritte greifbar.",
+      "Mit ChatGPT entwirfst du die Texte und überprüfst jede Entscheidung am freigegebenen Briefing. Eine spätere Änderung zeigt, warum sich ein bloßer Vorschlag schnell in mehreren Vorlagen wie eine feste Zusage lesen kann. Du lernst, den Unterschied zu erkennen und die Texte gezielt zu berichtigen."
+    ],
+    "outline": [
+      {
+        "title": "Den Pilot in einer Nachricht erklären",
+        "copy": "Du leitest Ziel, Grenzen und den nächsten Schritt aus dem Briefing ab."
+      },
+      {
+        "title": "Konkrete Teamfragen beantworten",
+        "copy": "Du bündelst Rückfragen in einer FAQ und kennzeichnest, welche Antworten noch von einer Entscheidung abhängen."
+      },
+      {
+        "title": "Den 25-minütigen Auftakt planen",
+        "copy": "Du planst einen kurzen Einstieg mit einem Übungsbeispiel und Raum für konkrete Rückfragen."
+      },
+      {
+        "title": "Eine späte Änderung in allen Vorlagen prüfen",
+        "copy": "Du vergleichst Ankündigung, FAQ und Ablaufplan mit der Änderungsnotiz und suchst widersprüchliche Aussagen."
+      }
+    ],
+    "practice": {
+      "title": "Einen zusätzlichen Übungstermin richtig einordnen",
+      "brief": "Der fiktive Büroservice Uferweg erwägt einen zusätzlichen Termin. Im ChatGPT-Entwurf klingt er bereits wie eine bestätigte Veranstaltung.",
+      "steps": [
+        "Markiere im Briefing und in der Änderungsnotiz, welche Termine bestätigt und welche vorgeschlagen sind.",
+        "Formuliere die Ankündigung und die FAQ so, dass beide denselben Status wiedergeben.",
+        "Prüfe die Agenda auf aus dem Vorschlag abgeleitete Zusagen und notiere, wer die Entscheidung noch bestätigt."
+      ],
+      "result": "Ankündigung, FAQ und Auftaktplan stimmen mit den Quellen überein. Das Team weiß, welche Information noch aussteht."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT und ein Textprogramm für die Vorlagen."
+    ],
+    "faq": [
+      {
+        "question": "Ist die FAQ ein allgemeines Handbuch zum KI-Einsatz?",
+        "answer": "Die FAQ im Kurs beantwortet konkrete Fragen zu einem begrenzten Pilotversuch. Dadurch übst du, den Umfang des Vorhabens und offene Punkte verständlich zu erklären."
+      },
+      {
+        "question": "Wie gehe ich bei einem Vorschlag vor, den die Leitung noch nicht bestätigt hat?",
+        "answer": "Du kennzeichnest seinen Status in der Ankündigung und lässt die Folgeplanung offen. Der Kurs zeigt, wie sich diese Unterscheidung in allen drei Dokumenten kontrollieren lässt."
+      }
+    ],
+    "durationMinutes": 46,
+    "lessonCount": 14
+  },
+  "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen": {
+    "seoTitle": "Codex fürs Büro – Dateien und Auftragsmappen prüfen",
+    "intro": [
+      "Wenn Bestätigungen, alte Angebote und Messnotizen im gleichen Ordner landen, kosten Rückfragen schnell mehr Zeit als das eigentliche Sortieren. In diesem Kurs setzt du Codex in einem fiktiven Auftragsordner ein, um Dateien zu prüfen, Freigaben zu belegen und die richtigen Dokumente für eine Übergabe bereitzustellen.",
+      "Du legst fest, in welchem Ordner Codex lesen und wohin es schreiben darf. Danach kontrollierst du die erstellte Mappe und ordnest Dateien ohne eindeutige Auftragsnummer oder Freigabe den Klärfällen zu. Eine spätere Nachlieferung zeigt, was sich tatsächlich geändert hat."
+    ],
+    "outline": [
+      {
+        "title": "Einen Eingang mit gemischten Unterlagen prüfen",
+        "copy": "Du unterscheidest Bestätigungen, Angebotsstände, Abnahmen und Dateien ohne passende Auftragsnummer."
+      },
+      {
+        "title": "Eine Auftragsmappe mit belegter Auswahl erstellen",
+        "copy": "Du lässt freigegebene Dateien in einen Ausgabeordner kopieren und hältst den Grund der Zuordnung fest."
+      },
+      {
+        "title": "Nachlieferungen und offene Fälle abgleichen",
+        "copy": "Du prüfst, welche Lücken durch neu eingegangene Dateien geschlossen werden und welche Rückfragen offen bleiben."
+      },
+      {
+        "title": "Die Übergabeliste gegen die Originale lesen",
+        "copy": "Du kontrollierst, ob die Liste stimmig ist, die Kopien den Quellen entsprechen und die Originaldateien unverändert sind."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Aufträge nach einer Nachlieferung beurteilen",
+      "brief": "Für den fiktiven Auftrag AB-730 liegen eine Bestätigung und das freigegebene Angebot v2 vor. Bei AB-731 liegt bereits ein Abnahmebogen vor, die zusätzliche Freigabe fehlt weiterhin.",
+      "steps": [
+        "Lies für beide Aufträge die Dokumentarten, Versionsstände und Freigabehinweise nach.",
+        "Vergleiche die vorgesehenen Kopien in der Ausgabe mit den jeweiligen Originalen.",
+        "Schreibe für AB-731 einen Klärhinweis, der die fehlende Freigabe und den zuständigen nächsten Schritt benennt."
+      ],
+      "result": "Du übergibst eine geprüfte Mappe für AB-730 und eine Liste, die den unvollständigen Stand von AB-731 eindeutig erklärt."
+    },
+    "requirements": [
+      "Zugang zu OpenAI Codex für die gezeigten Laufbeispiele.",
+      "Ein lokaler Arbeitsordner für die fiktiven Unterlagen und die getrennte Ausgabe."
+    ],
+    "faq": [
+      {
+        "question": "Was passiert mit alten Angebotsständen?",
+        "answer": "In der Übung liest du die Versions- und Freigabehinweise nach. Für die Übergabe verwendest du den bestätigten Stand und hältst Abweichungen separat fest."
+      },
+      {
+        "question": "Warum braucht die Übung einen eigenen Ausgabeordner?",
+        "answer": "So lassen sich Originale und erzeugte Kopien leicht getrennt prüfen. Der Kurs setzt dafür schreibgeschützte Prüfläufe und klar begrenzte Schreibaufträge ein."
+      }
+    ],
+    "durationMinutes": 47,
+    "lessonCount": 13
+  },
+  "interne-schulungen-mit-chatgpt-erstellen": {
+    "seoTitle": "Interne Prozessschulungen mit ChatGPT erstellen",
+    "intro": [
+      "Du machst aus einer fiktiven Prozessanleitung des Servicepunkts Birkenhof eine 15-minütige Kurzschulung. Dafür wählst du zwei überprüfbare Lernziele, entwickelst einen passenden Übungsfall und baust einen kurzen Lerncheck, den jemand anhand der Originalanleitung bewerten kann.",
+      "ChatGPT unterstützt bei den Entwürfen. Mit einer Belegtabelle hältst du fest, welche Regeln die Entwürfe stützen. Du erkennst auch, welche Angaben für einen Grenzfall fehlen und wann im Kursmaterial eine neutrale Rückfrage sinnvoller ist als eine vorschnelle Musterlösung."
+    ],
+    "outline": [
+      {
+        "title": "Aus einer Anleitung zwei Lernziele ableiten",
+        "copy": "Du formulierst beobachtbare Handlungen und ordnest sie den passenden Prozessregeln zu."
+      },
+      {
+        "title": "Einen Übungsfall mit Lösung entwickeln",
+        "copy": "Du entwirfst einen kurzen Fall und prüfst, ob die Lösung das zuvor definierte Lernziel tatsächlich abdeckt."
+      },
+      {
+        "title": "Einen Lerncheck bewertbar machen",
+        "copy": "Du formulierst Kriterien, die sich an konkreten Belegen prüfen lassen."
+      },
+      {
+        "title": "Grenzfälle und Zielgruppen nacharbeiten",
+        "copy": "Du korrigierst unklare Musterantworten und passt den Lerncheck an unterschiedliche Teilnehmende an."
+      }
+    ],
+    "practice": {
+      "title": "Eine offene Prozessfrage als Lerncheck verwenden",
+      "brief": "In der fiktiven Anleitung des Servicepunkts Birkenhof ist für eine Situation eine Regel belegt. Für die Beurteilung einer weiteren Ausnahme fehlt eine verbindliche Angabe.",
+      "steps": [
+        "Markiere die belegte Regel und formuliere daraus eine Aufgabe, deren Ergebnis überprüfbar ist.",
+        "Schreibe die Musterantwort so, dass die Ausnahme offen bleibt, und formuliere eine neutrale Rückfrage.",
+        "Erstelle drei Kriterien, mit denen sich die Antwort am Original und am vorgesehenen Lernziel nachvollziehen lässt."
+      ],
+      "result": "Dein Lerncheck ist kurz, prüfbar und behandelt offene Angaben als Rückfrage."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT und ein Textprogramm. Für die Übungen nutzt du die fiktive Prozessanleitung aus dem Kurs."
+    ],
+    "faq": [
+      {
+        "question": "Wie unterscheidet sich der Lerncheck von einer vollständigen Meldung?",
+        "answer": "Der Lerncheck zeigt, ob die Lernenden die vereinbarte Handlung und ihre Begründung beherrschen. Im Kurs grenzt du diese Prüffrage ausdrücklich von einer vollständigen Prozessdokumentation ab."
+      },
+      {
+        "question": "Kann ich eine bestehende Anleitung für eine Kurzschulung verwenden?",
+        "answer": "Genau das übst du am fiktiven Servicepunkt. Du wählst die Regeln aus, die zum Lernziel passen, und ordnest sie dem Fall und der Auswertung zu."
+      }
+    ],
+    "durationMinutes": 49,
+    "lessonCount": 14
+  },
+  "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
+    "seoTitle": "CSV mit ChatGPT prüfen und Monatsbericht erstellen",
+    "intro": [
+      "Eine Monatsdatei kann nach zwölf Fällen aussehen, obwohl dieselbe Retoure doppelt erfasst ist. Im Kurs arbeitest du am fiktiven Shop Nordufer. Du prüfst Rohzeilen, eindeutige Fälle und fehlende Zeitangaben, bevor du mit ChatGPT Kennzahlen und einen Bericht erstellst.",
+      "Eine ungewöhnlich lange Retoure zeigt, wie stark sich Durchschnitt und Median unterscheiden können. Du rechnest beide Werte nach, behältst den belegten Fall in der Hauptauswertung und kennzeichnest den Vergleich ohne diesen Fall separat."
+    ],
+    "outline": [
+      {
+        "title": "Rohzeilen, Fälle und gültige Zeitwerte unterscheiden",
+        "copy": "Du prüfst die Fall-IDs und zählst nach, welche Zeilen eine auswertbare Dauer enthalten."
+      },
+      {
+        "title": "Kennzahlen an den CSV-Originalen prüfen",
+        "copy": "Du rechnest die bearbeitbaren Fälle, die Summe der Dauern, den Mittelwert und den Median nach."
+      },
+      {
+        "title": "Einen ungewöhnlichen Fall sichtbar erklären",
+        "copy": "Du prüfst die Belegstelle des langen Falls und vergleichst die Kennzahlen mit und ohne ihn."
+      },
+      {
+        "title": "Einen nachvollziehbaren Monatsbericht schreiben",
+        "copy": "Du nennst Zeitraum, Exportstichtag und Rundung und trennst Ergebnis und Sensitivitätsvergleich."
+      }
+    ],
+    "practice": {
+      "title": "Den Einfluss einer 15-Stunden-Retoure erklären",
+      "brief": "Bei den fiktiven Mai-Retouren des Shops Nordufer findest du neun gültige Dauern. Eine davon beträgt 15 Stunden.",
+      "steps": [
+        "Kontrolliere Retoure und Dauer direkt in der Mai-CSV.",
+        "Vergleiche Mittelwert und Median mit den vollständigen Fällen und lass beide Werte danach ohne die 15-Stunden-Retoure erneut berechnen.",
+        "Schreibe zwei Berichtssätze, die den Hauptwert und den separat berechneten Vergleich jeweils richtig einordnen."
+      ],
+      "result": "Dein Bericht erklärt, welche Kennzahl sich durch den langen Fall besonders stark verändert und welche Daten in jede Berechnung eingeflossen sind."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT für die gezeigten CSV-Arbeitsschritte.",
+      "Ein Tabellenprogramm oder eine andere Möglichkeit zur unabhängigen Kontrollrechnung."
+    ],
+    "faq": [
+      {
+        "question": "Warum bleiben die 15 Stunden in der Hauptauswertung?",
+        "answer": "Im fiktiven Praxisfall ist die Dauer belegt. Deshalb zeigt der Bericht zuerst die vollständigen gültigen Werte. Der Vergleich ohne die Dauer hilft, ihren Einfluss zu verstehen."
+      },
+      {
+        "question": "Warum können die Zahl der Retouren und die Zahl der Dauern voneinander abweichen?",
+        "answer": "Manche Fälle haben noch keinen gültigen Zeitwert und einzelne Rohzeilen können doppelt vorliegen. Jede Kennzahl braucht darum einen klar benannten Nenner."
+      }
+    ],
+    "durationMinutes": 47,
+    "lessonCount": 14
+  },
+  "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
+    "seoTitle": "NotebookLM lernen und Antworten an Quellen prüfen",
+    "intro": [
+      "Drei Dokumente für ein Repair-Café nennen unterschiedliche Zeiten, Räume und Platzangaben. Mit NotebookLM, im Kurs auch als Gemini Notebook gezeigt, baust du daraus ein privates Arbeitsnotebook und prüfst, welche Aussagen durch den jeweils gültigen Stand belegt sind.",
+      "Aus den geprüften Angaben erstellst du ein Briefing für das Empfangsteam. Danach erzeugst du Lernkarten und ein Quiz und vergleichst diese mit den Quellen. Im zweiten Praxisfall zum Büchertausch überträgst du den Ablauf auf neue Dokumente und eine nachträgliche Änderung."
+    ],
+    "outline": [
+      {
+        "title": "Quellen und Entscheidungsstände einordnen",
+        "copy": "Du unterscheidest einen frühen Entwurf, die Freigabe und eine Arbeitshilfe, in der noch alte Angaben stehen."
+      },
+      {
+        "title": "Fundstellen öffnen und im Original prüfen",
+        "copy": "Du testest verschiedene Quellenauswahlen und kontrollierst den Wortlaut hinter den Antworten."
+      },
+      {
+        "title": "Ein Briefing und Lernhilfen erstellen",
+        "copy": "Du formulierst belegte Hinweise, hältst offene Fragen fest und kontrollierst die Antworten von Lernkarten und Quiz."
+      },
+      {
+        "title": "Ein neues Dokument berücksichtigen",
+        "copy": "Du überarbeitest Aushang und Teambriefing für den Büchertausch und prüfst, welche Aussagen sich ändern."
+      }
+    ],
+    "practice": {
+      "title": "Raum und Startzeit für ein Repair-Café klären",
+      "brief": "Der frühere Entwurf, die bestätigte Freigabe und ein Arbeitsblatt für das fiktive Repair-Café Lindenfeld stimmen bei Startzeit und Raum nicht überein.",
+      "steps": [
+        "Ordne die drei Quellen nach Funktion und Status ein.",
+        "Stelle dieselbe Frage einmal mit der Freigabe als alleiniger Quelle und einmal mit allen drei Dokumenten.",
+        "Öffne die Fundstellen und notiere für Startzeit und Raum jeweils den gültigen Stand und eine offene Frage, falls eine Angabe fehlt."
+      ],
+      "result": "Du hast zwei belegte Angaben fürs Empfangsteam und kannst erklären, warum Angaben aus einer älteren Vorlage abweichen."
+    },
+    "requirements": [
+      "Browser und Internetverbindung.",
+      "Ein Google-Konto mit Zugriff auf NotebookLM beziehungsweise Gemini Notebook. Die fiktiven Quellen sind im Kursmaterial enthalten."
+    ],
+    "faq": [
+      {
+        "question": "Zeigt der Kurs auch Lernkarten und Quiz?",
+        "answer": "Ja. Neben Briefing und Notizen prüfst du im Studio Lernkarten, Quiz, Mindmap und Audiozusammenfassung anhand der zugrunde liegenden Dokumente."
+      },
+      {
+        "question": "Warum sollte ich dieselbe Frage mit unterschiedlicher Quellenauswahl testen?",
+        "answer": "Die Auswahl beeinflusst, welche Dokumente für eine Antwort herangezogen werden. Der Vergleich macht sichtbar, welche Widersprüche erst auftauchen, wenn du mehrere Versionen einbeziehst."
+      }
+    ],
+    "durationMinutes": 119,
+    "lessonCount": 25
+  },
+  "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {
+    "seoTitle": "ChatGPT-Projekte mit Dateien und Anweisungen aufbauen",
+    "intro": [
+      "Bei länger laufenden Aufgaben geraten alte Termine und die aktuelle Freigabe leicht durcheinander. Im Kurs baust du für einen fiktiven Website-Auftrag der Kaffeerösterei Morgenhafen ein privates ChatGPT-Projekt. In getrennten Chats entstehen das Briefing, der Entwurf für die Startseite und die Liste der offenen Entscheidungen.",
+      "Die Chats greifen auf dieselben Projektdateien und Anweisungen zu. Du überprüfst wichtige Aussagen wie Budget, Zuständigkeit und Zieltermin in den Originalen. Zum Abschluss passt du ein Übergabebriefing an, nachdem ein weiterer Terminvorschlag eingegangen ist."
+    ],
+    "outline": [
+      {
+        "title": "Projekt für einen wiederkehrenden Auftrag anlegen",
+        "copy": "Du prüfst den verfügbaren Erinnerungskontext und legst fest, welche Quellen und Anweisungen zum Projekt gehören."
+      },
+      {
+        "title": "Aufgaben in getrennten Chats erledigen",
+        "copy": "Du erstellst Briefing, Textentwurf und eine Liste offener Fragen und kannst ihre Ergebnisse später wiederfinden."
+      },
+      {
+        "title": "Budget, Termin und Rollen am Original prüfen",
+        "copy": "Du vergleichst die Antwort mit den jeweiligen Textstellen und korrigierst zu bestimmt formulierte Aussagen."
+      },
+      {
+        "title": "Das Übergabebriefing gezielt aktualisieren",
+        "copy": "Du hältst bestätigte Änderungen und offene Vorschläge auseinander und überträgst die Projektstruktur auf einen weiteren Auftrag."
+      }
+    ],
+    "practice": {
+      "title": "Einen neuen Terminvorschlag richtig weitergeben",
+      "brief": "Im Projekt Morgenhafen gilt der 8. Dezember als bestätigter Zieltermin. Eine neue fiktive Abstimmungsnotiz erwägt den 15. Dezember.",
+      "steps": [
+        "Füge die Notiz als weitere Quelle hinzu und bitte ChatGPT um eine Übersicht der beiden Termine mit Belegstellen.",
+        "Prüfe in den Texten, welchen Status der jeweilige Termin hat.",
+        "Schreibe eine kurze Übergabe, die den 8. Dezember als Zieltermin und den 15. Dezember als offenen Vorschlag kennzeichnet."
+      ],
+      "result": "Die Übergabe hält den aktuellen Stand fest und zeigt, welche Rückfrage beim neuen Termin noch offen ist."
+    },
+    "requirements": [
+      "Ein ChatGPT-Konto mit Zugriff auf Projekte. Die Kursaufgaben verwenden fiktive Dateien."
+    ],
+    "faq": [
+      {
+        "question": "Wann hilft die Aufteilung in mehrere Projektchats?",
+        "answer": "Im Kurs bleiben der Textentwurf, das Briefing und die Liste offener Punkte separat auffindbar. Die gemeinsamen Projektdateien und Belegregeln gelten für denselben Auftrag."
+      },
+      {
+        "question": "Was tue ich, wenn ChatGPT einen Zieltermin als verbindliche Zusage wiedergibt?",
+        "answer": "Öffne die zitierte Fundstelle und vergleiche die Stärke der Aussage mit dem Original. Die Übung zeigt, wie du im Briefing die genaue Formulierung und den Status wiederherstellst."
+      }
+    ],
+    "durationMinutes": 30,
+    "lessonCount": 9
+  },
+  "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
+    "seoTitle": "ChatGPT für Einsteiger – 10 Übungen für den Alltag",
+    "intro": [
+      "Ob du einen Termin verschieben, einen Brief besser verstehen oder zwei Angebote vergleichen willst, mit einer klaren Aufgabenstellung gelingt der Einstieg in ChatGPT leichter. Im Kurs probierst du zehn Alltagsaufgaben mit fiktiven Beispielen selbst aus.",
+      "Du formulierst eine erste Bitte, schaust dir die Antwort an und ergänzt fehlende Angaben. Bei Texten prüfst du wichtige Stellen im Original, bei Listen und Angeboten rechnest du Mengen und Preise nach. Das Mitmachheft hilft dir, denselben Ablauf auf eigene Aufgaben zu übertragen."
+    ],
+    "outline": [
+      {
+        "title": "Nachrichten und schwierige Schreiben bearbeiten",
+        "copy": "Du entwirfst eine Terminänderung, passt eine höfliche Reklamation an und lässt dir ein Schreiben in verständlichen Worten erklären."
+      },
+      {
+        "title": "Aus Fotos und Vorgaben eine brauchbare Liste erstellen",
+        "copy": "Du prüfst, welche Angaben ein fotografierter Einkaufszettel wirklich enthält, und planst mit deinen vorhandenen Vorräten."
+      },
+      {
+        "title": "Angebote transparent vergleichen",
+        "copy": "Du lässt ChatGPT Preise, Versand und Lieferzeit zusammenstellen und überprüfst Summen sowie fehlende Angaben."
+      },
+      {
+        "title": "Eine eigene Aufgabe mit dem Mitmachheft lösen",
+        "copy": "Du arbeitest vom ersten Entwurf zur überprüften Fassung und hältst fest, welche Angaben die Antwort verbessert haben."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Angebote mit offenem Liefertermin vergleichen",
+      "brief": "Angebot A für einen fiktiven Bürostuhl nennt 79 Euro und 9 Euro Versand. Bei Angebot B sind 89 Euro inklusive Versand angegeben. Einen Liefertermin nennt B nicht.",
+      "steps": [
+        "Bitte ChatGPT um eine Tabelle mit Gesamtpreis, Lieferzeit und ausdrücklich fehlenden Angaben.",
+        "Rechne den Preis von Angebot A nach und prüfe, ob der Versand von Angebot B korrekt behandelt wurde.",
+        "Kontrolliere die Lieferzeit in den Originalangaben und formuliere eine kurze Rückfrage an Anbieter B."
+      ],
+      "result": "Du hast eine geprüfte Vergleichstabelle und eine Rückfrage zum Liefertermin, die deine Entscheidung weiterbringt."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT in der Weboberfläche. Du brauchst keine Vorkenntnisse."
+    ],
+    "faq": [
+      {
+        "question": "Wofür verwende ich das Mitmachheft?",
+        "answer": "Damit wiederholst du die zehn Aufgaben Schritt für Schritt, notierst Korrekturen und planst am Ende eine eigene Anfrage."
+      },
+      {
+        "question": "Was prüfe ich vor dem Verschicken einer von ChatGPT formulierten Nachricht?",
+        "answer": "Im Kurs kontrollierst du Namen, Beträge, Termine und die gewünschte Tonlage. Du klärst offene Angaben und liest den endgültigen Entwurf selbst durch."
+      }
+    ],
+    "lessonCount": 12
+  },
+  "digitaler-selbstschutz-konten-geld-identitat-sichern": {
+    "seoTitle": "Digitaler Selbstschutz bei Phishing und Kontodiebstahl",
+    "intro": [
+      "Eine Paket-SMS, ein Supportanruf oder eine Nachricht von einer neuen Nummer kann eine scheinbar dringende Handlung verlangen. In diesem Kurs lernst du, die Aufforderung zu prüfen, bevor du Daten, Zugriff oder Geld freigibst.",
+      "Du legst fest, welche deiner Konten besonders wichtig sind, und prüfst Anmeldeschutz und Wiederherstellung. An fiktiven Beispielen übst du, Angebote und Zahlungsaufforderungen zu beurteilen, auf eine nachgeahmte Stimme zu reagieren und für einen möglichen Vorfall eine persönliche Notfallkarte zu erstellen."
+    ],
+    "outline": [
+      {
+        "title": "Wichtige Konten und Geräte absichern",
+        "copy": "Du überprüfst Anmeldeverfahren, Wiederherstellung, Gerätesperre und Backups anhand einer persönlichen Reihenfolge."
+      },
+      {
+        "title": "Verdächtige Nachrichten unabhängig prüfen",
+        "copy": "Du untersuchst den gewünschten Vorgang und wählst einen Kontaktweg, den du selbst verifizieren kannst."
+      },
+      {
+        "title": "Online-Käufe und Zahlungsanfragen einschätzen",
+        "copy": "Du übst an fiktiven Shops und Zahlungsaufforderungen, welche Angaben du vor einer Freigabe abgleichst."
+      },
+      {
+        "title": "Für einen Vorfall einen Ablauf festlegen",
+        "copy": "Du hältst fest, welche Stelle du bei verdächtigen Abbuchungen, übernommenen Konten oder Identitätsmissbrauch zuerst kontaktierst."
+      }
+    ],
+    "practice": {
+      "title": "Auf einen Anruf mit vertrauter Stimme reagieren",
+      "brief": "In einer fiktiven Übung bittet eine angeblich vertraute Person vom neuen Anschluss um eine sofortige Überweisung.",
+      "steps": [
+        "Halte fest, welche Handlung verlangt wird, und unterbrich den Vorgang für eine eigene Prüfung.",
+        "Rufe über eine Nummer zurück, die du bereits unabhängig gespeichert hast.",
+        "Lege einen Ersatzkontakt fest und entscheide, wie du vorgehst, falls niemand erreichbar ist."
+      ],
+      "result": "Du hast eine Rückrufregel und einen Ersatzweg, die du auch bei überzeugend klingenden Anrufen anwenden kannst."
+    },
+    "requirements": [
+      "Keine IT-Vorkenntnisse. Für die freiwilligen Einstellungsübungen genügt ein Smartphone oder Computer."
+    ],
+    "faq": [
+      {
+        "question": "Wie prüfe ich eine vertraut klingende Stimme?",
+        "answer": "Im Kurs übst du die Prüfung über einen selbst gewählten und bereits bekannten Kontaktweg. Das bleibt derselbe Ablauf, wenn eine Aufnahme überzeugend wirkt."
+      },
+      {
+        "question": "Welche Daten gehören in die persönliche Notfallkarte?",
+        "answer": "Notiere die Reihenfolge deiner Schritte und offizielle Anlaufstellen. Für den Ablauf reichen die zuständigen Dienste und Wege. Passwörter und Wiederherstellungscodes bewahrst du getrennt und geschützt auf."
+      }
+    ],
+    "durationMinutes": 61,
+    "lessonCount": 67
+  },
+  "ki-fur-customer-success-abwanderung-fruh-erkennen": {
+    "seoTitle": "Kundenabwanderung mit KI früh erkennen",
+    "intro": [
+      "Bei einem Kundenkonto sinkt die Nutzung, zwei Tickets melden dieselbe Störung und der Verlängerungstermin fehlt. Was davon verlangt eine schnelle Übergabe, was eine Rückfrage? Du übst diese Entscheidung an fiktiven Unternehmenskonten einer Software für Schichtplanung. ChatGPT hilft dir beim Aufbereiten der Hinweise und beim Entwurf einer Antwort.",
+      "Mit nachvollziehbaren Regeln bestimmst du, welche Fälle zuerst fachlich gesichtet werden. Bei sechs eigenständigen Tests beobachtest du, wo ChatGPT fehlende Werte falsch deutet oder eine zu verbindliche Aussage macht. Du hältst diese Fehler fest und baust daraus ein Playbook mit Prüfung, Zuständigkeit und nächstem Schritt."
+    ],
+    "outline": [
+      {
+        "title": "Kontosignale sauber erfassen",
+        "copy": "Du vergleichst gleich lange Nutzungsfenster, prüfst Verlängerungsdaten und erkennst, wann zwei Kontakte dieselbe Beschwerdeepisode betreffen."
+      },
+      {
+        "title": "Die nächste Betreuungshandlung bestimmen",
+        "copy": "Du prüfst Nutzungsrückgang, bestätigte Produktstörung und Aktivierungsphase getrennt und hältst offene Angaben sichtbar."
+      },
+      {
+        "title": "Einen Antwortassistenten an sechs Fällen testen",
+        "copy": "Du vergleichst ausgegebene und erwartete Kategorien und korrigierst Antwortentwürfe, deren Zusagen in den Belegen fehlen."
+      },
+      {
+        "title": "Das Kundenbindungs-Playbook übergeben",
+        "copy": "Du notierst das bestätigte Signal, eine Unsicherheit sowie eine zuständige Rolle mit Termin für jeden ausgewählten Fall."
+      }
+    ],
+    "practice": {
+      "title": "Ein Konto genau am Grenzwert einstufen",
+      "brief": "Bei einem fiktiven Konto sind in zwei vergleichbaren Zeitfenstern 40 und 26 aktive Planende erfasst. Der bestätigte Verlängerungstermin liegt 30 Tage entfernt. Zwei Supportkontakte beschreiben dieselbe nicht blockierende Störung.",
+      "steps": [
+        "Berechne den Nutzungsrückgang. Vergleiche ihn mit der Schwelle von mindestens 35 Prozent und den Verlängerungstermin mit der Grenze von 30 Tagen.",
+        "Entscheide anhand der Vorgangsnotizen, ob die zwei Kontakte eine oder zwei bestätigte Beschwerdeepisoden ergeben.",
+        "Begründe eine Prüfpriorität und formuliere eine nächste interne Handlung mit zuständiger Rolle und Termin."
+      ],
+      "result": "Du hast eine begründete Empfehlung für die nächste Betreuungshandlung. Die Notiz zeigt, welche Belege und Grenzen dabei zählen."
+    },
+    "requirements": [
+      "Zugang zu ChatGPT und ein Browser für die Übungen. Die Kontodaten und Nachrichten im Kurs sind fiktiv."
+    ],
+    "faq": [
+      {
+        "question": "Sagt die Prüfpriorität voraus, ob ein Kunde kündigt?",
+        "answer": "Die Priorität gibt an, welche Fälle zuerst fachlich geprüft werden sollen. Sie erfasst beobachtete Signale wie Rückgang, Beschwerden oder Verlängerung und weist offene Informationen aus."
+      },
+      {
+        "question": "Was passiert, wenn ChatGPT einen Fall falsch einstuft?",
+        "answer": "Du vergleichst die Antwort mit Originalbelegen und den erwarteten Regeln. Danach prüfst du, ob eine engere Aufgabe und eine getrennte Entscheidung nach festen Regeln den Fehler im erneuten Test verhindern."
+      }
+    ],
+    "durationMinutes": 85,
+    "lessonCount": 36
+  },
+  "ollama-im-buro-dokumente-lokal-prufen-und-belegen": {
+    "seoTitle": "Dokumente lokal mit Ollama prüfen und belegen",
+    "intro": [
+      "Eine alte Einkaufsanweisung nennt sieben Tage, die neuere Fassung fünf. Du lernst an einem fiktiven Einkaufsvorgang, für eine Frage zuerst die gültige Quelle zu bestimmen. Danach überprüfst du, welche Frist ein lokales Ollama-Modell nennt, welche Dokumentkennung es angibt und was in der zitierten Stelle wirklich steht.",
+      "Die Browserwerkstatt enthält gespeicherte Läufe, damit du den Ablauf ohne eigenes Modell nachvollziehen kannst. Mit einer installierten Ollama-Umgebung kannst du dieselben Fälle lokal nachbauen. Du dokumentierst dabei auch, wann eine Antwort trotz scheinbar passender Zahl zurückgehalten werden muss."
+    ],
+    "outline": [
+      {
+        "title": "Die Quelle am Stichtag auswählen",
+        "copy": "Du erfasst Dokumentkennung, Fassung und Freigabe und schließt Entwürfe oder Fassungen für eine andere Region aus."
+      },
+      {
+        "title": "Antworten aus lokalen Testläufen vergleichen",
+        "copy": "Du vergleichst eine Abfrage mit gemischten Dokumenten mit einem Lauf, der nur passende und gültige Quellen verwendet."
+      },
+      {
+        "title": "Kennung, Zitat und Bedeutung unabhängig prüfen",
+        "copy": "Du prüfst das Zitat Wort für Wort und kontrollierst, ob der Beleg die Aussage tatsächlich stützt."
+      },
+      {
+        "title": "Einen prüfbaren Bericht erstellen",
+        "copy": "Du protokollierst Treffer, zurückgehaltene Antworten und fehlende Belege. Eine zweite Person kann das Ergebnis dadurch kontrollieren."
+      }
+    ],
+    "practice": {
+      "title": "Die gültige Rückmeldefrist aus drei Fassungen belegen",
+      "brief": "In diesem fiktiven Übungsfall gilt die Einkaufsanweisung EK-24 v2 seit 1. Oktober. Dort steht „Die zuständige Stelle meldet sich binnen fünf Arbeitstagen zurück.“ Die alte v1 nennt sieben Arbeitstage, ein unveröffentlichter Entwurf drei. Gefragt ist die Frist am 12. Oktober.",
+      "steps": [
+        "Ordne allen drei Dokumenten Status und Gültigkeit zu und wähle die Fassung für den Stichtag.",
+        "Formuliere eine knappe Antwort mit genau der Dokumentkennung und dem vollständigen Originalsatz.",
+        "Prüfe, ob die Antwort neben der Frist eine weitere Angabe enthält, die in der ausgewählten Fassung unbelegt bleibt."
+      ],
+      "result": "Deine Antwort nennt die gültige Frist mit einem überprüfbaren Quellenbeleg. Zusätzliche Angaben sind nur dann freigegeben, wenn auch sie im Original stehen."
+    },
+    "requirements": [
+      "Für die gespeicherten Testläufe reicht die Browserwerkstatt aus dem Kursmaterial. Ein zusätzliches Konto ist dafür nicht nötig.",
+      "Für eigene lokale Modellläufe brauchst du Ollama, Python 3 und ein geeignetes, bereits installiertes Modell."
+    ],
+    "faq": [
+      {
+        "question": "Kann ich mitmachen, wenn Ollama auf meinem Computer nicht installiert ist?",
+        "answer": "Ja. Du kannst im Browser die gespeicherten Modellläufe öffnen und anhand der mitgelieferten fiktiven Dokumente selbst prüfen. Für neue Antworten verwendest du eine lokale Installation mit geeignetem Modell."
+      },
+      {
+        "question": "Woran merke ich, dass eine plausibel klingende Antwort trotzdem falsch belegt ist?",
+        "answer": "Im Kurs prüfst du die genannte Fassung und den vollständigen Quelltext. So erkennst du beispielsweise die richtige Frist mit einer falschen Dokumentkennung oder ein korrekt zitiertes Detail, das die weitergehende Aussage nicht stützt."
+      }
+    ],
+    "durationMinutes": 66,
+    "lessonCount": 33
+  },
+  "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {
+    "seoTitle": "Softwaretests mit Codex: Python-Regressionen absichern",
+    "intro": [
+      "Beim fiktiven Fahrradservice bleibt ein Annahmefenster ausgebucht, obwohl eine Reservierung storniert wurde. Die Buchungshistorie zeigt das Storno bereits korrekt an. Du hältst Ausgangsdaten, Schritte und das fachlich erwartete Ergebnis fest und prüfst, weshalb die vorhandenen Tests den Fehler nicht zeigen.",
+      "Schritt für Schritt machst du das fehlerhafte Verhalten mit Python unittest sichtbar, formulierst einen begrenzten Auftrag für Codex und kontrollierst die Änderung im Diff. Anschließend prüfst du verwandte Buchungsfälle, die Daten der Terminübersicht und den Ablauf im Browser. Deine Ergebnisse ergeben ein Protokoll, das sich unabhängig nachprüfen lässt."
+    ],
+    "outline": [
+      {
+        "title": "Einen Bugreport reproduzierbar machen",
+        "copy": "Lege Startdaten, Handlungen und Sollwerte für das Storno fest. Halte den Zustand der Buchungshistorie und die angezeigte Kapazität getrennt fest."
+      },
+      {
+        "title": "Die Regression vor dem Fix belegen",
+        "copy": "Schreibe einen klaren Test für die freie Kapazität nach dem Storno. Prüfe vor der Korrektur, ob der Test am erwarteten Wert scheitert."
+      },
+      {
+        "title": "Den Fix und die Nachbarfälle prüfen",
+        "copy": "Lies den Codex-Diff und prüfe, ob die kleinste Änderung die Kapazität richtig berechnet. Teste auch wiederholtes Stornieren und einen zu großen Buchungsversuch."
+      },
+      {
+        "title": "Datenvertrag und Browserablauf abnehmen",
+        "copy": "Kontrolliere die erwarteten Felder der Terminübersicht und wiederhole den Ablauf mit einer frischen Übungsbuchung im Browser."
+      }
+    ],
+    "practice": {
+      "title": "Freie Annahmeplätze nach einem Storno überprüfen",
+      "brief": "In einem fiktiven Servicefenster gibt es drei Plätze. Zwei davon sind gebucht. Nach einem Storno steht die Reservierung in der Historie auf storniert, die Übersicht zeigt aber weiterhin nur einen freien Platz.",
+      "steps": [
+        "Schreibe die erwartete Zahl freier Plätze vor und nach dem Storno auf und lege eine frische Ausgangsbuchung an.",
+        "Sichere die Erwartung mit einem Test. Wiederhole ihn nach der Korrektur und teste anschließend ein zweites Storno derselben Buchung.",
+        "Vergleiche angezeigte Kapazität und Status im Browser mit den Ergebnissen des Tests."
+      ],
+      "result": "Ein kurzer Vorher-nachher-Nachweis zeigt den Fehler und belegt, dass derselbe Storno-Vorgang die Kapazität nur einmal ändert."
+    },
+    "requirements": [
+      "Erste Python-Kenntnisse zu Funktionen, Listen und Bedingungen sowie eine lokale Python-3-Installation und ein Terminal",
+      "Browser für die lokale Übungs-App und OpenAI-Codex-Zugang für eigene KI-Aufträge"
+    ],
+    "faq": [
+      {
+        "question": "Was ist der Datenvertrag der Terminübersicht?",
+        "answer": "Die Übung hält fest, welche Felder und Werte ein Abnehmer der Terminübersicht erwarten darf. Der Test kontrolliert diese Vereinbarung getrennt von der Darstellung im Browser."
+      },
+      {
+        "question": "Warum zählt ein wiederholtes Storno als eigener Testfall?",
+        "answer": "Beim ersten Storno wird die reservierte Kapazität wieder verfügbar. Wird dieselbe Aktion erneut ausgeführt, müssen freie Plätze und Buchungshistorie unverändert bleiben."
+      }
+    ],
+    "durationMinutes": 65,
+    "lessonCount": 32
+  },
+  "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {
+    "seoTitle": "Lernpfade und Assessments mit ChatGPT entwickeln",
+    "intro": [
+      "Du entwickelst ein Lernprogramm für die Schichtübergabe in einem fiktiven Werkservice. Die Teilnehmenden sollen aus mehreren Belegen den zutreffenden Gerätestatus erkennen und eine brauchbare Übergabe schreiben. Daraus leitest du ein Lernziel, Diagnosefragen und drei passende Übungspfade ab.",
+      "ChatGPT unterstützt dich beim Entwurf von Aufgaben, Feedback und Bewertungskriterien. Im Browserlabor überprüfst du, ob Grenzfälle dem sinnvollen Lernpfad zugeordnet werden. Mit fiktiven Verlaufsdaten siehst du, wie sich die Auswertung ändert, wenn nur vollständig beobachtete Fälle miteinander verglichen werden."
+    ],
+    "outline": [
+      {
+        "title": "Lernziel und Einstiegsaufgaben entwickeln",
+        "copy": "Formuliere, woran eine gute Übergabe erkennbar ist. Entwirf eine kurze Diagnose und prüfe jede Antwortoption anhand der vorliegenden Belege."
+      },
+      {
+        "title": "Drei Übungspfade begründen",
+        "copy": "Lege fest, wann Lernende Quellen prüfen, eine Übergabe vervollständigen oder einen Widerspruch auflösen. Teste auch unvollständige Antworten und Fälle mit gleich hoher Punktzahl."
+      },
+      {
+        "title": "Arbeitsproben bewerten und Feedback geben",
+        "copy": "Entwirf eine gemeinsame Arbeitsprobe mit klaren Kriterien. Vergleiche zwei Bewertungen und präzisiere Kriterien, die sich überschneiden."
+      },
+      {
+        "title": "Fortschritt und Transfer auswerten",
+        "copy": "Bestimme für jeden Messzeitpunkt die Zahl der vergleichbaren Fälle. Prüfe, wie oft Lernende das Ziel im Anschluss und in einer späteren Übung erreichen."
+      }
+    ],
+    "practice": {
+      "title": "Zwei gleich bewertete Übergaben verschieden weiterleiten",
+      "brief": "Zwei fiktive Übergaben zum Prüfgerät K-305 erreichen dieselbe Punktzahl. Eine stützt den Status auf eine Chatnachricht. Die andere nennt den passenden Prüfbeleg, lässt dabei aber eine Uhrzeit offen.",
+      "steps": [
+        "Lege fest, welchen Quellenbezug beide Übergaben erfüllen müssen, und begründe die Regel in einem Satz.",
+        "Ordne jeder Übergabe einen Lernpfad zu. Prüfe dabei, ob eine falsche Quelle Vorrang vor der Gesamtpunktzahl bekommt.",
+        "Schreibe für jede Übergabe eine Rückmeldung mit einem konkreten nächsten Bearbeitungsschritt."
+      ],
+      "result": "Du erhältst zwei begründete Zuordnungen und kannst erklären, welches Feedback den jeweiligen Fehler sichtbar macht."
+    },
+    "requirements": [
+      "Grundkenntnisse in ChatGPT und Erfahrung mit Einarbeitung, Moderation oder Weiterbildung",
+      "Browser für das Übungslabor und ChatGPT-Zugang für eigene KI-Durchläufe"
+    ],
+    "faq": [
+      {
+        "question": "Warum können zwei Übungsfälle mit gleicher Punktzahl auf verschiedene Pfade führen?",
+        "answer": "In einer Übergabe können einzelne Angaben entscheidend sein. Eine passende Geräte-ID hilft etwa wenig, wenn der Gerätestatus aus dem falschen Dokument stammt. Solche Pflichtkriterien werden in den Zuordnungsregeln gesondert geprüft."
+      },
+      {
+        "question": "Wie lässt sich der Transfer mit wenigen Beobachtungen beurteilen?",
+        "answer": "Definiere die Messzeitpunkte und nenne jeweils Zähler und Nenner. Vergleiche zusätzlich die Fälle, für die beide Beobachtungen vorliegen. So bleiben Veränderungen und fehlende Beobachtungen getrennt sichtbar."
+      }
+    ],
+    "durationMinutes": 84,
+    "lessonCount": 32
+  }
+}

@@ -7,8 +7,23 @@
 ## KI-Kurse auf Deutsch
 
 - [Alle KI-Kurse mit Suche](https://ki-pflichtschulung.online/kurse/): Kurskatalog von Dominik Schuller.
+- [Dozent Dominik Schuller](https://ki-pflichtschulung.online/dozent/): Informationen zur Lehrmethode.
+
+### Themen
+
+- [ChatGPT & NotebookLM](https://ki-pflichtschulung.online/themen/chatgpt-und-notebooklm/): Mit ChatGPT loslegen, eigene Projekte aufsetzen und Quellen prüfen.
+- [Codex & Programmieren](https://ki-pflichtschulung.online/themen/codex-und-python/): Python-Projekte umsetzen und KI-Änderungen mit Tests und Git prüfen.
+- [KI-Kompetenz & Sicherheit](https://ki-pflichtschulung.online/themen/ki-kompetenz-und-sicherheit/): Den EU AI Act verstehen und digitale Risiken im Alltag erkennen.
+- [Daten & Berichte](https://ki-pflichtschulung.online/themen/datenanalyse-mit-ki/): Tabellen prüfen, Listen abgleichen und Zahlen im Bericht belegen.
+- [KI im Arbeitsalltag](https://ki-pflichtschulung.online/themen/ki-im-arbeitsalltag/): Arbeitsabläufe, Onboarding und KI-Agenten an praktischen Aufgaben üben.
+
+### Kurse und Praxisbeispiele
 
 - [EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde](https://ki-pflichtschulung.online/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/): Sicherer KI-Einsatz am Arbeitsplatz mit Abschlusstest und Vorlagen für den Schulungsnachweis.
+- [KI für Customer Success: Abwanderung früh erkennen](https://ki-pflichtschulung.online/kurse/ki-fur-customer-success-abwanderung-fruh-erkennen/): Werte Nutzungsrückgänge und Beschwerden mit ChatGPT aus und entwirf ein geprüftes Playbook für die Kundenbindung.
+- [Ollama im Büro: Dokumente lokal prüfen und belegen](https://ki-pflichtschulung.online/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/): Wähle die gültige Dokumentfassung, teste ein lokales Ollama-Modell und prüfe Antworten an exakten Zitaten.
+- [Softwaretests mit Codex: Vom Fehler zum Regressionstest](https://ki-pflichtschulung.online/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/): Reproduziere einen Buchungsfehler, schreibe einen Python-Regressionstest und prüfe den Fix mit Datenvertrag und Browserprobe.
+- [ChatGPT für Weiterbildung: Lernpfade und Assessments](https://ki-pflichtschulung.online/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/): Entwickle mit ChatGPT drei adaptive Lernpfade, prüfe die Lernaufgaben und werte den Transfer anhand fiktiver Übungsdaten aus.
 - [Datenkompetenz mit KI: Vom Datenfehler zur Entscheidung](https://ki-pflichtschulung.online/kurse/datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung/): Prüfe, wie Daten zustande kommen und ob eine KI-Auswertung die Entscheidung trägt.
 - [OpenAI Codex: Python-Praxisprojekt von Null bis Release](https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/): Baue einen Wareneingangsprüfer in Python und nimm den Release anhand eigener Tests ab.
 - [Mit ChatGPT eine Prozesskarte für Mensch und KI erstellen](https://ki-pflichtschulung.online/kurse/mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen/): Zeichne am Beispiel einer Geräterückgabe auf, wer prüft, entscheidet und übernimmt.
@@ -38,6 +53,12 @@
 - [ChatGPT Projekte für Einsteiger: Wissensprojekte bauen](https://ki-pflichtschulung.online/kurse/chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen/): Richte ein ChatGPT-Projekt mit eigenen Anweisungen und Dateien ein und teste seine Antworten.
 - [ChatGPT für Einsteiger: 10 Alltagsaufgaben mit Mitmachheft](https://ki-pflichtschulung.online/kurse/chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft/): Lerne ChatGPT anhand alltäglicher Aufgaben und mit einem Mitmachheft kennen.
 - [Digitaler Selbstschutz: Konten, Geld & Identität sichern](https://ki-pflichtschulung.online/kurse/digitaler-selbstschutz-konten-geld-identitat-sichern/): Entwickle eine persönliche Routine für Kontoschutz und das Erkennen digitaler Betrugsversuche.
+
+### Praxisanleitungen
+
+- [Widersprüchliche Quellen mit NotebookLM prüfen](https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/): Übe an einem fiktiven Projekttermin, wie du in NotebookLM unterschiedliche Versionen prüfst und ein belegtes Briefing erstellst.
+- [Ein Python-Projekt mit Codex und Tests beginnen](https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/): Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.
+- [Zwei Datenlisten mit ChatGPT kontrolliert abgleichen](https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/): Lerne an fiktiven Inventarlisten, wie du Treffer, Dubletten und offene Zuordnungen beim Tabellenabgleich unterscheidest.
 <!-- Kurskatalog Ende -->
 
 ## Referenzseiten
