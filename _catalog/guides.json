@@ -290,7 +290,17 @@
       "file": "uebungen/quellenvergleich-pruefbogen.tsv",
       "label": "Prüfbogen für beide Werkzeugdurchläufe herunterladen (TSV)"
     },
-    "change": "Prüfbogen für identische Fragen, Originalbelege und getrennte Bewertungen ergänzt.",
+    "change": "Prüfbogen und die Ergebnisse eines beobachteten Durchlaufs in beiden Werkzeugen ergänzt.",
+    "observedRun": {
+      "date": "2026-12-02",
+      "setup": "Beide Werkzeuge erhielten dieselben drei fiktiven Texte und dieselbe Frage. ChatGPT bekam die Quellen als klar getrennte Abschnitte einer Nachricht. NotebookLM bekam sie als drei einzelne Quellen. Das Raster vergibt je drei Punkte für die Angaben und ihre Belege.",
+      "observations": [
+        "ChatGPT erreichte 6 von 6 Punkten. Die Antwort nannte den 13. Juni und 14 freigegebene Plätze mit F2 sowie die ausstehende Entscheidung zu zwei zusätzlichen Plätzen mit N3. Die Quellenkennungen und Zitate standen als Text in der Antwort.",
+        "NotebookLM erreichte 6 von 6 Punkten. Die drei Werte und Belege stimmten ebenfalls. Die Verweise auf F2 und N3 ließen sich in der Antwort direkt öffnen."
+      ],
+      "followup": "Bei der Anschlussfrage blieben in beiden Antworten 14 Plätze freigegeben. ChatGPT empfahl, 16 Stühle bereitzustellen. NotebookLM empfahl, 14 im Raum aufzustellen und zwei weitere griffbereit zu halten.",
+      "limit": "Das Ergebnis beschreibt einen Durchlauf mit drei kurzen Texten. Es zeigt, wie die Quellenkontrolle in dieser Aufgabe funktioniert. Für eine Aussage über andere Dateien, Modelle und Einstellungen braucht es weitere Durchläufe."
+    },
     "download": {
       "file": "uebungen/quellenvergleich-start-und-plaetze.txt",
       "label": "Drei fiktive Quellen zum Vergleich herunterladen"
