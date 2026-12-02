@@ -41,12 +41,25 @@
         <ul class="facts"><li>Deutsch</li><li>Udemy</li><li>1 Std. 54 Min. Video</li><li>37 Lektionen</li></ul>
         <p class="hero-outcome"><strong>Dein Lernziel.</strong> Einen Parser und ein Datenmodell für Wareneingänge entwerfen</p><p class="hero-requirement">Python, Git und ein Terminal für die lokalen Übungen</p>
         <div class="hero-booking" data-inline-booking><a class="button buy" href="https://www.udemy.com/course/openai-codex-python-praxisprojekt-von-null-bis-release/?referralCode=58559D12B97BD5141EF7" rel="sponsored" data-udemy-course="openai-codex-python-praxisprojekt-von-null-bis-release" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        <p><a class="hero-text-link" href="#vorschau">Videovorschau ansehen</a></p>
+        <p><a class="hero-text-link" href="#mitmachbeispiel">Praxisbeispiel ansehen</a></p>
       </div>
     </section>
     <div class="wrap detail">
       <div class="prose">
         <section id="vorschau" class="course-video"><h2>Schau dir den Kurseinstieg an</h2><video controls playsinline preload="none" width="1280" height="720" poster="/assets/vorschauen/codex-python-vorschau.jpg"><source src="/assets/vorschauen/codex-python-vorschau.mp4" type="video/mp4"><track src="/assets/vorschauen/codex-python-vorschau.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p><a href="/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/">Vorschau mit Transkript</a></p></section>
+        <section class="exercise" id="mitmachbeispiel">
+          <h2>Einen Python-Wareneingangsprüfer an vier Belegen testen</h2><p>Der Prüfer soll fehlerhafte Mengen melden und danach mit der nächsten Zeile weiterarbeiten. Du legst die erwartete Ausgabe fest, bevor Codex den Parser umsetzt.</p>
+          <h3>Ausgangsdaten</h3><pre class="sample" tabindex="0" aria-label="Ausgangsdaten">beleg,artikel,menge
+WE-01,Schraube,12
+WE-02,Dichtung,0
+WE-03,Schraube,unbekannt
+WE-04,Adapter,1</pre>
+          <h3>Aufgabe</h3><ol class="goals"><li>Lege die Regel fest. Gültige Mengen bestehen aus Dezimalziffern und haben einen Wert ab 1. Der Bericht ordnet jeden Fehler einem Beleg zu.</li><li>Schreibe Sollwerte für gültige Belege, Fehlerbelege und Gesamtsumme auf. Bitte Codex in einem Übungsordner um einen Python-Parser und einen Test für diese Datei.</li><li>Führe den Test aus und vergleiche die Ausgabe mit der Liste. Achte darauf, dass der Parser WE-04 auch nach zwei fehlerhaften Zeilen berücksichtigt.</li></ol>
+          <h3>Soll-Ergebnis</h3><p>WE-01 und WE-04 sind gültig. Ihre Mengen ergeben 12 plus 1 gleich 13. WE-02 und WE-03 erscheinen als zwei getrennte Fehler mit Belegkennung.</p>
+          <h3>Gegenprobe</h3><p>Ergänze die Zeile WE-05,Halter,2.5. Der Prüfer muss den Dezimalwert als dritten Fehler melden. Die gültigen Belege und ihre Summe von 13 bleiben gleich. Eine Ausgabe von 15 würde zeigen, dass der Dezimalwert zu 2 abgeschnitten wurde.</p>
+          <p><a href="/artikel/codex-python-mit-tests/">Ausführliche Praxisanleitung</a></p>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/openai-codex-python-praxisprojekt-von-null-bis-release/?referralCode=58559D12B97BD5141EF7" rel="sponsored" data-udemy-course="openai-codex-python-praxisprojekt-von-null-bis-release" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+        </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Du beginnst mit einem leeren Git-Ordner und baust einen lokalen Prüfer für Wareneingänge. Das Programm verarbeitet fiktive Belegdaten, meldet Auffälligkeiten und liefert über die Kommandozeile ein Ergebnis, das sich an denselben Eingabedateien wiederholen lässt.</p>
 <p>Codex unterstützt bei Planung und Umsetzung. Die Abnahmekriterien kommen aus den Eingabefällen und deinen Tests. Eine fehlerhafte Stornoregel zeigt, weshalb du auch plausibel wirkenden Code mit einem unabhängigen Test prüfen solltest. Die letzte Etappe führt vom funktionsfähigen Projekt zum erneut prüfbaren Release-Archiv.</p><ul class="goals"><li>Einen Parser und ein Datenmodell für Wareneingänge entwerfen</li><li>Fehlerfälle über Tests und eine Kommandozeile prüfen</li><li>Das Paket veröffentlichungsreif machen und unabhängig abnehmen</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Python-Einsteiger und Codex-Nutzende mit einem ersten vollständigen Projekt.</p></section>
@@ -73,7 +86,7 @@
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">Dominik Schuller</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" href="#mitmachbeispiel">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>

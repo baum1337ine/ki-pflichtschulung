@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import ORIGIN, ROOT, course_path, read_catalog, referral_url
+from build import ORIGIN, ROOT, course_booking_positions, course_path, read_catalog, referral_url
 
 
 class LivePage(HTMLParser):
@@ -42,7 +42,7 @@ def check_course(course):
     page = LivePage()
     page.feed(get(url).decode("utf-8"))
     expected = referral_url(course)
-    if page.canonical != url or page.links != dict.fromkeys(("hero", "course_end", "mobile"), expected):
+    if page.canonical != url or page.links != dict.fromkeys(course_booking_positions(course), expected):
         raise ValueError(f"Live-Kanonisierung oder Empfehlungslink weicht ab: {url}")
     return url
 
