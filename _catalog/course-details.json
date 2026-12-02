@@ -8,19 +8,27 @@
     "outline": [
       {
         "title": "Grundbegriffe verstehen",
-        "copy": "Ordne ein, wie generative KI Antworten erzeugt und warum flüssige Formulierungen auch bei sachlichen Fehlern überzeugend klingen können."
+        "copy": "Ordne ein, wie generative KI Antworten erzeugt und warum flüssige Formulierungen auch bei sachlichen Fehlern überzeugend klingen können.",
+        "anchor": "kursabschnitt-grundbegriffe-verstehen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Risiken im Arbeitsalltag einordnen",
-        "copy": "Lerne die Risikobegriffe der EU-KI-Verordnung kennen und arbeite mit Beispielen zu KI-Kompetenz, verbotenen Praktiken und Transparenz."
+        "copy": "Lerne die Risikobegriffe der EU-KI-Verordnung kennen und arbeite mit Beispielen zu KI-Kompetenz, verbotenen Praktiken und Transparenz.",
+        "anchor": "kursabschnitt-risiken-im-arbeitsalltag-einordnen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Prompts und Ergebnisse prüfen",
-        "copy": "Übe, personenbezogene Daten und vertrauliche Informationen zu erkennen. Überprüfe anschließend Quellen, Aktualität und mögliche Verzerrungen einer Antwort."
+        "copy": "Übe, personenbezogene Daten und vertrauliche Informationen zu erkennen. Überprüfe anschließend Quellen, Aktualität und mögliche Verzerrungen einer Antwort.",
+        "anchor": "kursabschnitt-prompts-und-ergebnisse-pruefen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Wissen testen und festhalten",
-        "copy": "Nutze den Abschlusstest zur eigenen Standortbestimmung und sieh dir die Vorlagen für Richtlinie, Schulungsnachweis und Werkzeugübersicht an."
+        "copy": "Nutze den Abschlusstest zur eigenen Standortbestimmung und sieh dir die Vorlagen für Richtlinie, Schulungsnachweis und Werkzeugübersicht an.",
+        "anchor": "kursabschnitt-wissen-testen-und-festhalten",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -58,19 +66,27 @@
     "outline": [
       {
         "title": "Eine Frage an die Daten formulieren",
-        "copy": "Definiere, worüber entschieden werden soll, welche Fälle zählen und wer für Erhebung, Auswertung und Entscheidung zuständig ist."
+        "copy": "Definiere, worüber entschieden werden soll, welche Fälle zählen und wer für Erhebung, Auswertung und Entscheidung zuständig ist.",
+        "anchor": "kursabschnitt-eine-frage-an-die-daten-formulieren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Rohdaten für die Auswertung prüfen",
-        "copy": "Identifiziere doppelte Anfragen und fehlende Messwerte. Trenne Rohzeilen, eindeutige Anfragen und auswertbare Beobachtungen."
+        "copy": "Identifiziere doppelte Anfragen und fehlende Messwerte. Trenne Rohzeilen, eindeutige Anfragen und auswertbare Beobachtungen.",
+        "anchor": "kursabschnitt-rohdaten-fuer-die-auswertung-pruefen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "KI-Ausgabe und Diagramm gegenrechnen",
-        "copy": "Vergleiche verwendete Nenner und Beschriftungen mit festgelegten Sollwerten und beobachte im Kennzahlenlabor, was andere Grenzwerte verändern."
+        "copy": "Vergleiche verwendete Nenner und Beschriftungen mit festgelegten Sollwerten und beobachte im Kennzahlenlabor, was andere Grenzwerte verändern.",
+        "anchor": "kursabschnitt-ki-ausgabe-und-diagramm-gegenrechnen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Eine Entscheidung mit Bedingungen begründen",
-        "copy": "Halte fest, welche Kennzahl deine Empfehlung stützt und welche offenen Beobachtungen die Entscheidung später ändern könnten."
+        "copy": "Halte fest, welche Kennzahl deine Empfehlung stützt und welche offenen Beobachtungen die Entscheidung später ändern könnten.",
+        "anchor": "kursabschnitt-eine-entscheidung-mit-bedingungen-begruenden",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -109,19 +125,27 @@
     "outline": [
       {
         "title": "Wareneingänge modellieren",
-        "copy": "Lege fest, welche Felder ein Vorgang benötigt und wie sich Hinweise, gültige Positionen und Stornos in den Ergebnissen unterscheiden."
+        "copy": "Lege fest, welche Felder ein Vorgang benötigt und wie sich Hinweise, gültige Positionen und Stornos in den Ergebnissen unterscheiden.",
+        "anchor": "kursabschnitt-wareneingaenge-modellieren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Parser und Kommandozeile entwickeln",
-        "copy": "Lies Übungsdaten ein, leite erkennbare Probleme in klare Meldungen um und führe den Prüfer mit verschiedenen Eingaben lokal aus."
+        "copy": "Lies Übungsdaten ein, leite erkennbare Probleme in klare Meldungen um und führe den Prüfer mit verschiedenen Eingaben lokal aus.",
+        "anchor": "kursabschnitt-parser-und-kommandozeile-entwickeln",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Den Stornofehler reproduzieren",
-        "copy": "Sichere einen fehlerhaften Ablauf mit einem Test ab und prüfe nach der Korrektur denselben Fall erneut."
+        "copy": "Sichere einen fehlerhaften Ablauf mit einem Test ab und prüfe nach der Korrektur denselben Fall erneut.",
+        "anchor": "kursabschnitt-den-stornofehler-reproduzieren",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Die Archivfassung unabhängig abnehmen",
-        "copy": "Erzeuge ein Release-Artefakt, entpacke es in einem frischen Verzeichnis und vergleiche die Resultate mit dem erwarteten Bericht."
+        "copy": "Erzeuge ein Release-Artefakt, entpacke es in einem frischen Verzeichnis und vergleiche die Resultate mit dem erwarteten Bericht.",
+        "anchor": "kursabschnitt-die-archivfassung-unabhaengig-abnehmen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -164,19 +188,27 @@
     "outline": [
       {
         "title": "Den Ablauf in beobachtbare Schritte teilen",
-        "copy": "Ordne Eingang, Prüfung, Rückfrage und Abschluss und benenne für jede Übergabe die verantwortliche Rolle."
+        "copy": "Ordne Eingang, Prüfung, Rückfrage und Abschluss und benenne für jede Übergabe die verantwortliche Rolle.",
+        "anchor": "kursabschnitt-den-ablauf-in-beobachtbare-schritte-teilen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Rückfragen und Schadensfälle ergänzen",
-        "copy": "Zeichne, wohin der Vorgang nach einer fehlenden Angabe oder einem Schaden zurückgeht. Gib an, unter welcher Bedingung er weiterlaufen darf."
+        "copy": "Zeichne, wohin der Vorgang nach einer fehlenden Angabe oder einem Schaden zurückgeht. Gib an, unter welcher Bedingung er weiterlaufen darf.",
+        "anchor": "kursabschnitt-rueckfragen-und-schadensfaelle-ergaenzen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Die Freigabe an eine Fassung binden",
-        "copy": "Prüfe, welche Version freigegeben ist und was passiert, wenn der Inhalt später korrigiert wird."
+        "copy": "Prüfe, welche Version freigegeben ist und was passiert, wenn der Inhalt später korrigiert wird.",
+        "anchor": "kursabschnitt-die-freigabe-an-eine-fassung-binden",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Prozesspfade an Fallkarten testen",
-        "copy": "Spiele reguläre Rückgabe, Rückfrage und Ablehnung durch. Korrigiere Übergänge, die im Diagramm funktionieren, im konkreten Fall aber unklar bleiben."
+        "copy": "Spiele reguläre Rückgabe, Rückfrage und Ablehnung durch. Korrigiere Übergänge, die im Diagramm funktionieren, im konkreten Fall aber unklar bleiben.",
+        "anchor": "kursabschnitt-prozesspfade-an-fallkarten-testen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -215,19 +247,27 @@
     "outline": [
       {
         "title": "Training und Test auseinanderhalten",
-        "copy": "Verfolge zunächst einen Trainingslauf an einer leicht trennbaren Punktwolke und notiere zusätzlich, wie das Netz bei zurückgehaltenen Daten abschneidet."
+        "copy": "Verfolge zunächst einen Trainingslauf an einer leicht trennbaren Punktwolke und notiere zusätzlich, wie das Netz bei zurückgehaltenen Daten abschneidet.",
+        "anchor": "kursabschnitt-training-und-test-auseinanderhalten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Ein XOR-Muster untersuchen",
-        "copy": "Beobachte, warum eine einzelne gerade Grenze das XOR-Muster verfehlt und wie ein kleines Netz ein anderes Trennmuster lernt."
+        "copy": "Beobachte, warum eine einzelne gerade Grenze das XOR-Muster verfehlt und wie ein kleines Netz ein anderes Trennmuster lernt.",
+        "anchor": "kursabschnitt-ein-xor-muster-untersuchen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Eine Lernrate nach der anderen testen",
-        "copy": "Halte Datensatz und Startwert fest, tausche nur die Lernrate und vergleiche Testtreffer sowie den angezeigten Verlust."
+        "copy": "Halte Datensatz und Startwert fest, tausche nur die Lernrate und vergleiche Testtreffer sowie den angezeigten Verlust.",
+        "anchor": "kursabschnitt-eine-lernrate-nach-der-anderen-testen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Anzeichen von Überanpassung erkennen",
-        "copy": "Vergleiche Training und Test bei verrauschten Beispielen. Prüfe, wann ein besserer Trainingswert mit schwächeren Testergebnissen einhergeht."
+        "copy": "Vergleiche Training und Test bei verrauschten Beispielen. Prüfe, wann ein besserer Trainingswert mit schwächeren Testergebnissen einhergeht.",
+        "anchor": "kursabschnitt-anzeichen-von-ueberanpassung-erkennen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -265,19 +305,27 @@
     "outline": [
       {
         "title": "Die Erfassung vorbereiten",
-        "copy": "Gib der KI dieselben Spalten für jeden Beleg vor und lege fest, wie fehlende Angaben in der Liste erscheinen."
+        "copy": "Gib der KI dieselben Spalten für jeden Beleg vor und lege fest, wie fehlende Angaben in der Liste erscheinen.",
+        "anchor": "kursabschnitt-die-erfassung-vorbereiten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Teilbeträge am Original erkennen",
-        "copy": "Unterscheide etwa eine Anzahlung vom Gesamtbetrag. Trage einen offenen Status ein, wenn nur ein Teilbetrag belegt ist."
+        "copy": "Unterscheide etwa eine Anzahlung vom Gesamtbetrag. Trage einen offenen Status ein, wenn nur ein Teilbetrag belegt ist.",
+        "anchor": "kursabschnitt-teilbetraege-am-original-erkennen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Dubletten und fehlende Endbelege prüfen",
-        "copy": "Vergleiche die KI-Tabelle mit den Originaldateien und markiere widersprüchliche Einträge vor der Übergabe."
+        "copy": "Vergleiche die KI-Tabelle mit den Originaldateien und markiere widersprüchliche Einträge vor der Übergabe.",
+        "anchor": "kursabschnitt-dubletten-und-fehlende-endbelege-pruefen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Den CSV-Export abnehmen",
-        "copy": "Öffne die exportierte Datei und vergleiche IDs, Statuswerte und die Auswahl der freigegebenen Zeilen mit deiner Prüfliste."
+        "copy": "Öffne die exportierte Datei und vergleiche IDs, Statuswerte und die Auswahl der freigegebenen Zeilen mit deiner Prüfliste.",
+        "anchor": "kursabschnitt-den-csv-export-abnehmen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -316,19 +364,27 @@
     "outline": [
       {
         "title": "Suchbare Abschnitte vorbereiten",
-        "copy": "Erfasse Abschnitts-IDs, Versionsstand und Status, damit du jeden Treffer im Handbuch wiederfinden und einordnen kannst."
+        "copy": "Erfasse Abschnitts-IDs, Versionsstand und Status, damit du jeden Treffer im Handbuch wiederfinden und einordnen kannst.",
+        "anchor": "kursabschnitt-suchbare-abschnitte-vorbereiten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Volltexttreffer mit FTS5 vergleichen",
-        "copy": "Führe Anfragen mit und ohne Statusfilter aus und kontrolliere, ob der passende Abschnitt in der Ergebnisliste auftaucht."
+        "copy": "Führe Anfragen mit und ohne Statusfilter aus und kontrolliere, ob der passende Abschnitt in der Ergebnisliste auftaucht.",
+        "anchor": "kursabschnitt-volltexttreffer-mit-fts5-vergleichen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Treffer als Kontext übergeben",
-        "copy": "Gib die gefundenen Passagen mit ihren Kennungen an ChatGPT weiter. Prüfe die Antwort Satz für Satz an den mitgegebenen Abschnitten."
+        "copy": "Gib die gefundenen Passagen mit ihren Kennungen an ChatGPT weiter. Prüfe die Antwort Satz für Satz an den mitgegebenen Abschnitten.",
+        "anchor": "kursabschnitt-treffer-als-kontext-uebergeben",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Such- und Antwortfehler getrennt prüfen",
-        "copy": "Erzeuge Fälle mit alten Treffern, fehlenden Angaben und bewusst knappem Kontext und protokolliere, an welcher Stelle die Belegkette bricht."
+        "copy": "Erzeuge Fälle mit alten Treffern, fehlenden Angaben und bewusst knappem Kontext und protokolliere, an welcher Stelle die Belegkette bricht.",
+        "anchor": "kursabschnitt-such-und-antwortfehler-getrennt-pruefen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -367,19 +423,27 @@
     "outline": [
       {
         "title": "Den Tastaturpfad protokollieren",
-        "copy": "Gehe die vorgesehenen Bedienelemente mit Tab und Umschalt+Tab durch und markiere fehlende Stopps oder schlecht sichtbaren Fokus."
+        "copy": "Gehe die vorgesehenen Bedienelemente mit Tab und Umschalt+Tab durch und markiere fehlende Stopps oder schlecht sichtbaren Fokus.",
+        "anchor": "kursabschnitt-den-tastaturpfad-protokollieren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Das Bedienelement verständlich machen",
-        "copy": "Prüfe, ob sich der Hinweis per Eingabe- und Leertaste bedienen lässt und ob der technische Zustand zum sichtbaren Inhalt passt."
+        "copy": "Prüfe, ob sich der Hinweis per Eingabe- und Leertaste bedienen lässt und ob der technische Zustand zum sichtbaren Inhalt passt.",
+        "anchor": "kursabschnitt-das-bedienelement-verstaendlich-machen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Kontrast und Überschriften prüfen",
-        "copy": "Miss die tatsächlich angezeigten Textfarben und gleiche die Überschriftenreihenfolge mit der sichtbaren Seitenstruktur ab."
+        "copy": "Miss die tatsächlich angezeigten Textfarben und gleiche die Überschriftenreihenfolge mit der sichtbaren Seitenstruktur ab.",
+        "anchor": "kursabschnitt-kontrast-und-ueberschriften-pruefen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Änderungen unter denselben Bedingungen nachtesten",
-        "copy": "Vergleiche die lokale Vorher- und Nachher-Version. Nutze dieselben Schritte, um jede korrigierte Barriere eindeutig zu belegen."
+        "copy": "Vergleiche die lokale Vorher- und Nachher-Version. Nutze dieselben Schritte, um jede korrigierte Barriere eindeutig zu belegen.",
+        "anchor": "kursabschnitt-aenderungen-unter-denselben-bedingungen-nachtesten",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -418,19 +482,27 @@
     "outline": [
       {
         "title": "Regeln für die Gruppierung festlegen",
-        "copy": "Entscheide, welche Merkmale eine Meldung zu einem Problem machen und wie du positive oder unklare Beobachtungen markierst."
+        "copy": "Entscheide, welche Merkmale eine Meldung zu einem Problem machen und wie du positive oder unklare Beobachtungen markierst.",
+        "anchor": "kursabschnitt-regeln-fuer-die-gruppierung-festlegen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Unterschiedliche Teams zählen",
-        "copy": "Vergleiche Zahl der Meldungen und Zahl der betroffenen Teams. Prüfe, welche Wiederholungen nicht als weitere Teams gewertet werden dürfen."
+        "copy": "Vergleiche Zahl der Meldungen und Zahl der betroffenen Teams. Prüfe, welche Wiederholungen nicht als weitere Teams gewertet werden dürfen.",
+        "anchor": "kursabschnitt-unterschiedliche-teams-zaehlen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Auswirkungen in die Rangfolge einbeziehen",
-        "copy": "Vergleiche verlorene Arbeit, eine blockierte Übergabe und zusätzlichen Klickaufwand als unterschiedliche Konsequenzen."
+        "copy": "Vergleiche verlorene Arbeit, eine blockierte Übergabe und zusätzlichen Klickaufwand als unterschiedliche Konsequenzen.",
+        "anchor": "kursabschnitt-auswirkungen-in-die-rangfolge-einbeziehen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Die Zuordnung am Original belegen",
-        "copy": "Kontrolliere jede auffällige ID und korrigiere den Export, wenn die KI eine Meldung falsch interpretiert oder ein Gegenbeispiel als Fehler zählt."
+        "copy": "Kontrolliere jede auffällige ID und korrigiere den Export, wenn die KI eine Meldung falsch interpretiert oder ein Gegenbeispiel als Fehler zählt.",
+        "anchor": "kursabschnitt-die-zuordnung-am-original-belegen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -469,19 +541,27 @@
     "outline": [
       {
         "title": "Sollzeilen und Zeitraum definieren",
-        "copy": "Kläre vor der ersten Abfrage, welche Artikel im Bericht erwartet werden und welche Lagerbewegungen in den Zeitraum fallen."
+        "copy": "Kläre vor der ersten Abfrage, welche Artikel im Bericht erwartet werden und welche Lagerbewegungen in den Zeitraum fallen.",
+        "anchor": "kursabschnitt-sollzeilen-und-zeitraum-definieren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Filtern und Aggregieren kontrollieren",
-        "copy": "Prüfe Abfragen gegen Artikel ohne verwertbare Bewegungen und gegen Mengen, deren Wert im Ursprung unbekannt ist."
+        "copy": "Prüfe Abfragen gegen Artikel ohne verwertbare Bewegungen und gegen Mengen, deren Wert im Ursprung unbekannt ist.",
+        "anchor": "kursabschnitt-filtern-und-aggregieren-kontrollieren",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Mehrfachzählung durch JOINs aufdecken",
-        "copy": "Vergleiche Bewegungen vor und nach einer Verknüpfung. Zeige am Ergebnis, welche Zusammenfassung korrekt ist und welche die Menge künstlich erhöht."
+        "copy": "Vergleiche Bewegungen vor und nach einer Verknüpfung. Zeige am Ergebnis, welche Zusammenfassung korrekt ist und welche die Menge künstlich erhöht.",
+        "anchor": "kursabschnitt-mehrfachzaehlung-durch-joins-aufdecken",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Jede Ergebniszeile abnehmen",
-        "copy": "Teste Ausgabe, IDs, Reihenfolge und Werte an einer Referenz. Wiederhole die Prüfung mit einem ergänzten Übungsbestand."
+        "copy": "Teste Ausgabe, IDs, Reihenfolge und Werte an einer Referenz. Wiederhole die Prüfung mit einem ergänzten Übungsbestand.",
+        "anchor": "kursabschnitt-jede-ergebniszeile-abnehmen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -520,19 +600,27 @@
     "outline": [
       {
         "title": "Die Protokollprobe ohne Codex ausführen",
-        "copy": "Starte den Python-Dienst lokal und kontrolliere Werkzeugliste und Antworten mit den bekannten Testeingaben."
+        "copy": "Starte den Python-Dienst lokal und kontrolliere Werkzeugliste und Antworten mit den bekannten Testeingaben.",
+        "anchor": "kursabschnitt-die-protokollprobe-ohne-codex-ausfuehren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Codex an den lokalen Dienst anschließen",
-        "copy": "Nutze die Projektkonfiguration und prüfe, ob Codex die vereinbarten Lesefunktionen auflisten und aufrufen kann."
+        "copy": "Nutze die Projektkonfiguration und prüfe, ob Codex die vereinbarten Lesefunktionen auflisten und aufrufen kann.",
+        "anchor": "kursabschnitt-codex-an-den-lokalen-dienst-anschliessen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Treffer und Fehlerfälle unterscheiden",
-        "copy": "Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format."
+        "copy": "Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format.",
+        "anchor": "kursabschnitt-treffer-und-fehlerfaelle-unterscheiden",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Startpfad und Werkzeugliste nachprüfen",
-        "copy": "Untersuche einen fehlerhaften Startpfad und kontrolliere nach der Korrektur erneut Aufruf und Ergebnis."
+        "copy": "Untersuche einen fehlerhaften Startpfad und kontrolliere nach der Korrektur erneut Aufruf und Ergebnis.",
+        "anchor": "kursabschnitt-startpfad-und-werkzeugliste-nachpruefen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -571,19 +659,27 @@
     "outline": [
       {
         "title": "Den Auftrag und die Grenze festlegen",
-        "copy": "Formuliere vor dem Start, welche Unterlagen der Agent lesen und welche Arbeit er vorbereiten darf."
+        "copy": "Formuliere vor dem Start, welche Unterlagen der Agent lesen und welche Arbeit er vorbereiten darf.",
+        "anchor": "kursabschnitt-den-auftrag-und-die-grenze-festlegen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Fachlich prüfen und gezielt freigeben",
-        "copy": "Dokumentiere Fallnummer, Fassung, Zielgruppe und den konkreten Dateipfad, für den eine Freigabe erteilt wurde."
+        "copy": "Dokumentiere Fallnummer, Fassung, Zielgruppe und den konkreten Dateipfad, für den eine Freigabe erteilt wurde.",
+        "anchor": "kursabschnitt-fachlich-pruefen-und-gezielt-freigeben",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Entwurf und Dateibestand kontrollieren",
-        "copy": "Vergleiche die Dateien vor und nach dem Durchlauf. Prüfe, ob offene Punkte sichtbar sind und ausschließlich das erlaubte Ergebnis entstanden ist."
+        "copy": "Vergleiche die Dateien vor und nach dem Durchlauf. Prüfe, ob offene Punkte sichtbar sind und ausschließlich das erlaubte Ergebnis entstanden ist.",
+        "anchor": "kursabschnitt-entwurf-und-dateibestand-kontrollieren",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Ablehnung und Wiederholung durchspielen",
-        "copy": "Teste, wie der Ablauf auf fehlende Freigaben, geänderte Angaben und einen bereits vorhandenen Entwurf reagiert."
+        "copy": "Teste, wie der Ablauf auf fehlende Freigaben, geänderte Angaben und einen bereits vorhandenen Entwurf reagiert.",
+        "anchor": "kursabschnitt-ablehnung-und-wiederholung-durchspielen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -622,19 +718,27 @@
     "outline": [
       {
         "title": "Dokumente nach Versionsstand sortieren",
-        "copy": "Unterscheide Archivfassung, aktuelle Hausrichtlinie und örtliche Ergänzung. Markiere, für welchen Bereich jede Regel überhaupt gilt."
+        "copy": "Unterscheide Archivfassung, aktuelle Hausrichtlinie und örtliche Ergänzung. Markiere, für welchen Bereich jede Regel überhaupt gilt.",
+        "anchor": "kursabschnitt-dokumente-nach-versionsstand-sortieren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Aussagen mit Fundstellen verbinden",
-        "copy": "Fordere konkrete Absätze an und überprüfe im Original, ob sie den genannten Sachverhalt wirklich belegen."
+        "copy": "Fordere konkrete Absätze an und überprüfe im Original, ob sie den genannten Sachverhalt wirklich belegen.",
+        "anchor": "kursabschnitt-aussagen-mit-fundstellen-verbinden",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Eingang und Erfassung getrennt beurteilen",
-        "copy": "Vergleiche im Übungsfall den belegten Erfassungstag mit der möglicherweise offenen Eingangszeit."
+        "copy": "Vergleiche im Übungsfall den belegten Erfassungstag mit der möglicherweise offenen Eingangszeit.",
+        "anchor": "kursabschnitt-eingang-und-erfassung-getrennt-beurteilen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Entscheidbare und offene Fälle dokumentieren",
-        "copy": "Halte Datum, Version, Geltungsbereich und Status fest. Formuliere für ungeklärte Fälle eine Rückfrage an die zuständige Stelle."
+        "copy": "Halte Datum, Version, Geltungsbereich und Status fest. Formuliere für ungeklärte Fälle eine Rückfrage an die zuständige Stelle.",
+        "anchor": "kursabschnitt-entscheidbare-und-offene-faelle-dokumentieren",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -673,19 +777,27 @@
     "outline": [
       {
         "title": "Arbeitsgrundlagen und Konflikte prüfen",
-        "copy": "Sammle für die Rolle die bestätigten Informationen und markiere Stellen, die sich widersprechen oder von einer späteren Freigabe abhängen."
+        "copy": "Sammle für die Rolle die bestätigten Informationen und markiere Stellen, die sich widersprechen oder von einer späteren Freigabe abhängen.",
+        "anchor": "kursabschnitt-arbeitsgrundlagen-und-konflikte-pruefen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Einen 30-Tage-Plan festhalten",
-        "copy": "Ordne Aufgaben und Orientierungsschritte den ersten Tagen und Wochen zu. Ergänze jeweils zuständige Rollen und erwartete Ergebnisse."
+        "copy": "Ordne Aufgaben und Orientierungsschritte den ersten Tagen und Wochen zu. Ergänze jeweils zuständige Rollen und erwartete Ergebnisse.",
+        "anchor": "kursabschnitt-einen-30-tage-plan-festhalten",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Drei Prüfpunkte einbauen",
-        "copy": "Lege fest, wann Rückmeldungen eingeholt und welche Aufgaben zu den vereinbarten Zeitpunkten überprüft werden."
+        "copy": "Lege fest, wann Rückmeldungen eingeholt und welche Aufgaben zu den vereinbarten Zeitpunkten überprüft werden.",
+        "anchor": "kursabschnitt-drei-pruefpunkte-einbauen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Den Plan bei verschobenem Zugang aktualisieren",
-        "copy": "Identifiziere betroffene Aufgaben, ziehe eine geeignete Aufgabe ohne Systemzugang vor und markiere den geänderten Stand sichtbar."
+        "copy": "Identifiziere betroffene Aufgaben, ziehe eine geeignete Aufgabe ohne Systemzugang vor und markiere den geänderten Stand sichtbar.",
+        "anchor": "kursabschnitt-den-plan-bei-verschobenem-zugang-aktualisieren",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -724,19 +836,27 @@
     "outline": [
       {
         "title": "Projekt und Datenfluss kartieren",
-        "copy": "Finde Eingabedatei, Berichtsaufruf und zuständige Funktion. Reproduziere den fehlerhaften Bericht, bevor du Änderungen übernimmst."
+        "copy": "Finde Eingabedatei, Berichtsaufruf und zuständige Funktion. Reproduziere den fehlerhaften Bericht, bevor du Änderungen übernimmst.",
+        "anchor": "kursabschnitt-projekt-und-datenfluss-kartieren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Erwartetes Ergebnis aus der Eingabe ableiten",
-        "copy": "Prüfe die fiktiven Buchungen an der Zeitgrenze direkt in der CSV und dokumentiere die erwartete Anzahl und Summe."
+        "copy": "Prüfe die fiktiven Buchungen an der Zeitgrenze direkt in der CSV und dokumentiere die erwartete Anzahl und Summe.",
+        "anchor": "kursabschnitt-erwartetes-ergebnis-aus-der-eingabe-ableiten",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Einen Regressionstest für die Grenze schreiben",
-        "copy": "Ergänze einen Test für den ersten gültigen Tag. Führe ihn vor der Korrektur aus und sichere mindestens einen Vergleichsfall."
+        "copy": "Ergänze einen Test für den ersten gültigen Tag. Führe ihn vor der Korrektur aus und sichere mindestens einen Vergleichsfall.",
+        "anchor": "kursabschnitt-einen-regressionstest-fuer-die-grenze-schreiben",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Die Korrektur unabhängig abnehmen",
-        "copy": "Lies den Git-Diff, wiederhole die Tests und prüfe, ob der Bericht mit den Originaldaten übereinstimmt."
+        "copy": "Lies den Git-Diff, wiederhole die Tests und prüfe, ob der Bericht mit den Originaldaten übereinstimmt.",
+        "anchor": "kursabschnitt-die-korrektur-unabhaengig-abnehmen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -775,19 +895,27 @@
     "outline": [
       {
         "title": "Materialanfragen in Felder übersetzen",
-        "copy": "Du legst fest, welche Angaben in die Datei gehören und wie das Format fehlende Werte abbilden soll."
+        "copy": "Du legst fest, welche Angaben in die Datei gehören und wie das Format fehlende Werte abbilden soll.",
+        "anchor": "kursabschnitt-materialanfragen-in-felder-uebersetzen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Syntax, Datentyp und Inhalt prüfen",
-        "copy": "Du untersuchst die Datei auf gültiges JSON, erlaubte Werte und Übereinstimmung mit dem Originaltext."
+        "copy": "Du untersuchst die Datei auf gültiges JSON, erlaubte Werte und Übereinstimmung mit dem Originaltext.",
+        "anchor": "kursabschnitt-syntax-datentyp-und-inhalt-pruefen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Einen Eintrag gezielt korrigieren",
-        "copy": "Du beschränkst die Korrektur auf das beanstandete Feld und prüfst, ob alle übrigen Werte erhalten bleiben."
+        "copy": "Du beschränkst die Korrektur auf das beanstandete Feld und prüfst, ob alle übrigen Werte erhalten bleiben.",
+        "anchor": "kursabschnitt-einen-eintrag-gezielt-korrigieren",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Die Prüfung an einem zweiten Fall wiederholen",
-        "copy": "Du setzt dieselben Feldregeln bei einer neuen Anfrage ein und vergleichst die Prüfmeldungen mit den erwarteten Fehlern."
+        "copy": "Du setzt dieselben Feldregeln bei einer neuen Anfrage ein und vergleichst die Prüfmeldungen mit den erwarteten Fehlern.",
+        "anchor": "kursabschnitt-die-pruefung-an-einem-zweiten-fall-wiederholen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -826,19 +954,27 @@
     "outline": [
       {
         "title": "Vergleichbare Fälle vorbereiten",
-        "copy": "Du ordnest dieselben Aufgaben in beiden Varianten ein und erkennst, welche Paare sich tatsächlich vergleichen lassen."
+        "copy": "Du ordnest dieselben Aufgaben in beiden Varianten ein und erkennst, welche Paare sich tatsächlich vergleichen lassen.",
+        "anchor": "kursabschnitt-vergleichbare-faelle-vorbereiten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Zeit und Nacharbeit berechnen",
-        "copy": "Du rechnest die gesamte Bearbeitungszeit nach und stellst sie den Qualitätsbefunden der einzelnen Fälle gegenüber."
+        "copy": "Du rechnest die gesamte Bearbeitungszeit nach und stellst sie den Qualitätsbefunden der einzelnen Fälle gegenüber.",
+        "anchor": "kursabschnitt-zeit-und-nacharbeit-berechnen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Datenlücken sichtbar halten",
-        "copy": "Du kennzeichnest ein unvollständiges Wertepaar und prüfst, welche Kennzahlen sich dadurch ändern."
+        "copy": "Du kennzeichnest ein unvollständiges Wertepaar und prüfst, welche Kennzahlen sich dadurch ändern.",
+        "anchor": "kursabschnitt-datenluecken-sichtbar-halten",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Eine Entscheidung begründen",
-        "copy": "Du prüfst feste Erfolgsschwellen und begründest, ob du den Pilotversuch fortführen, anpassen oder beenden würdest."
+        "copy": "Du prüfst feste Erfolgsschwellen und begründest, ob du den Pilotversuch fortführen, anpassen oder beenden würdest.",
+        "anchor": "kursabschnitt-eine-entscheidung-begruenden",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -876,19 +1012,27 @@
     "outline": [
       {
         "title": "Dateien und Zuordnungsregeln prüfen",
-        "copy": "Du legst fest, welche Spalten als Schlüssel dienen und wo eine Ähnlichkeit nur Anlass zur Rückfrage gibt."
+        "copy": "Du legst fest, welche Spalten als Schlüssel dienen und wo eine Ähnlichkeit nur Anlass zur Rückfrage gibt.",
+        "anchor": "kursabschnitt-dateien-und-zuordnungsregeln-pruefen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "ChatGPT den Abgleich vorschlagen lassen",
-        "copy": "Du forderst je Zuordnung einen Status und Verweise auf die Zeilen der beiden Quellen."
+        "copy": "Du forderst je Zuordnung einen Status und Verweise auf die Zeilen der beiden Quellen.",
+        "anchor": "kursabschnitt-chatgpt-den-abgleich-vorschlagen-lassen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Dubletten und Auslassungen finden",
-        "copy": "Du zählst die berücksichtigten Quellzeilen nach und vergleichst fragliche IDs mit dem CSV-Original."
+        "copy": "Du zählst die berücksichtigten Quellzeilen nach und vergleichst fragliche IDs mit dem CSV-Original.",
+        "anchor": "kursabschnitt-dubletten-und-auslassungen-finden",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Das Ergebnis austauschbar machen",
-        "copy": "Du kontrollierst die exportierte Datei und dokumentierst offen, welche Zuordnungen noch geklärt werden müssen."
+        "copy": "Du kontrollierst die exportierte Datei und dokumentierst offen, welche Zuordnungen noch geklärt werden müssen.",
+        "anchor": "kursabschnitt-das-ergebnis-austauschbar-machen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -926,19 +1070,27 @@
     "outline": [
       {
         "title": "Gemeinsame Projektregeln formulieren",
-        "copy": "Du beschreibst Ausgabeformat, Prüfaufträge und zulässige Arbeitsbereiche so, dass sich ihre Einhaltung anhand eines Ergebnisses prüfen lässt."
+        "copy": "Du beschreibst Ausgabeformat, Prüfaufträge und zulässige Arbeitsbereiche so, dass sich ihre Einhaltung anhand eines Ergebnisses prüfen lässt.",
+        "anchor": "kursabschnitt-gemeinsame-projektregeln-formulieren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Unterschiede für Service und Lager abbilden",
-        "copy": "Du legst für zwei Unterordner passende Ergänzungen an. Anschließend führst du denselben Auftrag in jedem der Bereiche aus."
+        "copy": "Du legst für zwei Unterordner passende Ergänzungen an. Anschließend führst du denselben Auftrag in jedem der Bereiche aus.",
+        "anchor": "kursabschnitt-unterschiede-fuer-service-und-lager-abbilden",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Abweichende Vorgaben untersuchen",
-        "copy": "Du trennst eine gezielte Abweichung im Unterordner von einer ungewollten Kollision und prüfst die Wirkung in einem frischen Lauf."
+        "copy": "Du trennst eine gezielte Abweichung im Unterordner von einer ungewollten Kollision und prüfst die Wirkung in einem frischen Lauf.",
+        "anchor": "kursabschnitt-abweichende-vorgaben-untersuchen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Regeländerungen mit Kontrollfällen absichern",
-        "copy": "Du machst die erwartete Ausgabe vorab fest und vergleichst das tatsächliche Ergebnis nach einer kleinen Regeländerung."
+        "copy": "Du machst die erwartete Ausgabe vorab fest und vergleichst das tatsächliche Ergebnis nach einer kleinen Regeländerung.",
+        "anchor": "kursabschnitt-regelaenderungen-mit-kontrollfaellen-absichern",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -977,19 +1129,27 @@
     "outline": [
       {
         "title": "Ein überschaubares Testset vorbereiten",
-        "copy": "Du beschreibst zu jeder Aufgabe die erwartete Antwort und die Fundstelle, die sie stützen soll."
+        "copy": "Du beschreibst zu jeder Aufgabe die erwartete Antwort und die Fundstelle, die sie stützen soll.",
+        "anchor": "kursabschnitt-ein-ueberschaubares-testset-vorbereiten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Zwei Promptvarianten unter denselben Bedingungen ausführen",
-        "copy": "Du hältst Eingaben und Ausgaben fest und vergleichst ihre Ergebnisse anhand derselben Kriterien."
+        "copy": "Du hältst Eingaben und Ausgaben fest und vergleichst ihre Ergebnisse anhand derselben Kriterien.",
+        "anchor": "kursabschnitt-zwei-promptvarianten-unter-denselben-bedingungen-ausfuehren",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Abdeckung und fachliche Qualität getrennt beurteilen",
-        "copy": "Du prüfst die genannten Belege, sinngleiche Formulierungen und mögliche Übertreibungen am Original."
+        "copy": "Du prüfst die genannten Belege, sinngleiche Formulierungen und mögliche Übertreibungen am Original.",
+        "anchor": "kursabschnitt-abdeckung-und-fachliche-qualitaet-getrennt-beurteilen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Eine Verbesserung im zweiten Durchlauf prüfen",
-        "copy": "Du wiederholst den Vergleich an unabhängigen Fällen und benennst dabei auch unveränderte Fehler."
+        "copy": "Du wiederholst den Vergleich an unabhängigen Fällen und benennst dabei auch unveränderte Fehler.",
+        "anchor": "kursabschnitt-eine-verbesserung-im-zweiten-durchlauf-pruefen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1027,19 +1187,27 @@
     "outline": [
       {
         "title": "Aus dem Briefing prüfbare Regeln ableiten",
-        "copy": "Du übersetzt die Anforderungen an Kennung, Artikeltext und Menge in Aufgaben mit erwarteten Ergebnissen."
+        "copy": "Du übersetzt die Anforderungen an Kennung, Artikeltext und Menge in Aufgaben mit erwarteten Ergebnissen.",
+        "anchor": "kursabschnitt-aus-dem-briefing-pruefbare-regeln-ableiten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Formular und Vorschau lokal bauen",
-        "copy": "Du lässt Codex einen ersten Stand erstellen und prüfst im Browser, wie sich Eingaben auf die Ausgabe auswirken."
+        "copy": "Du lässt Codex einen ersten Stand erstellen und prüfst im Browser, wie sich Eingaben auf die Ausgabe auswirken.",
+        "anchor": "kursabschnitt-formular-und-vorschau-lokal-bauen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Grenzfälle und Bearbeitungszustände prüfen",
-        "copy": "Du testest leere Artikel, Mengen außerhalb des erlaubten Bereichs und veraltete Ausgaben nach einer Änderung."
+        "copy": "Du testest leere Artikel, Mengen außerhalb des erlaubten Bereichs und veraltete Ausgaben nach einer Änderung.",
+        "anchor": "kursabschnitt-grenzfaelle-und-bearbeitungszustaende-pruefen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Tastatur und Textdatei kontrollieren",
-        "copy": "Du prüfst die Reihenfolge der Felder und die Ausgabe per Eingabetaste. Danach vergleichst du die heruntergeladene Datei mit der Vorschau."
+        "copy": "Du prüfst die Reihenfolge der Felder und die Ausgabe per Eingabetaste. Danach vergleichst du die heruntergeladene Datei mit der Vorschau.",
+        "anchor": "kursabschnitt-tastatur-und-textdatei-kontrollieren",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1077,19 +1245,27 @@
     "outline": [
       {
         "title": "Einen sauberen Git-Ausgangsstand festhalten",
-        "copy": "Du kontrollierst Status, vorhandene Ausgaben und die erwartete fachliche Funktion vor einer Änderung."
+        "copy": "Du kontrollierst Status, vorhandene Ausgaben und die erwartete fachliche Funktion vor einer Änderung.",
+        "anchor": "kursabschnitt-einen-sauberen-git-ausgangsstand-festhalten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Den Diff und die Testausgabe lesen",
-        "copy": "Du erkennst, welche Zeilen sich geändert haben und ob neue Filter eine gültige Ausgabe versehentlich entfernen."
+        "copy": "Du erkennst, welche Zeilen sich geändert haben und ob neue Filter eine gültige Ausgabe versehentlich entfernen.",
+        "anchor": "kursabschnitt-den-diff-und-die-testausgabe-lesen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Einen fehlerhaften Commit gezielt zurücknehmen",
-        "copy": "Du führst die Rücknahme im lokalen Übungsrepository durch und prüfst, welche Änderungen im Verlauf sichtbar werden."
+        "copy": "Du führst die Rücknahme im lokalen Übungsrepository durch und prüfst, welche Änderungen im Verlauf sichtbar werden.",
+        "anchor": "kursabschnitt-einen-fehlerhaften-commit-gezielt-zuruecknehmen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Das gewünschte Verhalten nach der Rücknahme nachweisen",
-        "copy": "Du testest die wiederhergestellten Zeilen und die Sortierung getrennt."
+        "copy": "Du testest die wiederhergestellten Zeilen und die Sortierung getrennt.",
+        "anchor": "kursabschnitt-das-gewuenschte-verhalten-nach-der-ruecknahme-nachweisen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1127,19 +1303,27 @@
     "outline": [
       {
         "title": "Den Pilot in einer Nachricht erklären",
-        "copy": "Du leitest Ziel, Grenzen und den nächsten Schritt aus dem Briefing ab."
+        "copy": "Du leitest Ziel, Grenzen und den nächsten Schritt aus dem Briefing ab.",
+        "anchor": "kursabschnitt-den-pilot-in-einer-nachricht-erklaeren",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Konkrete Teamfragen beantworten",
-        "copy": "Du bündelst Rückfragen in einer FAQ und kennzeichnest, welche Antworten noch von einer Entscheidung abhängen."
+        "copy": "Du bündelst Rückfragen in einer FAQ und kennzeichnest, welche Antworten noch von einer Entscheidung abhängen.",
+        "anchor": "kursabschnitt-konkrete-teamfragen-beantworten",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Den 25-minütigen Auftakt planen",
-        "copy": "Du planst einen kurzen Einstieg mit einem Übungsbeispiel und Raum für konkrete Rückfragen."
+        "copy": "Du planst einen kurzen Einstieg mit einem Übungsbeispiel und Raum für konkrete Rückfragen.",
+        "anchor": "kursabschnitt-den-25-minuetigen-auftakt-planen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Eine späte Änderung in allen Vorlagen prüfen",
-        "copy": "Du vergleichst Ankündigung, FAQ und Ablaufplan mit der Änderungsnotiz und suchst widersprüchliche Aussagen."
+        "copy": "Du vergleichst Ankündigung, FAQ und Ablaufplan mit der Änderungsnotiz und suchst widersprüchliche Aussagen.",
+        "anchor": "kursabschnitt-eine-spaete-aenderung-in-allen-vorlagen-pruefen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1177,19 +1361,27 @@
     "outline": [
       {
         "title": "Einen Eingang mit gemischten Unterlagen prüfen",
-        "copy": "Du unterscheidest Bestätigungen, Angebotsstände, Abnahmen und Dateien ohne passende Auftragsnummer."
+        "copy": "Du unterscheidest Bestätigungen, Angebotsstände, Abnahmen und Dateien ohne passende Auftragsnummer.",
+        "anchor": "kursabschnitt-einen-eingang-mit-gemischten-unterlagen-pruefen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Eine Auftragsmappe mit belegter Auswahl erstellen",
-        "copy": "Du lässt freigegebene Dateien in einen Ausgabeordner kopieren und hältst den Grund der Zuordnung fest."
+        "copy": "Du lässt freigegebene Dateien in einen Ausgabeordner kopieren und hältst den Grund der Zuordnung fest.",
+        "anchor": "kursabschnitt-eine-auftragsmappe-mit-belegter-auswahl-erstellen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Nachlieferungen und offene Fälle abgleichen",
-        "copy": "Du prüfst, welche Lücken durch neu eingegangene Dateien geschlossen werden und welche Rückfragen offen bleiben."
+        "copy": "Du prüfst, welche Lücken durch neu eingegangene Dateien geschlossen werden und welche Rückfragen offen bleiben.",
+        "anchor": "kursabschnitt-nachlieferungen-und-offene-faelle-abgleichen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Die Übergabeliste gegen die Originale lesen",
-        "copy": "Du kontrollierst, ob die Liste stimmig ist, die Kopien den Quellen entsprechen und die Originaldateien unverändert sind."
+        "copy": "Du kontrollierst, ob die Liste stimmig ist, die Kopien den Quellen entsprechen und die Originaldateien unverändert sind.",
+        "anchor": "kursabschnitt-die-uebergabeliste-gegen-die-originale-lesen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1228,19 +1420,27 @@
     "outline": [
       {
         "title": "Aus einer Anleitung zwei Lernziele ableiten",
-        "copy": "Du formulierst beobachtbare Handlungen und ordnest sie den passenden Prozessregeln zu."
+        "copy": "Du formulierst beobachtbare Handlungen und ordnest sie den passenden Prozessregeln zu.",
+        "anchor": "kursabschnitt-aus-einer-anleitung-zwei-lernziele-ableiten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Einen Übungsfall mit Lösung entwickeln",
-        "copy": "Du entwirfst einen kurzen Fall und prüfst, ob die Lösung das zuvor definierte Lernziel tatsächlich abdeckt."
+        "copy": "Du entwirfst einen kurzen Fall und prüfst, ob die Lösung das zuvor definierte Lernziel tatsächlich abdeckt.",
+        "anchor": "kursabschnitt-einen-uebungsfall-mit-loesung-entwickeln",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Einen Lerncheck bewertbar machen",
-        "copy": "Du formulierst Kriterien, die sich an konkreten Belegen prüfen lassen."
+        "copy": "Du formulierst Kriterien, die sich an konkreten Belegen prüfen lassen.",
+        "anchor": "kursabschnitt-einen-lerncheck-bewertbar-machen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Grenzfälle und Zielgruppen nacharbeiten",
-        "copy": "Du korrigierst unklare Musterantworten und passt den Lerncheck an unterschiedliche Teilnehmende an."
+        "copy": "Du korrigierst unklare Musterantworten und passt den Lerncheck an unterschiedliche Teilnehmende an.",
+        "anchor": "kursabschnitt-grenzfaelle-und-zielgruppen-nacharbeiten",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1270,7 +1470,7 @@
     "lessonCount": 14
   },
   "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
-    "seoTitle": "CSV-Daten mit ChatGPT prüfen und einen Monatsbericht erstellen",
+    "seoTitle": "CSV mit ChatGPT prüfen und auswerten",
     "intro": [
       "Eine Monatsdatei kann nach zwölf Fällen aussehen, obwohl dieselbe Retoure doppelt erfasst ist. Im Kurs arbeitest du am fiktiven Shop Nordufer. Du prüfst Rohzeilen, eindeutige Fälle und fehlende Zeitangaben, bevor du mit ChatGPT Kennzahlen und einen Bericht erstellst.",
       "Eine ungewöhnlich lange Retoure zeigt, wie stark sich Durchschnitt und Median unterscheiden können. Du rechnest beide Werte nach, behältst den belegten Fall in der Hauptauswertung und kennzeichnest den Vergleich ohne diesen Fall separat."
@@ -1278,19 +1478,27 @@
     "outline": [
       {
         "title": "Rohzeilen, Fälle und gültige Zeitwerte unterscheiden",
-        "copy": "Du prüfst die Fall-IDs und zählst nach, welche Zeilen eine auswertbare Dauer enthalten."
+        "copy": "Du prüfst die Fall-IDs und zählst nach, welche Zeilen eine auswertbare Dauer enthalten.",
+        "anchor": "kursabschnitt-rohzeilen-faelle-und-gueltige-zeitwerte-unterscheiden",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Kennzahlen an den CSV-Originalen prüfen",
-        "copy": "Du rechnest die bearbeitbaren Fälle, die Summe der Dauern, den Mittelwert und den Median nach."
+        "copy": "Du rechnest die bearbeitbaren Fälle, die Summe der Dauern, den Mittelwert und den Median nach.",
+        "anchor": "kursabschnitt-kennzahlen-an-den-csv-originalen-pruefen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Einen ungewöhnlichen Fall sichtbar erklären",
-        "copy": "Du prüfst die Belegstelle des langen Falls und vergleichst die Kennzahlen mit und ohne ihn."
+        "copy": "Du prüfst die Belegstelle des langen Falls und vergleichst die Kennzahlen mit und ohne ihn.",
+        "anchor": "kursabschnitt-einen-ungewoehnlichen-fall-sichtbar-erklaeren",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Einen nachvollziehbaren Monatsbericht schreiben",
-        "copy": "Du nennst Zeitraum, Exportstichtag und Rundung und trennst Ergebnis und Sensitivitätsvergleich."
+        "copy": "Du nennst Zeitraum, Exportstichtag und Rundung und trennst Ergebnis und Sensitivitätsvergleich.",
+        "anchor": "kursabschnitt-einen-nachvollziehbaren-monatsbericht-schreiben",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1325,7 +1533,7 @@
     "lessonCount": 14
   },
   "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
-    "seoTitle": "Gemini Notebook (NotebookLM) lernen und Quellen prüfen",
+    "seoTitle": "NotebookLM: Quellen prüfen für Einsteiger",
     "intro": [
       "Drei Dokumente für ein Repair-Café nennen unterschiedliche Zeiten, Räume und Platzangaben. Mit NotebookLM, im Kurs auch als Gemini Notebook gezeigt, baust du daraus ein privates Arbeitsnotebook und prüfst, welche Aussagen durch den jeweils gültigen Stand belegt sind.",
       "Aus den geprüften Angaben erstellst du ein Briefing für das Empfangsteam. Danach erzeugst du Lernkarten und ein Quiz und vergleichst diese mit den Quellen. Im zweiten Praxisfall zum Büchertausch überträgst du den Ablauf auf neue Dokumente und eine nachträgliche Änderung."
@@ -1333,19 +1541,27 @@
     "outline": [
       {
         "title": "Quellen und Entscheidungsstände einordnen",
-        "copy": "Du unterscheidest einen frühen Entwurf, die Freigabe und eine Arbeitshilfe, in der noch alte Angaben stehen."
+        "copy": "Du unterscheidest einen frühen Entwurf, die Freigabe und eine Arbeitshilfe, in der noch alte Angaben stehen.",
+        "anchor": "kursabschnitt-quellen-und-entscheidungsstaende-einordnen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Fundstellen öffnen und im Original prüfen",
-        "copy": "Du testest verschiedene Quellenauswahlen und kontrollierst den Wortlaut hinter den Antworten."
+        "copy": "Du testest verschiedene Quellenauswahlen und kontrollierst den Wortlaut hinter den Antworten.",
+        "anchor": "kursabschnitt-fundstellen-oeffnen-und-im-original-pruefen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Ein Briefing und Lernhilfen erstellen",
-        "copy": "Du formulierst belegte Hinweise, hältst offene Fragen fest und kontrollierst die Antworten von Lernkarten und Quiz."
+        "copy": "Du formulierst belegte Hinweise, hältst offene Fragen fest und kontrollierst die Antworten von Lernkarten und Quiz.",
+        "anchor": "kursabschnitt-ein-briefing-und-lernhilfen-erstellen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Ein neues Dokument berücksichtigen",
-        "copy": "Du überarbeitest Aushang und Teambriefing für den Büchertausch und prüfst, welche Aussagen sich ändern."
+        "copy": "Du überarbeitest Aushang und Teambriefing für den Büchertausch und prüfst, welche Aussagen sich ändern.",
+        "anchor": "kursabschnitt-ein-neues-dokument-beruecksichtigen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1388,19 +1604,27 @@
     "outline": [
       {
         "title": "Projekt für einen wiederkehrenden Auftrag anlegen",
-        "copy": "Du prüfst den verfügbaren Erinnerungskontext und legst fest, welche Quellen und Anweisungen zum Projekt gehören."
+        "copy": "Du prüfst den verfügbaren Erinnerungskontext und legst fest, welche Quellen und Anweisungen zum Projekt gehören.",
+        "anchor": "kursabschnitt-projekt-fuer-einen-wiederkehrenden-auftrag-anlegen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Aufgaben in getrennten Chats erledigen",
-        "copy": "Du erstellst Briefing, Textentwurf und eine Liste offener Fragen und kannst ihre Ergebnisse später wiederfinden."
+        "copy": "Du erstellst Briefing, Textentwurf und eine Liste offener Fragen und kannst ihre Ergebnisse später wiederfinden.",
+        "anchor": "kursabschnitt-aufgaben-in-getrennten-chats-erledigen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Budget, Termin und Rollen am Original prüfen",
-        "copy": "Du vergleichst die Antwort mit den jeweiligen Textstellen und korrigierst zu bestimmt formulierte Aussagen."
+        "copy": "Du vergleichst die Antwort mit den jeweiligen Textstellen und korrigierst zu bestimmt formulierte Aussagen.",
+        "anchor": "kursabschnitt-budget-termin-und-rollen-am-original-pruefen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Das Übergabebriefing gezielt aktualisieren",
-        "copy": "Du hältst bestätigte Änderungen und offene Vorschläge auseinander und überträgst die Projektstruktur auf einen weiteren Auftrag."
+        "copy": "Du hältst bestätigte Änderungen und offene Vorschläge auseinander und überträgst die Projektstruktur auf einen weiteren Auftrag.",
+        "anchor": "kursabschnitt-das-uebergabebriefing-gezielt-aktualisieren",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1438,19 +1662,27 @@
     "outline": [
       {
         "title": "Nachrichten und schwierige Schreiben bearbeiten",
-        "copy": "Du entwirfst eine Terminänderung, passt eine höfliche Reklamation an und lässt dir ein Schreiben in verständlichen Worten erklären."
+        "copy": "Du entwirfst eine Terminänderung, passt eine höfliche Reklamation an und lässt dir ein Schreiben in verständlichen Worten erklären.",
+        "anchor": "kursabschnitt-nachrichten-und-schwierige-schreiben-bearbeiten",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Aus Fotos und Vorgaben eine brauchbare Liste erstellen",
-        "copy": "Du prüfst, welche Angaben ein fotografierter Einkaufszettel wirklich enthält, und planst mit deinen vorhandenen Vorräten."
+        "copy": "Du prüfst, welche Angaben ein fotografierter Einkaufszettel wirklich enthält, und planst mit deinen vorhandenen Vorräten.",
+        "anchor": "kursabschnitt-aus-fotos-und-vorgaben-eine-brauchbare-liste-erstellen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Angebote transparent vergleichen",
-        "copy": "Du lässt ChatGPT Preise, Versand und Lieferzeit zusammenstellen und überprüfst Summen sowie fehlende Angaben."
+        "copy": "Du lässt ChatGPT Preise, Versand und Lieferzeit zusammenstellen und überprüfst Summen sowie fehlende Angaben.",
+        "anchor": "kursabschnitt-angebote-transparent-vergleichen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Eine eigene Aufgabe mit dem Mitmachheft lösen",
-        "copy": "Du arbeitest vom ersten Entwurf zur überprüften Fassung und hältst fest, welche Angaben die Antwort verbessert haben."
+        "copy": "Du arbeitest vom ersten Entwurf zur überprüften Fassung und hältst fest, welche Angaben die Antwort verbessert haben.",
+        "anchor": "kursabschnitt-eine-eigene-aufgabe-mit-dem-mitmachheft-loesen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1488,19 +1720,27 @@
     "outline": [
       {
         "title": "Wichtige Konten und Geräte absichern",
-        "copy": "Du überprüfst Anmeldeverfahren, Wiederherstellung, Gerätesperre und Backups anhand einer persönlichen Reihenfolge."
+        "copy": "Du überprüfst Anmeldeverfahren, Wiederherstellung, Gerätesperre und Backups anhand einer persönlichen Reihenfolge.",
+        "anchor": "kursabschnitt-wichtige-konten-und-geraete-absichern",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Verdächtige Nachrichten unabhängig prüfen",
-        "copy": "Du untersuchst den gewünschten Vorgang und wählst einen Kontaktweg, den du selbst verifizieren kannst."
+        "copy": "Du untersuchst den gewünschten Vorgang und wählst einen Kontaktweg, den du selbst verifizieren kannst.",
+        "anchor": "kursabschnitt-verdaechtige-nachrichten-unabhaengig-pruefen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Online-Käufe und Zahlungsanfragen einschätzen",
-        "copy": "Du übst an fiktiven Shops und Zahlungsaufforderungen, welche Angaben du vor einer Freigabe abgleichst."
+        "copy": "Du übst an fiktiven Shops und Zahlungsaufforderungen, welche Angaben du vor einer Freigabe abgleichst.",
+        "anchor": "kursabschnitt-online-kaeufe-und-zahlungsanfragen-einschaetzen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Für einen Vorfall einen Ablauf festlegen",
-        "copy": "Du hältst fest, welche Stelle du bei verdächtigen Abbuchungen, übernommenen Konten oder Identitätsmissbrauch zuerst kontaktierst."
+        "copy": "Du hältst fest, welche Stelle du bei verdächtigen Abbuchungen, übernommenen Konten oder Identitätsmissbrauch zuerst kontaktierst.",
+        "anchor": "kursabschnitt-fuer-einen-vorfall-einen-ablauf-festlegen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1538,19 +1778,27 @@
     "outline": [
       {
         "title": "Kontosignale sauber erfassen",
-        "copy": "Du vergleichst gleich lange Nutzungsfenster, prüfst Verlängerungsdaten und erkennst, wann zwei Kontakte dieselbe Beschwerdeepisode betreffen."
+        "copy": "Du vergleichst gleich lange Nutzungsfenster, prüfst Verlängerungsdaten und erkennst, wann zwei Kontakte dieselbe Beschwerdeepisode betreffen.",
+        "anchor": "kursabschnitt-kontosignale-sauber-erfassen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Die nächste Betreuungshandlung bestimmen",
-        "copy": "Du prüfst Nutzungsrückgang, bestätigte Produktstörung und Aktivierungsphase getrennt und hältst offene Angaben sichtbar."
+        "copy": "Du prüfst Nutzungsrückgang, bestätigte Produktstörung und Aktivierungsphase getrennt und hältst offene Angaben sichtbar.",
+        "anchor": "kursabschnitt-die-naechste-betreuungshandlung-bestimmen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Einen Antwortassistenten an sechs Fällen testen",
-        "copy": "Du vergleichst ausgegebene und erwartete Kategorien und korrigierst Antwortentwürfe, deren Zusagen in den Belegen fehlen."
+        "copy": "Du vergleichst ausgegebene und erwartete Kategorien und korrigierst Antwortentwürfe, deren Zusagen in den Belegen fehlen.",
+        "anchor": "kursabschnitt-einen-antwortassistenten-an-sechs-faellen-testen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Das Kundenbindungs-Playbook übergeben",
-        "copy": "Du notierst das bestätigte Signal, eine Unsicherheit sowie eine zuständige Rolle mit Termin für jeden ausgewählten Fall."
+        "copy": "Du notierst das bestätigte Signal, eine Unsicherheit sowie eine zuständige Rolle mit Termin für jeden ausgewählten Fall.",
+        "anchor": "kursabschnitt-das-kundenbindungs-playbook-uebergeben",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1588,19 +1836,27 @@
     "outline": [
       {
         "title": "Die Quelle am Stichtag auswählen",
-        "copy": "Du erfasst Dokumentkennung, Fassung und Freigabe und schließt Entwürfe oder Fassungen für eine andere Region aus."
+        "copy": "Du erfasst Dokumentkennung, Fassung und Freigabe und schließt Entwürfe oder Fassungen für eine andere Region aus.",
+        "anchor": "kursabschnitt-die-quelle-am-stichtag-auswaehlen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Antworten aus lokalen Testläufen vergleichen",
-        "copy": "Du vergleichst eine Abfrage mit gemischten Dokumenten mit einem Lauf, der nur passende und gültige Quellen verwendet."
+        "copy": "Du vergleichst eine Abfrage mit gemischten Dokumenten mit einem Lauf, der nur passende und gültige Quellen verwendet.",
+        "anchor": "kursabschnitt-antworten-aus-lokalen-testlaeufen-vergleichen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Kennung, Zitat und Bedeutung unabhängig prüfen",
-        "copy": "Du prüfst das Zitat Wort für Wort und kontrollierst, ob der Beleg die Aussage tatsächlich stützt."
+        "copy": "Du prüfst das Zitat Wort für Wort und kontrollierst, ob der Beleg die Aussage tatsächlich stützt.",
+        "anchor": "kursabschnitt-kennung-zitat-und-bedeutung-unabhaengig-pruefen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Einen prüfbaren Bericht erstellen",
-        "copy": "Du protokollierst Treffer, zurückgehaltene Antworten und fehlende Belege. Eine zweite Person kann das Ergebnis dadurch kontrollieren."
+        "copy": "Du protokollierst Treffer, zurückgehaltene Antworten und fehlende Belege. Eine zweite Person kann das Ergebnis dadurch kontrollieren.",
+        "anchor": "kursabschnitt-einen-pruefbaren-bericht-erstellen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1639,19 +1895,27 @@
     "outline": [
       {
         "title": "Einen Bugreport reproduzierbar machen",
-        "copy": "Lege Startdaten, Handlungen und Sollwerte für das Storno fest. Halte den Zustand der Buchungshistorie und die angezeigte Kapazität getrennt fest."
+        "copy": "Lege Startdaten, Handlungen und Sollwerte für das Storno fest. Halte den Zustand der Buchungshistorie und die angezeigte Kapazität getrennt fest.",
+        "anchor": "kursabschnitt-einen-bugreport-reproduzierbar-machen",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Die Regression vor dem Fix belegen",
-        "copy": "Schreibe einen klaren Test für die freie Kapazität nach dem Storno. Prüfe vor der Korrektur, ob der Test am erwarteten Wert scheitert."
+        "copy": "Schreibe einen klaren Test für die freie Kapazität nach dem Storno. Prüfe vor der Korrektur, ob der Test am erwarteten Wert scheitert.",
+        "anchor": "kursabschnitt-die-regression-vor-dem-fix-belegen",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Den Fix und die Nachbarfälle prüfen",
-        "copy": "Lies den Codex-Diff und prüfe, ob die kleinste Änderung die Kapazität richtig berechnet. Teste auch wiederholtes Stornieren und einen zu großen Buchungsversuch."
+        "copy": "Lies den Codex-Diff und prüfe, ob die kleinste Änderung die Kapazität richtig berechnet. Teste auch wiederholtes Stornieren und einen zu großen Buchungsversuch.",
+        "anchor": "kursabschnitt-den-fix-und-die-nachbarfaelle-pruefen",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Datenvertrag und Browserablauf abnehmen",
-        "copy": "Kontrolliere die erwarteten Felder der Terminübersicht und wiederhole den Ablauf mit einer frischen Übungsbuchung im Browser."
+        "copy": "Kontrolliere die erwarteten Felder der Terminübersicht und wiederhole den Ablauf mit einer frischen Übungsbuchung im Browser.",
+        "anchor": "kursabschnitt-datenvertrag-und-browserablauf-abnehmen",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {
@@ -1690,19 +1954,27 @@
     "outline": [
       {
         "title": "Lernziel und Einstiegsaufgaben entwickeln",
-        "copy": "Formuliere, woran eine gute Übergabe erkennbar ist. Entwirf eine kurze Diagnose und prüfe jede Antwortoption anhand der vorliegenden Belege."
+        "copy": "Formuliere, woran eine gute Übergabe erkennbar ist. Entwirf eine kurze Diagnose und prüfe jede Antwortoption anhand der vorliegenden Belege.",
+        "anchor": "kursabschnitt-lernziel-und-einstiegsaufgaben-entwickeln",
+        "legacyAnchor": "kursabschnitt-1"
       },
       {
         "title": "Drei Übungspfade begründen",
-        "copy": "Lege fest, wann Lernende Quellen prüfen, eine Übergabe vervollständigen oder einen Widerspruch auflösen. Teste auch unvollständige Antworten und Fälle mit gleich hoher Punktzahl."
+        "copy": "Lege fest, wann Lernende Quellen prüfen, eine Übergabe vervollständigen oder einen Widerspruch auflösen. Teste auch unvollständige Antworten und Fälle mit gleich hoher Punktzahl.",
+        "anchor": "kursabschnitt-drei-uebungspfade-begruenden",
+        "legacyAnchor": "kursabschnitt-2"
       },
       {
         "title": "Arbeitsproben bewerten und Feedback geben",
-        "copy": "Entwirf eine gemeinsame Arbeitsprobe mit klaren Kriterien. Vergleiche zwei Bewertungen und präzisiere Kriterien, die sich überschneiden."
+        "copy": "Entwirf eine gemeinsame Arbeitsprobe mit klaren Kriterien. Vergleiche zwei Bewertungen und präzisiere Kriterien, die sich überschneiden.",
+        "anchor": "kursabschnitt-arbeitsproben-bewerten-und-feedback-geben",
+        "legacyAnchor": "kursabschnitt-3"
       },
       {
         "title": "Fortschritt und Transfer auswerten",
-        "copy": "Bestimme für jeden Messzeitpunkt die Zahl der vergleichbaren Fälle. Prüfe, wie oft Lernende das Ziel im Anschluss und in einer späteren Übung erreichen."
+        "copy": "Bestimme für jeden Messzeitpunkt die Zahl der vergleichbaren Fälle. Prüfe, wie oft Lernende das Ziel im Anschluss und in einer späteren Übung erreichen.",
+        "anchor": "kursabschnitt-fortschritt-und-transfer-auswerten",
+        "legacyAnchor": "kursabschnitt-4"
       }
     ],
     "practice": {

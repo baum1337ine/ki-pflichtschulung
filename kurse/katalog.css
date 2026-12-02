@@ -373,3 +373,9 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .compare-fields div { min-width: 0; }
 .compare-fields label, .compare-fields select { display: block; width: 100%; }
 .compare-fields select { min-height: 44px; margin-top: .2rem; padding: .4rem; border: 1px solid var(--line); border-radius: .45rem; color: inherit; background: white; font: inherit; }
+.course-finder { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .65rem; }
+.course-finder summary { cursor: pointer; font-weight: 720; }
+.course-finder form, .course-finder form > button, .course-finder #kurswahl-ergebnis { margin-top: .8rem; }
+.course-finder li + li { margin-top: .5rem; }
+.chapter-link { color: inherit; text-decoration-thickness: .075em; text-underline-offset: .15em; }
+[id^="kursabschnitt-"], #mitmach-ergebnis, #praxis-ergebnis { scroll-margin-top: 5rem; }
