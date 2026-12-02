@@ -141,14 +141,17 @@ function filterCourses() {
     : '';
 }
 
-function reportSearch() {
+function reportSearch(action) {
   if (!query.value.trim() && filters.every(({select}) => !select.value)) return;
   const detail = {
+    action,
     tool: form.elements.werkzeug.value || 'alle',
     level: form.elements.niveau.value || 'alle',
+    topic: form.elements.thema.value || 'alle',
+    duration: form.elements.dauer.value || 'alle',
     result: lastResult ? 'treffer' : 'keine_treffer'
   };
-  const signature = JSON.stringify(detail);
+  const signature = JSON.stringify([detail, query.value.trim()]);
   if (signature === lastReport) return;
   lastReport = signature;
   document.dispatchEvent(new CustomEvent('catalog_search', {detail}));
@@ -165,14 +168,22 @@ function saveState() {
   history.replaceState({...history.state, catalog: {expanded, scroll: window.scrollY}}, '', url);
 }
 
-function update(debounce = false) {
+function update(debounce = false, action = 'filter') {
   filterCourses();
   clearTimeout(urlTimer);
   if (debounce) urlTimer = setTimeout(saveState, 220);
   else saveState();
   clearTimeout(reportTimer);
-  if (debounce) reportTimer = setTimeout(reportSearch, 700);
-  else reportSearch();
+  if (debounce) reportTimer = setTimeout(() => reportSearch(action), 700);
+  else reportSearch(action);
+}
+
+function reportResult(event, source) {
+  if (event.type === 'auxclick' && event.button !== 1) return;
+  const link = event.target.closest('a');
+  if (!link || link.origin !== location.origin) return;
+  const course = link.pathname.match(/^\/kurse\/([a-z0-9]+(?:-[a-z0-9]+)*)\/$/)?.[1];
+  if (course) document.dispatchEvent(new CustomEvent('catalog_result_click', {detail: {course, source}}));
 }
 
 function showFilterPanel() {
@@ -216,9 +227,12 @@ finderFilter.addEventListener('click', () => {
   query.value = '';
   sorting.value = '';
   for (const {select} of filters) select.value = finderChoices[select.name] || '';
-  update();
+  update(false, 'finder');
   count.focus();
 });
+for (const event of ['click', 'auxclick']) {
+  finderList.addEventListener(event, clickEvent => reportResult(clickEvent, 'finder'));
+}
 if (location.hash === '#kurswahl') finder.open = true;
 finder.hidden = false;
 
@@ -244,7 +258,11 @@ relax.addEventListener('click', () => {
   update();
   count.focus();
 });
-form.addEventListener('input', () => update(true));
+form.addEventListener('input', event => {
+  if (event.target === query) update(true, 'query');
+  else if (event.target === sorting) update(false, 'sort');
+  else update();
+});
 form.addEventListener('reset', event => {
   event.preventDefault();
   clearTimeout(reportTimer);
@@ -256,11 +274,15 @@ form.addEventListener('reset', event => {
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
-  update();
+  update(false, 'query');
 });
-list.addEventListener('click', event => {
-  if (event.target.closest('a')) saveState();
-});
+for (const event of ['click', 'auxclick']) {
+  list.addEventListener(event, clickEvent => {
+    if (clickEvent.target.closest('a')) saveState();
+    const filtered = query.value.trim() || filters.some(({select}) => select.value);
+    reportResult(clickEvent, filtered ? 'search' : 'browse');
+  });
+}
 window.addEventListener('pagehide', saveState);
 if (Number.isFinite(saved?.scroll) && saved.scroll > 0) {
   window.addEventListener('pageshow', event => {

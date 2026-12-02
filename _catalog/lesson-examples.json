@@ -1,4 +1,21 @@
 {
+  "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
+    "title": "Eine Terminänderung mit ChatGPT ankündigen",
+    "intro": "Du verschiebst ein fiktives Treffen. Im Mitmachheft des Kurses arbeitest du eigene Aufgaben vom Entwurf bis zur geprüften Fassung aus. Hier kannst du den Ablauf vorab an einer kurzen Nachricht ausprobieren.",
+    "input": "Bisher: Donnerstag, 14 Uhr.\nNeu: Freitag, 10 Uhr, gleicher Raum.\nBitte bis Donnerstagmittag kurz antworten.\nTon: freundlich und knapp.",
+    "steps": [
+      "Bitte ChatGPT um eine Nachricht in zwei Sätzen und gib die vier Angaben als Text mit.",
+      "Vergleiche den Entwurf mit deiner Vorlage. Prüfe neuen Termin, Raum und Antwortfrist einzeln.",
+      "Entferne Einzelheiten, die du nicht vorgegeben hast. Verwende die Nachricht erst nach deiner Prüfung."
+    ],
+    "result": "Unser Treffen verschiebt sich auf Freitag um 10 Uhr im selben Raum. Gib mir bitte bis Donnerstagmittag kurz Bescheid, ob der Termin für dich passt.",
+    "heroResult": "Zwei kurze Sätze mit dem neuen Termin und einer klaren Antwortfrist.",
+    "counterexample": "Streiche die Antwortfrist aus der Vorlage. Der Entwurf darf jetzt keine Frist erfinden. Falls trotzdem eine auftaucht, entferne sie und prüfe den nächsten Entwurf am Original.",
+    "chapter": {
+      "title": "Nachrichten und schwierige Schreiben bearbeiten",
+      "copy": "Im Kurs übst du, Ton und notwendige Angaben auch bei Reklamationen und schwierigen Schreiben zu überprüfen."
+    }
+  },
   "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
     "title": "Ein Briefing aus drei widersprüchlichen Quellen erstellen",
     "intro": "Ein Werkstatttermin stand in zwei verschiedenen Plänen. Prüfe in diesem fiktiven Beispiel, welche Angaben du dem Empfangsteam mit gutem Grund weitergeben kannst.",

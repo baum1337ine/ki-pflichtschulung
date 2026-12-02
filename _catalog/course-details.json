@@ -1693,7 +1693,11 @@
         "Rechne den Preis von Angebot A nach und prüfe, ob der Versand von Angebot B korrekt behandelt wurde.",
         "Kontrolliere die Lieferzeit in den Originalangaben und formuliere eine kurze Rückfrage an Anbieter B."
       ],
-      "result": "Du hast eine geprüfte Vergleichstabelle und eine Rückfrage zum Liefertermin, die deine Entscheidung weiterbringt."
+      "result": "Angebot A kostet insgesamt 88 Euro. Angebot B kostet 89 Euro inklusive Versand. Der Liefertermin von B bleibt offen. Frage nach dem frühesten Lieferdatum, bevor du nach Preis entscheidest.",
+      "extension": {
+        "task": "Anbieter B bestätigt schriftlich die Lieferung am kommenden Dienstag. Aktualisiere die Übersicht mit dem neuen Liefertermin.",
+        "check": "Der Preis bleibt bei 89 Euro. Streiche den offenen Liefertermin erst, wenn die Bestätigung vorliegt."
+      }
     },
     "requirements": [
       "Zugang zu ChatGPT in der Weboberfläche. Du brauchst keine Vorkenntnisse."
