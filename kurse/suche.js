@@ -1,5 +1,6 @@
 const form = document.querySelector('.filters');
 const query = form.elements.q;
+const sorting = form.elements.sort;
 const list = document.querySelector('#kursliste');
 const count = document.querySelector('#kursanzahl');
 const empty = document.querySelector('#keine-kurse');
@@ -33,7 +34,7 @@ function synonyms(text) {
   return text.replace(/\bchat gpt\b/g, 'chatgpt')
     .replace(/\bgemini notebook\b|\bnotebook lm\b/g, 'notebooklm')
     .replace(/\bki verordnung\b/g, 'eu ai act')
-    .replace(/\btabellendatei\b/g, 'csv');
+    .replace(/\btabellendatei\b|\bexcel datei\b/g, 'csv');
 }
 
 function searchable(text) {
@@ -107,7 +108,11 @@ function filterCourses() {
   const tokens = synonyms(normalize(query.value)).split(' ').filter(Boolean);
   const {matches, approximate} = matchingCards(tokens);
   const weight = card => tokens.filter(token => card.title.includes(token)).length;
-  matches.sort((a, b) => weight(b) - weight(a));
+  const compare = {
+    neu: (a, b) => b.element.dataset.listed.localeCompare(a.element.dataset.listed),
+    kurz: (a, b) => (Number(a.element.dataset.minutes) || Infinity) - (Number(b.element.dataset.minutes) || Infinity),
+  };
+  matches.sort(compare[sorting.value] || ((a, b) => weight(b) - weight(a)));
   const visible = new Set(matches);
   for (const card of cards) card.element.hidden = !visible.has(card);
   list.append(...matches.map(card => card.element), ...cards.filter(card => !visible.has(card)).map(card => card.element));
@@ -152,7 +157,7 @@ function reportSearch() {
 function saveState() {
   clearTimeout(urlTimer);
   const url = new URL(location.href);
-  for (const control of [query, ...filters.map(({select}) => select)]) {
+  for (const control of [query, sorting, ...filters.map(({select}) => select)]) {
     const value = control.value.trim();
     if (value) url.searchParams.set(control.name, value);
     else url.searchParams.delete(control.name);
@@ -183,6 +188,7 @@ for (const {select} of filters) {
   const value = params.get(select.name) ?? saved?.[select.name];
   if ([...select.options].some(option => option.value === value)) select.value = value;
 }
+sorting.value = params.get('sort') || '';
 expanded = Boolean(saved?.expanded);
 showFilterPanel();
 mobile.addEventListener('change', showFilterPanel);
@@ -203,6 +209,7 @@ form.addEventListener('reset', event => {
   clearTimeout(reportTimer);
   lastReport = '';
   query.value = '';
+  sorting.value = '';
   for (const {select} of filters) select.value = '';
   update();
 });

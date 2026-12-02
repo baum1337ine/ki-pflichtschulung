@@ -1,0 +1,8 @@
+[M1] Messprotokoll · Dienstag · Frühschicht
+Station H1: 18 fertig. Station H2: 12 fertig.
+
+[M2] Messprotokoll · Dienstag · Spätschicht
+Station H1: 20 fertig. Für Station H2 fehlt der Eintrag.
+
+[M3] Zielblatt · Dienstag
+Tagesziel für H1 und H2 zusammen: 60 fertige Stücke.

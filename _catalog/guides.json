@@ -156,7 +156,12 @@
       ]
     ],
     "result": "Die richtigen Antworten auf die ersten beiden Fragen sind 20 und 30 Stück. Vor der Ergänzung bleibt die Zielerreichung offen. 50 bekannte Stücke sind eine Teilsumme. Nach der Ergänzung sind es 61 Stück, sodass das Ziel von 60 um ein Stück übertroffen wird.",
-    "pitfall": "Ein fehlender Wert wird schnell als null behandelt. Das führt in M2 zu einer scheinbar genauen Tagesbilanz. Eine eigene Frage mit fehlender Angabe macht diesen Fehler in einem Prompt-Test sichtbar."
+    "pitfall": "Ein fehlender Wert wird schnell als null behandelt. Das führt in M2 zu einer scheinbar genauen Tagesbilanz. Eine eigene Frage mit fehlender Angabe macht diesen Fehler in einem Prompt-Test sichtbar.",
+    "summary": "50 bestätigte Stück sind eine Teilsumme. Erst der nachgetragene Wert von 11 Stück belegt mit 61 Stück, dass das Tagesziel von 60 erreicht ist.",
+    "download": {
+      "file": "uebungen/chatgpt-gegenproben-quellen.txt",
+      "label": "Drei fiktive Quelltexte herunterladen"
+    }
   },
   {
     "slug": "codex-regressionstest-python-unittest",
@@ -192,7 +197,12 @@
         "Python-Dokumentation zur Testausführung",
         "https://docs.python.org/3/library/unittest.html"
       ]
-    ]
+    ],
+    "summary": "Der Stornofall muss vor der Korrektur fehlschlagen. Eine aktive und eine stornierte Buchung lassen bei Kapazität zwei genau einen Platz frei.",
+    "download": {
+      "file": "uebungen/test-kapazitaet.py",
+      "label": "Ausgangscode für den Regressionstest herunterladen"
+    }
   },
   {
     "slug": "ollama-dokumente-lokal-quellen-version-pruefen",
@@ -228,7 +238,12 @@
         "Ollama-Dokumentation zur Chat-API",
         "https://docs.ollama.com/api/chat"
       ]
-    ]
+    ],
+    "summary": "Für Lager Nord gelten am 20. April sieben und am 8. Mai fünf Kalendertage. Für Lager Süd fehlt in den Übungsquellen eine Freigabe.",
+    "download": {
+      "file": "uebungen/ollama-dokumentversionen.txt",
+      "label": "Drei fiktive Anweisungen herunterladen"
+    }
   },
   {
     "slug": "chatgpt-notebooklm-quellen-vergleich",
@@ -264,6 +279,11 @@
         "Google-Hilfe zu Quellenverweisen in Gemini Notebook",
         "https://support.google.com/gemininotebook/answer/16179559"
       ]
-    ]
+    ],
+    "summary": "Der bestätigte Start ist am 13. Juni mit 14 freigegebenen Plätzen. Die Entscheidung über zwei weitere Plätze ist laut Nachtrag offen.",
+    "download": {
+      "file": "uebungen/quellenvergleich-start-und-plaetze.txt",
+      "label": "Drei fiktive Quellen zum Vergleich herunterladen"
+    }
   }
 ]

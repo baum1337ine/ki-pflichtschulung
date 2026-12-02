@@ -360,3 +360,16 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 }
 .resource-card h3 { font-size: 1.3rem; line-height: 1.2; }
 .resource-card p { color: var(--muted); margin-top: .65rem; }
+
+.guide-summary {
+  padding: .8rem 1rem;
+  background: var(--soft);
+  border-inline-start: .25rem solid var(--navy);
+}
+.compare-picker { margin-bottom: 1.65rem; }
+.compare-picker fieldset { border: 0; padding: 0; margin: 0 0 .75rem; min-width: 0; }
+.compare-picker legend { padding: 0; margin-bottom: .6rem; font-weight: 720; }
+.compare-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+.compare-fields div { min-width: 0; }
+.compare-fields label, .compare-fields select { display: block; width: 100%; }
+.compare-fields select { min-height: 44px; margin-top: .2rem; padding: .4rem; border: 1px solid var(--line); border-radius: .45rem; color: inherit; background: white; font: inherit; }

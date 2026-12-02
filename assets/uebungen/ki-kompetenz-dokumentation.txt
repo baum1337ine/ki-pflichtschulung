@@ -1,0 +1,21 @@
+Vorlage zur internen Dokumentation einer KI-Kompetenzmaßnahme
+
+Organisation und Zuständigkeit:
+KI-Werkzeuge und konkrete Einsatzfälle:
+Zielgruppe und betroffene Aufgaben:
+Ausgangslage und Lernziele:
+Durchgeführte Übung oder Maßnahme, Datum und Material:
+Ergebnis der Überprüfung:
+Anlass oder Termin zur erneuten Prüfung:
+
+Fiktives Beispiel · Werkstatt Lindenfeld
+
+Zuständigkeit: Werkstattleitung.
+Einsatzfall: KI erstellt aus fiktiven Vorgangsdaten einen Entwurf für einen Wochenbericht.
+Zielgruppe: Zwei Personen im Büro, die den Bericht vorbereiten.
+Lernziel: Fehlende Angaben erkennen und Zahlen anhand der Originaldatei prüfen.
+Maßnahme: 30 Minuten mit fünf fiktiven Zeilen. Zwei unterschiedliche Berichtsentwürfe wurden kontrolliert.
+Ergebnis: Beide Personen markierten den fehlenden Wert. Die verantwortliche Person prüfte die Sollsumme.
+Erneute Prüfung: Bei einer wesentlichen Änderung der Datenquelle oder des Werkzeugs.
+
+Die Vorlage ist eine Arbeitshilfe zur Dokumentation. Umfang und Form hängen vom tatsächlichen Einsatz ab.

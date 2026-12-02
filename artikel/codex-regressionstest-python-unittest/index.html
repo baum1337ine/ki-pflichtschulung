@@ -41,8 +41,9 @@
     <div class="wrap section topic-body">
       <article class="prose">
         <p class="guide-byline">Von <a href="/dozent/">Dominik Schuller</a> · Stand <time datetime="2026-12-02">2. Dezember 2026</time></p>
+        <p class="guide-summary"><strong>Kurzantwort.</strong> Der Stornofall muss vor der Korrektur fehlschlagen. Eine aktive und eine stornierte Buchung lassen bei Kapazität zwei genau einen Platz frei.</p>
         <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
-        <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>Eine fiktive Fahrradwerkstatt hat zwei Annahmeplätze. Ein Platz ist aktiv gebucht, der andere wurde storniert. Die Anwendung zeigt trotzdem null freie Plätze. In dieser Übung hältst du den Fehler zunächst mit einem Test fest, gibst Codex einen eng begrenzten Korrekturauftrag und prüfst das Ergebnis selbst.</p><pre id="anleitung-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">import unittest
+        <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>Eine fiktive Fahrradwerkstatt hat zwei Annahmeplätze. Ein Platz ist aktiv gebucht, der andere wurde storniert. Die Anwendung zeigt trotzdem null freie Plätze. In dieser Übung hältst du den Fehler zunächst mit einem Test fest, gibst Codex einen eng begrenzten Korrekturauftrag und prüfst das Ergebnis selbst.</p><p><a href="/assets/uebungen/test-kapazitaet.py" download>Ausgangscode für den Regressionstest herunterladen · PY · 0,4 kB</a></p><pre id="anleitung-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">import unittest
 
 
 def freie_plaetze(kapazitaet, status):

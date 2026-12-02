@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import ORIGIN, ROOT, course_booking_positions, course_path, read_catalog, referral_url
+from build import ORIGIN, ROOT, VIDEO_SITEMAP_PATH, course_booking_positions, course_path, read_catalog, referral_url
 
 
 class LivePage(HTMLParser):
@@ -76,6 +76,10 @@ def main():
         write_indexnow(args.indexnow, live_sitemap)
         return
     local_sitemap = sitemap_urls((ROOT / "sitemap.xml").read_bytes())
+    live_videos = get(ORIGIN + VIDEO_SITEMAP_PATH)
+    expected_videos = (ROOT / VIDEO_SITEMAP_PATH.lstrip("/")).read_bytes()
+    if live_videos != expected_videos:
+        raise ValueError("Live-Video-Sitemap entspricht noch nicht dem geprüften Stand")
     if live_sitemap != local_sitemap:
         raise ValueError("Live-Sitemap entspricht noch nicht dem geprüften Stand")
     courses, _, _ = read_catalog()
