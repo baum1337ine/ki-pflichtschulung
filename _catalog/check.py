@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import LEGACY_ROUTES, ORIGIN, ROOT, VIDEO_SITEMAP_PATH, course_booking_positions, course_path, generate, read_catalog, referral_url, site_header, watch_path
+from build import LEGACY_ROUTES, ORIGIN, ROOT, VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, generate, read_catalog, read_json, referral_url, site_header, watch_path
 
 
 class Page(HTMLParser):
@@ -84,15 +84,23 @@ def main():
     video_payloads = {}
     for entry in videos.findall("s:url", video_namespace):
         url = entry.findtext("s:loc", namespaces=video_namespace)
-        assert url in locations and url.startswith(ORIGIN + "/vorschauen/"), url
+        assert url in locations and url.startswith((ORIGIN + "/vorschauen/", ORIGIN + "/videos/")), url
         video_urls.append(url)
         payload = entry.find("v:video", video_namespace)
         video_payloads[url] = payload
-        for field in ("thumbnail_loc", "content_loc"):
-            media = payload.findtext(f"v:{field}", namespaces=video_namespace)
+        thumbnail = payload.findtext("v:thumbnail_loc", namespaces=video_namespace)
+        assert thumbnail.startswith(ORIGIN + "/") and (ROOT / thumbnail.removeprefix(ORIGIN + "/")).is_file(), thumbnail
+        if url.startswith(ORIGIN + "/vorschauen/"):
+            media = payload.findtext("v:content_loc", namespaces=video_namespace)
             assert media.startswith(ORIGIN + "/assets/") and (ROOT / media.removeprefix(ORIGIN + "/")).is_file(), media
+        else:
+            player = payload.findtext("v:player_loc", namespaces=video_namespace)
+            assert re.fullmatch(r"https://www\.youtube-nocookie\.com/embed/[a-zA-Z0-9_-]{11}", player), player
         assert 0 < int(payload.findtext("v:duration", namespaces=video_namespace)) <= 28800, url
-    assert sorted(video_urls) == sorted(ORIGIN + watch_path(c) for c in courses if c["video"])
+    article_videos = read_json("article-videos.json")
+    expected_video_urls = [ORIGIN + watch_path(c) for c in courses if c["video"]]
+    expected_video_urls.extend(ORIGIN + article_video_path(video) for video in article_videos)
+    assert sorted(video_urls) == sorted(expected_video_urls)
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     assert f"Sitemap: {ORIGIN}{VIDEO_SITEMAP_PATH}" in robots.splitlines()
 
@@ -122,6 +130,14 @@ def main():
         assert not re.search(r'<script[^>]+src="https://[^"]*(?:googletagmanager|google-analytics)', contents), filename
         pages[route] = page
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
+    for video in article_videos:
+        route = article_video_path(video)
+        source = f'/artikel/{video["article"]}/'
+        assert route in {link for link, _ in pages[source].links}, route
+        media, = [item for item in pages[route].structured_data if item["@type"] == "VideoObject"]
+        payload = video_payloads[ORIGIN + route]
+        assert media["embedUrl"] == payload.findtext("v:player_loc", namespaces=video_namespace), route
+        assert media["thumbnailUrl"] == payload.findtext("v:thumbnail_loc", namespaces=video_namespace), route
 
     host = urlsplit(ORIGIN).hostname
     for route, page in pages.items():
