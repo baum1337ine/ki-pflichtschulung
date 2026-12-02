@@ -34,14 +34,17 @@
   <main id="inhalt">
     <section class="page-hero course-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Kursdetails</span></li></ol></nav>
+        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Softwaretests mit Codex: Vom Fehler zum Regressionstest</span></li></ol></nav>
         <a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a>
         <h1>Softwaretests mit Codex: Vom Fehler zum Regressionstest</h1>
         <p>Reproduziere einen Buchungsfehler, schreibe einen Python-Regressionstest und prüfe den Fix mit Datenvertrag und Browserprobe.</p>
         <ul class="facts"><li>Deutsch</li><li>Udemy</li><li>1 Std. 5 Min. Video</li><li>32 Lektionen</li></ul>
-        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Aus einem Bugreport ein reproduzierbares Soll ableiten</p><p class="hero-requirement">Erste Python-Kenntnisse zu Funktionen, Listen und Bedingungen sowie eine lokale Python-3-Installation und ein Terminal</p>
+        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Aus einem Bugreport ein reproduzierbares Soll ableiten</p><p class="hero-prerequisites"><strong>Werkzeug.</strong> OpenAI Codex <span aria-hidden="true">·</span> <strong>Voraussetzungen.</strong> Erste Python-Kenntnisse zu Funktionen, Listen und Bedingungen sowie eine lokale Python-3-Installation und ein Terminal</p>
         <div class="hero-booking" data-inline-booking><a class="button buy" href="https://www.udemy.com/course/softwaretests-mit-codex-vom-fehler-zum-regressionstest/?referralCode=EC00A425CCFC22B3B96D" rel="sponsored" data-udemy-course="softwaretests-mit-codex-vom-fehler-zum-regressionstest" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        <p><a class="hero-text-link" href="#praxisbeispiel">Praxisbeispiel ansehen</a></p>
+        <div class="course-jump">
+          <a class="hero-text-link" href="#praxisbeispiel">Praxisbeispiel ansehen</a>
+
+        </div>
       </div>
     </section>
     <div class="wrap detail">
@@ -50,7 +53,7 @@
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Beim fiktiven Fahrradservice bleibt ein Annahmefenster ausgebucht, obwohl eine Reservierung storniert wurde. Die Buchungshistorie zeigt das Storno bereits korrekt an. Du hältst Ausgangsdaten, Schritte und das fachlich erwartete Ergebnis fest und prüfst, weshalb die vorhandenen Tests den Fehler nicht zeigen.</p>
 <p>Schritt für Schritt machst du das fehlerhafte Verhalten mit Python unittest sichtbar, formulierst einen begrenzten Auftrag für Codex und kontrollierst die Änderung im Diff. Anschließend prüfst du verwandte Buchungsfälle, die Daten der Terminübersicht und den Ablauf im Browser. Deine Ergebnisse ergeben ein Protokoll, das sich unabhängig nachprüfen lässt.</p><ul class="goals"><li>Aus einem Bugreport ein reproduzierbares Soll ableiten</li><li>Einen gezielten Regressionstest mit Python unittest schreiben und vor dem Fix ausführen</li><li>Eine Codex-Änderung anhand von Diff, Nachbarfällen und Browserprobe abnehmen</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Entwicklerinnen, Entwickler und QA-Einsteigende mit ersten Python-Kenntnissen.</p></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3>Einen Bugreport reproduzierbar machen</h3><p>Lege Startdaten, Handlungen und Sollwerte für das Storno fest. Halte den Zustand der Buchungshistorie und die angezeigte Kapazität getrennt fest.</p></li><li><h3>Die Regression vor dem Fix belegen</h3><p>Schreibe einen klaren Test für die freie Kapazität nach dem Storno. Prüfe vor der Korrektur, ob der Test am erwarteten Wert scheitert.</p></li><li><h3>Den Fix und die Nachbarfälle prüfen</h3><p>Lies den Codex-Diff und prüfe, ob die kleinste Änderung die Kapazität richtig berechnet. Teste auch wiederholtes Stornieren und einen zu großen Buchungsversuch.</p></li><li><h3>Datenvertrag und Browserablauf abnehmen</h3><p>Kontrolliere die erwarteten Felder der Terminübersicht und wiederhole den Ablauf mit einer frischen Übungsbuchung im Browser.</p></li></ol></section>
+        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-1">Einen Bugreport reproduzierbar machen</h3><p>Lege Startdaten, Handlungen und Sollwerte für das Storno fest. Halte den Zustand der Buchungshistorie und die angezeigte Kapazität getrennt fest.</p></li><li><h3 id="kursabschnitt-2">Die Regression vor dem Fix belegen</h3><p>Schreibe einen klaren Test für die freie Kapazität nach dem Storno. Prüfe vor der Korrektur, ob der Test am erwarteten Wert scheitert.</p></li><li><h3 id="kursabschnitt-3">Den Fix und die Nachbarfälle prüfen</h3><p>Lies den Codex-Diff und prüfe, ob die kleinste Änderung die Kapazität richtig berechnet. Teste auch wiederholtes Stornieren und einen zu großen Buchungsversuch.</p></li><li><h3 id="kursabschnitt-4">Datenvertrag und Browserablauf abnehmen</h3><p>Kontrolliere die erwarteten Felder der Terminübersicht und wiederhole den Ablauf mit einer frischen Übungsbuchung im Browser.</p></li></ol></section>
         <section class="exercise" id="praxisbeispiel">
           <p class="section-label">Praxisbeispiel</p>
           <h2>Freie Annahmeplätze nach einem Storno überprüfen</h2><p>In einem fiktiven Servicefenster gibt es drei Plätze. Zwei davon sind gebucht. Nach einem Storno steht die Reservierung in der Historie auf storniert, die Übersicht zeigt aber weiterhin nur einen freien Platz.</p>
@@ -59,6 +62,7 @@
             <ol class="goals"><li>Schreibe die erwartete Zahl freier Plätze vor und nach dem Storno auf und lege eine frische Ausgangsbuchung an.</li><li>Sichere die Erwartung mit einem Test. Wiederhole ihn nach der Korrektur und teste anschließend ein zweites Storno derselben Buchung.</li><li>Vergleiche angezeigte Kapazität und Status im Browser mit den Ergebnissen des Tests.</li></ol>
             <p><strong>So prüfst du dein Ergebnis.</strong> Ein kurzer Vorher-nachher-Nachweis zeigt den Fehler und belegt, dass derselbe Storno-Vorgang die Kapazität nur einmal ändert.</p>
           </details>
+          <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-3">Den Fix und die Nachbarfälle prüfen</a></p>
         </section>
         <section><h2>Was du brauchst</h2><ul class="goals"><li>Erste Python-Kenntnisse zu Funktionen, Listen und Bedingungen sowie eine lokale Python-3-Installation und ein Terminal</li><li>Browser für die lokale Übungs-App und OpenAI-Codex-Zugang für eigene KI-Aufträge</li></ul></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Was ist der Datenvertrag der Terminübersicht?</summary><p>Die Übung hält fest, welche Felder und Werte ein Abnehmer der Terminübersicht erwarten darf. Der Test kontrolliert diese Vereinbarung getrennt von der Darstellung im Browser.</p></details>

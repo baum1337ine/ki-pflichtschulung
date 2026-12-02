@@ -122,6 +122,15 @@
   document.body.append(panel);
   const settings = Array.from(document.querySelectorAll('[data-analytics-settings]'));
   let returnTo;
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(() => {
+      if (panel.hidden) return;
+      const {top} = panel.getBoundingClientRect();
+      const reserved = Math.ceil(window.innerHeight - top) + 8;
+      document.documentElement.style.setProperty('--analytics-space', reserved + 'px');
+    });
+    observer.observe(panel);
+  }
   for (const button of settings) {
     button.hidden = false;
     button.addEventListener('click', () => {
@@ -137,7 +146,12 @@
       if (choice === 'accepted') start();
       else if (active) stop();
       panel.hidden = true;
-      (returnTo || settings[0])?.focus({preventScroll: true});
+      const target = returnTo || document.querySelector('main, [role="main"]') || document.querySelector('h1');
+      if (target) {
+        if (!returnTo && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({preventScroll: true});
+      }
+      returnTo = undefined;
     });
   }
   if (choice === 'accepted') start();

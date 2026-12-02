@@ -13,7 +13,7 @@
   <meta property="og:title" content="KI-Änderungen mit Codex und Git prüfen und zurücknehmen">
   <meta property="og:description" content="Verfolge KI-Änderungen im Übungsrepository und lerne, einen fehlerhaften Commit gezielt zurückzunehmen.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/">
-  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,14 +34,17 @@
   <main id="inhalt">
     <section class="page-hero course-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Kursdetails</span></li></ol></nav>
+        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Mit Codex und Git KI-Änderungen prüfen und zurücknehmen</span></li></ol></nav>
         <a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a>
         <h1>Mit Codex und Git KI-Änderungen prüfen und zurücknehmen</h1>
         <p>Verfolge KI-Änderungen im Übungsrepository und lerne, einen fehlerhaften Commit gezielt zurückzunehmen.</p>
         <ul class="facts"><li>Deutsch</li><li>Udemy</li><li>52 Min. Video</li><li>19 Lektionen</li></ul>
-        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Einen Git-Diff lesen und passende Tests ausführen</p><p class="hero-requirement">Installiertes Git, Zugang zur lokalen Codex CLI und ein Terminal.</p>
+        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Einen Git-Diff lesen und passende Tests ausführen</p><p class="hero-prerequisites"><strong>Werkzeug.</strong> OpenAI Codex <span aria-hidden="true">·</span> <strong>Voraussetzungen.</strong> Installiertes Git, Zugang zur lokalen Codex CLI und ein Terminal.</p>
         <div class="hero-booking" data-inline-booking><a class="button buy" href="https://www.udemy.com/course/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/?referralCode=D8DC0A4B58D6B4BFA69C" rel="sponsored" data-udemy-course="mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        <p><a class="hero-text-link" href="#praxisbeispiel">Praxisbeispiel ansehen</a></p>
+        <div class="course-jump">
+          <a class="hero-text-link" href="#praxisbeispiel">Praxisbeispiel ansehen</a>
+
+        </div>
       </div>
     </section>
     <div class="wrap detail">
@@ -50,7 +53,7 @@
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Codex ändert einen Bericht wie gewünscht, doch eine spätere Änderung blendet dabei gültige Zeilen aus. In diesem Kurs untersuchst du einen solchen Fall in einem lokalen Übungsrepository. Du liest den Diff, prüfst die Ausgabe und erkennst, welcher Commit den Fehler eingeführt hat.</p>
 <p>Danach nimmst du den unerwünschten Commit gezielt zurück. Deine Tests zeigen, ob die zuvor gewünschte Sortierung im Ergebnis erhalten bleibt. Ein zweites Übungsrepository lässt dich den Ablauf an einem anderen Fehler selbst wiederholen.</p><ul class="goals"><li>Einen Git-Diff lesen und passende Tests ausführen</li><li>Einen unerwünschten Commit gezielt zurücknehmen</li><li>Die gewünschte Änderung mit einer Nachprüfung absichern</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Codex-Einsteiger mit ersten lokalen Projekten.</p></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3>Einen sauberen Git-Ausgangsstand festhalten</h3><p>Du kontrollierst Status, vorhandene Ausgaben und die erwartete fachliche Funktion vor einer Änderung.</p></li><li><h3>Den Diff und die Testausgabe lesen</h3><p>Du erkennst, welche Zeilen sich geändert haben und ob neue Filter eine gültige Ausgabe versehentlich entfernen.</p></li><li><h3>Einen fehlerhaften Commit gezielt zurücknehmen</h3><p>Du führst die Rücknahme im lokalen Übungsrepository durch und prüfst, welche Änderungen im Verlauf sichtbar werden.</p></li><li><h3>Das gewünschte Verhalten nach der Rücknahme nachweisen</h3><p>Du testest die wiederhergestellten Zeilen und die Sortierung getrennt.</p></li></ol></section>
+        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-1">Einen sauberen Git-Ausgangsstand festhalten</h3><p>Du kontrollierst Status, vorhandene Ausgaben und die erwartete fachliche Funktion vor einer Änderung.</p></li><li><h3 id="kursabschnitt-2">Den Diff und die Testausgabe lesen</h3><p>Du erkennst, welche Zeilen sich geändert haben und ob neue Filter eine gültige Ausgabe versehentlich entfernen.</p></li><li><h3 id="kursabschnitt-3">Einen fehlerhaften Commit gezielt zurücknehmen</h3><p>Du führst die Rücknahme im lokalen Übungsrepository durch und prüfst, welche Änderungen im Verlauf sichtbar werden.</p></li><li><h3 id="kursabschnitt-4">Das gewünschte Verhalten nach der Rücknahme nachweisen</h3><p>Du testest die wiederhergestellten Zeilen und die Sortierung getrennt.</p></li></ol></section>
         <section class="exercise" id="praxisbeispiel">
           <p class="section-label">Praxisbeispiel</p>
           <h2>Einen Artikel mit Bestand null wieder sichtbar machen</h2><p>Ein fiktiver Bestandsreport wurde zuerst richtig sortiert. Ein späterer Commit hat einen Filter hinzugefügt, der einen Artikel mit Bestand null ausblendet.</p>
@@ -59,6 +62,7 @@
             <ol class="goals"><li>Führe die Tests aus und identifiziere im Diff, welche Änderung die Zeile unterdrückt.</li><li>Nimm im Übungsrepository gezielt den Filter-Commit zurück.</li><li>Prüfe, dass alle drei erwarteten Artikel erscheinen und die zuvor gewünschte Sortierung stimmt.</li></ol>
             <p><strong>So prüfst du dein Ergebnis.</strong> Du kannst anhand des Verlaufs und der Tests zeigen, dass der Fehler behoben und die gewünschte Änderung erhalten wurde.</p>
           </details>
+          <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-3">Einen fehlerhaften Commit gezielt zurücknehmen</a></p>
         </section>
         <section><h2>Was du brauchst</h2><ul class="goals"><li>Installiertes Git, Zugang zur lokalen Codex CLI und ein Terminal.</li></ul></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Warum prüfe ich hier zwei Änderungen getrennt?</summary><p>Eine Änderung soll bleiben, die andere soll weg. Getrennte Tests zeigen, ob bei der Rücknahme sowohl die fehlende Zeile wieder erscheint als auch die gewünschte Sortierung erhalten bleibt.</p></details>

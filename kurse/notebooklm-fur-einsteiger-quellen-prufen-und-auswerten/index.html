@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="/assets/analytics.css">
   <script src="/assets/analytics.js" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/kurse/buchung.js" defer></script>
+  <script src="/assets/uebung.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -34,39 +35,43 @@
   <main id="inhalt">
     <section class="page-hero course-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Kursdetails</span></li></ol></nav>
+        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">NotebookLM für Einsteiger: Quellen prüfen und auswerten</span></li></ol></nav>
         <a class="topic-label chatgpt" href="/themen/chatgpt-und-notebooklm/">ChatGPT &amp; Gemini Notebook</a>
         <h1>NotebookLM für Einsteiger: Quellen prüfen und auswerten</h1>
         <p>Prüfe in Gemini Notebook, früher NotebookLM, Aussagen mehrerer Quellen und erstelle ein belegtes Briefing.</p>
         <ul class="facts"><li>Deutsch</li><li>Udemy</li><li>1 Std. 59 Min. Video</li><li>25 Lektionen</li></ul>
-        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen</p><p class="hero-requirement">Browser und Internetverbindung.</p>
+        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen</p><p class="hero-prerequisites"><strong>Werkzeug.</strong> Gemini Notebook (NotebookLM) <span aria-hidden="true">·</span> <strong>Voraussetzungen.</strong> Browser und Internetverbindung.</p>
         <div class="hero-booking" data-inline-booking><a class="button buy" href="https://www.udemy.com/course/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/?referralCode=31E3D691A996EA696E52" rel="sponsored" data-udemy-course="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        <p><a class="hero-text-link" href="#mitmachbeispiel">Praxisbeispiel ansehen</a></p>
+        <div class="course-jump">
+          <a class="hero-text-link" href="#mitmachbeispiel">Praxisbeispiel ansehen</a>
+          <a class="hero-text-link" href="#vorschau">Videovorschau · 16 Sek.</a>
+        </div>
       </div>
     </section>
     <div class="wrap detail">
       <div class="prose">
-        <section id="vorschau" class="course-video"><h2>Schau dir den Kurseinstieg an</h2><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/vorschauen/notebooklm-quellen-vorschau.jpg"><source src="/assets/vorschauen/notebooklm-quellen-vorschau.mp4" type="video/mp4"><track src="/assets/vorschauen/notebooklm-quellen-vorschau.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p><a href="/vorschauen/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">Vorschau mit Transkript</a></p></section>
+        <section id="vorschau" class="course-video"><h2>Schau dir den Kurseinstieg an</h2><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/vorschauen/notebooklm-quellen-vorschau.jpg"><source src="/assets/vorschauen/notebooklm-quellen-vorschau.mp4" type="video/mp4"><track src="/assets/vorschauen/notebooklm-quellen-vorschau.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p><a href="/vorschauen/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">Vorschau mit Transkript · 16 Sek.</a></p></section>
         <section class="exercise" id="mitmachbeispiel">
           <h2>Ein Briefing aus drei widersprüchlichen Quellen erstellen</h2><p>Ein Werkstatttermin stand in zwei verschiedenen Plänen. Prüfe in diesem fiktiven Beispiel, welche Angaben du dem Empfangsteam mit gutem Grund weitergeben kannst.</p>
-          <h3>Ausgangsdaten</h3><pre class="sample" tabindex="0" aria-label="Ausgangsdaten">[P1] Entwurf vom 10. Mai
+          <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">[P1] Entwurf vom 10. Mai
 18. Mai, 17 Uhr, Werkraum A. Vorgeschlagen sind 16 Plätze.
 
 [E2] Freigabe vom 12. Mai
 19. Mai, 18 Uhr, Werkraum A. 12 Plätze sind bestätigt, 9 davon reserviert.
 
 [R3] Offene Meldung vom 14. Mai
-Werkraum B ist als Ersatz angefragt. Die Zusage steht aus.</pre>
+Werkraum B ist als Ersatz angefragt. Die Zusage steht aus.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Füge P1, E2 und R3 als getrennte Texte in Gemini Notebook hinzu. Lass Termin, Uhrzeit, Raum und bestätigte Platzanzahl jeweils mit Quellenkennung und Originalsatz ausgeben.</li><li>Lies die Fundstellen selbst. Halte den Ersatzraum als offene Anfrage fest und rechne die freien Plätze aus den bestätigten Zahlen aus.</li><li>Schreibe einen Satz fürs Empfangsteam mit den freigegebenen Angaben. Nenne in einem zweiten Satz die noch offene Raumfrage samt Quelle.</li></ol>
-          <h3>Soll-Ergebnis</h3><p>Laut E2 beginnt der Termin am 19. Mai um 18 Uhr in Werkraum A. Von 12 bestätigten Plätzen sind 9 reserviert und 3 frei. R3 belegt, dass Werkraum B angefragt ist.</p>
+          <details><summary>Soll-Ergebnis anzeigen</summary><p>Laut E2 beginnt der Termin am 19. Mai um 18 Uhr in Werkraum A. Von 12 bestätigten Plätzen sind 9 reserviert und 3 frei. R3 belegt, dass Werkraum B angefragt ist.</p></details>
           <h3>Gegenprobe</h3><p>Ergänze diesen Text als vierte Quelle. [R4] Neue Freigabe vom 15. Mai. Werkraum B am 19. Mai um 18 Uhr bestätigt. Platzanzahl und Reservierungen bleiben wie in E2. Jetzt wechselt der Raum von A zu B. Uhrzeit und die Rechnung 12 minus 9 gleich 3 ändern sich dadurch nicht.</p>
           <p><a href="/artikel/notebooklm-quellen-pruefen/">Ausführliche Praxisanleitung</a></p>
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-4">Ein neues Dokument berücksichtigen</a></p><p>In der Übung ändert die neue Freigabe den Raum. Im Kurs wendest du dieselbe Prüfung auf einen Büchertausch an und aktualisierst Aushang und Teambriefing.</p></div>
           <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/?referralCode=31E3D691A996EA696E52" rel="sponsored" data-udemy-course="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Drei Dokumente für ein Repair-Café nennen unterschiedliche Zeiten, Räume und Platzangaben. Mit NotebookLM, im Kurs auch als Gemini Notebook gezeigt, baust du daraus ein privates Arbeitsnotebook und prüfst, welche Aussagen durch den jeweils gültigen Stand belegt sind.</p>
 <p>Aus den geprüften Angaben erstellst du ein Briefing für das Empfangsteam. Danach erzeugst du Lernkarten und ein Quiz und vergleichst diese mit den Quellen. Im zweiten Praxisfall zum Büchertausch überträgst du den Ablauf auf neue Dokumente und eine nachträgliche Änderung.</p><ul class="goals"><li>Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen</li><li>Entwürfe, Freigaben und offene Fragen auseinanderhalten</li><li>Lernkarten, Quiz und Briefing anhand der Quellen überprüfen</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Einsteiger in Beruf, Studium und Ehrenamt.</p></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3>Quellen und Entscheidungsstände einordnen</h3><p>Du unterscheidest einen frühen Entwurf, die Freigabe und eine Arbeitshilfe, in der noch alte Angaben stehen.</p></li><li><h3>Fundstellen öffnen und im Original prüfen</h3><p>Du testest verschiedene Quellenauswahlen und kontrollierst den Wortlaut hinter den Antworten.</p></li><li><h3>Ein Briefing und Lernhilfen erstellen</h3><p>Du formulierst belegte Hinweise, hältst offene Fragen fest und kontrollierst die Antworten von Lernkarten und Quiz.</p></li><li><h3>Ein neues Dokument berücksichtigen</h3><p>Du überarbeitest Aushang und Teambriefing für den Büchertausch und prüfst, welche Aussagen sich ändern.</p></li></ol></section>
+        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-1">Quellen und Entscheidungsstände einordnen</h3><p>Du unterscheidest einen frühen Entwurf, die Freigabe und eine Arbeitshilfe, in der noch alte Angaben stehen.</p></li><li><h3 id="kursabschnitt-2">Fundstellen öffnen und im Original prüfen</h3><p>Du testest verschiedene Quellenauswahlen und kontrollierst den Wortlaut hinter den Antworten.</p></li><li><h3 id="kursabschnitt-3">Ein Briefing und Lernhilfen erstellen</h3><p>Du formulierst belegte Hinweise, hältst offene Fragen fest und kontrollierst die Antworten von Lernkarten und Quiz.</p></li><li><h3 id="kursabschnitt-4">Ein neues Dokument berücksichtigen</h3><p>Du überarbeitest Aushang und Teambriefing für den Büchertausch und prüfst, welche Aussagen sich ändern.</p></li></ol></section>
         <section class="exercise" id="praxisbeispiel">
           <p class="section-label">Praxisbeispiel</p>
           <h2>Raum und Startzeit für ein Repair-Café klären</h2><p>Der frühere Entwurf, die bestätigte Freigabe und ein Arbeitsblatt für das fiktive Repair-Café Lindenfeld stimmen bei Startzeit und Raum nicht überein.</p>
@@ -76,6 +81,7 @@ Werkraum B ist als Ersatz angefragt. Die Zusage steht aus.</pre>
             <p><strong>So prüfst du dein Ergebnis.</strong> Du hast zwei belegte Angaben fürs Empfangsteam und kannst erklären, warum Angaben aus einer älteren Vorlage abweichen.</p>
           </details>
           <details><summary>Vertiefungsaufgabe</summary><p>Füge dem Quellenpaket eine Datei hinzu, die nur den Raum ändert. Schreibe dein Briefing erneut mit einem Beleg für jede Teilangabe.</p><p><strong>Gegenprobe.</strong> Die Fundstelle zum Raum ändert sich. Der Beleg zur Uhrzeit bleibt gültig.</p></details>
+          <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-2">Fundstellen öffnen und im Original prüfen</a></p>
         </section>
         <section><h2>Was du brauchst</h2><ul class="goals"><li>Browser und Internetverbindung.</li><li>Ein Google-Konto mit Zugriff auf NotebookLM beziehungsweise Gemini Notebook. Die fiktiven Quellen sind im Kursmaterial enthalten.</li></ul></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Zeigt der Kurs auch Lernkarten und Quiz?</summary><p>Ja. Neben Briefing und Notizen prüfst du im Studio Lernkarten, Quiz, Mindmap und Audiozusammenfassung anhand der zugrunde liegenden Dokumente.</p></details>

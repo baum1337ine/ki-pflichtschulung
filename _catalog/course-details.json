@@ -1476,7 +1476,8 @@
         "answer": "Im Kurs kontrollierst du Namen, Beträge, Termine und die gewünschte Tonlage. Du klärst offene Angaben und liest den endgültigen Entwurf selbst durch."
       }
     ],
-    "lessonCount": 12
+    "lessonCount": 13,
+    "durationMinutes": 33
   },
   "digitaler-selbstschutz-konten-geld-identitat-sichern": {
     "seoTitle": "Digitaler Selbstschutz bei Phishing und Kontodiebstahl",

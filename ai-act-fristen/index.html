@@ -19,9 +19,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1E2761">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#1E2761; --navy2:#141A45; --navy3:#0E1233;
@@ -176,8 +173,6 @@
   footer a{color:var(--ice);text-decoration:none;margin-right:20px}
   footer a:hover{color:#fff}
   .fineprint{margin-top:18px;font-size:.8rem;color:#6a76ad}
-  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
-  .rv.in{opacity:1;transform:none}
 
   .gilt{display:grid;gap:14px;margin:26px 0}
   .gilt .it{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid #E7ECFA;
@@ -353,11 +348,6 @@ worauf sich eine Angabe stützt.</p>
   <p class="fineprint">Hinweis: Diese Inhalte vermitteln Grundlagenwissen und stellen keine
   Rechtsberatung dar. Rechtsstand: 2. Dezember 2026. © 2026 KI-Pflichtschulung.online</p>
 </div></footer>
-<script>
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .12 });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-</script>
+
 </body>
 </html>

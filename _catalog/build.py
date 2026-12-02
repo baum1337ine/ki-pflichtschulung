@@ -29,6 +29,15 @@ TOOLS = {"chatgpt": "ChatGPT", "gemini-notebook": "Gemini Notebook (NotebookLM)"
          "codex": "OpenAI Codex", "ollama": "Ollama", "andere": "Weitere Themen und Werkzeuge"}
 LEVELS = {"einstieg": "Einstieg", "praxis": "Praxis mit Vorkenntnissen"}
 NAV = (("Kurse", "/kurse/"), ("Themen", "/themen/"), ("Wissen", "/artikel/"), ("Dozent", "/dozent/"))
+MONTHS = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+          "September", "Oktober", "November", "Dezember")
+TOPIC_PREVIEWS = {
+    "chatgpt": "/assets/notebooklm-quellen-reihenfolge.png",
+    "entwicklung": "/assets/codex-python-pruefbericht.jpg",
+    "daten": "/assets/datenkompetenz-vergleich.png",
+    "teams": "/assets/ki-pilot-auswertung.png",
+    "compliance": "/artikel/ist-ki-schulung-pflicht/video-vorschau.jpg",
+}
 
 
 def read_json(name):
@@ -41,6 +50,12 @@ def course_path(course):
 
 def topic_path(topic):
     return f"/themen/{topic['slug']}/"
+
+
+def visible_date(value, include_year=False):
+    day = date.fromisoformat(value)
+    year = f" {day.year}" if include_year else ""
+    return f'<time datetime="{day.isoformat()}">{day.day}. {MONTHS[day.month - 1]}{year}</time>'
 
 
 def as_list(items, tag="ul", css=""):
@@ -83,6 +98,7 @@ def read_catalog():
     classification = read_json("classification.json")
     videos = read_json("videos.json")
     lesson_examples = read_json("lesson-examples.json")
+    practice_chapters = read_json("exercise-chapters.json")["course"]
     for key in ("id", "slug", "referralCode"):
         if len({course[key] for course in courses}) != len(courses):
             raise ValueError(f"Doppelte Kursdaten für {key}")
@@ -111,6 +127,7 @@ def read_catalog():
         course["media"] = media["courses"].get(slug)
         course["video"] = videos.get(slug)
         course["lesson_example"] = lesson_examples.get(slug)
+        course["practice_chapter"] = practice_chapters.get(slug)
         flags = classification.get(slug, {})
         course["level"] = flags.get("level", "einstieg")
         course["tools"] = flags.get("tools") or detect_tools(course)
@@ -140,7 +157,8 @@ def page(title, description, path, body, data, *, script="", image=""):
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", "\\u003c")
-    script_tag = f'  <script src="{script}" defer></script>\n' if script else ""
+    scripts = (script,) if isinstance(script, str) else script
+    script_tag = "".join(f'  <script src="{src}" defer></script>\n' for src in scripts if src)
     analytics = analytics_tags()
     nav_links = []
     for label, url in NAV:
@@ -267,7 +285,6 @@ def card(course, topics, heading="h2"):
             <div class="card-meta"><a class="topic-label {topic_key}" href="{topic_path(topic)}">{escape(topic['label'])}</a>{duration_label}<span>{LEVELS[course['level']]}</span></div>
             <{heading}><a href="{path}">{escape(course['title'])}</a></{heading}>
             <p>{escape(course['description'])}</p>
-            <a class="action-link" href="{path}" aria-label="{escape(course['title'])} ansehen">Kurs ansehen</a>
           </div>
         </li>"""
 
@@ -289,9 +306,13 @@ def theme_items(topics, courses):
     )
 
 
-def course_list(courses):
+def course_list(courses, *, show_date=False):
     return as_list(
-        [f'<a href="{course_path(course)}">{escape(course["title"])}</a>' for course in courses],
+        [
+            f'<a href="{course_path(course)}">{escape(course["title"])}</a>'
+            + (f' <span class="listed-on">Seit {visible_date(course["listedOn"])} im Katalog</span>' if show_date else "")
+            for course in courses
+        ],
         css="text-links",
     )
 
@@ -312,7 +333,7 @@ def render_home(courses, topics, portrait):
     if new_courses:
         new_section = f"""    <section class="wrap section recent">
       <div class="section-head"><h2>Neu im Katalog</h2><a class="action-link" href="/kurse/">Alle Kurse</a></div>
-      {course_list(new_courses[:4])}
+      {course_list(new_courses[:4], show_date=True)}
     </section>
 """
     description = (
@@ -329,7 +350,15 @@ def render_home(courses, topics, portrait):
             <input id="startsuche" name="q" type="search" placeholder="Kurs oder Thema suchen" maxlength="160">
             <button type="submit" class="button">Suchen</button>
           </form>
-          <a class="hero-link" href="/kurse/">Alle {len(courses)} Kurse entdecken</a>
+          <nav class="course-shortcuts" aria-label="Kurse nach Werkzeug">
+            <a href="/kurse/?werkzeug=chatgpt">ChatGPT</a>
+            <a href="/kurse/?werkzeug=gemini-notebook">Gemini Notebook</a>
+            <a href="/kurse/?werkzeug=codex">Codex</a>
+          </nav>
+          <div class="hero-links">
+            <a class="hero-link" href="/kurse/">Alle {len(courses)} Kurse entdecken</a>
+            <a class="hero-link" href="{COMPARISON}">Kurse vergleichen</a>
+          </div>
         </div>
         <figure class="hero-portrait">
           {picture(portrait, priority=True)}
@@ -337,15 +366,15 @@ def render_home(courses, topics, portrait):
         </figure>
       </div>
     </section>
-    <section class="wrap section" id="warum">
-      <div class="section-head"><h2>Was möchtest du lernen?</h2><a class="action-link" href="/themen/">Alle Themen</a></div>
-      <ul class="theme-grid">{theme_items(topics, courses)}</ul>
-    </section>
     <section class="featured" id="kurs">
       <div class="wrap section">
         <div class="section-head"><h2>Mit diesen Kursen kannst du starten</h2><a class="action-link" href="{COMPARISON}">Kurse vergleichen</a></div>
         <ul class="course-grid">{cards(featured, topics, child_heading="h3")}</ul>
       </div>
+    </section>
+    <section class="wrap section" id="warum">
+      <div class="section-head"><h2>Was möchtest du lernen?</h2><a class="action-link" href="/themen/">Alle Themen</a></div>
+      <ul class="theme-grid">{theme_items(topics, courses)}</ul>
     </section>
 {new_section}    <section class="wrap section learning" id="checkliste">
       <div>
@@ -395,18 +424,23 @@ def render_catalog(courses, topics):
     <section class="wrap section catalog" aria-label="Kurskatalog">
       <form class="filters" role="search" aria-label="Kurssuche" hidden>
         <div><label for="kurssuche">Kurs suchen</label><input id="kurssuche" name="q" type="search" placeholder="z. B. ChatGPT, EU AI Act oder Python" maxlength="160"></div>
+        <button type="button" class="reset-button filter-toggle" aria-expanded="false" aria-controls="kursfilter">Filter öffnen</button>
+        <div class="filter-options" id="kursfilter">
         <div><label for="thema">Thema</label><select id="thema" name="thema"><option value="">Alle Themen</option>{options}</select></div>
         <div><label for="werkzeug">Werkzeug</label><select id="werkzeug" name="werkzeug"><option value="">Alle Werkzeuge</option>{tool_options}</select></div>
         <div><label for="niveau">Niveau</label><select id="niveau" name="niveau"><option value="">Alle Niveaus</option>{level_options}</select></div>
         <div><label for="dauer">Videolänge</label><select id="dauer" name="dauer"><option value="">Alle Laufzeiten</option><option value="kurz">Bis 60 Min.</option><option value="lang">Über 60 Min.</option></select></div>
         <button type="reset" class="reset-button">Filter zurücksetzen</button>
+        </div>
       </form>
       <div class="result-bar">
-        <p class="result-count" id="kursanzahl" role="status">{len(courses)} Kurse</p>
+        <p class="result-count" id="kursanzahl" role="status" tabindex="-1">{len(courses)} Kurse</p>
         <a class="action-link" href="{COMPARISON}">Einstiegskurse vergleichen</a>
       </div>
+      <ul class="filter-chips" id="aktive-filter" aria-label="Aktive Filter" hidden></ul>
       <div class="empty" id="keine-kurse" hidden>
         <p>Keine Kurse gefunden. Entferne einen Filter oder probiere ein verwandtes Thema.</p>
+        <button type="button" class="reset-button" id="filter-lockern" hidden></button>
         <ul class="text-links">
           <li><a href="/themen/chatgpt-und-notebooklm/">ChatGPT und Gemini Notebook</a></li>
           <li><a href="/themen/codex-und-python/">Codex und Python</a></li>
@@ -505,20 +539,43 @@ def watch_path(course):
     return f'/vorschauen/{course["slug"]}/'
 
 
+def copyable_data(data, target_id):
+    return (
+        f'<pre id="{target_id}" class="sample" tabindex="0" aria-label="Ausgangsdaten">{escape(data)}</pre>'
+        f'<button type="button" class="reset-button copy-data" data-copy="{target_id}" hidden>Ausgangsdaten kopieren</button>'
+        f'<span id="{target_id}-status" class="data-status" role="status"></span>'
+    )
+
+
+def outline_link(course, title, *, from_guide=False):
+    outline = [item["title"] for item in course["detail"]["outline"]]
+    index = outline.index(title) + 1
+    prefix = course_path(course) if from_guide else ""
+    return f'<a href="{prefix}#kursabschnitt-{index}">{escape(title)}</a>'
+
+
 def render_lesson_example(course):
     example = course["lesson_example"]
     if not example:
         return ""
     guide = example.get("guidePath")
     guide_link = f'<p><a href="{escape(guide)}">Ausführliche Praxisanleitung</a></p>' if guide else ""
+    chapter = example.get("chapter")
+    chapter_note = ""
+    if chapter:
+        chapter_note = (
+            '<div class="chapter-bridge"><h3>Im Kurs weiterüben</h3>'
+            f'<p>{outline_link(course, chapter["title"])}</p><p>{escape(chapter["copy"])}</p></div>'
+        )
     return f"""
         <section class="exercise" id="mitmachbeispiel">
           <h2>{escape(example["title"])}</h2><p>{escape(example["intro"])}</p>
-          <h3>Ausgangsdaten</h3><pre class="sample" tabindex="0" aria-label="Ausgangsdaten">{escape(example["input"])}</pre>
+          <h3>Ausgangsdaten</h3>{copyable_data(example["input"], "kurs-ausgangsdaten")}
           <h3>Aufgabe</h3>{plain_list(example["steps"], "ol", "goals")}
-          <h3>Soll-Ergebnis</h3><p>{escape(example["result"])}</p>
+          <details><summary>Soll-Ergebnis anzeigen</summary><p>{escape(example["result"])}</p></details>
           <h3>Gegenprobe</h3><p>{escape(example["counterexample"])}</p>
           {guide_link}
+          {chapter_note}
           <div class="course-end" data-inline-booking>{booking_link(course, "exercise", "button button-dark")}{DISCLOSURE}</div>
         </section>"""
 
@@ -556,10 +613,15 @@ def render_course(course, courses, topics, guides):
     facts_list = plain_list(facts, css="facts")
     outcome = f'<p class="hero-outcome"><strong>Dein Lernziel.</strong> {escape(course["goals"][0])}</p>'
     prerequisite = detail.get("requirements", [])
-    short_prerequisite = ('<p class="hero-requirement">' + escape(prerequisite[0]) + '</p>') if prerequisite else ""
+    tools = " · ".join(TOOLS[key] for key in course["tools"] if key != "andere")
+    tool_text = f'<strong>Werkzeug.</strong> {escape(tools)}' if tools else ""
+    requirement_text = f'<strong>Voraussetzungen.</strong> {escape(prerequisite[0])}' if prerequisite else ""
+    essentials = " <span aria-hidden=\"true\">·</span> ".join(filter(None, (tool_text, requirement_text)))
+    short_prerequisite = f'<p class="hero-prerequisites">{essentials}</p>' if essentials else ""
     intro = "\n".join(f"<p>{escape(paragraph)}</p>" for paragraph in detail["intro"])
     outline = as_list(
-        [f'<h3>{escape(item["title"])}</h3><p>{escape(item["copy"])}</p>' for item in detail["outline"]],
+        [f'<h3 id="kursabschnitt-{i}">{escape(item["title"])}</h3><p>{escape(item["copy"])}</p>'
+         for i, item in enumerate(detail["outline"], 1)],
         "ol", "steps",
     )
     practice = detail["practice"]
@@ -571,6 +633,11 @@ def render_course(course, courses, topics, guides):
             f'<p>{escape(extension["task"])}</p>'
             f'<p><strong>Gegenprobe.</strong> {escape(extension["check"])}</p></details>'
         )
+    practice_chapter = course["practice_chapter"]
+    practice_followup = (
+        f'<p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> {outline_link(course, practice_chapter)}</p>'
+        if practice_chapter else ""
+    )
     requirements = ""
     if detail.get("requirements"):
         requirements = f'<section><h2>Was du brauchst</h2>{plain_list(detail["requirements"], css="goals")}</section>'
@@ -589,26 +656,30 @@ def render_course(course, courses, topics, guides):
             [f'<a href="{url}">{escape(label)}</a>' for label, url in links], css="text-links"
         ) + "</section>"
     preview = ""
+    preview_link = ""
     if course["video"]:
+        length = f'{round(course["video"]["durationSeconds"])} Sek.'
         preview = (
             '<section id="vorschau" class="course-video"><h2>Schau dir den Kurseinstieg an</h2>'
-            f'{video_player(course)}<p><a href="{watch_path(course)}">Vorschau mit Transkript</a></p></section>'
+            f'{video_player(course)}<p><a href="{watch_path(course)}">Vorschau mit Transkript · {length}</a></p></section>'
         )
+        preview_link = f'<a class="hero-text-link" href="#vorschau">Videovorschau · {length}</a>'
     lesson_example = render_lesson_example(course)
     practice_path = "#mitmachbeispiel" if lesson_example else "#praxisbeispiel"
-    hero_practice_path = "#vorschau" if preview and not lesson_example else practice_path
-    hero_practice_label = "Videovorschau ansehen" if hero_practice_path == "#vorschau" else "Praxisbeispiel ansehen"
     ancestors = [("Startseite", "/"), ("Kurse", "/kurse/")]
     body = f"""    <section class="page-hero course-hero">
       <div class="wrap">
-        {breadcrumb(ancestors, "Kursdetails")}
+        {breadcrumb(ancestors, course["title"])}
         <a class="topic-label {course["topic"]}" href="{topic_path(topic)}">{escape(topic["label"])}</a>
         <h1>{title}</h1>
         <p>{escape(course["description"])}</p>
         {facts_list}
         {outcome}{short_prerequisite}
         <div class="hero-booking" data-inline-booking>{booking_link(course, "hero")}{DISCLOSURE}</div>
-        <p><a class="hero-text-link" href="{hero_practice_path}">{hero_practice_label}</a></p>
+        <div class="course-jump">
+          <a class="hero-text-link" href="{practice_path}">Praxisbeispiel ansehen</a>
+          {preview_link}
+        </div>
       </div>
     </section>
     <div class="wrap detail">
@@ -625,6 +696,7 @@ def render_course(course, courses, topics, guides):
             {plain_list(practice["steps"], "ol", "goals")}
             <p><strong>So prüfst du dein Ergebnis.</strong> {escape(practice["result"])}</p>
           </details>{extended_exercise}
+          {practice_followup}
         </section>
         {requirements}
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2>{faq_block(detail["faq"])}</section>
@@ -659,8 +731,9 @@ def render_course(course, courses, topics, guides):
     if photo_url:
         data["image"] = ORIGIN + photo_url
     return page(detail["seoTitle"], course["description"], path, body,
-                [data, crumb_data([*ancestors, (course["title"], path)])], image=photo_url,
-                script="/kurse/buchung.js")
+                [data, crumb_data([*ancestors, (course["title"], path)])],
+                image=photo_url or TOPIC_PREVIEWS.get(course["topic"], ""),
+                script=("/kurse/buchung.js", "/assets/uebung.js") if lesson_example else "/kurse/buchung.js")
 
 
 def render_comparison(by_slug):
@@ -674,22 +747,23 @@ def render_comparison(by_slug):
     rows = []
     for course, outcome in picks:
         detail = course["detail"]
-        rows.append(f"""<tr>
-          <th scope="row"><a href="{course_path(course)}">{escape(course["title"])}</a></th>
-          <td>{outcome}</td><td>{duration_text(detail["durationMinutes"])} Video</td>
-          <td>{escape(detail["requirements"][0])}</td>
-          <td>{booking_link(course, "comparison", "action-link")}</td>
+        rows.append(f"""<tr role="row">
+          <th scope="row" role="rowheader"><a href="{course_path(course)}">{escape(course["title"])}</a></th>
+          <td role="cell"><span class="comparison-key" aria-hidden="true">Ergebnis</span>{outcome}</td>
+          <td role="cell"><span class="comparison-key" aria-hidden="true">Videolänge</span>{duration_text(detail["durationMinutes"])} Video</td>
+          <td role="cell"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span>{escape(detail["requirements"][0])}</td>
+          <td role="cell">{booking_link(course, "comparison", "action-link")}</td>
         </tr>""")
     ancestors = [("Startseite", "/"), ("Kurse", "/kurse/")]
     body = f"""    <section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "Kurse vergleichen")}
       <h1>{title}</h1><p>{description}</p>
     </div></section>
     <section class="wrap section">
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Kursvergleich">
-        <table class="comparison"><caption>Aufgabe, Videolänge und Voraussetzungen</caption>
-          <thead><tr><th scope="col">Kurs</th><th scope="col">Ergebnis</th><th scope="col">Länge</th>
+      <div class="table-wrap">
+        <table class="comparison" role="table"><caption>Aufgabe, Videolänge und Voraussetzungen</caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col">Kurs</th><th scope="col">Ergebnis</th><th scope="col">Länge</th>
           <th scope="col">Voraussetzungen</th><th scope="col">Buchung</th></tr></thead>
-          <tbody>{''.join(rows)}</tbody>
+          <tbody role="rowgroup">{''.join(rows)}</tbody>
         </table>
       </div>
       {DISCLOSURE}
@@ -781,7 +855,10 @@ def render_guide(guide, course, topic):
         asset = guide["download"]
         if not re.fullmatch(r"uebungen/[a-z0-9][a-z0-9.-]+", asset["file"]):
             raise ValueError("Ungültiger Übungsdownload")
-        download = f'<p><a href="/assets/{asset["file"]}" download>{escape(asset["label"])}</a></p>'
+        file = ROOT / "assets" / asset["file"]
+        size = f"{file.stat().st_size / 1000:.1f}".replace(".", ",")
+        kind = escape(file.suffix.lstrip(".").upper())
+        download = f'<p><a href="/assets/{asset["file"]}" download>{escape(asset["label"])} · {kind} · {size} kB</a></p>'
     sources = ""
     if guide.get("links"):
         source_links = []
@@ -792,6 +869,11 @@ def render_guide(guide, course, topic):
             source_links.append(f'<a href="{escape(url)}">{escape(label)}</a>')
         sources = '<section><h2>Offizielle Quellen</h2>' + as_list(source_links, css="text-links") + '</section>'
     pitfall = f'<p><strong>Häufiger Fehler.</strong> {escape(guide["pitfall"])}</p>' if guide.get("pitfall") else ""
+    chapter = guide.get("chapter")
+    guide_followup = (
+        f'<p><strong>Passender Kursabschnitt.</strong> {outline_link(course, chapter, from_guide=True)}</p>'
+        if chapter else ""
+    )
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Praxisanleitung")}
       <h1>{escape(title)}</h1>
@@ -799,10 +881,10 @@ def render_guide(guide, course, topic):
     </div></section>
     <div class="wrap section topic-body">
       <article class="prose">
-        <p>Von <a href="/dozent/">{INSTRUCTOR}</a></p>
-        <section><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{download}<pre class="sample">{escape(guide["sample"])}</pre></section>
+        <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Stand {visible_date(guide["updated"], include_year=True)}</p>
+        <section><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{download}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}</section>
         <section><h2>So gehst du vor</h2>{steps}</section>
-        <section><h2>So prüfst du dein Ergebnis</h2><p>{escape(guide["result"])}</p>{pitfall}</section>
+        <section><h2>So prüfst du dein Ergebnis</h2><p>{escape(guide["result"])}</p>{pitfall}{guide_followup}</section>
         {sources}
       </article>
       <aside class="guide"><h2>Hier kannst du weiterüben</h2>
@@ -816,13 +898,16 @@ def render_guide(guide, course, topic):
                "datePublished": guide.get("published", guide["updated"]), "dateModified": guide["updated"],
                "author": {"@type": "Person", "@id": PERSON, "name": INSTRUCTOR, "url": ORIGIN + "/dozent/"}}
     return page(title, guide["description"], path, body,
-                [article, crumb_data([*ancestors, (title, path)])])
+                [article, crumb_data([*ancestors, (title, path)])],
+                script="/assets/uebung.js", image=TOPIC_PREVIEWS.get(guide["topic"], ""))
 
 
 def generate(courses, topics, portrait):
     guides = read_json("guides.json")
+    guide_chapters = read_json("exercise-chapters.json")["guide"]
     by_slug = {course["slug"]: course for course in courses}
     for guide in guides:
+        guide["chapter"] = guide_chapters.get(guide["slug"])
         topic = topics[guide["topic"]]
         path = f'/artikel/{guide["slug"]}/'
         if not any(url == path for _, url in topic["resources"]):

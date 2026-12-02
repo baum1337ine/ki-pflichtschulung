@@ -57,13 +57,13 @@
 
 ### Praxisanleitungen
 
-- [Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen](https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/): Prüfe widersprüchliche Termine und Räume in Gemini Notebook, früher NotebookLM. Vier fiktive Quellen und eine Belegtabelle zeigen dir den Ablauf.
-- [Ein Python-Projekt mit Codex und Tests beginnen](https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/): Starte einen Wareneingangsprüfer in Python mit Codex. Sechs CSV-Zeilen liefern klare Regeln, Grenzfälle und überprüfbare Sollwerte.
-- [Zwei Datenlisten mit ChatGPT kontrolliert abgleichen](https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/): Gleiche zwei fiktive CSV-Listen mit ChatGPT ab und unterscheide bestätigte Treffer, doppelte IDs und Mengenabweichungen.
-- [ChatGPT-Antworten mit drei Gegenproben prüfen](https://ki-pflichtschulung.online/artikel/chatgpt-antworten-mit-gegenproben-pruefen/): Bewerte einen ChatGPT-Prompt mit Kontrollfrage, Rechenprobe und fehlender Angabe. Ein fiktives Messprotokoll liefert die Soll-Antworten.
-- [Einen Python-Regressionstest mit Codex nachvollziehen](https://ki-pflichtschulung.online/artikel/codex-regressionstest-python-unittest/): Reproduziere einen fiktiven Buchungsfehler mit Python unittest. Ein gezielter Test und zwei Nachbarfälle prüfen die Änderung von Codex.
-- [Ollama-Übung zu widersprüchlichen Dokumentversionen](https://ki-pflichtschulung.online/artikel/ollama-dokumente-lokal-quellen-version-pruefen/): Prüfe mit einem lokalen Ollama-Modell, welche Dokumentfassung für einen Stichtag gilt. Ein fiktiver Fall liefert klare Belege und Soll-Antworten.
-- [ChatGPT und NotebookLM bei Quellenarbeit vergleichen](https://ki-pflichtschulung.online/artikel/chatgpt-notebooklm-quellen-vergleich/): Teste ChatGPT und NotebookLM mit denselben drei fiktiven Quellen. Kontrolliere Datum, Platzanzahl und Originalbelege mit einer kurzen Punkteskala.
+- [Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen](https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/): Prüfe vier widersprüchliche Quellen in Gemini Notebook (NotebookLM) und erstelle ein Briefing, das den Raumwechsel bei gleicher Uhrzeit belegt.
+- [Ein Python-Projekt mit Codex und Tests beginnen](https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/): Baue mit Codex einen Python-Prüfer für Wareneingangs-CSV. Aus sechs Belegen ermittelst du zwei gültige Buchungen, 13 Stück und vier Fehler.
+- [Zwei Datenlisten mit ChatGPT kontrolliert abgleichen](https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/): Gleiche zwei CSV-Listen mit ChatGPT ab und finde einen Treffer, eine Dublette, eine Mengenabweichung sowie je zwei IDs, die in der anderen Liste fehlen.
+- [ChatGPT-Antworten mit drei Gegenproben prüfen](https://ki-pflichtschulung.online/artikel/chatgpt-antworten-mit-gegenproben-pruefen/): Vergleiche zwei ChatGPT-Prompts mit drei Prüffragen. Prüfe das Ziel von 60 Stück zuerst mit fehlender Angabe und dann mit der bestätigten Summe von 61.
+- [Einen Python-Regressionstest mit Codex nachvollziehen](https://ki-pflichtschulung.online/artikel/codex-regressionstest-python-unittest/): Teste mit Codex und Python unittest, ob ein Storno einen Platz freigibt. Reproduziere den Fehler und bestätige die Korrektur mit drei Tests.
+- [Ollama-Übung zu widersprüchlichen Dokumentversionen](https://ki-pflichtschulung.online/artikel/ollama-dokumente-lokal-quellen-version-pruefen/): Prüfe mit Ollama lokal, welche Dokumentversion am Stichtag gilt. Belege fünf oder sieben Tage für Lager Nord und erkenne die Quellenlücke für Süd.
+- [ChatGPT und NotebookLM bei Quellenarbeit vergleichen](https://ki-pflichtschulung.online/artikel/chatgpt-notebooklm-quellen-vergleich/): Vergleiche ChatGPT und NotebookLM an drei Quellen. Prüfe Startdatum, 14 freigegebene Plätze und die offene Entscheidung zu zwei weiteren Plätzen.
 
 ### Kursvorschauen mit Transkript
 

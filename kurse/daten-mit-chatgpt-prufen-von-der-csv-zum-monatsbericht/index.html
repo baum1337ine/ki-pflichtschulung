@@ -13,7 +13,7 @@
   <meta property="og:title" content="CSV-Daten mit ChatGPT prüfen und einen Monatsbericht erstellen">
   <meta property="og:description" content="Bereite eine CSV für einen Monatsbericht vor und rechne die wichtigsten Kennzahlen nach.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/">
-  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/datenkompetenz-vergleich.png">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="/assets/analytics.css">
   <script src="/assets/analytics.js" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/kurse/buchung.js" defer></script>
+  <script src="/assets/uebung.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -34,14 +35,17 @@
   <main id="inhalt">
     <section class="page-hero course-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Kursdetails</span></li></ol></nav>
+        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht</span></li></ol></nav>
         <a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a>
         <h1>Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht</h1>
         <p>Bereite eine CSV für einen Monatsbericht vor und rechne die wichtigsten Kennzahlen nach.</p>
         <ul class="facts"><li>Deutsch</li><li>Udemy</li><li>47 Min. Video</li><li>14 Lektionen</li></ul>
-        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Dubletten und Lücken in einer CSV identifizieren</p><p class="hero-requirement">Zugang zu ChatGPT für die gezeigten CSV-Arbeitsschritte.</p>
+        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Dubletten und Lücken in einer CSV identifizieren</p><p class="hero-prerequisites"><strong>Werkzeug.</strong> ChatGPT <span aria-hidden="true">·</span> <strong>Voraussetzungen.</strong> Zugang zu ChatGPT für die gezeigten CSV-Arbeitsschritte.</p>
         <div class="hero-booking" data-inline-booking><a class="button buy" href="https://www.udemy.com/course/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/?referralCode=5451AED953BC5B3BC4ED" rel="sponsored" data-udemy-course="daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        <p><a class="hero-text-link" href="#mitmachbeispiel">Praxisbeispiel ansehen</a></p>
+        <div class="course-jump">
+          <a class="hero-text-link" href="#mitmachbeispiel">Praxisbeispiel ansehen</a>
+
+        </div>
       </div>
     </section>
     <div class="wrap detail">
@@ -49,23 +53,24 @@
 
         <section class="exercise" id="mitmachbeispiel">
           <h2>Eine Mai-CSV prüfen und zwei Berichtssätze schreiben</h2><p>Der fiktive Shop Nordufer wertet die Bearbeitungsdauer seiner Mai-Retouren aus. Die CSV enthält eine Dublette, einen Fall ohne Dauer und eine belegte Retoure mit 15 Stunden.</p>
-          <h3>Ausgangsdaten</h3><pre class="sample" tabindex="0" aria-label="Ausgangsdaten">fall_id,monat,dauer_stunden
+          <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">fall_id,monat,dauer_stunden
 R-01,2026-05,1
 R-02,2026-05,2
 R-02,2026-05,2
 R-03,2026-05,3
 R-04,2026-05,
-R-05,2026-05,15</pre>
+R-05,2026-05,15</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Lass ChatGPT die sechs Rohzeilen, die eindeutigen Fälle und die Fälle mit auswertbarer Dauer getrennt zählen. Gib vor, dass identische Dubletten zusammenfallen und leere Dauern als fehlend gelten.</li><li>Rechne Mittelwert und Median selbst aus den gültigen Dauern nach. Für den Median sortierst du die vier Werte und mittelst die zwei mittleren.</li><li>Schreibe einen Berichtssatz mit Zeitraum, Zahl der Fälle und Zahl der gültigen Dauern. Ergänze einen zweiten Satz mit dem Mittelwert und dem Median.</li></ol>
-          <h3>Soll-Ergebnis</h3><p>Aus sechs Rohzeilen werden fünf eindeutige Mai-Fälle. Für vier Fälle liegen Dauern vor. Die Summe ist 21 Stunden, der Mittelwert 5,25 Stunden und der Median 2,5 Stunden.</p>
+          <details><summary>Soll-Ergebnis anzeigen</summary><p>Aus sechs Rohzeilen werden fünf eindeutige Mai-Fälle. Für vier Fälle liegen Dauern vor. Die Summe ist 21 Stunden, der Mittelwert 5,25 Stunden und der Median 2,5 Stunden.</p></details>
           <h3>Gegenprobe</h3><p>Berechne die Werte probeweise ohne R-05. Die drei übrigen Dauern ergeben 6 Stunden, Mittelwert und Median liegen bei je 2 Stunden. Kennzeichne den Vergleich separat. In der Hauptauswertung zählt R-05 mit, weil die Dauer belegt ist.</p>
 
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-4">Einen nachvollziehbaren Monatsbericht schreiben</a></p><p>Im Kurs ergänzt du deinen Bericht um Zeitraum, Exportstichtag und Rundung. Du hältst fest, dass 5,25 Stunden der Mittelwert der Hauptauswertung sind und 2 Stunden der Vergleichswert ohne R-05.</p></div>
           <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/?referralCode=5451AED953BC5B3BC4ED" rel="sponsored" data-udemy-course="daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Eine Monatsdatei kann nach zwölf Fällen aussehen, obwohl dieselbe Retoure doppelt erfasst ist. Im Kurs arbeitest du am fiktiven Shop Nordufer. Du prüfst Rohzeilen, eindeutige Fälle und fehlende Zeitangaben, bevor du mit ChatGPT Kennzahlen und einen Bericht erstellst.</p>
 <p>Eine ungewöhnlich lange Retoure zeigt, wie stark sich Durchschnitt und Median unterscheiden können. Du rechnest beide Werte nach, behältst den belegten Fall in der Hauptauswertung und kennzeichnest den Vergleich ohne diesen Fall separat.</p><ul class="goals"><li>Dubletten und Lücken in einer CSV identifizieren</li><li>Berichtszahlen unabhängig nachrechnen</li><li>Einen Monatsbericht mit nachvollziehbaren Aussagen schreiben</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Fachteams, die Berichte aus Tabellen erstellen.</p></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3>Rohzeilen, Fälle und gültige Zeitwerte unterscheiden</h3><p>Du prüfst die Fall-IDs und zählst nach, welche Zeilen eine auswertbare Dauer enthalten.</p></li><li><h3>Kennzahlen an den CSV-Originalen prüfen</h3><p>Du rechnest die bearbeitbaren Fälle, die Summe der Dauern, den Mittelwert und den Median nach.</p></li><li><h3>Einen ungewöhnlichen Fall sichtbar erklären</h3><p>Du prüfst die Belegstelle des langen Falls und vergleichst die Kennzahlen mit und ohne ihn.</p></li><li><h3>Einen nachvollziehbaren Monatsbericht schreiben</h3><p>Du nennst Zeitraum, Exportstichtag und Rundung und trennst Ergebnis und Sensitivitätsvergleich.</p></li></ol></section>
+        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-1">Rohzeilen, Fälle und gültige Zeitwerte unterscheiden</h3><p>Du prüfst die Fall-IDs und zählst nach, welche Zeilen eine auswertbare Dauer enthalten.</p></li><li><h3 id="kursabschnitt-2">Kennzahlen an den CSV-Originalen prüfen</h3><p>Du rechnest die bearbeitbaren Fälle, die Summe der Dauern, den Mittelwert und den Median nach.</p></li><li><h3 id="kursabschnitt-3">Einen ungewöhnlichen Fall sichtbar erklären</h3><p>Du prüfst die Belegstelle des langen Falls und vergleichst die Kennzahlen mit und ohne ihn.</p></li><li><h3 id="kursabschnitt-4">Einen nachvollziehbaren Monatsbericht schreiben</h3><p>Du nennst Zeitraum, Exportstichtag und Rundung und trennst Ergebnis und Sensitivitätsvergleich.</p></li></ol></section>
         <section class="exercise" id="praxisbeispiel">
           <p class="section-label">Praxisbeispiel</p>
           <h2>Den Einfluss einer 15-Stunden-Retoure erklären</h2><p>Bei den fiktiven Mai-Retouren des Shops Nordufer findest du neun gültige Dauern. Eine davon beträgt 15 Stunden.</p>
@@ -75,6 +80,7 @@ R-05,2026-05,15</pre>
             <p><strong>So prüfst du dein Ergebnis.</strong> Dein Bericht erklärt, welche Kennzahl sich durch den langen Fall besonders stark verändert und welche Daten in jede Berechnung eingeflossen sind.</p>
           </details>
           <details><summary>Vertiefungsaufgabe</summary><p>Füge eine gültige Buchung, eine doppelte Belegnummer und eine Zeile mit fehlender Menge ein. Rechne den Beitrag jeder Zeile zum Gesamtwert nach.</p><p><strong>Gegenprobe.</strong> Die gültige Buchung erhöht den Gesamtwert einmal. Die doppelte und die unvollständige Zeile stehen mit Begründung im Prüfprotokoll.</p></details>
+          <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-3">Einen ungewöhnlichen Fall sichtbar erklären</a></p>
         </section>
         <section><h2>Was du brauchst</h2><ul class="goals"><li>Zugang zu ChatGPT für die gezeigten CSV-Arbeitsschritte.</li><li>Ein Tabellenprogramm oder eine andere Möglichkeit zur unabhängigen Kontrollrechnung.</li></ul></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Warum bleiben die 15 Stunden in der Hauptauswertung?</summary><p>Im fiktiven Praxisfall ist die Dauer belegt. Deshalb zeigt der Bericht zuerst die vollständigen gültigen Werte. Der Vergleich ohne die Dauer hilft, ihren Einfluss zu verstehen.</p></details>
