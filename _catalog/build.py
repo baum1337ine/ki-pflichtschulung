@@ -1110,6 +1110,14 @@ def render_guide(guide, course, topic):
         f'<p>{visible_date(guide["updated"], include_year=True)} · {escape(guide["change"])}</p></section>'
         if guide.get("change") else ""
     )
+    run = guide.get("observedRun")
+    observation = (
+        f'<section id="testlauf"><h2>Was im Testlauf herauskam</h2>'
+        f'<p>{visible_date(run["date"], include_year=True)} · {escape(run["setup"])}</p>'
+        f'{plain_list(run["observations"], css="goals")}'
+        f'<p>{escape(run["followup"])}</p><p>{escape(run["limit"])}</p></section>\n        '
+        if run else ""
+    )
     sources = ""
     if guide.get("links"):
         source_links = []
@@ -1144,7 +1152,7 @@ def render_guide(guide, course, topic):
         <section id="durchfuehrung"><h2>So gehst du vor</h2>{steps}</section>
         <section id="soll-ergebnis"><h2>So prüfst du dein Ergebnis</h2><p>{escape(guide["result"])}</p>{pitfall}{guide_followup}
           {booking_link(course, "guide_result", "button button-dark")}{DISCLOSURE}</section>
-        {sources}
+        {observation}{sources}
         {changes}
       </article>
       <aside class="guide"><h2>Hier kannst du weiterüben</h2>
