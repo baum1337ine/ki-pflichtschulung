@@ -1,0 +1,177 @@
+{
+  "chatgpt": {
+    "slug": "chatgpt-und-notebooklm",
+    "label": "ChatGPT & NotebookLM",
+    "title": "ChatGPT- und NotebookLM-Kurse auf Deutsch",
+    "description": "Lerne, ChatGPT im Alltag zu nutzen, Projekte mit eigenen Dateien aufzusetzen und Aussagen aus mehreren Dokumenten mit NotebookLM zu prüfen.",
+    "short": "Mit ChatGPT loslegen, eigene Projekte aufsetzen und Quellen prüfen.",
+    "pathway": [
+      [
+        "ChatGPT ausprobieren",
+        "Beginne mit einem überschaubaren Auftrag. Gib ChatGPT einen Beispielsatz, die gewünschte Zielgruppe und das erwartete Format. Beurteile dann, ob die Antwort in dieser Situation tatsächlich hilft."
+      ],
+      [
+        "Wiederkehrende Aufgaben als Projekt organisieren",
+        "Wenn dieselben Dokumente und Regeln wieder gebraucht werden, bündele sie in einem ChatGPT-Projekt. Prüfe bei einem späteren Terminwechsel, ob die Antwort den neuen Stand übernimmt."
+      ],
+      [
+        "Aussagen mit NotebookLM belegen",
+        "Wenn mehrere Dokumente denselben Punkt unterschiedlich beschreiben, suche die Fundstellen in NotebookLM und vergleiche Datum und Geltungsbereich direkt im Original."
+      ]
+    ],
+    "choose": "Für einen ersten Einstieg passt ein Kurs mit Alltagsaufgaben. Geht es um wiederkehrende Arbeit mit eigenen Unterlagen, wähle den Kurs zu ChatGPT-Projekten. Für quellengebundene Recherche und Briefings ist NotebookLM der passende Schwerpunkt.",
+    "resources": [
+      [
+        "Widersprüchliche Quellen mit NotebookLM prüfen",
+        "/artikel/notebooklm-quellen-pruefen/"
+      ],
+      [
+        "Kundendaten in ChatGPT",
+        "/artikel/kundendaten-in-chatgpt/"
+      ]
+    ],
+    "picks": [
+      "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft",
+      "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen",
+      "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten"
+    ]
+  },
+  "entwicklung": {
+    "slug": "codex-und-python",
+    "label": "Codex & Programmieren",
+    "title": "OpenAI-Codex-Kurse und Python-Praxisprojekte",
+    "description": "Baue mit OpenAI Codex echte Übungsprojekte und prüfe Änderungen mit Git, Python-Tests und nachvollziehbaren Beispieldaten.",
+    "short": "Python-Projekte umsetzen und KI-Änderungen mit Tests und Git prüfen.",
+    "pathway": [
+      [
+        "Ein kleines Projekt vollständig durchspielen",
+        "Lege zuerst fest, welche Datei hineingeht, welches Ergebnis herauskommen soll und welcher Fehlerfall abgefangen werden muss. Beim Wareneingangsprüfer lassen sich diese Punkte gut an konkreten Belegen prüfen."
+      ],
+      [
+        "Änderungen mit Git und Tests abnehmen",
+        "Beginne mit einem sauberen Git-Stand. Prüfe die Änderung im Diff und führe einen passenden Test aus. Ein kleiner, gezielter Commit lässt sich später leichter prüfen und bei Bedarf zurücknehmen."
+      ],
+      [
+        "Eine Fähigkeit vertiefen",
+        "Wähle danach ein Projekt zu SQL, Formularen, Barrierefreiheit oder MCP. Halte pro Übung einen Erwartungswert und einen Gegenfall fest, damit die Prüfung über einen erfolgreichen Start hinausgeht."
+      ]
+    ],
+    "choose": "Das Python-Praxisprojekt eignet sich für einen geführten Aufbau. Ein vorhandenes Projekt übernehmen, eine SQLite-Abfrage prüfen und Änderungen zurücknehmen sind eigene Schwerpunkte, wenn du schon erste Programme bearbeitet hast.",
+    "resources": [
+      [
+        "Ein Python-Projekt mit Codex und Tests beginnen",
+        "/artikel/codex-python-mit-tests/"
+      ]
+    ],
+    "picks": [
+      "openai-codex-python-praxisprojekt-von-null-bis-release",
+      "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen",
+      "ein-bestehendes-python-projekt-mit-codex-ubernehmen"
+    ]
+  },
+  "compliance": {
+    "slug": "ki-kompetenz-und-sicherheit",
+    "label": "KI-Kompetenz & Sicherheit",
+    "title": "Kurse zu KI-Kompetenz, EU AI Act und Sicherheit",
+    "description": "Kurse zum sicheren Einsatz von KI, zur EU-KI-Verordnung und zum digitalen Selbstschutz. Vergleiche die Schwerpunkte und finde deinen Einstieg.",
+    "short": "Den EU AI Act verstehen und digitale Risiken im Alltag erkennen.",
+    "pathway": [
+      [
+        "Den Einsatzbereich klären",
+        "Halte fest, bei welcher Arbeit du KI einsetzt und wer vom Ergebnis betroffen ist. Dieselbe Tool-Frage kann anders zu beurteilen sein, wenn sie einen internen Textentwurf oder eine Entscheidung über Menschen betrifft."
+      ],
+      [
+        "Eingaben und Ausgaben prüfen",
+        "Überlege vor der Eingabe, welche Angaben du für den Auftrag wirklich brauchst. Prüfe danach, welche Aussagen sich belegen lassen und wo eine fachliche Kontrolle nötig ist."
+      ],
+      [
+        "Einen Risikofall üben",
+        "Nimm einen fiktiven Fall, etwa eine dringende Zahlungsaufforderung oder einen KI-generierten Text mit unbelegter Aussage. Halte fest, woran du das Problem erkennst und welches Original oder welchen Kontaktweg du zur Prüfung heranziehst."
+      ]
+    ],
+    "choose": "Wähle die EU-AI-Act-Schulung für KI-Kompetenz im Beruf und einen Überblick über den Rechtsrahmen. Der Kurs zum digitalen Selbstschutz konzentriert sich auf persönliche Konten, Betrugsversuche und Situationen, in denen eine unabhängige Prüfung nötig ist.",
+    "resources": [
+      [
+        "Ist eine KI-Schulung Pflicht?",
+        "/artikel/ist-ki-schulung-pflicht/"
+      ],
+      [
+        "Was in einen Schulungsnachweis gehört",
+        "/artikel/ki-schulungsnachweis/"
+      ],
+      [
+        "Fristen der EU-KI-Verordnung",
+        "/ai-act-fristen/"
+      ]
+    ],
+    "picks": [
+      "eu-ai-act-ki-schulung-pflichtwissen-praxis",
+      "digitaler-selbstschutz-konten-geld-identitat-sichern"
+    ]
+  },
+  "daten": {
+    "slug": "datenanalyse-mit-ki",
+    "label": "Daten & Berichte",
+    "title": "Datenanalyse mit KI und ChatGPT lernen",
+    "description": "Lerne, CSV-Dateien zu prüfen, Listen abzugleichen und KI-Auswertungen vor dem Einsatz anhand deiner Quellen nachzurechnen.",
+    "short": "Tabellen prüfen, Listen abgleichen und Zahlen im Bericht belegen.",
+    "pathway": [
+      [
+        "Daten beim Eingang prüfen",
+        "Kontrolliere, was eine Zeile darstellt, welche Spalten als Schlüssel dienen und wo Werte fehlen. Arbeite bei personenbezogenen oder vertraulichen Angaben mit zulässigen Übungsdaten oder einer geeigneten Umgebung."
+      ],
+      [
+        "Abgleich und Berechnung nachvollziehen",
+        "Lege für einen kleinen Ausschnitt die erwarteten Treffer oder Summen selbst fest. Vergleiche sie mit der KI-Ausgabe. Wenn die Werte abweichen, prüfe zuerst Dubletten, Zeitfilter und Einheiten."
+      ],
+      [
+        "Ergebnisse für die Übergabe festhalten",
+        "Trenne überprüfte Zahlen, offene Fälle und tatsächliche Empfehlungen. Dokumentiere für jede wichtige Zahl die Quelle und die Rechenregel, damit jemand den Bericht nachprüfen kann."
+      ]
+    ],
+    "choose": "Datenkompetenz mit KI führt von der Erhebung zur Entscheidung. Der Monatsbericht fokussiert auf wiederkehrende CSV-Auswertungen. Für ungleiche Inventarlisten passt der Listenabgleich, für Weiterverarbeitung mit Feldregeln der JSON-Kurs.",
+    "resources": [
+      [
+        "Zwei Datenlisten mit ChatGPT kontrolliert abgleichen",
+        "/artikel/datenlisten-mit-chatgpt-abgleichen/"
+      ],
+      [
+        "Kundendaten in ChatGPT",
+        "/artikel/kundendaten-in-chatgpt/"
+      ]
+    ],
+    "picks": [
+      "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung",
+      "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht",
+      "mit-chatgpt-zwei-datenlisten-abgleichen"
+    ]
+  },
+  "teams": {
+    "slug": "ki-im-arbeitsalltag",
+    "label": "KI im Arbeitsalltag",
+    "title": "KI im Arbeitsalltag lernen",
+    "description": "Praxiskurse für wiederkehrende Arbeitsaufgaben, von Produktfeedback und Onboarding bis zu Prozesskarten und Freigaben für KI-Agenten.",
+    "short": "Arbeitsabläufe, Onboarding und KI-Agenten an praktischen Aufgaben üben.",
+    "pathway": [
+      [
+        "Eine konkrete Aufgabe auswählen",
+        "Starte mit einem wiederkehrenden Vorgang wie einer internen Ankündigung oder der Auswertung von Rückmeldungen. Definiere vorab, welches Ergebnis jemand anschließend nutzen soll."
+      ],
+      [
+        "Verantwortung und Freigabe aufschreiben",
+        "Halte bei Übergaben fest, was eine KI vorbereiten kann, wer die Quelle prüft und wer die Entscheidung trifft. Teste den Ablauf auch mit einer fehlenden Angabe oder einer abgelehnten Freigabe."
+      ],
+      [
+        "Die Wirkung anhand eines Beispiels prüfen",
+        "Vergleiche ähnliche Fälle mit dokumentierter Bearbeitungszeit und Nacharbeit. Berücksichtige Fehler und fehlende Beobachtungen, bevor du aus einer Zeitmessung auf den ganzen Ablauf schließt."
+      ]
+    ],
+    "choose": "Für Kommunikation und Planung eignen sich die Kurse zum KI-Pilot und Onboarding. Wer Zuständigkeiten sichtbar machen will, wählt eine Prozesskarte. Für KI-Agenten gibt es ein eigenes Praxisbeispiel mit Freigabepunkten.",
+    "resources": [],
+    "picks": [
+      "ki-im-team-einfuhren-kommunikation-mit-chatgpt",
+      "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen",
+      "ki-agenten-im-buro-mit-freigabepunkten-steuern"
+    ]
+  }
+}

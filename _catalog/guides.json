@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "notebooklm-quellen-pruefen",
+    "topic": "chatgpt",
+    "title": "Widersprüchliche Quellen mit NotebookLM prüfen",
+    "description": "Übe an einem fiktiven Projekttermin, wie du in NotebookLM unterschiedliche Versionen prüfst und ein belegtes Briefing erstellst.",
+    "updated": "2026-12-02",
+    "course": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
+    "intro": "Ein Antwortsatz kann sauber formuliert sein und sich trotzdem auf den falschen Stand stützen. In dieser Übung legst du für Termin und Raum jeweils fest, welche Fundstelle eine Aussage trägt und was offenbleibt.",
+    "sample": "Plan_v1.txt        | Entwurf | 18. Mai, Werkraum A\nEntscheidung.txt   | Freigabe | 19. Mai, Werkraum A\nRaumhinweis.txt    | Offene Meldung | Werkraum B angefragt",
+    "steps": [
+      ["Dokumente einzeln benennen", "Lege drei kleine Textdateien mit den fiktiven Angaben an. Halte in jeder Datei fest, ob sie eine bestätigte Entscheidung, einen Entwurf oder einen offenen Hinweis enthält."],
+      ["Fundstellen für Termin und Raum getrennt erfassen", "Frage für jede Aussage nach Dokumenttitel, kurzer Textstelle und Status. Öffne den jeweiligen Quellenhinweis und lies die Stelle im Dokument selbst."],
+      ["Ein überprüfbares Briefing schreiben", "Halte den Termin am 19. Mai in Werkraum A fest und kennzeichne Werkraum B als offene Alternative. Gib an, auf welcher Grundlage du den Stand später ändern würdest."]
+    ],
+    "result": "Eine andere Person soll deinen Termin, den bestätigten Raum und die Anfrage für Werkraum B im Briefing voneinander unterscheiden und jede Angabe im zugehörigen Dokument nachlesen können."
+  },
+  {
+    "slug": "codex-python-mit-tests",
+    "topic": "entwicklung",
+    "title": "Ein Python-Projekt mit Codex und Tests beginnen",
+    "description": "Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.",
+    "updated": "2026-12-02",
+    "course": "openai-codex-python-praxisprojekt-von-null-bis-release",
+    "intro": "Ein kleiner Wareneingangsprüfer ist ein überschaubares erstes Projekt. Lege vor der Umsetzung fest, welche Zeilen akzeptiert werden und welche der Bericht zur Prüfung ausweisen soll. Diese Beispiele geben dir einen Maßstab, wenn du später die vorgeschlagene Änderung prüfst.",
+    "sample": "beleg,artikel,menge\nWE-01,Schraube,12\nWE-02,Dichtung,0\nWE-03,Schraube,unbekannt",
+    "steps": [
+      ["Regeln und Ausgabe festlegen", "In diesem Beispiel ist jede ganze Zahl ab eins eine gültige Menge. Eine Null und ein Textwert werden als Fehler mit Belegkennung ausgegeben. Entscheide, ob die Verarbeitung nach einer fehlerhaften Zeile weiterlaufen soll."],
+      ["Einen gültigen Fall und zwei Fehlerfälle testen", "Schreibe die erwarteten Ergebnisse für WE-01, WE-02 und WE-03 auf, bevor du den Parser erstellst. Prüfe danach, ob der Parser genau diese Ergebnisse liefert."],
+      ["Den Bericht außerhalb des Tests ansehen", "Führe das Werkzeug mit der Beispieldatei aus. Lies den Bericht und vergleiche ihn mit den Eingabezeilen. Prüfe, ob die Ausgabedatei die beiden fehlerhaften Zeilen eindeutig zuordnet."]
+    ],
+    "result": "Eine gültige Buchung mit Menge 12 und zwei nachvollziehbare Fehlerhinweise. Ein frischer Testlauf muss dieses Ergebnis ohne manuelle Nachbearbeitung wiederholen."
+  },
+  {
+    "slug": "datenlisten-mit-chatgpt-abgleichen",
+    "topic": "daten",
+    "title": "Zwei Datenlisten mit ChatGPT kontrolliert abgleichen",
+    "description": "Lerne an fiktiven Inventarlisten, wie du Treffer, Dubletten und offene Zuordnungen beim Tabellenabgleich unterscheidest.",
+    "updated": "2026-12-02",
+    "course": "mit-chatgpt-zwei-datenlisten-abgleichen",
+    "intro": "Bei einem Listenabgleich muss jede Zuordnung später erklärbar sein. Lege darum zuerst einen Schlüssel fest und prüfe, ob er auf beiden Seiten eindeutig vorkommt. Mit diesen kleinen Übungslisten kannst du eine vorgeschlagene Zuordnung sofort kontrollieren.",
+    "sample": "Inventur                      Stammdaten\nA-101 | Adapter               A-101 | Adapter\nA-104 | Netzteil              A-114 | Netzteil\nA-107 | Kabel                  A-107 | Kabel\n                               A-107 | Kabelsatz",
+    "steps": [
+      ["ID als Schlüssel festlegen", "Übernimm Treffer automatisch, wenn eine ID auf jeder Seite genau einmal vorkommt. Prüfe ein paar Treffer direkt in den Originalzeilen."],
+      ["Abweichende und doppelte Fälle trennen", "Lass A-104 und A-114 wegen der verschiedenen IDs zur Prüfung offen. Ordne A-107 erst nach einer Prüfung der doppelten Stammdaten zu."],
+      ["Ein Prüfprotokoll erstellen", "Halte pro Fall die Eingabe-ID, die vorgeschlagene Zuordnung, den Prüfstatus und einen kurzen Grund fest. Prüfe, ob Anzahl und Status zum Ausgangsmaterial passen."]
+    ],
+    "result": "A-101 ist eindeutig zugeordnet. Der ähnliche Name bei A-104 und A-114 und die doppelte A-107 bleiben mit unterschiedlichen Gründen offen."
+  }
+]

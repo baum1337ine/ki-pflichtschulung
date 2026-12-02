@@ -15,6 +15,70 @@
     "updated": "2026-12-02"
   },
   {
+    "id": 7472947,
+    "slug": "ki-fur-customer-success-abwanderung-fruh-erkennen",
+    "title": "KI für Customer Success: Abwanderung früh erkennen",
+    "topic": "teams",
+    "referralCode": "3A5A6B46303EC41A15BC",
+    "description": "Werte Nutzungsrückgänge und Beschwerden mit ChatGPT aus und entwirf ein geprüftes Playbook für die Kundenbindung.",
+    "audience": "Customer-Success-Fachkräfte, die Kontosignale auswerten und Betreuungsmaßnahmen fachlich vorbereiten",
+    "goals": [
+      "Vergleichbare Nutzungsfenster bewerten und bestätigte Beschwerdeepisoden zählen",
+      "Zwölf fiktive Konten nach belegten Kriterien für die Betreuung priorisieren",
+      "Einen ChatGPT-Antwortassistenten an sechs eigenständigen Fällen testen und die Ergebnisse dokumentieren"
+    ],
+    "updated": "2026-12-02",
+    "listedOn": "2026-12-02"
+  },
+  {
+    "id": 7473155,
+    "slug": "ollama-im-buro-dokumente-lokal-prufen-und-belegen",
+    "title": "Ollama im Büro: Dokumente lokal prüfen und belegen",
+    "topic": "entwicklung",
+    "referralCode": "40CD59CADEB08FF10B29",
+    "description": "Wähle die gültige Dokumentfassung, teste ein lokales Ollama-Modell und prüfe Antworten an exakten Zitaten.",
+    "audience": "Einsteiger in lokale KI, die geschäftliche Dokumente auswerten und Ergebnisse am Original belegen möchten",
+    "goals": [
+      "Freigabe, Fassung, Region und Gültigkeit an einem Stichtag prüfen",
+      "Gespeicherte Testläufe auswerten und eigene lokale Ollama-Anfragen nachvollziehen",
+      "Dokumentkennung, Wortlaut und Aussage abgleichen und nicht belegte Antworten als offen ausweisen"
+    ],
+    "updated": "2026-12-02",
+    "listedOn": "2026-12-02"
+  },
+  {
+    "id": 7473287,
+    "slug": "softwaretests-mit-codex-vom-fehler-zum-regressionstest",
+    "title": "Softwaretests mit Codex: Vom Fehler zum Regressionstest",
+    "topic": "entwicklung",
+    "referralCode": "EC00A425CCFC22B3B96D",
+    "description": "Reproduziere einen Buchungsfehler, schreibe einen Python-Regressionstest und prüfe den Fix mit Datenvertrag und Browserprobe.",
+    "audience": "Entwicklerinnen, Entwickler und QA-Einsteigende mit ersten Python-Kenntnissen",
+    "goals": [
+      "Aus einem Bugreport ein reproduzierbares Soll ableiten",
+      "Einen gezielten Regressionstest mit Python unittest schreiben und vor dem Fix ausführen",
+      "Eine Codex-Änderung anhand von Diff, Nachbarfällen und Browserprobe abnehmen"
+    ],
+    "updated": "2026-12-02",
+    "listedOn": "2026-12-02"
+  },
+  {
+    "id": 7472743,
+    "slug": "chatgpt-fur-weiterbildung-lernpfade-und-assessments",
+    "title": "ChatGPT für Weiterbildung: Lernpfade und Assessments",
+    "topic": "teams",
+    "referralCode": "E76BAA87E3CFBF433A6E",
+    "description": "Entwickle mit ChatGPT drei adaptive Lernpfade, prüfe die Lernaufgaben und werte den Transfer anhand fiktiver Übungsdaten aus.",
+    "audience": "Menschen mit ChatGPT-Grundkenntnissen, die Einarbeitung, Schulungen oder Lernprogramme gestalten",
+    "goals": [
+      "Aus einem Arbeitsablauf ein überprüfbares Lernziel ableiten",
+      "Einstiegsaufgaben und drei adaptive Lernpfade entwickeln",
+      "Arbeitsproben mit klaren Kriterien bewerten und Lernfortschritte nachvollziehen"
+    ],
+    "updated": "2026-12-02",
+    "listedOn": "2026-12-02"
+  },
+  {
     "id": 7472417,
     "slug": "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung",
     "topic": "daten",
