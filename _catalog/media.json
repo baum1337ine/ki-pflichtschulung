@@ -1,11 +1,10 @@
 {
   "portrait": {
-    "file": "dominik-kursavatar.jpg",
-    "alt": "Kursavatar von Dominik Schuller",
-    "caption": "Dominik Schuller, dargestellt mit seinem Kursavatar",
-    "width": 604,
-    "height": 1080,
-    "small": "dominik-kursavatar-480.jpg"
+    "file": "dominik-notebooklm-standbild.jpg",
+    "alt": "Dominik Schullers Kursavatar im hellblauen Hemd vor petrolfarbenem Hintergrund",
+    "caption": "Dominik Schuller · KI-Kursavatar aus der NotebookLM-Kursvorschau",
+    "width": 420,
+    "height": 456
   },
   "courses": {
     "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {

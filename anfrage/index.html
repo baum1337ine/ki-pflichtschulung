@@ -163,7 +163,7 @@
   footer a:hover{color:#fff}
   .fineprint{margin-top:18px;font-size:.8rem;color:#6a76ad}
 
-  body{background:linear-gradient(165deg,var(--navy),var(--navy3));min-height:100vh;
+  #inhalt{background:linear-gradient(165deg,var(--navy),var(--navy3));min-height:70vh;
     display:flex;align-items:center;justify-content:center;padding:28px 20px}
   .box2{background:#fff;border-radius:22px;padding:44px 46px;max-width:520px;width:100%;
     box-shadow:0 24px 70px rgba(0,0,0,.3)}
@@ -182,8 +182,19 @@
   .alt{text-align:center;font-size:.93rem;color:var(--muted)}
   .alt a{color:var(--navy);font-weight:600}
 </style>
+  <link rel="stylesheet" href="/assets/navigation.css">
 </head>
 <body>
+<!-- Navigation Kopf Start -->
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+<!-- Navigation Kopf Ende -->
+<main id="inhalt">
 <div class="box2">
   <div class="mk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="#FFCC00"/><path d="m10.6 14.4-2.3-2.3-1.3 1.3 3.6 3.6 6.4-6.4-1.3-1.3-5.1 5.1z" fill="#1E2761"/></svg>KI-<b>Pflichtschulung</b></div>
   <h1>Ihre Anfrage</h1>
@@ -193,7 +204,7 @@
   <div class="adr"><span>Oder direkt an</span>
     <a href="mailto:kontakt@ki-pflichtschulung.online">kontakt@ki-pflichtschulung.online</a></div>
   <p class="alt">Sie wollen sich erst informieren?<br>
-    <a href="/fuer-firmen/">Schulung für Firmen</a> ·
+    <a href="/kurse/">Udemy-Kurse ansehen</a> ·
     <a href="/selbsttest/">Selbsttest in 8 Fragen</a> ·
     <a href="/">Zur Startseite</a></p>
 </div>
@@ -202,5 +213,18 @@ setTimeout(function () {
   try { window.location.href = document.getElementById("go").href; } catch (e) {}
 }, 700);
 </script>
+</main>
+<!-- Navigation Fuß Start -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+<!-- Navigation Fuß Ende -->
 </body>
 </html>
