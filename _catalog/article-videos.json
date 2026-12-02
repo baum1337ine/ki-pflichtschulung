@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "ki-schulung-artikel-4",
+    "article": "ist-ki-schulung-pflicht",
+    "id": "szwpZSiFEsc",
+    "title": "Ist KI-Schulung für Mitarbeiter Pflicht? Artikel 4 EU AI Act einfach erklärt",
+    "heading": "Video zur KI-Schulung nach Artikel 4 EU AI Act",
+    "description": "Dominik Schuller erklärt, warum Unternehmen beim Einsatz von KI auf ausreichende KI-Kompetenz achten müssen und wie sie den Schulungsbedarf einordnen können.",
+    "durationSeconds": 228,
+    "uploadedOn": "2026-07-27",
+    "lesson": "Beginne mit den Aufgaben und den Personen, die tatsächlich mit KI arbeiten. Der verlinkte Ratgeber erläutert den aktuellen Stand und zeigt, wie du passende Maßnahmen nachvollziehbar dokumentierst.",
+    "articleTitle": "Ist eine KI-Schulung Pflicht?"
+  },
+  {
+    "slug": "kundendaten-in-chatgpt",
+    "article": "kundendaten-in-chatgpt",
+    "id": "wiH03wi_xn0",
+    "title": "Darf ich Kundendaten in ChatGPT eingeben? DSGVO, Geheimnisse & AI Act",
+    "heading": "Video zu Kundendaten in ChatGPT",
+    "description": "Dominik Schuller erklärt, welche Fragen sich vor der Eingabe von Kundendaten in ein KI-Werkzeug zu Datenschutz, Geschäftsgeheimnissen und dem konkreten Anwendungsfall stellen.",
+    "durationSeconds": 181,
+    "uploadedOn": "2026-07-26",
+    "lesson": "Prüfe zuerst, welche Angaben für die Aufgabe erforderlich sind und welches Werkzeug intern freigegeben ist. Im Ratgeber kannst du den Ablauf mit einer vollständig fiktiven Kundenanfrage ausprobieren.",
+    "articleTitle": "Darf ich Kundendaten in ChatGPT eingeben?"
+  }
+]

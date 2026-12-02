@@ -34,4 +34,26 @@
       <video:publication_date>2026-12-02</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/videos/ki-schulung-artikel-4/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/artikel/ist-ki-schulung-pflicht/video-vorschau.jpg</video:thumbnail_loc>
+      <video:title>Ist KI-Schulung für Mitarbeiter Pflicht? Artikel 4 EU AI Act einfach erklärt</video:title>
+      <video:description>Dominik Schuller erklärt, warum Unternehmen beim Einsatz von KI auf ausreichende KI-Kompetenz achten müssen und wie sie den Schulungsbedarf einordnen können.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/szwpZSiFEsc</video:player_loc>
+      <video:duration>228</video:duration>
+      <video:publication_date>2026-07-27</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/videos/kundendaten-in-chatgpt/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/artikel/kundendaten-in-chatgpt/video-vorschau.jpg</video:thumbnail_loc>
+      <video:title>Darf ich Kundendaten in ChatGPT eingeben? DSGVO, Geheimnisse &amp; AI Act</video:title>
+      <video:description>Dominik Schuller erklärt, welche Fragen sich vor der Eingabe von Kundendaten in ein KI-Werkzeug zu Datenschutz, Geschäftsgeheimnissen und dem konkreten Anwendungsfall stellen.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/wiH03wi_xn0</video:player_loc>
+      <video:duration>181</video:duration>
+      <video:publication_date>2026-07-26</video:publication_date>
+    </video:video>
+  </url>
 </urlset>

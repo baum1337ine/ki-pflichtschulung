@@ -397,6 +397,9 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .option-grid p, .option-facts { color: var(--muted); }
 .option-facts { font-size: .9rem; font-weight: 650; }
 .exercise-note { border-inline-start: .2rem solid #6574b5; padding-inline-start: .75rem; }
+.watch-embed { position: relative; }
+.watch-embed img, .watch-embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: .65rem; }
+.watch-embed button { display: flex; margin-top: .75rem; }
 #gegenprobe, #voraussetzungen { scroll-margin-top: 5rem; }
 @media (max-width: 440px) {
   .hero-main-actions { row-gap: .15rem; }

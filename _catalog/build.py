@@ -181,6 +181,8 @@ def navigation_links(path):
     section = path
     if path.startswith("/vorschauen/"):
         section = "/kurse/"
+    elif path.startswith("/videos/"):
+        section = "/artikel/"
     elif path in ("/ai-act-fristen/", "/selbsttest/"):
         section = "/artikel/"
     links = []
@@ -620,6 +622,20 @@ def watch_path(course):
     return f'/vorschauen/{course["slug"]}/'
 
 
+def article_video_path(video):
+    return f'/videos/{video["slug"]}/'
+
+
+def article_video_poster(video):
+    return f'/artikel/{video["article"]}/video-vorschau.jpg'
+
+
+def article_video_player_url(video):
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{11}", video["id"]):
+        raise ValueError(f'Ungültige YouTube-ID für {video["slug"]}')
+    return "https://www.youtube-nocookie.com/embed/" + video["id"]
+
+
 def copyable_data(data, target_id):
     return (
         f'<pre id="{target_id}" class="sample" tabindex="0" aria-label="Ausgangsdaten">{escape(data)}</pre>'
@@ -931,6 +947,38 @@ def render_watch(course):
                 [schema, crumb_data([*ancestors, (title, path)])], image=poster)
 
 
+def render_article_video(video, course):
+    path = article_video_path(video)
+    title = video["heading"]
+    poster = article_video_poster(video)
+    article = f'/artikel/{video["article"]}/'
+    source = "https://www.youtube.com/watch?v=" + video["id"]
+    player = article_video_player_url(video)
+    ancestors = [("Startseite", "/"), ("Wissen", "/artikel/"), (video["articleTitle"], article)]
+    schema = {"@type": "VideoObject", "name": video["title"], "description": video["description"],
+              "duration": f'PT{video["durationSeconds"]}S', "thumbnailUrl": ORIGIN + poster,
+              "uploadDate": video["uploadedOn"], "embedUrl": player, "inLanguage": "de"}
+    body = f"""    <section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "Video")}
+      <h1>{escape(title)}</h1><p>{escape(video["description"])}</p>
+    </div></section>
+    <article class="wrap section prose course-video watch-page">
+      <div class="watch-embed">
+        <img src="{poster}" width="1280" height="720" alt="" fetchpriority="high">
+        <button type="button" class="button button-dark" data-video-player hidden>Video auf dieser Seite abspielen</button>
+        <template><iframe src="{player}?autoplay=1" title="{escape(video["title"])}" width="1280" height="720"
+          allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></template>
+      </div>
+      <p>Beim Abspielen auf dieser Seite lädt der Player von YouTube. <a href="{source}">Direkt auf YouTube ansehen</a></p>
+      <p>Veröffentlicht am {visible_date(video["uploadedOn"], include_year=True)}.</p>
+      <section><h2>Zum Thema weiterlesen</h2><p>{escape(video["lesson"])}</p>
+        <p><a href="{article}">{escape(video["articleTitle"])}</a></p></section>
+      <section><h2>Den sicheren KI-Einsatz üben</h2>{booking_link(course, "article_video", "button button-dark")}{DISCLOSURE}</section>
+    </article>"""
+    return page(title, video["description"], path, body,
+                [schema, crumb_data([*ancestors, (title, path)])],
+                script="/assets/video-wiedergabe.js", image=poster)
+
+
 def render_instructor(portrait, courses, topics):
     path = "/dozent/"
     ancestors = [("Startseite", "/")]
@@ -1114,8 +1162,8 @@ def render_guide(guide, course, topic):
                 script="/assets/uebung.js", image=TOPIC_PREVIEWS.get(guide["topic"], ""))
 
 
-def render_video_sitemap(courses):
-    entries = []
+def render_video_sitemap(courses, article_videos):
+    sources = []
     for course in courses:
         video = course["video"]
         fields = {
@@ -1126,8 +1174,18 @@ def render_video_sitemap(courses):
             "duration": str(round(video["durationSeconds"])),
             "publication_date": video["uploadedOn"],
         }
+        sources.append((watch_path(course), fields))
+    for video in article_videos:
+        sources.append((article_video_path(video), {
+            "thumbnail_loc": ORIGIN + article_video_poster(video),
+            "title": video["title"], "description": video["description"],
+            "player_loc": article_video_player_url(video), "duration": str(video["durationSeconds"]),
+            "publication_date": video["uploadedOn"],
+        }))
+    entries = []
+    for path, fields in sources:
         tags = "\n".join(f"      <video:{key}>{escape(value)}</video:{key}>" for key, value in fields.items())
-        entries.append(f"  <url>\n    <loc>{ORIGIN}{watch_path(course)}</loc>\n    <video:video>\n{tags}\n    </video:video>\n  </url>")
+        entries.append(f"  <url>\n    <loc>{ORIGIN}{path}</loc>\n    <video:video>\n{tags}\n    </video:video>\n  </url>")
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
@@ -1138,6 +1196,7 @@ def render_video_sitemap(courses):
 
 def generate(courses, topics, portrait):
     guides = read_json("guides.json")
+    article_videos = read_json("article-videos.json")
     guide_chapters = read_json("exercise-chapters.json")["guide"]
     by_slug = {course["slug"]: course for course in courses}
     for guide in guides:
@@ -1161,6 +1220,8 @@ def generate(courses, topics, portrait):
     })
     videos = [course for course in courses if course["video"]]
     outputs.update({watch_path(course).lstrip("/") + "index.html": render_watch(course) for course in videos})
+    outputs.update({article_video_path(video).lstrip("/") + "index.html": render_article_video(video, by_slug[FEATURED[-1]])
+                    for video in article_videos})
     outputs.update({
         f"themen/{topic['slug']}/index.html": render_topic(key, topic, courses, topics)
         for key, topic in topics.items()
@@ -1187,10 +1248,12 @@ def generate(courses, topics, portrait):
         f'  <url><loc>{ORIGIN}{watch_path(course)}</loc><lastmod>{course["video"]["uploadedOn"]}</lastmod></url>'
         for course in videos
     )
+    urls.extend(f'  <url><loc>{ORIGIN}{article_video_path(video)}</loc><lastmod>{SITE_STRUCTURE_UPDATED}</lastmod></url>'
+                for video in article_videos)
     outputs["sitemap.xml"] = replace_generated(
         sitemap, "  <!-- Kurskatalog Start -->", "  <!-- Kurskatalog Ende -->", "\n".join(urls)
     )
-    outputs[VIDEO_SITEMAP_PATH.lstrip("/")] = render_video_sitemap(videos)
+    outputs[VIDEO_SITEMAP_PATH.lstrip("/")] = render_video_sitemap(videos, article_videos)
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     course_links = [
         "## KI-Kurse auf Deutsch", "",
@@ -1233,7 +1296,7 @@ def main():
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-    for pattern in ("kurse/*/index.html", "themen/*/index.html", "vorschauen/*/index.html"):
+    for pattern in ("kurse/*/index.html", "themen/*/index.html", "vorschauen/*/index.html", "videos/*/index.html"):
         stale.extend(str(path.relative_to(ROOT)) for path in ROOT.glob(pattern)
                      if str(path.relative_to(ROOT)) not in outputs)
     if stale:
