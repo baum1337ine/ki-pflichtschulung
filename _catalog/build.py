@@ -67,6 +67,9 @@ def validate_detail(slug, detail):
     ]
     if any(not text.strip() for text in required):
         raise ValueError(f"Leerer Kursabschnitt: {slug}")
+    extension = practice.get("extension")
+    if extension and not all(extension[key].strip() for key in ("task", "check")):
+        raise ValueError(f"Unvollständige Vertiefungsaufgabe: {slug}")
     for field in ("durationMinutes", "lessonCount"):
         if field in detail and (type(detail[field]) is not int or detail[field] <= 0):
             raise ValueError(f"Ungültige Kursangabe {field}: {slug}")
@@ -535,6 +538,14 @@ def render_course(course, courses, topics, guides):
         "ol", "steps",
     )
     practice = detail["practice"]
+    extension = practice.get("extension")
+    extended_exercise = ""
+    if extension:
+        extended_exercise = (
+            '\n          <details><summary>Vertiefungsaufgabe</summary>'
+            f'<p>{escape(extension["task"])}</p>'
+            f'<p><strong>Gegenprobe.</strong> {escape(extension["check"])}</p></details>'
+        )
     requirements = ""
     if detail.get("requirements"):
         requirements = f'<section><h2>Was du brauchst</h2>{plain_list(detail["requirements"], css="goals")}</section>'
@@ -584,7 +595,7 @@ def render_course(course, courses, topics, guides):
           <details><summary>Aufgabe und Prüfergebnis ansehen</summary>
             {plain_list(practice["steps"], "ol", "goals")}
             <p><strong>So prüfst du dein Ergebnis.</strong> {escape(practice["result"])}</p>
-          </details>
+          </details>{extended_exercise}
         </section>
         {requirements}
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2>{faq_block(detail["faq"])}</section>
@@ -689,6 +700,11 @@ def render_instructor(portrait, courses, topics):
     path = "/dozent/"
     ancestors = [("Startseite", "/")]
     description = "Dominik Schuller entwickelt deutschsprachige Udemy-Praxiskurse zu KI, ChatGPT, NotebookLM und OpenAI Codex."
+    demos = [course for course in courses if course["video"]]
+    samples = as_list(
+        [f'<a href="{watch_path(course)}">{escape(course["video"]["title"])}</a>' for course in demos],
+        css="text-links",
+    )
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Dozent")}<h1>{INSTRUCTOR}</h1><p>{description}</p>
     </div></section>
@@ -701,6 +717,7 @@ def render_instructor(portrait, courses, topics):
           <a class="button button-dark" href="/kurse/">Alle Kurse entdecken</a>
           <p><a href="{PROFILE}">Dozentenprofil auf Udemy</a></p>
         </section>
+        <section><h2>So sehen die Kursaufgaben aus</h2>{samples}</section>
       </div>
     </div>
     <section class="featured"><div class="wrap section"><h2>Über diese Themen unterrichte ich</h2>
