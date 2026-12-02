@@ -101,7 +101,7 @@
     "lessonCount": 30
   },
   "openai-codex-python-praxisprojekt-von-null-bis-release": {
-    "seoTitle": "OpenAI Codex und Python: Vom Projektstart zum Release",
+    "seoTitle": "OpenAI Codex Python Kurs mit Tests und Release",
     "intro": [
       "Du beginnst mit einem leeren Git-Ordner und baust einen lokalen Prüfer für Wareneingänge. Das Programm verarbeitet fiktive Belegdaten, meldet Auffälligkeiten und liefert über die Kommandozeile ein Ergebnis, das sich an denselben Eingabedateien wiederholen lässt.",
       "Codex unterstützt bei Planung und Umsetzung. Die Abnahmekriterien kommen aus den Eingabefällen und deinen Tests. Eine fehlerhafte Stornoregel zeigt, weshalb du auch plausibel wirkenden Code mit einem unabhängigen Test prüfen solltest. Die letzte Etappe führt vom funktionsfähigen Projekt zum erneut prüfbaren Release-Archiv."
@@ -132,7 +132,11 @@
         "Führe den Prüfer für beide Varianten aus und halte jede Abweichung vom Sollzustand fest.",
         "Wiederhole den Vergleich mit einer frisch entpackten Kopie und notiere die verwendeten Dateinamen und Befehle."
       ],
-      "result": "Eine kurze Abnahmeliste zeigt, welcher Eingabefall welches Verhalten nachweist und ob das Archiv eigenständig funktioniert."
+      "result": "Eine kurze Abnahmeliste zeigt, welcher Eingabefall welches Verhalten nachweist und ob das Archiv eigenständig funktioniert.",
+      "extension": {
+        "task": "Ergänze einen Wareneingang mit einer unbekannten Artikelnummer und eine zweite Zeile mit abweichender Menge. Formuliere vorher beide Soll-Ergebnisse.",
+        "check": "Der Test meldet die unbekannte Position separat und zählt die Mengenabweichung beim bekannten Artikel genau einmal."
+      }
     },
     "requirements": [
       "Python, Git und ein Terminal für die lokalen Übungen",
@@ -1266,7 +1270,7 @@
     "lessonCount": 14
   },
   "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
-    "seoTitle": "CSV mit ChatGPT prüfen und Monatsbericht erstellen",
+    "seoTitle": "CSV-Daten mit ChatGPT prüfen und einen Monatsbericht erstellen",
     "intro": [
       "Eine Monatsdatei kann nach zwölf Fällen aussehen, obwohl dieselbe Retoure doppelt erfasst ist. Im Kurs arbeitest du am fiktiven Shop Nordufer. Du prüfst Rohzeilen, eindeutige Fälle und fehlende Zeitangaben, bevor du mit ChatGPT Kennzahlen und einen Bericht erstellst.",
       "Eine ungewöhnlich lange Retoure zeigt, wie stark sich Durchschnitt und Median unterscheiden können. Du rechnest beide Werte nach, behältst den belegten Fall in der Hauptauswertung und kennzeichnest den Vergleich ohne diesen Fall separat."
@@ -1297,7 +1301,11 @@
         "Vergleiche Mittelwert und Median mit den vollständigen Fällen und lass beide Werte danach ohne die 15-Stunden-Retoure erneut berechnen.",
         "Schreibe zwei Berichtssätze, die den Hauptwert und den separat berechneten Vergleich jeweils richtig einordnen."
       ],
-      "result": "Dein Bericht erklärt, welche Kennzahl sich durch den langen Fall besonders stark verändert und welche Daten in jede Berechnung eingeflossen sind."
+      "result": "Dein Bericht erklärt, welche Kennzahl sich durch den langen Fall besonders stark verändert und welche Daten in jede Berechnung eingeflossen sind.",
+      "extension": {
+        "task": "Füge eine gültige Buchung, eine doppelte Belegnummer und eine Zeile mit fehlender Menge ein. Rechne den Beitrag jeder Zeile zum Gesamtwert nach.",
+        "check": "Die gültige Buchung erhöht den Gesamtwert einmal. Die doppelte und die unvollständige Zeile stehen mit Begründung im Prüfprotokoll."
+      }
     },
     "requirements": [
       "Zugang zu ChatGPT für die gezeigten CSV-Arbeitsschritte.",
@@ -1317,7 +1325,7 @@
     "lessonCount": 14
   },
   "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
-    "seoTitle": "NotebookLM lernen und Antworten an Quellen prüfen",
+    "seoTitle": "Gemini Notebook (NotebookLM) lernen und Quellen prüfen",
     "intro": [
       "Drei Dokumente für ein Repair-Café nennen unterschiedliche Zeiten, Räume und Platzangaben. Mit NotebookLM, im Kurs auch als Gemini Notebook gezeigt, baust du daraus ein privates Arbeitsnotebook und prüfst, welche Aussagen durch den jeweils gültigen Stand belegt sind.",
       "Aus den geprüften Angaben erstellst du ein Briefing für das Empfangsteam. Danach erzeugst du Lernkarten und ein Quiz und vergleichst diese mit den Quellen. Im zweiten Praxisfall zum Büchertausch überträgst du den Ablauf auf neue Dokumente und eine nachträgliche Änderung."
@@ -1348,7 +1356,11 @@
         "Stelle dieselbe Frage einmal mit der Freigabe als alleiniger Quelle und einmal mit allen drei Dokumenten.",
         "Öffne die Fundstellen und notiere für Startzeit und Raum jeweils den gültigen Stand und eine offene Frage, falls eine Angabe fehlt."
       ],
-      "result": "Du hast zwei belegte Angaben fürs Empfangsteam und kannst erklären, warum Angaben aus einer älteren Vorlage abweichen."
+      "result": "Du hast zwei belegte Angaben fürs Empfangsteam und kannst erklären, warum Angaben aus einer älteren Vorlage abweichen.",
+      "extension": {
+        "task": "Füge dem Quellenpaket eine Datei hinzu, die nur den Raum ändert. Schreibe dein Briefing erneut mit einem Beleg für jede Teilangabe.",
+        "check": "Die Fundstelle zum Raum ändert sich. Der Beleg zur Uhrzeit bleibt gültig."
+      }
     },
     "requirements": [
       "Browser und Internetverbindung.",
