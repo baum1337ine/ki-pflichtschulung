@@ -7,11 +7,12 @@
 ## KI-Kurse auf Deutsch
 
 - [Alle KI-Kurse mit Suche](https://ki-pflichtschulung.online/kurse/): Kurskatalog von Dominik Schuller.
+- [Udemy-Kurse vergleichen](https://ki-pflichtschulung.online/kurse/vergleichen/): Aufgaben, Laufzeiten und Voraussetzungen.
 - [Dozent Dominik Schuller](https://ki-pflichtschulung.online/dozent/): Informationen zur Lehrmethode.
 
 ### Themen
 
-- [ChatGPT & NotebookLM](https://ki-pflichtschulung.online/themen/chatgpt-und-notebooklm/): Mit ChatGPT loslegen, eigene Projekte aufsetzen und Quellen prüfen.
+- [ChatGPT & Gemini Notebook](https://ki-pflichtschulung.online/themen/chatgpt-und-notebooklm/): Mit ChatGPT loslegen, eigene Projekte aufsetzen und Quellen prüfen.
 - [Codex & Programmieren](https://ki-pflichtschulung.online/themen/codex-und-python/): Python-Projekte umsetzen und KI-Änderungen mit Tests und Git prüfen.
 - [KI-Kompetenz & Sicherheit](https://ki-pflichtschulung.online/themen/ki-kompetenz-und-sicherheit/): Den EU AI Act verstehen und digitale Risiken im Alltag erkennen.
 - [Daten & Berichte](https://ki-pflichtschulung.online/themen/datenanalyse-mit-ki/): Tabellen prüfen, Listen abgleichen und Zahlen im Bericht belegen.
@@ -56,9 +57,19 @@
 
 ### Praxisanleitungen
 
-- [Widersprüchliche Quellen mit NotebookLM prüfen](https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/): Übe an einem fiktiven Projekttermin, wie du in NotebookLM unterschiedliche Versionen prüfst und ein belegtes Briefing erstellst.
-- [Ein Python-Projekt mit Codex und Tests beginnen](https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/): Definiere am Beispiel eines Wareneingangsprüfers Datenregeln, Sollwerte und Testfälle für dein erstes Python-Projekt mit Codex.
-- [Zwei Datenlisten mit ChatGPT kontrolliert abgleichen](https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/): Lerne an fiktiven Inventarlisten, wie du Treffer, Dubletten und offene Zuordnungen beim Tabellenabgleich unterscheidest.
+- [Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen](https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/): Prüfe widersprüchliche Termine und Räume in Gemini Notebook, früher NotebookLM. Vier fiktive Quellen und eine Belegtabelle zeigen dir den Ablauf.
+- [Ein Python-Projekt mit Codex und Tests beginnen](https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/): Starte einen Wareneingangsprüfer in Python mit Codex. Sechs CSV-Zeilen liefern klare Regeln, Grenzfälle und überprüfbare Sollwerte.
+- [Zwei Datenlisten mit ChatGPT kontrolliert abgleichen](https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/): Gleiche zwei fiktive CSV-Listen mit ChatGPT ab und unterscheide bestätigte Treffer, doppelte IDs und Mengenabweichungen.
+- [ChatGPT-Antworten mit drei Gegenproben prüfen](https://ki-pflichtschulung.online/artikel/chatgpt-antworten-mit-gegenproben-pruefen/): Bewerte einen ChatGPT-Prompt mit Kontrollfrage, Rechenprobe und fehlender Angabe. Ein fiktives Messprotokoll liefert die Soll-Antworten.
+- [Einen Python-Regressionstest mit Codex nachvollziehen](https://ki-pflichtschulung.online/artikel/codex-regressionstest-python-unittest/): Reproduziere einen fiktiven Buchungsfehler mit Python unittest. Ein gezielter Test und zwei Nachbarfälle prüfen die Änderung von Codex.
+- [Ollama-Übung zu widersprüchlichen Dokumentversionen](https://ki-pflichtschulung.online/artikel/ollama-dokumente-lokal-quellen-version-pruefen/): Prüfe mit einem lokalen Ollama-Modell, welche Dokumentfassung für einen Stichtag gilt. Ein fiktiver Fall liefert klare Belege und Soll-Antworten.
+- [ChatGPT und NotebookLM bei Quellenarbeit vergleichen](https://ki-pflichtschulung.online/artikel/chatgpt-notebooklm-quellen-vergleich/): Teste ChatGPT und NotebookLM mit denselben drei fiktiven Quellen. Kontrolliere Datum, Platzanzahl und Originalbelege mit einer kurzen Punkteskala.
+
+### Kursvorschauen mit Transkript
+
+- [Vom Briefing zum Python-Release](https://ki-pflichtschulung.online/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/): Die Vorschau zeigt die Ausgabe eines Python-Prüfers für einen fiktiven Wareneingang. Der Bericht weist passende Mengen, Fehlmengen und offene Positionen aus.
+- [Zwei Datenlisten mit ChatGPT abgleichen](https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-zwei-datenlisten-abgleichen/): Die Vorschau führt in den fiktiven Werkstattfall ein. Zwei CSV-Dateien bilden die Grundlage für den Abgleich von doppelten Nummern, fehlenden Mengen und ähnlich benannten Artikeln.
+- [NotebookLM-Vorschau zum Quellencheck](https://ki-pflichtschulung.online/vorschauen/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/): Drei Dokumente nennen unterschiedliche Uhrzeiten und Räume für denselben Samstag. Die Vorschau zeigt den erfundenen Quellenkonflikt, mit dem der Kurs einsteigt.
 <!-- Kurskatalog Ende -->
 
 ## Referenzseiten

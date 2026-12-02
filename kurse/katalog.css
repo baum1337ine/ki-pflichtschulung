@@ -261,3 +261,36 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
   .filters { grid-template-columns: minmax(0, 1fr); }
   .hero-copy h1 { font-size: clamp(2.06rem, 10.1vw, 2.85rem); }
 }
+
+@media (min-width: 930px) {
+  .filters { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); }
+  .filters .reset-button { grid-column: 1 / -1; justify-self: start; }
+}
+.course-hero .hero-outcome { color: #fff; margin-top: 1rem; }
+.course-hero .hero-requirement { font-size: .95rem; }
+.hero-text-link { color: #fff; text-underline-offset: .2em; }
+.course-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #11183a; border-radius: .65rem; }
+.watch-page { max-width: 60rem; }
+.watch-page .button, .guide .button { margin-block: .5rem; }
+.course-end .booking-note, .watch-page .booking-note, .guide .booking-note, .table-wrap + .booking-note { color: var(--muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .65rem; }
+.comparison { min-width: 46rem; width: 100%; border-collapse: collapse; }
+.comparison caption { padding: .7rem; font-weight: 670; text-align: left; }
+.comparison th, .comparison td { text-align: left; vertical-align: top; border-top: 1px solid var(--line); padding: .8rem; }
+.comparison thead { background: var(--soft); }
+.mobile-booking { display: none; }
+@media (max-width: 700px) {
+  body:has(.mobile-booking) { padding-bottom: calc(6.6rem + env(safe-area-inset-bottom)); }
+  .mobile-booking:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 8;
+    padding: .55rem 1rem calc(.55rem + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .mobile-booking .button { width: min(100%, 28rem); }
+  .mobile-booking .booking-note { color: var(--muted); margin: .25rem auto 0; font-size: .76rem; }
+}

@@ -19,6 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/rag-zum-nachbauen-mit-einem-lokalen-handbuch/#kurs","name":"RAG zum Nachbauen mit einem lokalen Handbuch","description":"Baue die Suche im Handbuch nach und prüfe, ob Antworten durch die gefundenen Abschnitte belegt sind.","url":"https://ki-pflichtschulung.online/kurse/rag-zum-nachbauen-mit-einem-lokalen-handbuch/","inLanguage":"de","sameAs":"https://www.udemy.com/course/rag-zum-nachbauen-mit-einem-lokalen-handbuch/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Handbuchabschnitte lokal mit SQLite FTS5 durchsuchen","Konkrete Treffer als Kontext in ChatGPT verwenden","Fehler bei der Suche und in der Antwort einzeln nachvollziehen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT37M"},"image":"https://ki-pflichtschulung.online/assets/rag-handbuch-suchtreffer.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"RAG zum Nachbauen mit einem lokalen Handbuch","item":"https://ki-pflichtschulung.online/kurse/rag-zum-nachbauen-mit-einem-lokalen-handbuch/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/analytics.css">
+  <script src="/assets/analytics.js" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/kurse/buchung.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -36,11 +39,14 @@
         <h1>RAG zum Nachbauen mit einem lokalen Handbuch</h1>
         <p>Baue die Suche im Handbuch nach und prüfe, ob Antworten durch die gefundenen Abschnitte belegt sind.</p>
         <ul class="facts"><li>Deutsch</li><li>Udemy</li><li>37 Min. Video</li><li>12 Lektionen</li></ul>
-        <div class="hero-booking"><a class="button buy" href="https://www.udemy.com/course/rag-zum-nachbauen-mit-einem-lokalen-handbuch/?referralCode=AC48FCDF9E2990A081CF" rel="sponsored">Kurs auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Handbuchabschnitte lokal mit SQLite FTS5 durchsuchen</p><p class="hero-requirement">Python-Grundlagen und eine lokale Umgebung mit SQLite FTS5</p>
+        <div class="hero-booking" data-inline-booking><a class="button buy" href="https://www.udemy.com/course/rag-zum-nachbauen-mit-einem-lokalen-handbuch/?referralCode=AC48FCDF9E2990A081CF" rel="sponsored" data-udemy-course="rag-zum-nachbauen-mit-einem-lokalen-handbuch" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+        <p><a class="hero-text-link" href="#praxisbeispiel">Praxisbeispiel ansehen</a></p>
       </div>
     </section>
     <div class="wrap detail">
       <div class="prose">
+
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Eine RAG-Antwort kann eine konkrete Quelle nennen und trotzdem eine alte Vorschrift wiedergeben. In diesem Kurs baust du die Suche an einem fiktiven Handbuch selbst nach und kontrollierst, welche Abschnitte als Kontext für eine Antwort ausgewählt werden.</p>
 <p>Du führst die Volltextsuche lokal mit Python und SQLite aus und gibst ausgewählte Treffer an ChatGPT weiter. Aktuelle und archivierte Abschnitte liefern absichtlich unterschiedliche Auskünfte. An ihnen lernst du, einen unpassenden Treffer von einer fehlerhaften Auslegung eines passenden Treffers zu unterscheiden.</p><ul class="goals"><li>Handbuchabschnitte lokal mit SQLite FTS5 durchsuchen</li><li>Konkrete Treffer als Kontext in ChatGPT verwenden</li><li>Fehler bei der Suche und in der Antwort einzeln nachvollziehen</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Technisch Interessierte mit Python-Grundlagen.</p></section>
@@ -48,7 +54,7 @@
         <section class="exercise" id="praxisbeispiel">
           <p class="section-label">Praxisbeispiel</p>
           <h2>Zwei Abgabezeiten auf die richtige Fassung zurückführen</h2><p>Eine Archivfassung des fiktiven Handbuchs nennt 17 Uhr. Im aktuellen Abschnitt steht 16 Uhr. Bei der Volltextsuche tauchen beide Treffer auf.</p>
-          <figure class="exercise-figure"><img src="/assets/rag-handbuch-suchtreffer.png" width="1400" height="465" alt="Zwei konkrete Suchtreffer im fiktiven Handbuch mit Abschnittskennung, Datum und Versionsstatus" loading="lazy" decoding="async"><figcaption>Aus dem Kurs. Zwei Suchanfragen finden die Abschnitte N-04 und N-07, die später als Kontext dienen.</figcaption></figure>
+          <figure class="exercise-figure"><img src="/assets/rag-handbuch-suchtreffer.png" width="1400" height="465" srcset="/assets/rag-handbuch-suchtreffer-480.png 480w, /assets/rag-handbuch-suchtreffer.png 1400w" sizes="(max-width: 700px) 90vw, 650px" alt="Zwei konkrete Suchtreffer im fiktiven Handbuch mit Abschnittskennung, Datum und Versionsstatus" loading="lazy" decoding="async"><figcaption>Aus dem Kurs. Zwei Suchanfragen finden die Abschnitte N-04 und N-07, die später als Kontext dienen.</figcaption></figure>
           <details><summary>Aufgabe und Prüfergebnis ansehen</summary>
             <ol class="goals"><li>Suche nach dem Begriff Abgabe und notiere Abschnitts-ID, Status und Uhrzeit der Treffer.</li><li>Stelle dieselbe Frage einmal mit gemischtem Kontext und einmal nur mit den aktuellen Treffern.</li><li>Prüfe, ob die Antwort die richtige Uhrzeit und den tatsächlich mitgegebenen Abschnitt nennt.</li></ol>
             <p><strong>So prüfst du dein Ergebnis.</strong> Dein Protokoll zeigt, ob der falsche Stand schon in der Suche auftaucht oder erst bei der Auslegung der Treffer zum Problem wird.</p>
@@ -58,8 +64,8 @@
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Automatisiert der Kurs die Übergabe an ein Modell per API?</summary><p>Die Beispielsuche läuft lokal. Im demonstrierten Ablauf übergibst du die gefundenen Passagen anschließend manuell an ChatGPT, um die beiden Schritte einzeln prüfen zu können.</p></details>
 <details><summary>Woran erkenne ich einen Suchfehler?</summary><p>Wenn die maßgebliche Passage unter den gefundenen Treffern fehlt, kann die Antwort sich nicht auf sie stützen. Steht die passende Passage in der Kontextliste, prüfst du als Nächstes ihre Auslegung in der Antwort.</p></details></section>
 
-        <section><h2>Ähnliche Kurse</h2><ul class="text-links"><li><a href="/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/">Ollama im Büro: Dokumente lokal prüfen und belegen</a></li><li><a href="/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/">Softwaretests mit Codex: Vom Fehler zum Regressionstest</a></li><li><a href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/">OpenAI Codex: Python-Praxisprojekt von Null bis Release</a></li></ul></section>
-        <section class="course-end"><h2>Bereit für den Kurs?</h2><a class="button buy" href="https://www.udemy.com/course/rag-zum-nachbauen-mit-einem-lokalen-handbuch/?referralCode=AC48FCDF9E2990A081CF" rel="sponsored">Kurs auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></section>
+        <section><h2>Ähnliche Kurse</h2><ul class="text-links"><li><a href="/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/">ChatGPT für Weiterbildung: Lernpfade und Assessments</a></li><li><a href="/kurse/belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten/">Belege mit ChatGPT für die Buchhaltung vorbereiten</a></li><li><a href="/kurse/chatgpt-antworten-testen-und-prompts-messbar-verbessern/">ChatGPT-Antworten testen und Prompts messbar verbessern</a></li></ul></section>
+        <section class="course-end" data-inline-booking><h2>Auf Udemy weiterlernen</h2><a class="button button-dark" href="https://www.udemy.com/course/rag-zum-nachbauen-mit-einem-lokalen-handbuch/?referralCode=AC48FCDF9E2990A081CF" rel="sponsored" data-udemy-course="rag-zum-nachbauen-mit-einem-lokalen-handbuch" data-cta-position="course_end">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></section>
       </div>
       <aside class="booking">
         <h2>Auf einen Blick</h2>
@@ -70,6 +76,9 @@
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>
+    <aside class="mobile-booking" aria-label="Udemy-Buchung" hidden>
+      <a class="button button-dark" href="https://www.udemy.com/course/rag-zum-nachbauen-mit-einem-lokalen-handbuch/?referralCode=AC48FCDF9E2990A081CF" rel="sponsored" data-udemy-course="rag-zum-nachbauen-mit-einem-lokalen-handbuch" data-cta-position="mobile">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
+    </aside>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
@@ -77,6 +86,7 @@
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/dozent/">Dozent</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>
     </div>
   </footer>

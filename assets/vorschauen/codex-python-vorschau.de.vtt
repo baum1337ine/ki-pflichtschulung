@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:04.040
+Wie wird aus einer klaren Fachregel
+ein zuverlässiges Python-Werkzeug?
+
+00:00:04.900 --> 00:00:08.420
+Wir starten im leeren Quellordner
+und bauen mit OpenAI Codex
+
+00:00:08.480 --> 00:00:10.940
+einen Prüfer
+für einen fiktiven Wareneingang.
+
+00:00:11.140 --> 00:00:13.910
+Sie sehen echte Läufe,
+vergleichen Prüfwerte,
+
+00:00:14.220 --> 00:00:18.150
+korrigieren einen belegten Fehler
+und erstellen ein ausführbares Release.
+
+00:00:18.580 --> 00:00:21.940
+Mit dem Mitmachpaket können Sie
+jeden Arbeitsschritt selbst wiederholen.

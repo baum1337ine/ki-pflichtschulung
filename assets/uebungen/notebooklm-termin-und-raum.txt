@@ -1,0 +1,11 @@
+[P1] Plan_v1.txt · Entwurf vom 10. Mai
+Vorschlag für den Werkstatttermin am 18. Mai, 17 Uhr, in Werkraum A.
+
+[E2] Entscheidung.txt · Freigegeben am 12. Mai
+Der Werkstatttermin findet am 19. Mai um 18 Uhr in Werkraum A statt.
+
+[R3] Raumhinweis.txt · Offene Meldung vom 14. Mai
+Werkraum B ist als Ersatz angefragt. Eine Zusage steht aus.
+
+[R4] Raumbestaetigung.txt · Zusatz für die Gegenprobe
+Für den 19. Mai um 18 Uhr ist Werkraum B bestätigt. Die Freigabe vom 12. Mai wird nur beim Raum geändert.

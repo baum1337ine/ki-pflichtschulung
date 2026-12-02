@@ -4,7 +4,8 @@
     "alt": "Kursavatar von Dominik Schuller",
     "caption": "Dominik Schuller, dargestellt mit seinem Kursavatar",
     "width": 604,
-    "height": 1080
+    "height": 1080,
+    "small": "dominik-kursavatar-480.jpg"
   },
   "courses": {
     "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {
@@ -12,91 +13,104 @@
       "alt": "Fiktive Prozentwerte vor und nach der Bereinigung, insgesamt und getrennt nach Portal und E-Mail",
       "caption": "Aus dem Kurs. Im fiktiven Datensatz ändern sich die Ergebnisse, sobald du fehlerhafte Zuordnungen korrigierst.",
       "width": 1440,
-      "height": 550
+      "height": 550,
+      "small": "datenkompetenz-vergleich-480.png"
     },
     "openai-codex-python-praxisprojekt-von-null-bis-release": {
       "file": "codex-python-pruefbericht.jpg",
       "alt": "Kommandozeilenausgabe mit Soll- und Istmengen für vier fiktive Wareneingänge",
       "caption": "Aus dem Kurs. Der Python-Prüfbericht macht offene Positionen, Fehlmengen und Mehrmengen sichtbar.",
       "width": 1480,
-      "height": 615
+      "height": 615,
+      "small": "codex-python-pruefbericht-480.jpg"
     },
     "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {
       "file": "chatgpt-prozesskarte-rueckfrage.jpg",
       "alt": "Zwei Pfade einer fiktiven Geräterückgabe, mit und ohne Antwort auf eine Rückfrage",
       "caption": "Aus dem Kurs. Eine Rückfrage hält den Ablauf an. Mit einer passenden Antwort kann der Prozess weiterlaufen.",
       "width": 1354,
-      "height": 186
+      "height": 186,
+      "small": "chatgpt-prozesskarte-rueckfrage-480.jpg"
     },
     "neuronale-netze-verstehen-und-im-browser-trainieren": {
       "file": "neuronale-netze-entscheidungsflaeche.jpg",
       "alt": "Entscheidungsfläche eines neuronalen Netzes mit Testpunkten zweier Klassen in vier Bereichen",
       "caption": "Aus dem Kurs. Die Entscheidungsfläche zeigt im Browserlabor, wie das Netz die Testpunkte einordnet.",
       "width": 602,
-      "height": 408
+      "height": 408,
+      "small": "neuronale-netze-entscheidungsflaeche-480.jpg"
     },
     "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {
       "file": "rag-handbuch-suchtreffer.png",
       "alt": "Zwei konkrete Suchtreffer im fiktiven Handbuch mit Abschnittskennung, Datum und Versionsstatus",
       "caption": "Aus dem Kurs. Zwei Suchanfragen finden die Abschnitte N-04 und N-07, die später als Kontext dienen.",
       "width": 1400,
-      "height": 465
+      "height": 465,
+      "small": "rag-handbuch-suchtreffer-480.png"
     },
     "mit-codex-eine-webseite-auf-barrieren-prufen": {
       "file": "codex-barrierefreiheit-tastaturfokus.jpg",
       "alt": "Beispielseite mit gut sichtbarem Tastaturfokus auf dem Button Weg zum Raum anzeigen",
       "caption": "Aus dem Kurs. Nach der Korrektur ist der Tastaturfokus am Button deutlich erkennbar.",
       "width": 702,
-      "height": 170
+      "height": 170,
+      "small": "codex-barrierefreiheit-tastaturfokus-480.jpg"
     },
     "produktfeedback-mit-chatgpt-priorisieren-und-belegen": {
       "file": "produktfeedback-gegenprobe.png",
       "alt": "Gegenprobe mit zwanzig fiktiven Meldungen, drei Themen und einem offenen Fall",
       "caption": "Aus dem Kurs. Die Gegenprobe zählt eindeutige Meldungen und macht Belege, Gegenbelege und offene Fälle sichtbar.",
       "width": 1400,
-      "height": 470
+      "height": 470,
+      "small": "produktfeedback-gegenprobe-480.png"
     },
     "einen-ki-pilotversuch-im-team-auswerten": {
       "file": "ki-pilot-auswertung.png",
       "alt": "Auswertung fiktiver Pilotfälle mit Nettozeit, Erstfassungsqualität und kritischen Befunden",
       "caption": "Aus dem Kurs. Die Übung bewertet Zeitgewinn, Qualität und kritische Fehler anhand getrennter Kriterien.",
       "width": 1470,
-      "height": 833
+      "height": 833,
+      "small": "ki-pilot-auswertung-480.png"
     },
     "mit-chatgpt-zwei-datenlisten-abgleichen": {
       "file": "listenabgleich-prueftabelle.png",
       "alt": "Fiktive Inventur-Prüftabelle mit Dubletten, Mengenabweichungen, fehlenden IDs und offenen Rückfragen",
       "caption": "Aus dem Kurs. Mit der Prüftabelle hältst du pro Abweichung die Fundstelle fest und formulierst eine konkrete Rückfrage.",
       "width": 1645,
-      "height": 706
+      "height": 706,
+      "small": "listenabgleich-prueftabelle-480.png"
     },
     "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
       "file": "notebooklm-quellen-reihenfolge.png",
       "alt": "NotebookLM-Übungsfolie mit zwei Prüffragen zu Datum und Status von Quellen",
       "caption": "Aus dem Kurs. Bei abweichenden Quellen helfen dir Datum und Status, den gültigen Stand für deine Frage zu bestimmen.",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "small": "notebooklm-quellen-reihenfolge-480.png"
     },
     "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {
       "file": "assessments-arbeitsprobe.jpg",
       "alt": "Browserübung zur Schichtübergabe mit vier Prüfkriterien und dem Ergebnis Nacharbeiten bei sieben von acht Punkten",
       "caption": "Aus dem Kurs. In der fiktiven Übergabe reichen sieben von acht Punkten nicht aus, wenn ein Pflichtkriterium nur teilweise erfüllt ist.",
       "width": 1224,
-      "height": 646
+      "height": 646,
+      "small": "assessments-arbeitsprobe-480.jpg"
     },
     "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {
       "file": "codex-regression-gegenproben.png",
       "alt": "Gegenprobe mit zwölf Softwaretests an einer Referenzfassung und drei fehlerhaften Reparaturen",
       "caption": "Aus dem Kurs. Dieselben zwölf Tests bestehen in der Referenzfassung und decken drei fehlerhafte Änderungen der fiktiven Buchungs-App auf.",
       "width": 1760,
-      "height": 372
+      "height": 372,
+      "small": "codex-regression-gegenproben-480.png"
     },
     "ollama-im-buro-dokumente-lokal-prufen-und-belegen": {
       "file": "ollama-dokumentpruefung-ergebnisse.png",
       "alt": "Auswertung von sechs fiktiven Fällen nach Quellenauswahl, Originalzitaten und gefilterten Modellformulierungen",
       "caption": "Aus dem Kurs. Die Übung bewertet passende Quellen, belegte Originalzitate und freigegebene Modellformulierungen getrennt.",
       "width": 1480,
-      "height": 468
+      "height": 468,
+      "small": "ollama-dokumentpruefung-ergebnisse-480.png"
     }
   }
 }
