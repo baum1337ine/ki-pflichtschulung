@@ -41,12 +41,46 @@
             <input id="startsuche" name="q" type="search" placeholder="Kurs oder Thema suchen" maxlength="160">
             <button type="submit" class="button">Suchen</button>
           </form>
-          <a class="hero-link" href="/kurse/">Alle 34 Kurse entdecken</a>
+          <nav class="course-shortcuts" aria-label="Kurse nach Werkzeug">
+            <a href="/kurse/?werkzeug=chatgpt">ChatGPT</a>
+            <a href="/kurse/?werkzeug=gemini-notebook">Gemini Notebook</a>
+            <a href="/kurse/?werkzeug=codex">Codex</a>
+          </nav>
+          <div class="hero-links">
+            <a class="hero-link" href="/kurse/">Alle 34 Kurse entdecken</a>
+            <a class="hero-link" href="/kurse/vergleichen/">Kurse vergleichen</a>
+          </div>
         </div>
         <figure class="hero-portrait">
           <img src="/assets/dominik-kursavatar.jpg" width="604" height="1080" srcset="/assets/dominik-kursavatar-480.jpg 480w, /assets/dominik-kursavatar.jpg 604w" sizes="(max-width: 700px) 90vw, 340px" alt="Kursavatar von Dominik Schuller" fetchpriority="high">
           <figcaption><a href="/dozent/">Dominik Schuller</a><span>Dozent · Kursavatar</span></figcaption>
         </figure>
+      </div>
+    </section>
+    <section class="featured" id="kurs">
+      <div class="wrap section">
+        <div class="section-head"><h2>Mit diesen Kursen kannst du starten</h2><a class="action-link" href="/kurse/vergleichen/">Kurse vergleichen</a></div>
+        <ul class="course-grid">        <li class="course-card" data-topic="chatgpt" data-tools="gemini-notebook" data-level="einstieg" data-search="Gemini Notebook (NotebookLM) lernen und Quellen prüfen Einsteiger in Beruf, Studium und Ehrenamt Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen Entwürfe, Freigaben und offene Fragen auseinanderhalten Lernkarten, Quiz und Briefing anhand der Quellen überprüfen Gemini Notebook (NotebookLM)" data-minutes="119">
+          <div class="card-content">
+            <div class="card-meta"><a class="topic-label chatgpt" href="/themen/chatgpt-und-notebooklm/">ChatGPT &amp; Gemini Notebook</a><span>1 Std. 59 Min. Video</span><span>Einstieg</span></div>
+            <h3><a href="/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">NotebookLM für Einsteiger: Quellen prüfen und auswerten</a></h3>
+            <p>Prüfe in Gemini Notebook, früher NotebookLM, Aussagen mehrerer Quellen und erstelle ein belegtes Briefing.</p>
+          </div>
+        </li>
+        <li class="course-card" data-topic="entwicklung" data-tools="codex" data-level="praxis" data-search="OpenAI Codex Python Kurs mit Tests und Release Python-Einsteiger und Codex-Nutzende mit einem ersten vollständigen Projekt Einen Parser und ein Datenmodell für Wareneingänge entwerfen Fehlerfälle über Tests und eine Kommandozeile prüfen Das Paket veröffentlichungsreif machen und unabhängig abnehmen OpenAI Codex" data-minutes="114">
+          <div class="card-content">
+            <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>1 Std. 54 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
+            <h3><a href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/">OpenAI Codex: Python-Praxisprojekt von Null bis Release</a></h3>
+            <p>Baue einen Wareneingangsprüfer in Python und nimm den Release anhand eigener Tests ab.</p>
+          </div>
+        </li>
+        <li class="course-card" data-topic="daten" data-tools="chatgpt" data-level="einstieg" data-search="CSV-Daten mit ChatGPT prüfen und einen Monatsbericht erstellen Fachteams, die Berichte aus Tabellen erstellen Dubletten und Lücken in einer CSV identifizieren Berichtszahlen unabhängig nachrechnen Einen Monatsbericht mit nachvollziehbaren Aussagen schreiben ChatGPT" data-minutes="47">
+          <div class="card-content">
+            <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>47 Min. Video</span><span>Einstieg</span></div>
+            <h3><a href="/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/">Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht</a></h3>
+            <p>Bereite eine CSV für einen Monatsbericht vor und rechne die wichtigsten Kennzahlen nach.</p>
+          </div>
+        </li></ul>
       </div>
     </section>
     <section class="wrap section" id="warum">
@@ -78,38 +112,9 @@
           <span class="theme-count">9 Kurse</span>
         </a></li></ul>
     </section>
-    <section class="featured" id="kurs">
-      <div class="wrap section">
-        <div class="section-head"><h2>Mit diesen Kursen kannst du starten</h2><a class="action-link" href="/kurse/vergleichen/">Kurse vergleichen</a></div>
-        <ul class="course-grid">        <li class="course-card" data-topic="chatgpt" data-tools="gemini-notebook" data-level="einstieg" data-search="Gemini Notebook (NotebookLM) lernen und Quellen prüfen Einsteiger in Beruf, Studium und Ehrenamt Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen Entwürfe, Freigaben und offene Fragen auseinanderhalten Lernkarten, Quiz und Briefing anhand der Quellen überprüfen Gemini Notebook (NotebookLM)" data-minutes="119">
-          <div class="card-content">
-            <div class="card-meta"><a class="topic-label chatgpt" href="/themen/chatgpt-und-notebooklm/">ChatGPT &amp; Gemini Notebook</a><span>1 Std. 59 Min. Video</span><span>Einstieg</span></div>
-            <h3><a href="/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">NotebookLM für Einsteiger: Quellen prüfen und auswerten</a></h3>
-            <p>Prüfe in Gemini Notebook, früher NotebookLM, Aussagen mehrerer Quellen und erstelle ein belegtes Briefing.</p>
-            <a class="action-link" href="/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/" aria-label="NotebookLM für Einsteiger: Quellen prüfen und auswerten ansehen">Kurs ansehen</a>
-          </div>
-        </li>
-        <li class="course-card" data-topic="entwicklung" data-tools="codex" data-level="praxis" data-search="OpenAI Codex Python Kurs mit Tests und Release Python-Einsteiger und Codex-Nutzende mit einem ersten vollständigen Projekt Einen Parser und ein Datenmodell für Wareneingänge entwerfen Fehlerfälle über Tests und eine Kommandozeile prüfen Das Paket veröffentlichungsreif machen und unabhängig abnehmen OpenAI Codex" data-minutes="114">
-          <div class="card-content">
-            <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>1 Std. 54 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
-            <h3><a href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/">OpenAI Codex: Python-Praxisprojekt von Null bis Release</a></h3>
-            <p>Baue einen Wareneingangsprüfer in Python und nimm den Release anhand eigener Tests ab.</p>
-            <a class="action-link" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/" aria-label="OpenAI Codex: Python-Praxisprojekt von Null bis Release ansehen">Kurs ansehen</a>
-          </div>
-        </li>
-        <li class="course-card" data-topic="daten" data-tools="chatgpt" data-level="einstieg" data-search="CSV-Daten mit ChatGPT prüfen und einen Monatsbericht erstellen Fachteams, die Berichte aus Tabellen erstellen Dubletten und Lücken in einer CSV identifizieren Berichtszahlen unabhängig nachrechnen Einen Monatsbericht mit nachvollziehbaren Aussagen schreiben ChatGPT" data-minutes="47">
-          <div class="card-content">
-            <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>47 Min. Video</span><span>Einstieg</span></div>
-            <h3><a href="/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/">Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht</a></h3>
-            <p>Bereite eine CSV für einen Monatsbericht vor und rechne die wichtigsten Kennzahlen nach.</p>
-            <a class="action-link" href="/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/" aria-label="Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht ansehen">Kurs ansehen</a>
-          </div>
-        </li></ul>
-      </div>
-    </section>
     <section class="wrap section recent">
       <div class="section-head"><h2>Neu im Katalog</h2><a class="action-link" href="/kurse/">Alle Kurse</a></div>
-      <ul class="text-links"><li><a href="/kurse/ki-fur-customer-success-abwanderung-fruh-erkennen/">KI für Customer Success: Abwanderung früh erkennen</a></li><li><a href="/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/">Ollama im Büro: Dokumente lokal prüfen und belegen</a></li><li><a href="/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/">Softwaretests mit Codex: Vom Fehler zum Regressionstest</a></li><li><a href="/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/">ChatGPT für Weiterbildung: Lernpfade und Assessments</a></li></ul>
+      <ul class="text-links"><li><a href="/kurse/ki-fur-customer-success-abwanderung-fruh-erkennen/">KI für Customer Success: Abwanderung früh erkennen</a> <span class="listed-on">Seit <time datetime="2026-12-02">2. Dezember</time> im Katalog</span></li><li><a href="/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/">Ollama im Büro: Dokumente lokal prüfen und belegen</a> <span class="listed-on">Seit <time datetime="2026-12-02">2. Dezember</time> im Katalog</span></li><li><a href="/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/">Softwaretests mit Codex: Vom Fehler zum Regressionstest</a> <span class="listed-on">Seit <time datetime="2026-12-02">2. Dezember</time> im Katalog</span></li><li><a href="/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/">ChatGPT für Weiterbildung: Lernpfade und Assessments</a> <span class="listed-on">Seit <time datetime="2026-12-02">2. Dezember</time> im Katalog</span></li></ul>
     </section>
     <section class="wrap section learning" id="checkliste">
       <div>

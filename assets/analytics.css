@@ -41,3 +41,6 @@
   cursor: pointer;
 }
 body:has(.analytics-settings:not([hidden])) .mobile-booking { visibility: hidden; }
+html:has(.analytics-settings:not([hidden])) {
+  scroll-padding-block-end: var(--analytics-space, 12rem);
+}

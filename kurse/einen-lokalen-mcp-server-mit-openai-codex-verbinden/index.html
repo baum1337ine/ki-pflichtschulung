@@ -13,7 +13,7 @@
   <meta property="og:title" content="Lokalen MCP-Server mit OpenAI Codex verbinden">
   <meta property="og:description" content="Binde einen lokalen Lesezugriff auf einen fiktiven Ersatzteilkatalog an Codex an.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">
-  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,14 +34,17 @@
   <main id="inhalt">
     <section class="page-hero course-hero">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Kursdetails</span></li></ol></nav>
+        <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/kurse/">Kurse</a></li><li><span aria-current="page">Einen lokalen MCP-Server mit OpenAI Codex verbinden</span></li></ol></nav>
         <a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a>
         <h1>Einen lokalen MCP-Server mit OpenAI Codex verbinden</h1>
         <p>Binde einen lokalen Lesezugriff auf einen fiktiven Ersatzteilkatalog an Codex an.</p>
         <ul class="facts"><li>Deutsch</li><li>Udemy</li><li>1 Std. 4 Min. Video</li><li>20 Lektionen</li></ul>
-        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Einen Python-Dienst über STDIO mit Codex verbinden</p><p class="hero-requirement">Grundlagen in Python und dem Terminal</p>
+        <p class="hero-outcome"><strong>Dein Lernziel.</strong> Einen Python-Dienst über STDIO mit Codex verbinden</p><p class="hero-prerequisites"><strong>Werkzeug.</strong> OpenAI Codex <span aria-hidden="true">·</span> <strong>Voraussetzungen.</strong> Grundlagen in Python und dem Terminal</p>
         <div class="hero-booking" data-inline-booking><a class="button buy" href="https://www.udemy.com/course/einen-lokalen-mcp-server-mit-openai-codex-verbinden/?referralCode=F5555801F7911612D0A4" rel="sponsored" data-udemy-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        <p><a class="hero-text-link" href="#praxisbeispiel">Praxisbeispiel ansehen</a></p>
+        <div class="course-jump">
+          <a class="hero-text-link" href="#praxisbeispiel">Praxisbeispiel ansehen</a>
+
+        </div>
       </div>
     </section>
     <div class="wrap detail">
@@ -50,7 +53,7 @@
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Du verbindest Codex mit einem kleinen Python-Dienst, der einen fiktiven Ersatzteilkatalog durchsucht. Die Übung macht sichtbar, welche Werkzeuge in Codex tatsächlich verfügbar sind und wie ein Werkzeugaufruf mit einem Treffer, einer fehlenden Nummer oder einem ungültigen Argument aussieht.</p>
 <p>Der Dienst läuft lokal über Standardeingabe und Standardausgabe. Du überprüfst ihn zunächst unabhängig, verbindest dann Codex mit der Übungskonfiguration und führst Vergleichsfälle aus. Ein falscher Startpfad zeigt, wie du Anschlussprobleme von Fehlern bei der Datenabfrage trennst.</p><ul class="goals"><li>Einen Python-Dienst über STDIO mit Codex verbinden</li><li>Werkzeugaufrufe und Antworten mit bekannten Fällen prüfen</li><li>Leere Treffer und ungültige Argumente nachvollziehen</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Codex-Nutzende mit Terminal- und Python-Grundlagen.</p></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3>Die Protokollprobe ohne Codex ausführen</h3><p>Starte den Python-Dienst lokal und kontrolliere Werkzeugliste und Antworten mit den bekannten Testeingaben.</p></li><li><h3>Codex an den lokalen Dienst anschließen</h3><p>Nutze die Projektkonfiguration und prüfe, ob Codex die vereinbarten Lesefunktionen auflisten und aufrufen kann.</p></li><li><h3>Treffer und Fehlerfälle unterscheiden</h3><p>Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format.</p></li><li><h3>Startpfad und Werkzeugliste nachprüfen</h3><p>Untersuche einen fehlerhaften Startpfad und kontrolliere nach der Korrektur erneut Aufruf und Ergebnis.</p></li></ol></section>
+        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-1">Die Protokollprobe ohne Codex ausführen</h3><p>Starte den Python-Dienst lokal und kontrolliere Werkzeugliste und Antworten mit den bekannten Testeingaben.</p></li><li><h3 id="kursabschnitt-2">Codex an den lokalen Dienst anschließen</h3><p>Nutze die Projektkonfiguration und prüfe, ob Codex die vereinbarten Lesefunktionen auflisten und aufrufen kann.</p></li><li><h3 id="kursabschnitt-3">Treffer und Fehlerfälle unterscheiden</h3><p>Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format.</p></li><li><h3 id="kursabschnitt-4">Startpfad und Werkzeugliste nachprüfen</h3><p>Untersuche einen fehlerhaften Startpfad und kontrolliere nach der Korrektur erneut Aufruf und Ergebnis.</p></li></ol></section>
         <section class="exercise" id="praxisbeispiel">
           <p class="section-label">Praxisbeispiel</p>
           <h2>Treffer, fehlende Nummer und ungültige Eingabe auseinanderhalten</h2><p>Ein fiktiver Ersatzteilkatalog enthält ET-103. ET-999 existiert nicht und die Eingabe 103 entspricht nicht dem erwarteten Format.</p>
@@ -59,6 +62,7 @@
             <ol class="goals"><li>Lege fest, welches Ergebnis jede der drei Eingaben liefern soll.</li><li>Rufe den lokalen Dienst für alle drei Fälle auf und halte Rückgabestatus und Antwort fest.</li><li>Vergleiche denselben Aufruf in Codex und markiere, wenn eine Antwort einen Fehler mit einem leeren Treffer verwechselt.</li></ol>
             <p><strong>So prüfst du dein Ergebnis.</strong> Drei überprüfbare Beispiele zeigen, ob die Verbindung funktioniert und wie Werkzeugantworten korrekt gelesen werden.</p>
           </details>
+          <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-3">Treffer und Fehlerfälle unterscheiden</a></p>
         </section>
         <section><h2>Was du brauchst</h2><ul class="goals"><li>Grundlagen in Python und dem Terminal</li><li>Codex-Zugang und eine lokale Python-Umgebung</li></ul></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Brauche ich einen externen Dienst für den Übungsserver?</summary><p>Der fiktive Katalog und der lokale Python-Dienst laufen mit der Standardbibliothek. Die Verbindung zu Codex demonstriert der Kurs über STDIO.</p></details>

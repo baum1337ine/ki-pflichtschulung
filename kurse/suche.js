@@ -1,12 +1,24 @@
 const form = document.querySelector('.filters');
 const query = form.elements.q;
-const topic = form.elements.thema;
-const duration = form.elements.dauer;
-const tool = form.elements.werkzeug;
-const level = form.elements.niveau;
-const selectors = [topic, duration, tool, level];
+const list = document.querySelector('#kursliste');
 const count = document.querySelector('#kursanzahl');
 const empty = document.querySelector('#keine-kurse');
+const chips = document.querySelector('#aktive-filter');
+const relax = document.querySelector('#filter-lockern');
+const panel = document.querySelector('#kursfilter');
+const toggle = form.querySelector('.filter-toggle');
+const mobile = matchMedia('(max-width: 650px)');
+
+const filters = [
+  { select: form.elements.thema, label: 'Themenfilter', matches: (data, value) => data.topic === value },
+  { select: form.elements.werkzeug, label: 'Werkzeugfilter', matches: (data, value) => data.tools.split(' ').includes(value) },
+  { select: form.elements.niveau, label: 'Niveau-Filter', matches: (data, value) => data.level === value },
+  {
+    select: form.elements.dauer, label: 'Laufzeitfilter',
+    matches: (data, value) => Number(data.minutes) > 0
+      && (value === 'kurz' ? Number(data.minutes) <= 60 : Number(data.minutes) > 60)
+  }
+];
 
 function normalize(text, spellOutUmlauts = false) {
   const decomposed = text.toLowerCase().normalize('NFD');
@@ -24,17 +36,15 @@ function synonyms(text) {
     .replace(/\btabellendatei\b/g, 'csv');
 }
 
-const cards = [...document.querySelectorAll('.course-card')].map(element => {
-  const text = element.textContent + ' ' + element.dataset.search;
-  const searchText = synonyms(normalize(text) + ' ' + normalize(text, true));
-  return { element, searchText, words: new Set(searchText.split(' ')) };
-});
-
-function matchesDuration(minutes) {
-  if (!duration.value) return true;
-  if (!minutes) return false;
-  return duration.value === 'kurz' ? minutes <= 60 : minutes > 60;
+function searchable(text) {
+  return synonyms(normalize(text) + ' ' + normalize(text, true));
 }
+
+const cards = [...list.querySelectorAll('.course-card')].map(element => {
+  const searchText = searchable(element.textContent + ' ' + element.dataset.search);
+  const title = searchable(element.querySelector('h2').textContent);
+  return { element, searchText, title, words: new Set(searchText.split(' ')) };
+});
 
 function oneEdit(a, b) {
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -47,41 +57,89 @@ function oneEdit(a, b) {
       && a.slice(index + 2) === b.slice(index + 2));
 }
 
-let lastResult = 0;
+function matchingCards(tokens, ignore = null) {
+  const eligible = cards.filter(({element}) => filters.every(filter =>
+    filter === ignore || !filter.select.value || filter.matches(element.dataset, filter.select.value)
+  ));
+  const exact = eligible.filter(({searchText}) => tokens.every(token => searchText.includes(token)));
+  if (exact.length || !tokens.some(token => token.length >= 5)) return { matches: exact, approximate: false };
 
-function filterCourses() {
-  const tokens = synonyms(normalize(query.value)).split(' ').filter(Boolean);
-  const candidates = cards.filter(({element}) =>
-    (!topic.value || element.dataset.topic === topic.value)
-    && (!tool.value || element.dataset.tools.split(' ').includes(tool.value))
-    && (!level.value || element.dataset.level === level.value)
-    && matchesDuration(Number(element.dataset.minutes))
-  );
-  let matches = candidates.filter(({searchText}) => tokens.every(token => searchText.includes(token)));
-  let approximate = false;
-  if (!matches.length && tokens.some(token => token.length >= 5)) {
-    matches = candidates.filter(({searchText, words}) => tokens.every(token =>
-      searchText.includes(token) || (token.length >= 5 && [...words].some(word => oneEdit(token, word)))
-    ));
-    approximate = matches.length > 0;
-  }
-  const visible = new Set(matches.map(({element}) => element));
-  for (const {element} of cards) element.hidden = !visible.has(element);
-  lastResult = matches.length;
-  count.textContent = approximate
-    ? (lastResult === 1 ? '1 ähnlicher Treffer' : lastResult + ' ähnliche Treffer')
-    : (lastResult === 1 ? '1 Kurs' : lastResult + ' Kurse');
-  empty.hidden = lastResult !== 0;
+  const matches = eligible.filter(({searchText, words}) => tokens.every(token =>
+    searchText.includes(token) || (token.length >= 5 && [...words].some(word => oneEdit(token, word)))
+  ));
+  return { matches, approximate: matches.length > 0 };
 }
 
+function hitLabel(total, approximate = false) {
+  if (approximate) return total === 1 ? '1 ähnlicher Treffer' : total + ' ähnliche Treffer';
+  return total === 1 ? '1 Kurs' : total + ' Kurse';
+}
+
+let lastResult = 0;
+let expanded = false;
+let recommendation;
 let reportTimer;
 let lastReport = '';
 
+function renderFilters() {
+  chips.replaceChildren();
+  filters.filter(({select}) => select.value).forEach(({select, label}, index) => {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    const value = select.selectedOptions[0].textContent.replace(/ \(\d+\)$/, '');
+    button.type = 'button';
+    button.textContent = value + ' ×';
+    button.setAttribute('aria-label', label + ' entfernen · ' + value);
+    button.addEventListener('click', () => {
+      select.value = '';
+      update();
+      const others = chips.querySelectorAll('button');
+      (others[Math.min(index, others.length - 1)] || query).focus({preventScroll: true});
+    });
+    item.append(button);
+    chips.append(item);
+  });
+  chips.hidden = !chips.childElementCount;
+}
+
+function filterCourses() {
+  const tokens = synonyms(normalize(query.value)).split(' ').filter(Boolean);
+  const {matches, approximate} = matchingCards(tokens);
+  const weight = card => tokens.filter(token => card.title.includes(token)).length;
+  matches.sort((a, b) => weight(b) - weight(a));
+  const visible = new Set(matches);
+  for (const card of cards) card.element.hidden = !visible.has(card);
+  list.append(...matches.map(card => card.element), ...cards.filter(card => !visible.has(card)).map(card => card.element));
+
+  lastResult = matches.length;
+  count.textContent = hitLabel(lastResult, approximate);
+  empty.hidden = lastResult !== 0;
+  renderFilters();
+
+  recommendation = null;
+  let best = 0;
+  let suggestedApproximate = false;
+  if (!lastResult) {
+    for (const filter of filters) {
+      if (!filter.select.value) continue;
+      const alternative = matchingCards(tokens, filter);
+      if (alternative.matches.length <= best) continue;
+      best = alternative.matches.length;
+      suggestedApproximate = alternative.approximate;
+      recommendation = filter;
+    }
+  }
+  relax.hidden = !recommendation;
+  relax.textContent = recommendation
+    ? recommendation.label + ' entfernen · ' + hitLabel(best, suggestedApproximate)
+    : '';
+}
+
 function reportSearch() {
-  if (!query.value.trim() && selectors.every(select => !select.value)) return;
+  if (!query.value.trim() && filters.every(({select}) => !select.value)) return;
   const detail = {
-    tool: tool.value || 'alle',
-    level: level.value || 'alle',
+    tool: form.elements.werkzeug.value || 'alle',
+    level: form.elements.niveau.value || 'alle',
     result: lastResult ? 'treffer' : 'keine_treffer'
   };
   const signature = JSON.stringify(detail);
@@ -90,31 +148,67 @@ function reportSearch() {
   document.dispatchEvent(new CustomEvent('catalog_search', {detail}));
 }
 
+function saveState() {
+  const selected = Object.fromEntries(filters.map(({select}) => [select.name, select.value]));
+  history.replaceState({...history.state, catalog: {...selected, q: query.value, expanded, scroll: window.scrollY}}, '');
+}
+
+function update(debounce = false) {
+  filterCourses();
+  saveState();
+  clearTimeout(reportTimer);
+  if (debounce) reportTimer = setTimeout(reportSearch, 700);
+  else reportSearch();
+}
+
+function showFilterPanel() {
+  panel.hidden = mobile.matches && !expanded;
+  toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.textContent = expanded ? 'Filter schließen' : 'Filter öffnen';
+}
+
 const params = new URLSearchParams(location.search);
-query.value = (params.get('q') ?? '').slice(0, 160);
-for (const select of selectors) {
-  const value = params.get(select.name);
+const saved = history.state?.catalog;
+query.value = (saved?.q ?? params.get('q') ?? '').slice(0, 160);
+for (const {select} of filters) {
+  const value = saved?.[select.name] ?? params.get(select.name);
   if ([...select.options].some(option => option.value === value)) select.value = value;
 }
-form.addEventListener('input', () => {
-  filterCourses();
-  clearTimeout(reportTimer);
-  reportTimer = setTimeout(reportSearch, 700);
+expanded = Boolean(saved?.expanded);
+showFilterPanel();
+mobile.addEventListener('change', showFilterPanel);
+toggle.addEventListener('click', () => {
+  expanded = !expanded;
+  showFilterPanel();
+  saveState();
 });
+relax.addEventListener('click', () => {
+  if (!recommendation) return;
+  recommendation.select.value = '';
+  update();
+  count.focus();
+});
+form.addEventListener('input', () => update(true));
 form.addEventListener('reset', event => {
   event.preventDefault();
   clearTimeout(reportTimer);
   lastReport = '';
-  for (const control of [query, ...selectors]) control.value = '';
-  filterCourses();
+  query.value = '';
+  for (const {select} of filters) select.value = '';
   const url = new URL(location.href);
-  for (const field of [query, ...selectors]) url.searchParams.delete(field.name);
-  history.replaceState(null, '', url.pathname + url.search + url.hash);
+  for (const control of [query, ...filters.map(({select}) => select)]) url.searchParams.delete(control.name);
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  update();
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
-  filterCourses();
-  reportSearch();
+  update();
 });
+window.addEventListener('pagehide', saveState);
+if (Number.isFinite(saved?.scroll) && saved.scroll > 0) {
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) requestAnimationFrame(() => window.scrollTo(0, saved.scroll));
+  }, {once: true});
+}
 form.hidden = false;
 filterCourses();

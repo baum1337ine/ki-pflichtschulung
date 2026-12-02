@@ -41,6 +41,8 @@ class Page(HTMLParser):
             self.links.append((attributes["href"], ""))
         if name == "link" and attributes.get("rel") == "canonical":
             self.canonical = attributes["href"]
+        if name == "meta" and attributes.get("property") == "og:image":
+            self.links.append((attributes["content"], ""))
         if name == "h1":
             self.headlines += 1
         if name == "title":
