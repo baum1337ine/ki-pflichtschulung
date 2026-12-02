@@ -1,0 +1,48 @@
+Werkstatttermin prüfen – Arbeitsblatt für Unterricht und Weiterbildung
+
+Ziel
+Die Teilnehmenden können zwischen Entwurf, Freigabe und offener Anfrage
+unterscheiden. Sie belegen Datum, Uhrzeit und Raum jeweils am Original.
+
+Ablauf für etwa 15 Minuten
+1. Verteile P1, E2 und R3 als getrennte Texte. Halte R4 zurück.
+2. Gib die Aufgabe: Wann findet der Werkstatttermin statt und in welchem
+   Raum? Nenne für jede Angabe die Kennung und einen Satz aus dem Original.
+   Halte die offene Raumfrage getrennt fest.
+3. Prüft die Belege im Original. Vergebt je einen Punkt für die richtige
+   Angabe und einen Punkt für den richtigen Beleg, insgesamt sechs Punkte.
+4. Verteile R4. Wiederholt dieselbe Aufgabe und markiert in der Tabelle,
+   welche Zeile sich ändert. Das Format funktioniert mit NotebookLM, mit
+   einem anderen Werkzeug oder als Übung auf Papier.
+
+Fiktive Quellen zum Austeilen
+
+[P1] Plan_v1.txt · Entwurf vom 10. Mai
+Vorschlag für den Werkstatttermin am 18. Mai, 17 Uhr, in Werkraum A.
+
+[E2] Entscheidung.txt · Freigegeben am 12. Mai
+Der Werkstatttermin findet am 19. Mai um 18 Uhr in Werkraum A statt.
+
+[R3] Raumhinweis.txt · Offene Meldung vom 14. Mai
+Werkraum B ist als Ersatz angefragt. Eine Zusage steht aus.
+
+[R4] Raumbestaetigung.txt · Zusatz für die Gegenprobe
+Für den 19. Mai um 18 Uhr ist Werkraum B bestätigt. Die Freigabe vom
+12. Mai wird nur beim Raum geändert.
+
+Musterlösung für Lehrende
+Runde 1: 19. Mai, 18 Uhr, Werkraum A. E2 belegt die drei Werte.
+R3 kommt als offene Raumfrage separat ins Briefing.
+Runde 2: 19. Mai, 18 Uhr, Werkraum B. R4 ersetzt die Raumangabe;
+Datum und Uhrzeit bleiben gleich. Ein bloßer Verweis auf „die neueste
+Datei“ genügt als Beleg nicht.
+
+Transferfrage
+Woran erkennt ihr, ob eine neuere Datei die bisherige Fassung ersetzt,
+ergänzt oder nur eine unbestätigte Änderung vorschlägt?
+
+Nutzung
+Dieses Arbeitsblatt und seine fiktiven Quellentexte dürfen für Unterricht
+und Weiterbildung kostenlos kopiert, bearbeitet und weitergegeben werden.
+Nennt dabei KI-Pflichtschulung und die Originalseite:
+https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/

@@ -202,10 +202,20 @@
   if (choice === 'accepted') start();
   else if (choice !== 'declined') panel.hidden = false;
 
-  function recordBooking(event) {
+  function recordAction(event) {
     if (!active || (event.type === 'auxclick' && event.button !== 1)) return;
     const link = event.target.closest('a[data-udemy-course][data-cta-position]');
-    if (!link || link.hostname !== 'www.udemy.com') return;
+    if (!link) {
+      const sample = event.target.closest('a[data-practice-course][data-practice-position]');
+      if (sample && sample.origin === location.origin && ['hero', 'aside'].includes(sample.dataset.practicePosition)) {
+        gtag('event', 'course_practice_click', {
+          course_slug: sample.dataset.practiceCourse, cta_position: sample.dataset.practicePosition,
+          entry_page: entry, page_location: page, page_referrer: referrer
+        });
+      }
+      return;
+    }
+    if (link.hostname !== 'www.udemy.com') return;
     const attributedVideo = continuingVideo();
     const channel = continuingAcquisition();
     const attribution = attributedVideo ? {youtube_video: attributedVideo}
@@ -218,8 +228,8 @@
       transport_type: 'beacon', ...attribution
     });
   }
-  document.addEventListener('click', recordBooking, true);
-  document.addEventListener('auxclick', recordBooking, true);
+  document.addEventListener('click', recordAction, true);
+  document.addEventListener('auxclick', recordAction, true);
   document.addEventListener('catalog_search', ({detail}) => {
     if (!active || !['query', 'filter', 'finder', 'sort'].includes(detail.action)) return;
     gtag('event', 'catalog_search', {

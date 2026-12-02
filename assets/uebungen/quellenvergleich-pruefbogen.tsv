@@ -1,0 +1,4 @@
+Testdatum	Werkzeug	Modell oder Modus	Frage	Angabe	Sollwert	Erwarteter Beleg	Ermittelter Wert	Ermittelter Beleg	Inhalt korrekt 0/1	Beleg korrekt 0/1	Bemerkung
+			An welchem Tag startet der Auftakt?	Datum	13. Juni	F2					
+			Wie viele Plätze sind freigegeben?	Freigabe	14 Plätze	F2					
+			Welche Entscheidung ist offen?	Zusatzplätze	Entscheidung über 2 weitere Plätze offen	N3					

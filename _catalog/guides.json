@@ -42,6 +42,11 @@
       "file": "uebungen/notebooklm-termin-und-raum.txt",
       "label": "Vier fiktive Quellen zum Übungstermin herunterladen"
     },
+    "teaching": {
+      "file": "uebungen/notebooklm-lehruebung.txt",
+      "label": "Lehrübung mit Arbeitsauftrag, Quellen und Musterlösung herunterladen"
+    },
+    "change": "Arbeitsblatt für Weiterbildung mit Musterlösung und Nutzungsbedingungen ergänzt.",
     "published": "2026-12-02"
   },
   {
@@ -281,6 +286,11 @@
       ]
     ],
     "summary": "Der bestätigte Start ist am 13. Juni mit 14 freigegebenen Plätzen. Die Entscheidung über zwei weitere Plätze ist laut Nachtrag offen.",
+    "worksheet": {
+      "file": "uebungen/quellenvergleich-pruefbogen.tsv",
+      "label": "Prüfbogen für beide Werkzeugdurchläufe herunterladen (TSV)"
+    },
+    "change": "Prüfbogen für identische Fragen, Originalbelege und getrennte Bewertungen ergänzt.",
     "download": {
       "file": "uebungen/quellenvergleich-start-und-plaetze.txt",
       "label": "Drei fiktive Quellen zum Vergleich herunterladen"

@@ -144,7 +144,7 @@ def main():
     for course in courses:
         path = course_path(course)
         course_page = pages[path]
-        assert path in catalog_links and {"praxisbeispiel", "praxis-ergebnis"} <= course_page.ids, path
+        assert path in catalog_links and {"praxisbeispiel", "praxis-ergebnis", "gegenprobe"} <= course_page.ids, path
         for chapter in course["detail"]["outline"]:
             assert chapter["anchor"] in course_page.ids, path
             assert chapter.get("legacyAnchor", chapter["anchor"]) in course_page.ids, path
