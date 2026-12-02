@@ -5,6 +5,9 @@
 
   const key = 'kip-analytics-choice-v1';
   const landingKey = 'kip-analytics-entry';
+  const videoKey = 'kip-youtube-campaign';
+  const campaignTimeout = 30 * 60 * 1000;
+  const lastVideoNumber = 10;
   const disabled = 'ga-disable-' + id;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = location.origin + path;
@@ -24,9 +27,40 @@
 
   function gtag() { window.dataLayer.push(arguments); }
 
+  function isVideoCode(value) {
+    return typeof value === 'string' && /^yt-[0-9]{6}$/.test(value)
+      && Number(value.slice(3)) >= 1 && Number(value.slice(3)) <= lastVideoNumber;
+  }
+
+  function videoOnCurrentPage() {
+    if (!/^\/kurse\/[a-z0-9-]+\/$/.test(path) || path === '/kurse/vergleichen/') return null;
+    const values = new URLSearchParams(location.search).getAll('video');
+    return values.length === 1 && isVideoCode(values[0]) ? values[0] : null;
+  }
+
+  function rememberVideo(code) {
+    if (!code) return;
+    try {
+      sessionStorage.setItem(videoKey, JSON.stringify({code, until: Date.now() + campaignTimeout}));
+    } catch { /* The campaign still applies on the current page. */ }
+  }
+
+  function continuingVideo() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(videoKey));
+      if (saved && isVideoCode(saved.code) && saved.until > Date.now()) return saved.code;
+      sessionStorage.removeItem(videoKey);
+    } catch { /* An invalid or unavailable entry has no attribution. */ }
+    return null;
+  }
+
   function start() {
     window[disabled] = false;
     active = true;
+    const arrival = videoOnCurrentPage();
+    const previousVideo = continuingVideo();
+    const firstVideoVisit = arrival && arrival !== previousVideo;
+    rememberVideo(arrival || previousVideo);
     try {
       entry = sessionStorage.getItem(landingKey) || path;
       sessionStorage.setItem(landingKey, entry);
@@ -40,11 +74,19 @@
     gtag('consent', 'default', denied);
     gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
     gtag('js', new Date());
+    const campaign = arrival ? {
+      campaign_source: 'youtube', campaign_medium: 'video',
+      campaign_name: 'ki-kurse', campaign_content: arrival
+    } : {};
     gtag('config', id, {
       send_page_view: false, page_location: page, page_referrer: referrer,
-      allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000
+      allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000,
+      ...campaign
     });
     gtag('event', 'page_view', {page_location: page, page_referrer: referrer});
+    if (firstVideoVisit) {
+      gtag('event', 'youtube_landing', {youtube_video: arrival, page_location: page, page_referrer: referrer});
+    }
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
@@ -55,7 +97,10 @@
   function stop() {
     active = false;
     window[disabled] = true;
-    try { sessionStorage.removeItem(landingKey); } catch { /* Optional storage. */ }
+    try {
+      sessionStorage.removeItem(landingKey);
+      sessionStorage.removeItem(videoKey);
+    } catch { /* Optional storage. */ }
     for (const item of document.cookie.split(';')) {
       const name = item.split('=')[0].trim();
       if (name !== '_ga' && name !== '_ga_' + id.slice(2)) continue;
@@ -102,10 +147,13 @@
     if (!active || (event.type === 'auxclick' && event.button !== 1)) return;
     const link = event.target.closest('a[data-udemy-course][data-cta-position]');
     if (!link || link.hostname !== 'www.udemy.com') return;
+    const attributedVideo = continuingVideo();
+    const attribution = attributedVideo ? {youtube_video: attributedVideo} : {};
+    rememberVideo(attributedVideo);
     gtag('event', 'udemy_click', {
       course_slug: link.dataset.udemyCourse, cta_position: link.dataset.ctaPosition,
       entry_page: entry, page_location: page, page_referrer: referrer,
-      transport_type: 'beacon'
+      transport_type: 'beacon', ...attribution
     });
   }
   document.addEventListener('click', recordBooking, true);

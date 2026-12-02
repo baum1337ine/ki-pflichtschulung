@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import ORIGIN, ROOT, course_path, generate, read_catalog, referral_url, watch_path
+from build import ORIGIN, ROOT, course_booking_positions, course_path, generate, read_catalog, referral_url, watch_path
 
 
 class Page(HTMLParser):
@@ -97,11 +97,14 @@ def main():
         path = course_path(course)
         assert path in catalog_links and "praxisbeispiel" in pages[path].ids, path
         bookings = [(link, rel) for link, rel in pages[path].links if link.startswith("https://www.udemy.com/course/")]
-        assert len(bookings) == 3 and all(link == referral_url(course) and "sponsored" in rel.split()
+        positions = course_booking_positions(course)
+        assert len(bookings) == len(positions) and all(link == referral_url(course) and "sponsored" in rel.split()
                                           for link, rel in bookings), path
         assert set(pages[path].booking_positions) == {
-            (course["slug"], position) for position in ("hero", "course_end", "mobile")
+            (course["slug"], position) for position in positions
         }, path
+        if course["lesson_example"]:
+            assert "mitmachbeispiel" in pages[path].ids, path
         if course["video"]:
             assert watch_path(course) in {link for link, _ in pages[path].links}, path
             assert "vorschau" in pages[path].ids, path

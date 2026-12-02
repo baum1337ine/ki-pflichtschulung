@@ -82,11 +82,12 @@ def read_catalog():
     courses = read_json("courses.json")
     classification = read_json("classification.json")
     videos = read_json("videos.json")
+    lesson_examples = read_json("lesson-examples.json")
     for key in ("id", "slug", "referralCode"):
         if len({course[key] for course in courses}) != len(courses):
             raise ValueError(f"Doppelte Kursdaten für {key}")
     slugs = {course["slug"] for course in courses}
-    if set(details) != slugs or not (set(media["courses"]) | set(videos) | set(classification)) <= slugs:
+    if set(details) != slugs or not (set(media["courses"]) | set(videos) | set(classification) | set(lesson_examples)) <= slugs:
         raise ValueError("Kursdaten, Details und Medien stimmen nicht überein")
     for picture in [media["portrait"], *media["courses"].values()]:
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.(jpg|webp|png)", picture["file"]):
@@ -109,6 +110,7 @@ def read_catalog():
         course["detail"] = details[slug]
         course["media"] = media["courses"].get(slug)
         course["video"] = videos.get(slug)
+        course["lesson_example"] = lesson_examples.get(slug)
         flags = classification.get(slug, {})
         course["level"] = flags.get("level", "einstieg")
         course["tools"] = flags.get("tools") or detect_tools(course)
@@ -469,6 +471,11 @@ def referral_url(course):
     return f'{UDEMY}{course.get("udemySlug", course["slug"])}/?referralCode={course["referralCode"]}'
 
 
+def course_booking_positions(course):
+    positions = ("hero", "course_end", "mobile")
+    return (*positions, "exercise") if course["lesson_example"] else positions
+
+
 def booking_link(course, position, css="button buy"):
     return (f'<a class="{css}" href="{escape(referral_url(course))}" rel="sponsored" '
             f'data-udemy-course="{course["slug"]}" data-cta-position="{position}">'
@@ -496,6 +503,24 @@ def video_player(course, *, transcript=False):
 
 def watch_path(course):
     return f'/vorschauen/{course["slug"]}/'
+
+
+def render_lesson_example(course):
+    example = course["lesson_example"]
+    if not example:
+        return ""
+    guide = example.get("guidePath")
+    guide_link = f'<p><a href="{escape(guide)}">Ausführliche Praxisanleitung</a></p>' if guide else ""
+    return f"""
+        <section class="exercise" id="mitmachbeispiel">
+          <h2>{escape(example["title"])}</h2><p>{escape(example["intro"])}</p>
+          <h3>Ausgangsdaten</h3><pre class="sample" tabindex="0" aria-label="Ausgangsdaten">{escape(example["input"])}</pre>
+          <h3>Aufgabe</h3>{plain_list(example["steps"], "ol", "goals")}
+          <h3>Soll-Ergebnis</h3><p>{escape(example["result"])}</p>
+          <h3>Gegenprobe</h3><p>{escape(example["counterexample"])}</p>
+          {guide_link}
+          <div class="course-end" data-inline-booking>{booking_link(course, "exercise", "button button-dark")}{DISCLOSURE}</div>
+        </section>"""
 
 
 def related_courses(course, courses):
@@ -569,6 +594,10 @@ def render_course(course, courses, topics, guides):
             '<section id="vorschau" class="course-video"><h2>Schau dir den Kurseinstieg an</h2>'
             f'{video_player(course)}<p><a href="{watch_path(course)}">Vorschau mit Transkript</a></p></section>'
         )
+    lesson_example = render_lesson_example(course)
+    practice_path = "#mitmachbeispiel" if lesson_example else "#praxisbeispiel"
+    hero_practice_path = "#vorschau" if preview and not lesson_example else practice_path
+    hero_practice_label = "Videovorschau ansehen" if hero_practice_path == "#vorschau" else "Praxisbeispiel ansehen"
     ancestors = [("Startseite", "/"), ("Kurse", "/kurse/")]
     body = f"""    <section class="page-hero course-hero">
       <div class="wrap">
@@ -579,12 +608,12 @@ def render_course(course, courses, topics, guides):
         {facts_list}
         {outcome}{short_prerequisite}
         <div class="hero-booking" data-inline-booking>{booking_link(course, "hero")}{DISCLOSURE}</div>
-        <p><a class="hero-text-link" href="#{'vorschau' if preview else 'praxisbeispiel'}">{'Videovorschau ansehen' if preview else 'Praxisbeispiel ansehen'}</a></p>
+        <p><a class="hero-text-link" href="{hero_practice_path}">{hero_practice_label}</a></p>
       </div>
     </section>
     <div class="wrap detail">
       <div class="prose">
-        {preview}
+        {preview}{lesson_example}
         <section><h2>Was du aus dem Kurs mitnimmst</h2>{intro}{plain_list(course["goals"], css="goals")}</section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>{escape(course["audience"])}.</p></section>
         <section><h2>So ist der Kurs aufgebaut</h2>{outline}</section>
@@ -608,7 +637,7 @@ def render_course(course, courses, topics, guides):
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">{INSTRUCTOR}</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" href="{practice_path}">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>

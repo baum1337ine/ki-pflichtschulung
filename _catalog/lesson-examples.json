@@ -1,0 +1,40 @@
+{
+  "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
+    "title": "Ein Briefing aus drei widersprüchlichen Quellen erstellen",
+    "intro": "Ein Werkstatttermin stand in zwei verschiedenen Plänen. Prüfe in diesem fiktiven Beispiel, welche Angaben du dem Empfangsteam mit gutem Grund weitergeben kannst.",
+    "input": "[P1] Entwurf vom 10. Mai\n18. Mai, 17 Uhr, Werkraum A. Vorgeschlagen sind 16 Plätze.\n\n[E2] Freigabe vom 12. Mai\n19. Mai, 18 Uhr, Werkraum A. 12 Plätze sind bestätigt, 9 davon reserviert.\n\n[R3] Offene Meldung vom 14. Mai\nWerkraum B ist als Ersatz angefragt. Die Zusage steht aus.",
+    "steps": [
+      "Füge P1, E2 und R3 als getrennte Texte in Gemini Notebook hinzu. Lass Termin, Uhrzeit, Raum und bestätigte Platzanzahl jeweils mit Quellenkennung und Originalsatz ausgeben.",
+      "Lies die Fundstellen selbst. Halte den Ersatzraum als offene Anfrage fest und rechne die freien Plätze aus den bestätigten Zahlen aus.",
+      "Schreibe einen Satz fürs Empfangsteam mit den freigegebenen Angaben. Nenne in einem zweiten Satz die noch offene Raumfrage samt Quelle."
+    ],
+    "result": "Laut E2 beginnt der Termin am 19. Mai um 18 Uhr in Werkraum A. Von 12 bestätigten Plätzen sind 9 reserviert und 3 frei. R3 belegt, dass Werkraum B angefragt ist.",
+    "counterexample": "Ergänze diesen Text als vierte Quelle. [R4] Neue Freigabe vom 15. Mai. Werkraum B am 19. Mai um 18 Uhr bestätigt. Platzanzahl und Reservierungen bleiben wie in E2. Jetzt wechselt der Raum von A zu B. Uhrzeit und die Rechnung 12 minus 9 gleich 3 ändern sich dadurch nicht.",
+    "guidePath": "/artikel/notebooklm-quellen-pruefen/"
+  },
+  "openai-codex-python-praxisprojekt-von-null-bis-release": {
+    "title": "Einen Python-Wareneingangsprüfer an vier Belegen testen",
+    "intro": "Der Prüfer soll fehlerhafte Mengen melden und danach mit der nächsten Zeile weiterarbeiten. Du legst die erwartete Ausgabe fest, bevor Codex den Parser umsetzt.",
+    "input": "beleg,artikel,menge\nWE-01,Schraube,12\nWE-02,Dichtung,0\nWE-03,Schraube,unbekannt\nWE-04,Adapter,1",
+    "steps": [
+      "Lege die Regel fest. Gültige Mengen bestehen aus Dezimalziffern und haben einen Wert ab 1. Der Bericht ordnet jeden Fehler einem Beleg zu.",
+      "Schreibe Sollwerte für gültige Belege, Fehlerbelege und Gesamtsumme auf. Bitte Codex in einem Übungsordner um einen Python-Parser und einen Test für diese Datei.",
+      "Führe den Test aus und vergleiche die Ausgabe mit der Liste. Achte darauf, dass der Parser WE-04 auch nach zwei fehlerhaften Zeilen berücksichtigt."
+    ],
+    "result": "WE-01 und WE-04 sind gültig. Ihre Mengen ergeben 12 plus 1 gleich 13. WE-02 und WE-03 erscheinen als zwei getrennte Fehler mit Belegkennung.",
+    "counterexample": "Ergänze die Zeile WE-05,Halter,2.5. Der Prüfer muss den Dezimalwert als dritten Fehler melden. Die gültigen Belege und ihre Summe von 13 bleiben gleich. Eine Ausgabe von 15 würde zeigen, dass der Dezimalwert zu 2 abgeschnitten wurde.",
+    "guidePath": "/artikel/codex-python-mit-tests/"
+  },
+  "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
+    "title": "Eine Mai-CSV prüfen und zwei Berichtssätze schreiben",
+    "intro": "Der fiktive Shop Nordufer wertet die Bearbeitungsdauer seiner Mai-Retouren aus. Die CSV enthält eine Dublette, einen Fall ohne Dauer und eine belegte Retoure mit 15 Stunden.",
+    "input": "fall_id,monat,dauer_stunden\nR-01,2026-05,1\nR-02,2026-05,2\nR-02,2026-05,2\nR-03,2026-05,3\nR-04,2026-05,\nR-05,2026-05,15",
+    "steps": [
+      "Lass ChatGPT die sechs Rohzeilen, die eindeutigen Fälle und die Fälle mit auswertbarer Dauer getrennt zählen. Gib vor, dass identische Dubletten zusammenfallen und leere Dauern als fehlend gelten.",
+      "Rechne Mittelwert und Median selbst aus den gültigen Dauern nach. Für den Median sortierst du die vier Werte und mittelst die zwei mittleren.",
+      "Schreibe einen Berichtssatz mit Zeitraum, Zahl der Fälle und Zahl der gültigen Dauern. Ergänze einen zweiten Satz mit dem Mittelwert und dem Median."
+    ],
+    "result": "Aus sechs Rohzeilen werden fünf eindeutige Mai-Fälle. Für vier Fälle liegen Dauern vor. Die Summe ist 21 Stunden, der Mittelwert 5,25 Stunden und der Median 2,5 Stunden.",
+    "counterexample": "Berechne die Werte probeweise ohne R-05. Die drei übrigen Dauern ergeben 6 Stunden, Mittelwert und Median liegen bei je 2 Stunden. Kennzeichne den Vergleich separat. In der Hauptauswertung zählt R-05 mit, weil die Dauer belegt ist."
+  }
+}
