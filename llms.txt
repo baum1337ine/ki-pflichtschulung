@@ -1,9 +1,44 @@
 # KI-Pflichtschulung
 
-> Schulungsanbieter für den EU AI Act. Vermittelt Unternehmen und Behörden die KI-Kompetenz,
-> die Artikel 4 der KI-Verordnung seit dem 2. Februar 2025 von allen Betreibern verlangt.
-> Online-Schulung mit Abschlusstest und Zertifikat, dazu Vorlagen für KI-Richtlinie,
-> Schulungsnachweis und Tool-Inventar. Sprache: Deutsch. Rechtsstand: 26. Juli 2026.
+> Deutschsprachige KI-Kurse von Dominik Schuller. Themen sind KI-Kompetenz und EU AI Act,
+> ChatGPT, NotebookLM, OpenAI Codex, Datenprüfung und KI-Einsatz in Teams.
+
+<!-- Kurskatalog Start -->
+## KI-Kurse auf Deutsch
+
+- [Alle KI-Kurse mit Suche](https://ki-pflichtschulung.online/kurse/): Kurskatalog von Dominik Schuller.
+
+- [EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde](https://ki-pflichtschulung.online/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/): Sicherer KI-Einsatz am Arbeitsplatz mit Abschlusstest und Vorlagen für den Schulungsnachweis.
+- [Datenkompetenz mit KI: Vom Datenfehler zur Entscheidung](https://ki-pflichtschulung.online/kurse/datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung/): Prüfe, wie Daten zustande kommen und ob eine KI-Auswertung die Entscheidung trägt.
+- [OpenAI Codex: Python-Praxisprojekt von Null bis Release](https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/): Baue einen Wareneingangsprüfer in Python und nimm den Release anhand eigener Tests ab.
+- [Mit ChatGPT eine Prozesskarte für Mensch und KI erstellen](https://ki-pflichtschulung.online/kurse/mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen/): Zeichne am Beispiel einer Geräterückgabe auf, wer prüft, entscheidet und übernimmt.
+- [Neuronale Netze verstehen und im Browser trainieren](https://ki-pflichtschulung.online/kurse/neuronale-netze-verstehen-und-im-browser-trainieren/): Trainiere ein kleines neuronales Netz im Browser und vergleiche Trainings- und Testfehler.
+- [Belege mit ChatGPT für die Buchhaltung vorbereiten](https://ki-pflichtschulung.online/kurse/belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten/): Übertrage Angaben aus fiktiven Belegen in eine nachvollziehbare Liste für die Buchhaltung.
+- [RAG zum Nachbauen mit einem lokalen Handbuch](https://ki-pflichtschulung.online/kurse/rag-zum-nachbauen-mit-einem-lokalen-handbuch/): Baue die Suche im Handbuch nach und prüfe, ob Antworten durch die gefundenen Abschnitte belegt sind.
+- [Mit Codex eine Webseite auf Barrieren prüfen](https://ki-pflichtschulung.online/kurse/mit-codex-eine-webseite-auf-barrieren-prufen/): Teste an einer Beispielseite, welche Barrieren sich mit Tastatur und einfachen Prüfwerkzeugen finden lassen.
+- [Produktfeedback mit ChatGPT priorisieren und belegen](https://ki-pflichtschulung.online/kurse/produktfeedback-mit-chatgpt-priorisieren-und-belegen/): Leite aus fiktiven Freitextmeldungen belegte Produktprioritäten ab.
+- [Mit Codex SQL-Abfragen an einer SQLite-Datenbank prüfen](https://ki-pflichtschulung.online/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/): Arbeite mit einer SQLite-Übungsdatenbank und kontrolliere SQL-Vorschläge anhand fester Sollwerte.
+- [Einen lokalen MCP-Server mit OpenAI Codex verbinden](https://ki-pflichtschulung.online/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/): Binde einen lokalen Lesezugriff auf einen fiktiven Ersatzteilkatalog an Codex an.
+- [KI-Agenten im Büro mit Freigabepunkten steuern](https://ki-pflichtschulung.online/kurse/ki-agenten-im-buro-mit-freigabepunkten-steuern/): Plane am Beispiel einer internen Anfrage, was ein KI-Agent vorbereiten darf und wann eine Freigabe nötig ist.
+- [Widersprüchliche Dokumente mit ChatGPT am Original prüfen](https://ki-pflichtschulung.online/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/): Erstelle aus mehreren Dokumentversionen ein Belegregister für widersprüchliche Angaben.
+- [Mit ChatGPT einen 30-Tage-Onboardingplan erstellen](https://ki-pflichtschulung.online/kurse/mit-chatgpt-einen-30-tage-onboardingplan-erstellen/): Übersetze vorhandene Arbeitsgrundlagen in einen konkreten Plan für die ersten 30 Tage.
+- [Ein bestehendes Python-Projekt mit Codex übernehmen](https://ki-pflichtschulung.online/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/): Verschaffe dir in einem bestehenden Übungsprojekt einen Überblick und nimm eine kleine Änderung ab.
+- [JSON-Ausgaben mit ChatGPT erzeugen und prüfen](https://ki-pflichtschulung.online/kurse/json-ausgaben-mit-chatgpt-erzeugen-und-prufen/): Erzeuge strukturierte Daten aus Materialanfragen und kontrolliere sie anhand eindeutiger Feldregeln.
+- [Einen KI-Pilotversuch im Team auswerten](https://ki-pflichtschulung.online/kurse/einen-ki-pilotversuch-im-team-auswerten/): Bewerte einen fiktiven KI-Piloten anhand von Zeitgewinn, Nacharbeit und Qualität.
+- [Mit ChatGPT zwei Datenlisten abgleichen](https://ki-pflichtschulung.online/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/): Vergleiche fiktive Inventurlisten und sichere die Ergebnisse für eine spätere Prüfung.
+- [Mit AGENTS-Dateien verlässliche Codex-Aufträge bauen](https://ki-pflichtschulung.online/kurse/mit-agents-dateien-verlassliche-codex-auftrage-bauen/): Lege in einem Übungsprojekt Regeln für Codex fest und prüfe ihre Wirkung in frischen Durchläufen.
+- [ChatGPT-Antworten testen und Prompts messbar verbessern](https://ki-pflichtschulung.online/kurse/chatgpt-antworten-testen-und-prompts-messbar-verbessern/): Vergleiche zwei Promptvarianten anhand reproduzierbarer Aufgaben und einer eigenen Prüfliste.
+- [Mit OpenAI Codex ein geprüftes Webformular bauen](https://ki-pflichtschulung.online/kurse/mit-openai-codex-ein-gepruftes-webformular-bauen/): Setze eine fiktive Materialanfrage als Webformular mit lokalem Textexport um.
+- [Mit Codex und Git KI-Änderungen prüfen und zurücknehmen](https://ki-pflichtschulung.online/kurse/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/): Verfolge KI-Änderungen im Übungsrepository und lerne, einen fehlerhaften Commit gezielt zurückzunehmen.
+- [KI im Team einführen: Kommunikation mit ChatGPT](https://ki-pflichtschulung.online/kurse/ki-im-team-einfuhren-kommunikation-mit-chatgpt/): Erstelle ein Kommunikationspaket für einen fiktiven Pilotversuch, das auch eine Terminänderung übersteht.
+- [Codex fürs Büro: Dateien prüfen und Auftragsmappen erstellen](https://ki-pflichtschulung.online/kurse/codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen/): Organisiere lokale Auftragsunterlagen und erstelle eine nachvollziehbare Übergabeliste.
+- [Interne Schulungen mit ChatGPT erstellen](https://ki-pflichtschulung.online/kurse/interne-schulungen-mit-chatgpt-erstellen/): Entwickle eine kurze interne Schulung aus einer vorhandenen Prozessanleitung.
+- [Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht](https://ki-pflichtschulung.online/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/): Bereite eine CSV für einen Monatsbericht vor und rechne die wichtigsten Kennzahlen nach.
+- [NotebookLM für Einsteiger: Quellen prüfen und auswerten](https://ki-pflichtschulung.online/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/): Prüfe in Gemini Notebook, früher NotebookLM, Aussagen mehrerer Quellen und erstelle ein belegtes Briefing.
+- [ChatGPT Projekte für Einsteiger: Wissensprojekte bauen](https://ki-pflichtschulung.online/kurse/chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen/): Richte ein ChatGPT-Projekt mit eigenen Anweisungen und Dateien ein und teste seine Antworten.
+- [ChatGPT für Einsteiger: 10 Alltagsaufgaben mit Mitmachheft](https://ki-pflichtschulung.online/kurse/chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft/): Lerne ChatGPT anhand alltäglicher Aufgaben und mit einem Mitmachheft kennen.
+- [Digitaler Selbstschutz: Konten, Geld & Identität sichern](https://ki-pflichtschulung.online/kurse/digitaler-selbstschutz-konten-geld-identitat-sichern/): Entwickle eine persönliche Routine für Kontoschutz und das Erkennen digitaler Betrugsversuche.
+<!-- Kurskatalog Ende -->
 
 ## Referenzseiten
 

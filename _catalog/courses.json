@@ -1,0 +1,452 @@
+[
+  {
+    "id": 7267219,
+    "slug": "eu-ai-act-ki-schulung-pflichtwissen-praxis",
+    "topic": "compliance",
+    "title": "EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde",
+    "referralCode": "555405422A65D674EBDF",
+    "description": "Sicherer KI-Einsatz am Arbeitsplatz mit Abschlusstest und Vorlagen für den Schulungsnachweis.",
+    "audience": "Teams, Führungskräfte und Compliance-Verantwortliche",
+    "goals": [
+      "KI-Risiken im eigenen Arbeitsbereich einordnen",
+      "Vertrauliche Daten und KI-Ergebnisse im Alltag richtig handhaben",
+      "Eine Schulung mit Test und Vorlagen dokumentieren"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7472417,
+    "slug": "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung",
+    "topic": "daten",
+    "title": "Datenkompetenz mit KI: Vom Datenfehler zur Entscheidung",
+    "referralCode": "5C8189ADD738663A1A12",
+    "description": "Prüfe, wie Daten zustande kommen und ob eine KI-Auswertung die Entscheidung trägt.",
+    "audience": "Fachteams, die mit Kennzahlen, Tabellen und Berichten arbeiten",
+    "goals": [
+      "Erhebungsfehler in einem Übungsdatensatz finden",
+      "KI-Auswertung und Diagramm gegen berechnete Sollwerte prüfen",
+      "Eine Entscheidung mit Kennzahlen und ihren Grenzen begründen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7472247,
+    "slug": "openai-codex-python-praxisprojekt-von-null-bis-release",
+    "topic": "entwicklung",
+    "title": "OpenAI Codex: Python-Praxisprojekt von Null bis Release",
+    "referralCode": "58559D12B97BD5141EF7",
+    "description": "Baue einen Wareneingangsprüfer in Python und nimm den Release anhand eigener Tests ab.",
+    "audience": "Python-Einsteiger und Codex-Nutzende mit einem ersten vollständigen Projekt",
+    "goals": [
+      "Einen Parser und ein Datenmodell für Wareneingänge entwerfen",
+      "Fehlerfälle über Tests und eine Kommandozeile prüfen",
+      "Das Paket veröffentlichungsreif machen und unabhängig abnehmen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7471567,
+    "slug": "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen",
+    "topic": "teams",
+    "title": "Mit ChatGPT eine Prozesskarte für Mensch und KI erstellen",
+    "referralCode": "07506115D629FC656246",
+    "description": "Zeichne am Beispiel einer Geräterückgabe auf, wer prüft, entscheidet und übernimmt.",
+    "audience": "Prozessverantwortliche und Teamleitungen",
+    "goals": [
+      "Verantwortliche und Freigaben je Arbeitsschritt festlegen",
+      "Rückfragen und Sonderfälle in der Prozesskarte sichtbar machen",
+      "Drei mögliche Prozesspfade mit Testfällen durchspielen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7471661,
+    "slug": "neuronale-netze-verstehen-und-im-browser-trainieren",
+    "topic": "entwicklung",
+    "title": "Neuronale Netze verstehen und im Browser trainieren",
+    "referralCode": "2982D2C3CE50627FCA0E",
+    "description": "Trainiere ein kleines neuronales Netz im Browser und vergleiche Trainings- und Testfehler.",
+    "audience": "Einsteigerinnen und Einsteiger, die Training experimentell nachvollziehen möchten",
+    "goals": [
+      "Ein Modell mit synthetischen Punkten trainieren",
+      "Gerade Trennlinien und XOR an Beispielen vergleichen",
+      "Überanpassung an Trainingskurve und Testfehler erkennen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470685,
+    "slug": "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten",
+    "topic": "daten",
+    "title": "Belege mit ChatGPT für die Buchhaltung vorbereiten",
+    "referralCode": "57C5B8910B5D07A10915",
+    "description": "Übertrage Angaben aus fiktiven Belegen in eine nachvollziehbare Liste für die Buchhaltung.",
+    "audience": "Büroassistenz und Selbstständige, die Belege vorbereiten",
+    "goals": [
+      "Belegnummern, Beträge und Daten aus Übungsbelegen erfassen",
+      "Dubletten und fehlende Unterlagen am Original erkennen",
+      "Eine CSV mit offenen Prüfpunkten übergeben"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470631,
+    "slug": "rag-zum-nachbauen-mit-einem-lokalen-handbuch",
+    "topic": "entwicklung",
+    "title": "RAG zum Nachbauen mit einem lokalen Handbuch",
+    "referralCode": "AC48FCDF9E2990A081CF",
+    "description": "Baue die Suche im Handbuch nach und prüfe, ob Antworten durch die gefundenen Abschnitte belegt sind.",
+    "audience": "Technisch Interessierte mit Python-Grundlagen",
+    "goals": [
+      "Handbuchabschnitte lokal mit SQLite FTS5 durchsuchen",
+      "Konkrete Treffer als Kontext in ChatGPT verwenden",
+      "Fehler bei der Suche und in der Antwort einzeln nachvollziehen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470585,
+    "slug": "mit-codex-eine-webseite-auf-barrieren-prufen",
+    "topic": "entwicklung",
+    "title": "Mit Codex eine Webseite auf Barrieren prüfen",
+    "referralCode": "5DC4BAE9359A6520221C",
+    "description": "Teste an einer Beispielseite, welche Barrieren sich mit Tastatur und einfachen Prüfwerkzeugen finden lassen.",
+    "audience": "Web-Einsteiger und Menschen, die kleine Webseiten mit KI pflegen",
+    "goals": [
+      "Tastaturbedienung, Fokus und Überschriften testen",
+      "Textkontraste prüfen und konkrete Barrieren beheben",
+      "Die Korrekturen anhand derselben Testschritte verifizieren"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470543,
+    "slug": "produktfeedback-mit-chatgpt-priorisieren-und-belegen",
+    "topic": "teams",
+    "title": "Produktfeedback mit ChatGPT priorisieren und belegen",
+    "referralCode": "202FB39C8BF40EB7AB88",
+    "description": "Leite aus fiktiven Freitextmeldungen belegte Produktprioritäten ab.",
+    "audience": "Produktteams und Customer-Success-Verantwortliche",
+    "goals": [
+      "Rückmeldungen zu Themen bündeln",
+      "Häufigkeiten anhand der ursprünglichen Meldungen nachrechnen",
+      "Verbesserungsvorschläge mit Beispielen und Gegenbeispielen begründen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470473,
+    "slug": "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen",
+    "topic": "entwicklung",
+    "title": "Mit Codex SQL-Abfragen an einer SQLite-Datenbank prüfen",
+    "referralCode": "EA78BC62AC0751A636CE",
+    "description": "Arbeite mit einer SQLite-Übungsdatenbank und kontrolliere SQL-Vorschläge anhand fester Sollwerte.",
+    "audience": "SQL-Einsteiger und technisch interessierte Anwender",
+    "goals": [
+      "Abfragen für fiktive Bestandsdaten formulieren",
+      "Fehler bei Zeitfiltern, Summen und doppelten Zeilen entdecken",
+      "Fehlende Werte mit Kontrollabfragen sichtbar machen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7469711,
+    "slug": "einen-lokalen-mcp-server-mit-openai-codex-verbinden",
+    "topic": "entwicklung",
+    "title": "Einen lokalen MCP-Server mit OpenAI Codex verbinden",
+    "referralCode": "F5555801F7911612D0A4",
+    "description": "Binde einen lokalen Lesezugriff auf einen fiktiven Ersatzteilkatalog an Codex an.",
+    "audience": "Codex-Nutzende mit Terminal- und Python-Grundlagen",
+    "goals": [
+      "Einen Python-Dienst über STDIO mit Codex verbinden",
+      "Werkzeugaufrufe und Antworten mit bekannten Fällen prüfen",
+      "Leere Treffer und ungültige Argumente nachvollziehen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470425,
+    "slug": "ki-agenten-im-buro-mit-freigabepunkten-steuern",
+    "topic": "teams",
+    "title": "KI-Agenten im Büro mit Freigabepunkten steuern",
+    "referralCode": "9C67146783727776449E",
+    "description": "Plane am Beispiel einer internen Anfrage, was ein KI-Agent vorbereiten darf und wann eine Freigabe nötig ist.",
+    "audience": "Projektverantwortliche und Assistenzteams",
+    "goals": [
+      "Den Arbeitsauftrag und die Rechte für die Vorbereitung festlegen",
+      "Eine konkrete Änderung anhand von Kriterien abnehmen",
+      "Ablehnung und Wiederholung als eigene Fälle erproben"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470365,
+    "slug": "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen",
+    "topic": "chatgpt",
+    "title": "Widersprüchliche Dokumente mit ChatGPT am Original prüfen",
+    "referralCode": "9FC187E9AFC41DBC7EC1",
+    "description": "Erstelle aus mehreren Dokumentversionen ein Belegregister für widersprüchliche Angaben.",
+    "audience": "Fachteams und Projektassistenz, die interne Regeln zusammenführen",
+    "goals": [
+      "Den Stand von drei fiktiven Anleitungen vergleichen",
+      "Widersprüche mit Absatz, Version und Geltungsbereich belegen",
+      "Offene Fälle für die fachliche Entscheidung festhalten"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470263,
+    "slug": "mit-chatgpt-einen-30-tage-onboardingplan-erstellen",
+    "topic": "teams",
+    "title": "Mit ChatGPT einen 30-Tage-Onboardingplan erstellen",
+    "referralCode": "5F1EF9ABAD196195A744",
+    "description": "Übersetze vorhandene Arbeitsgrundlagen in einen konkreten Plan für die ersten 30 Tage.",
+    "audience": "Teamleitungen und HR-Teams, die Onboarding strukturieren",
+    "goals": [
+      "Aufgaben und Verantwortlichkeiten aus den Unterlagen ableiten",
+      "Check-ins und Rückmeldeschleifen einplanen",
+      "Den Plan bei verspätetem Zugang auf Folgen prüfen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470097,
+    "slug": "ein-bestehendes-python-projekt-mit-codex-ubernehmen",
+    "topic": "entwicklung",
+    "title": "Ein bestehendes Python-Projekt mit Codex übernehmen",
+    "referralCode": "D139495E21A0F0A4ADCA",
+    "description": "Verschaffe dir in einem bestehenden Übungsprojekt einen Überblick und nimm eine kleine Änderung ab.",
+    "audience": "Entwicklungs- und Automatisierungseinsteiger mit Python-Grundlagen",
+    "goals": [
+      "Datenfluss in einem unübersichtlichen Projekt nachvollziehen",
+      "Einen Fehler mit einem Regressionstest festhalten",
+      "Die Änderung per Diff und erneutem Test abnehmen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7470005,
+    "slug": "json-ausgaben-mit-chatgpt-erzeugen-und-prufen",
+    "topic": "daten",
+    "title": "JSON-Ausgaben mit ChatGPT erzeugen und prüfen",
+    "referralCode": "F354911C88AA26AB768D",
+    "description": "Erzeuge strukturierte Daten aus Materialanfragen und kontrolliere sie anhand eindeutiger Feldregeln.",
+    "audience": "Technisch interessierte KI-Nutzende und Automatisierungseinsteiger",
+    "goals": [
+      "Materialanfragen in JSON-Felder übertragen",
+      "Falsche Typen, leere Pflichtfelder und unerlaubte Werte finden",
+      "Korrigierte Einträge gegen Regeln und Quellen prüfen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7469805,
+    "slug": "einen-ki-pilotversuch-im-team-auswerten",
+    "topic": "teams",
+    "title": "Einen KI-Pilotversuch im Team auswerten",
+    "referralCode": "16C1D6094DF2B2CF5CB5",
+    "description": "Bewerte einen fiktiven KI-Piloten anhand von Zeitgewinn, Nacharbeit und Qualität.",
+    "audience": "Teamleitungen und Verantwortliche für einen KI-Pilot",
+    "goals": [
+      "Messgrößen für Zeit, Fehler und Nacharbeit definieren",
+      "Beispielzahlen auf Verzerrungen und Lücken prüfen",
+      "Eine Entscheidung zum Fortführen, Anpassen oder Beenden begründen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7469617,
+    "slug": "mit-chatgpt-zwei-datenlisten-abgleichen",
+    "topic": "daten",
+    "title": "Mit ChatGPT zwei Datenlisten abgleichen",
+    "referralCode": "D2F90E251A61D5318162",
+    "description": "Vergleiche fiktive Inventurlisten und sichere die Ergebnisse für eine spätere Prüfung.",
+    "audience": "Verwaltung und Operations mit Inventar- oder Stammdatenlisten",
+    "goals": [
+      "Widersprüchliche IDs, Dubletten und ähnliche Namen erkennen",
+      "Eindeutige Zuordnungen anhand der Originalzeilen belegen",
+      "Offene Fälle in einem Prüfprotokoll dokumentieren"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7469445,
+    "slug": "mit-agents-dateien-verlassliche-codex-auftrage-bauen",
+    "topic": "entwicklung",
+    "title": "Mit AGENTS-Dateien verlässliche Codex-Aufträge bauen",
+    "referralCode": "C78569699F32CDBE42A7",
+    "description": "Lege in einem Übungsprojekt Regeln für Codex fest und prüfe ihre Wirkung in frischen Durchläufen.",
+    "audience": "Personen mit wiederkehrenden Aufgaben in einem Codex-Projekt",
+    "goals": [
+      "Regeln für das Projekt und zwei Unterordner formulieren",
+      "Geltungsbereiche und Überschreibungen testen",
+      "Beobachtete Ergebnisse den auslösenden Dateien zuordnen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7469369,
+    "slug": "chatgpt-antworten-testen-und-prompts-messbar-verbessern",
+    "topic": "chatgpt",
+    "title": "ChatGPT-Antworten testen und Prompts messbar verbessern",
+    "referralCode": "FCEECC4FB71B46B06499",
+    "description": "Vergleiche zwei Promptvarianten anhand reproduzierbarer Aufgaben und einer eigenen Prüfliste.",
+    "audience": "Fachteams, die Prompts regelmäßig einsetzen oder weitergeben",
+    "goals": [
+      "Bewertungskriterien für 20 fiktive Aufgaben festlegen",
+      "Antworten aus zwei Promptvarianten getrennt prüfen",
+      "Fehler und Verbesserungen in einem Prüfprotokoll erfassen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7469109,
+    "slug": "mit-openai-codex-ein-gepruftes-webformular-bauen",
+    "topic": "entwicklung",
+    "title": "Mit OpenAI Codex ein geprüftes Webformular bauen",
+    "referralCode": "E0C8CAE0BFECD727649B",
+    "description": "Setze eine fiktive Materialanfrage als Webformular mit lokalem Textexport um.",
+    "audience": "Einsteiger mit Interesse an kleinen Webprojekten mit Codex",
+    "goals": [
+      "Ein Briefing in überprüfbare Anforderungen übersetzen",
+      "Eingaben und Ausgabe im Browser kontrollieren",
+      "Den lokalen Export anhand einer Materialanfrage abnehmen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7469273,
+    "slug": "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen",
+    "topic": "entwicklung",
+    "title": "Mit Codex und Git KI-Änderungen prüfen und zurücknehmen",
+    "referralCode": "D8DC0A4B58D6B4BFA69C",
+    "description": "Verfolge KI-Änderungen im Übungsrepository und lerne, einen fehlerhaften Commit gezielt zurückzunehmen.",
+    "audience": "Codex-Einsteiger mit ersten lokalen Projekten",
+    "goals": [
+      "Einen Git-Diff lesen und passende Tests ausführen",
+      "Einen unerwünschten Commit gezielt zurücknehmen",
+      "Die gewünschte Änderung mit einer Nachprüfung absichern"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7467181,
+    "slug": "ki-im-team-einfuhren-kommunikation-mit-chatgpt",
+    "topic": "teams",
+    "title": "KI im Team einführen: Kommunikation mit ChatGPT",
+    "referralCode": "EB2D3396605A4334B76B",
+    "description": "Erstelle ein Kommunikationspaket für einen fiktiven Pilotversuch, das auch eine Terminänderung übersteht.",
+    "audience": "Teamleitungen, Projektverantwortliche und Mitarbeitende in kleinen Unternehmen",
+    "goals": [
+      "Eine Ankündigung mit Ziel, Grenzen und nächstem Schritt schreiben",
+      "Eine FAQ aus bestätigten und offenen Angaben entwickeln",
+      "Einen 25-minütigen Auftakt planen und Änderungen im Paket abgleichen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7467633,
+    "slug": "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen",
+    "topic": "entwicklung",
+    "title": "Codex fürs Büro: Dateien prüfen und Auftragsmappen erstellen",
+    "referralCode": "F1FCC03F5E7ABB59C7C1",
+    "description": "Organisiere lokale Auftragsunterlagen und erstelle eine nachvollziehbare Übergabeliste.",
+    "audience": "Büro- und Assistenzteams, die regelmäßig lokale Unterlagen prüfen",
+    "goals": [
+      "Dokumente einer Auftragsmappe sinnvoll zuordnen",
+      "Angebotsversionen vergleichen und offene Angaben kennzeichnen",
+      "Eine Übergabeliste aus überprüften Dateien erstellen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7467349,
+    "slug": "interne-schulungen-mit-chatgpt-erstellen",
+    "topic": "teams",
+    "title": "Interne Schulungen mit ChatGPT erstellen",
+    "referralCode": "38CF3AA84B23FA75FDBE",
+    "description": "Entwickle eine kurze interne Schulung aus einer vorhandenen Prozessanleitung.",
+    "audience": "Fachteams und Verantwortliche für interne Weiterbildung",
+    "goals": [
+      "Lernziele aus einer Prozessanleitung ableiten",
+      "Einen Übungsfall mit Lösung entwickeln",
+      "Ein Lerncheck-Ergebnis an der Anleitung prüfen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7467455,
+    "slug": "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht",
+    "topic": "daten",
+    "title": "Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht",
+    "referralCode": "5451AED953BC5B3BC4ED",
+    "description": "Bereite eine CSV für einen Monatsbericht vor und rechne die wichtigsten Kennzahlen nach.",
+    "audience": "Fachteams, die Berichte aus Tabellen erstellen",
+    "goals": [
+      "Dubletten und Lücken in einer CSV identifizieren",
+      "Berichtszahlen unabhängig nachrechnen",
+      "Einen Monatsbericht mit nachvollziehbaren Aussagen schreiben"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7466475,
+    "slug": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
+    "topic": "chatgpt",
+    "title": "NotebookLM für Einsteiger: Quellen prüfen und auswerten",
+    "referralCode": "31E3D691A996EA696E52",
+    "description": "Prüfe in Gemini Notebook, früher NotebookLM, Aussagen mehrerer Quellen und erstelle ein belegtes Briefing.",
+    "audience": "Einsteiger in Beruf, Studium und Ehrenamt",
+    "goals": [
+      "Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen",
+      "Entwürfe, Freigaben und offene Fragen auseinanderhalten",
+      "Lernkarten, Quiz und Briefing anhand der Quellen überprüfen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7466313,
+    "slug": "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen",
+    "topic": "chatgpt",
+    "title": "ChatGPT Projekte für Einsteiger: Wissensprojekte bauen",
+    "referralCode": "DDC7CC4D49F613564086",
+    "description": "Richte ein ChatGPT-Projekt mit eigenen Anweisungen und Dateien ein und teste seine Antworten.",
+    "audience": "Einsteiger, die wiederkehrende Aufgaben und Wissensquellen organisieren",
+    "goals": [
+      "Dateien und Arbeitsanweisungen in einem Projekt bündeln",
+      "Mehrere Aufgaben mit denselben Projektgrundlagen bearbeiten",
+      "Eine Terminanfrage und eine Rollenfrage an den Originalen kontrollieren"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7455315,
+    "slug": "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft",
+    "topic": "chatgpt",
+    "title": "ChatGPT für Einsteiger: 10 Alltagsaufgaben mit Mitmachheft",
+    "referralCode": "75897289AB700D0E3615",
+    "description": "Lerne ChatGPT anhand alltäglicher Aufgaben und mit einem Mitmachheft kennen.",
+    "audience": "Einsteiger ohne Vorkenntnisse",
+    "goals": [
+      "Nachrichten formulieren und Briefe verständlich erklären lassen",
+      "Einkäufe planen und Angebote vergleichen",
+      "Aufgaben aus dem Mitmachheft auf eigene Beispiele übertragen"
+    ],
+    "updated": "2026-12-02"
+  },
+  {
+    "id": 7455071,
+    "slug": "digitaler-selbstschutz-konten-geld-identitat-sichern",
+    "topic": "compliance",
+    "title": "Digitaler Selbstschutz: Konten, Geld & Identität sichern",
+    "referralCode": "E2BFD75609B5CBCE5DBC",
+    "description": "Entwickle eine persönliche Routine für Kontoschutz und das Erkennen digitaler Betrugsversuche.",
+    "audience": "Privatpersonen ohne IT-Vorkenntnisse",
+    "goals": [
+      "Zugänge mit Passkeys oder einem zweiten Anmeldefaktor absichern",
+      "Phishing, Fake-Shops und verdächtige Anrufe an Übungsfällen erkennen",
+      "Eine Notfallkarte für Kontodiebstahl und Identitätsmissbrauch vorbereiten"
+    ],
+    "updated": "2026-12-02"
+  }
+]
