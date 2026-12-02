@@ -25,6 +25,7 @@ function setup(url, session = new Map(), choice = undefined) {
   return {
     session, head, window, choose:index=>buttons[index].click(),
     click:()=>handlers.click({type:'click',target:{closest(){return link;}}}),
+    event:(name,detail)=>handlers[name]({detail}),
     fields:name=>(window.dataLayer??[]).find(x=>x[0]==='event'&&x[1]===name)?.[2],
     settings:()=>window.dataLayer?.find(x=>x[0]==='config')?.[2]
   };
@@ -88,4 +89,18 @@ const invalidStore = new Map([['kip-traffic-channel',JSON.stringify({channel:'__
 const invalidNavigation = setup(origin+coursePath,invalidStore,'accepted');
 invalidNavigation.click();
 assert.equal(invalidNavigation.fields('udemy_click').traffic_channel,undefined);
-console.log('Einwilligung, Kennungen, bereinigte URLs und Klickzuordnung für YouTube, Google-Profil und ChatGPT geprüft.');
+const search = setup(origin+'/kurse/?q=fiktive-private-anfrage');
+const searchResult = {course: 'beispielkurs', source: 'finder'};
+search.event('catalog_result_click', searchResult);
+assert.equal(search.fields('catalog_result_click'), undefined);
+search.choose(1);
+search.event('catalog_search', {action: 'query', topic: 'daten', duration: 'kurz', result: 'keine_treffer'});
+assert.equal(search.fields('catalog_search').search_result, 'keine_treffer');
+assert.equal(search.fields('catalog_search').page_location, origin+'/kurse/');
+search.event('catalog_result_click', {course:'fiktiver freitext', source:'finder'});
+assert.equal(search.fields('catalog_result_click'), undefined);
+search.event('catalog_result_click', searchResult);
+assert.equal(search.fields('catalog_result_click').course_slug, 'beispielkurs');
+assert.equal(search.fields('catalog_result_click').result_source, 'finder');
+assert.equal(JSON.stringify(search.window.dataLayer).includes('fiktive-private-anfrage'), false);
+console.log('Einwilligung, bereinigte URLs, Kurssuche und Klickzuordnung für YouTube, Google-Profil und ChatGPT geprüft.');

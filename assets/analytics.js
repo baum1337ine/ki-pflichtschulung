@@ -221,9 +221,20 @@
   document.addEventListener('click', recordBooking, true);
   document.addEventListener('auxclick', recordBooking, true);
   document.addEventListener('catalog_search', ({detail}) => {
-    if (!active) return;
+    if (!active || !['query', 'filter', 'finder', 'sort'].includes(detail.action)) return;
     gtag('event', 'catalog_search', {
-      tool_filter: detail.tool, level_filter: detail.level, search_result: detail.result
+      search_action: detail.action, search_result: detail.result,
+      tool_filter: detail.tool, level_filter: detail.level,
+      topic_filter: detail.topic, duration_filter: detail.duration,
+      page_location: page, page_referrer: referrer
+    });
+  });
+  document.addEventListener('catalog_result_click', ({detail}) => {
+    if (!active || !['finder', 'search', 'browse'].includes(detail.source)
+      || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(detail.course)) return;
+    gtag('event', 'catalog_result_click', {
+      course_slug: detail.course, result_source: detail.source,
+      page_location: page, page_referrer: referrer, transport_type: 'beacon'
     });
   });
 })();
