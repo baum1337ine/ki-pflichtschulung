@@ -1,0 +1,67 @@
+(() => {
+  const form = document.querySelector('#kursvergleich-auswahl');
+  const table = document.querySelector('#vergleich-liste');
+  const status = document.querySelector('#vergleich-status');
+  const courses = new Map(Object.entries(JSON.parse(document.querySelector('#vergleich-daten').textContent)));
+  const selectors = [...form.querySelectorAll('select')];
+  const defaults = form.dataset.defaults.split(',');
+
+  function render(selected) {
+    const rows = selected.map(slug => {
+      const course = courses.get(slug);
+      const row = document.createElement('tr');
+      row.setAttribute('role', 'row');
+      const title = document.createElement('th');
+      title.scope = 'row';
+      title.setAttribute('role', 'rowheader');
+      const titleLink = document.createElement('a');
+      titleLink.href = course.path;
+      titleLink.textContent = course.title;
+      title.append(titleLink);
+      row.append(title);
+      for (const [label, value] of [['Ergebnis', course.goal], ['Videolänge', course.duration], ['Voraussetzungen', course.requires]]) {
+        const cell = row.insertCell();
+        cell.setAttribute('role', 'cell');
+        const caption = document.createElement('span');
+        caption.className = 'comparison-key';
+        caption.setAttribute('aria-hidden', 'true');
+        caption.textContent = label;
+        cell.append(caption, value);
+      }
+      const cell = row.insertCell();
+      cell.setAttribute('role', 'cell');
+      const buy = document.createElement('a');
+      buy.href = course.udemy;
+      buy.rel = 'sponsored';
+      buy.className = 'action-link';
+      buy.dataset.udemyCourse = slug;
+      buy.dataset.ctaPosition = 'comparison';
+      buy.textContent = 'Kurs und Preis auf Udemy ansehen';
+      cell.append(buy);
+      return row;
+    });
+    table.replaceChildren(...rows);
+    status.textContent = `${selected.length} Kurse im Vergleich.`;
+  }
+
+  const requested = new URLSearchParams(location.search).get('kurse')?.split(',') || [];
+  const valid = requested.length >= 2 && requested.length <= 3
+    && new Set(requested).size === requested.length && requested.every(slug => courses.has(slug));
+  const current = valid ? requested : defaults;
+  selectors.forEach((select, index) => { select.value = current[index] || ''; });
+  if (valid) render(current);
+  form.hidden = false;
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const selected = selectors.map(select => select.value).filter(Boolean);
+    if (new Set(selected).size !== selected.length) {
+      status.textContent = 'Bitte wähle unterschiedliche Kurse aus.';
+      return;
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('kurse', selected.join(','));
+    history.replaceState(history.state, '', url);
+    render(selected);
+  });
+})();

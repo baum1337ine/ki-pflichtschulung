@@ -321,7 +321,7 @@ def card(course, topics, heading="h2"):
     search_text = " ".join((detail["seoTitle"], course["audience"], *course["goals"],
                             *(TOOLS[tool] for tool in tools)))
     duration_label = f"<span>{duration_text(duration)} Video</span>" if duration else ""
-    return f"""        <li class="course-card" data-topic="{topic_key}" data-tools="{' '.join(tools)}" data-level="{course['level']}" data-search="{escape(search_text)}" data-minutes="{duration or ''}">
+    return f"""        <li class="course-card" data-topic="{topic_key}" data-tools="{' '.join(tools)}" data-level="{course['level']}" data-search="{escape(search_text)}" data-minutes="{duration or ''}" data-listed="{course.get('listedOn', '')}">
           <div class="card-content">
             <div class="card-meta"><a class="topic-label {topic_key}" href="{topic_path(topic)}">{escape(topic['label'])}</a>{duration_label}<span>{LEVELS[course['level']]}</span></div>
             <{heading}><a href="{path}">{escape(course['title'])}</a></{heading}>
@@ -473,6 +473,7 @@ def render_catalog(courses, topics):
         <div><label for="werkzeug">Werkzeug</label><select id="werkzeug" name="werkzeug"><option value="">Alle Werkzeuge</option>{tool_options}</select></div>
         <div><label for="niveau">Niveau</label><select id="niveau" name="niveau"><option value="">Alle Niveaus</option>{level_options}</select></div>
         <div><label for="dauer">Videolänge</label><select id="dauer" name="dauer"><option value="">Alle Laufzeiten</option><option value="kurz">Bis 60 Min.</option><option value="lang">Über 60 Min.</option></select></div>
+        <div><label for="sortierung">Sortierung</label><select id="sortierung" name="sort"><option value="">Relevanz</option><option value="neu">Neu im Katalog</option><option value="kurz">Kürzeste Laufzeit</option></select></div>
         <button type="reset" class="reset-button">Filter zurücksetzen</button>
         </div>
       </form>
@@ -792,6 +793,23 @@ def render_comparison(by_slug):
         (by_slug[FEATURED[1]], "Einen Python-Prüfer vom Briefing bis zum Release bauen"),
     ]
     rows = []
+    defaults = [course["slug"] for course, _ in picks]
+    options = '<option value="">Kurs auswählen</option>' + "".join(
+        f'<option value="{c["slug"]}">{escape(c["title"])}</option>' for c in by_slug.values()
+    )
+    selectors = "".join(
+        f'<div><label for="vergleich-{i}">Kurs {i}{" (optional)" if i == 3 else ""}</label>'
+        f'<select id="vergleich-{i}" name="kurs"{" required" if i < 3 else ""}>{options}</select></div>'
+        for i in range(1, 4)
+    )
+    compare_data = {
+        c["slug"]: {"title": c["title"], "goal": c["goals"][0], "path": course_path(c),
+                    "requires": c["detail"]["requirements"][0] if c["detail"]["requirements"] else "Siehe Kursseite",
+                    "duration": duration_text(c["detail"]["durationMinutes"]) if c["detail"].get("durationMinutes") else "Siehe Kursseite",
+                    "udemy": referral_url(c)}
+        for c in by_slug.values()
+    }
+    compare_json = json.dumps(compare_data, ensure_ascii=False).replace("<", "\\u003c")
     for course, outcome in picks:
         detail = course["detail"]
         rows.append(f"""<tr role="row">
@@ -806,11 +824,17 @@ def render_comparison(by_slug):
       <h1>{title}</h1><p>{description}</p>
     </div></section>
     <section class="wrap section">
+      <form class="compare-picker" id="kursvergleich-auswahl" data-defaults="{','.join(defaults)}" hidden>
+        <fieldset><legend>Eigene Kurse vergleichen</legend><div class="compare-fields">{selectors}</div></fieldset>
+        <button type="submit" class="button button-dark">Auswahl vergleichen</button>
+        <p id="vergleich-status" role="status"></p>
+      </form>
+      <script type="application/json" id="vergleich-daten">{compare_json}</script>
       <div class="table-wrap">
         <table class="comparison" role="table"><caption>Aufgabe, Videolänge und Voraussetzungen</caption>
           <thead role="rowgroup"><tr role="row"><th scope="col">Kurs</th><th scope="col">Ergebnis</th><th scope="col">Länge</th>
           <th scope="col">Voraussetzungen</th><th scope="col">Buchung</th></tr></thead>
-          <tbody role="rowgroup">{''.join(rows)}</tbody>
+          <tbody id="vergleich-liste" role="rowgroup">{''.join(rows)}</tbody>
         </table>
       </div>
       {DISCLOSURE}
@@ -819,7 +843,7 @@ def render_comparison(by_slug):
     return page(title, description, COMPARISON, body, [
         item_list([course for course, _ in picks]),
         crumb_data([*ancestors, ("Kursvergleich", COMPARISON)]),
-    ])
+    ], script="/kurse/vergleich.js")
 
 
 def render_watch(course):
@@ -980,6 +1004,7 @@ def render_guide(guide, course, topic):
         f'<p><strong>Passender Kursabschnitt.</strong> {outline_link(course, chapter, from_guide=True)}</p>'
         if chapter else ""
     )
+    summary = f'<p class="guide-summary"><strong>Kurzantwort.</strong> {escape(guide["summary"])}</p>' if guide.get("summary") else ""
     preview = (
         f'<p><a class="action-link" href="{watch_path(course)}">Passende Videovorschau mit Transkript</a></p>'
         if course["video"] else ""
@@ -992,6 +1017,7 @@ def render_guide(guide, course, topic):
     <div class="wrap section topic-body">
       <article class="prose">
         <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Stand {visible_date(guide["updated"], include_year=True)}</p>
+        {summary}
         <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
         <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{download}{preview}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}</section>
         <section id="durchfuehrung"><h2>So gehst du vor</h2>{steps}</section>
