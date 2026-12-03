@@ -39,6 +39,9 @@ LEARNING = "/lernwege/"
 HELP = "/hilfe/"
 PRACTICE = "/praxis/"
 EXCEL_PRACTICE = "excel-listen-fuehrende-nullen-abgleichen"
+CSV_TOOL = "/werkzeuge/csv-abgleich/"
+COMPETENCE_PLAN = "/artikel/ki-kompetenzplan/"
+COMPETENCE_DOCUMENT = "/assets/uebungen/KI-Kompetenzplan-Vorlage-und-Beispiel.docx"
 MATERIALS = "/unterrichtsmaterial/"
 MATERIAL_DOWNLOAD = "/assets/uebungen/KI-Unterrichtsmaterial.zip"
 MATERIAL_UPDATED = "2026-12-03"
@@ -73,7 +76,12 @@ YOUTUBE_CHANNEL = "https://www.youtube.com/@KI-Pflichtschulung"
 TOOLS = {"chatgpt": "ChatGPT", "gemini-notebook": "Gemini Notebook (NotebookLM)",
          "codex": "OpenAI Codex", "ollama": "Ollama", "andere": "Weitere Themen und Werkzeuge"}
 LEVELS = {"einstieg": "Einstieg", "praxis": "Praxis mit Vorkenntnissen"}
-SETUPS = {"browser": "Im Browser", "lokal": "Lokale Einrichtung für Teile der Übung"}
+SETUPS = {
+    "browser": "Übung im Browser möglich",
+    "dateien": "Mit Arbeitsdateien oder Office-Programm",
+    "lokal": "Lokale Einrichtung für Teile der Übung",
+    "geraet": "Am eigenen Gerät",
+}
 LOCAL_SETUP = {
     "ollama-im-buro-dokumente-lokal-prufen-und-belegen", "softwaretests-mit-codex-vom-fehler-zum-regressionstest",
     "openai-codex-python-praxisprojekt-von-null-bis-release", "rag-zum-nachbauen-mit-einem-lokalen-handbuch",
@@ -253,7 +261,9 @@ def read_catalog():
         course["tools"] = flags.get("tools") or detect_tools(course)
         if course["level"] not in LEVELS or not set(course["tools"]) <= TOOLS.keys():
             raise ValueError(f"Ungültige Einstufung für {slug}")
-        course["setup"] = "lokal" if slug in LOCAL_SETUP else "browser" if slug in BROWSER_SETUP else ""
+        course["setup"] = flags.get("setup", "lokal" if slug in LOCAL_SETUP else "browser" if slug in BROWSER_SETUP else "")
+        if course["setup"] and course["setup"] not in SETUPS:
+            raise ValueError(f"Unbekannte Übungsumgebung: {slug}")
     if not set(FEATURED) <= slugs:
         raise ValueError("Empfohlener Kurs fehlt")
     return courses, topics, media["portrait"]
@@ -277,7 +287,7 @@ def navigation_links(path):
     section = path
     if path.startswith("/vorschauen/"):
         section = "/kurse/"
-    elif path.startswith(("/videos/", PRACTICE)) or path in (GLOSSARY, EDITORIAL):
+    elif path.startswith(("/videos/", PRACTICE)) or path in (GLOSSARY, EDITORIAL, CSV_TOOL):
         section = "/artikel/"
     elif path in ("/ai-act-fristen/", "/selbsttest/"):
         section = "/artikel/"
@@ -326,7 +336,8 @@ def versioned_generated_asset(path, contents):
     return f"{path}?v={digest}"
 
 
-def page(title, description, path, body, data, *, script="", styles=(), image="", article_dates=None, feed=False):
+def page(title, description, path, body, data, *, script="", styles=(), image="", article_dates=None, feed=False,
+         local_tool=False):
     canonical = ORIGIN + path
     schema = json.dumps(
         {"@context": "https://schema.org", "@graph": data},
@@ -336,7 +347,11 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
     scripts = (script,) if isinstance(script, str) else script
     script_tag = "".join(f'  <script src="{versioned_asset(src)}" defer></script>\n' for src in scripts if src)
     style_tags = "".join(f'  <link rel="stylesheet" href="{versioned_asset(src)}">\n' for src in styles)
-    analytics = analytics_tags()
+    analytics = "" if local_tool else analytics_tags()
+    local_policy = (
+        '  <meta http-equiv="Content-Security-Policy" content="default-src \'self\'; connect-src \'none\'; '
+        'object-src \'none\'; form-action \'none\'; base-uri \'none\'">\n' if local_tool else ""
+    )
     kind = "article" if article_dates else "website"
     articles = ""
     if article_dates:
@@ -350,7 +365,7 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(title)} | {BRAND}</title>
+{local_policy}  <title>{escape(title)} | {BRAND}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1039,7 +1054,7 @@ def render_help():
 
 def render_practice_index(cases):
     title = "KI-Praxisfälle mit Testdaten und Musterlösungen"
-    description = "Prüfe Excel-Listen, einen Monatsbericht, widersprüchliche Quellen, einen Python-Import oder einen fiktiven KI-Einsatz."
+    description = "Prüfe Excel-Listen, Lieferantenangebote, einen PDF-Bericht, widersprüchliche Quellen oder einen KI-Einsatz mit fiktiven Daten."
     cards = as_list([
         f'<div class="resource-card"><h2><a href="{practice_path(case)}">{escape(case["short"])}</a></h2>'
         f'<p>{escape(case["description"])}</p><p><a href="{practice_path(case)}#loesung">Zur Lösung für diesen Fall</a></p></div>'
@@ -1048,7 +1063,8 @@ def render_practice_index(cases):
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Praxisfälle")}
       <h1>{title}</h1><p>{description}</p></div></section>
     <section class="wrap section practice-index" aria-label="Praxisfälle">
-      {cards}<p><a href="{MATERIALS}">Arbeitsblätter für Unterricht und Weiterbildung</a>
+      {cards}<p><a href="{CSV_TOOL}">Eigene CSV-Dateien im Browser abgleichen</a>
+      · <a href="{MATERIALS}">Arbeitsblätter für Unterricht und Weiterbildung</a>
       · <a href="{GLOSSARY}">Prüfbegriffe nachschlagen</a> · <a href="{EDITORIAL}">So prüfen wir die Beispiele</a>
       · <a href="{PRACTICE_FEED}">Neue Fälle als Atom-Feed abonnieren</a></p>
     </section>"""
@@ -1122,6 +1138,120 @@ def render_materials():
     ])
 
 
+def render_csv_tool():
+    title = "Zwei CSV-Dateien online abgleichen"
+    description = "Vergleiche CSV- oder TSV-Dateien anhand einer Schlüsselspalte. Prüfe Dubletten, fehlende Einträge und Mengen. Deine Dateien bleiben im Browser."
+    ancestors = [("Startseite", "/"), ("Praxisfälle", PRACTICE)]
+    fields = []
+    for side in ("a", "b"):
+        fields.append(f"""<fieldset data-csv-source>
+          <legend>Liste {side.upper()}</legend>
+          <label for="csv-file-{side}">CSV- oder TSV-Datei auswählen</label>
+          <input id="csv-file-{side}" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">
+          <label for="csv-separator-{side}">Trennzeichen</label>
+          <select id="csv-separator-{side}" data-separator>
+            <option value="auto">Automatisch erkennen</option><option value="semicolon">Semikolon</option>
+            <option value="comma">Komma</option><option value="tab">Tabulator</option>
+          </select>
+          <label for="csv-key-{side}">Schlüsselspalte</label>
+          <select id="csv-key-{side}" data-key disabled><option value="">Spalte auswählen</option></select>
+          <label for="csv-amount-{side}">Mengenspalte (optional)</label>
+          <select id="csv-amount-{side}" data-amount disabled><option value="">Keine Mengenprüfung</option></select>
+          <p data-file-feedback role="status"></p>
+        </fieldset>""")
+    columns = ("Schlüssel", "Ergebnis", "Zeile A", "Zeile B", "Menge A", "Menge B", "Differenz B − A")
+    headings = "".join(f'<th scope="col">{escape(label)}</th>' for label in columns)
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "CSV-Abgleich")}
+      <h1>{title}</h1><p>{description}</p>
+    </div></section>
+    <div class="wrap section prose learning-prose">
+      <section><h2>Dateien und Spalten wählen</h2>
+        <p>Wähle zwei Dateien mit Spaltennamen in der ersten Zeile. Als Schlüssel eignen sich Artikelnummern, Personalnummern oder andere eindeutige IDs. Pro Datei sind bis zu 2 MB, 10.000 Datenzeilen und 80 Spalten möglich.</p>
+        <noscript><p>Aktiviere JavaScript für den lokalen Abgleich. <a href="{PRACTICE}{EXCEL_PRACTICE}/#loesung">Die Musterlösung der Excel-Arbeitsprobe ansehen</a></p></noscript>
+        <form class="csv-panel" data-csv-tool hidden>
+          <div class="csv-pair">{"".join(fields)}</div>
+          <p>Schlüssel werden exakt verglichen. Großschreibung, Leerzeichen und führende Nullen bleiben erhalten. Mengen können ein Dezimalkomma oder einen Dezimalpunkt und bis zu sechs Nachkommastellen enthalten. Verwende keine Tausendertrennzeichen.</p>
+          <p class="csv-actions"><button type="submit" class="button button-dark" disabled>Listen abgleichen</button></p>
+          <p role="status" data-csv-message></p>
+          <section data-csv-output hidden aria-labelledby="csv-results">
+            <h2 id="csv-results">Ergebnis des Abgleichs</h2>
+            <p data-csv-totals></p>
+            <p class="csv-scroll-note">Scrolle nach rechts, um Quellzeilen und Mengen zu sehen.</p>
+            <div class="csv-table" role="region" aria-label="Ergebnistabelle horizontal scrollen" tabindex="0">
+              <table class="practice-results"><caption>Abgleich nach Schlüssel</caption>
+                <thead><tr>{headings}</tr></thead><tbody data-csv-preview></tbody>
+              </table>
+            </div>
+            <p data-csv-preview-note></p>
+            <p><button class="button button-dark" type="button" data-csv-download>Ergebnis als CSV speichern</button></p>
+            <p>Importiere die Ergebnisdatei in Excel über „Daten“ und „Aus Text/CSV“. Setze die Schlüsselspalte auf Text, damit Excel führende Nullen beibehält.</p>
+          </section>
+        </form>
+      </section>
+      <section><h2>So liest du das Ergebnis</h2>
+        <p>Ein Schlüssel, der in mindestens einer Liste mehrfach vorkommt, bleibt als Dublette offen. Die Zeilennummern führen zu allen Fundstellen. Bei zwei eindeutigen Zeilen vergleicht das Werkzeug auf Wunsch die Mengen. Die Differenz ist Menge B minus Menge A.</p>
+        <p><a href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">Mit den fiktiven Excel-Listen üben</a></p>
+        <p><a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Passenden Udemy-Kurs zum Listenabgleich ansehen</a></p>
+      </section>
+    </div>"""
+    canonical = ORIGIN + CSV_TOOL
+    return page(title, description, CSV_TOOL, body, [
+        {"@type": "WebApplication", "@id": canonical + "#werkzeug", "name": title, "url": canonical,
+         "description": description, "applicationCategory": "BusinessApplication",
+         "operatingSystem": "Browser", "inLanguage": "de", "isAccessibleForFree": True},
+        crumb_data([*ancestors, ("CSV-Abgleich", CSV_TOOL)]),
+    ], script=("/assets/csv-abgleich-core.js", "/assets/csv-abgleich.js"),
+        styles=("/assets/csv-abgleich.css",), local_tool=True)
+
+
+def render_competence_plan():
+    title = "KI-Kompetenzplan als Word-Vorlage mit Beispiel"
+    description = "Plane Maßnahmen zur KI-Kompetenz für eine konkrete Arbeitsaufgabe. Kostenlose Word-Vorlage mit sechs Feldern und ausgefülltem Beispiel aus dem Kundenservice."
+    canonical = ORIGIN + COMPETENCE_PLAN
+    ancestors = [("Startseite", "/"), ("Wissen", "/artikel/")]
+    commission = "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
+    course = f"/kurse/{FEATURED[-1]}/"
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "KI-Kompetenzplan")}
+      <h1>{title}</h1><p>{description}</p>
+    </div></section>
+    <article class="wrap section prose learning-prose" id="artikel">
+      <section id="vorlage"><h2>Vorlage herunterladen und bearbeiten</h2>
+        <p><a class="button button-dark" href="{COMPETENCE_DOCUMENT}" download>KI-Kompetenzplan als Word-Datei herunterladen</a></p>
+        <p>Auf Seite 1 trägst du deinen Einsatzfall ein. Seite 2 zeigt einen ausgefüllten Plan für den fiktiven Kundenservice der Werkstatt Auensteg.</p>
+      </section>
+      <section id="plan"><h2>Was du pro Einsatzfall einträgst</h2>
+        <ol class="steps">
+          <li><h3>Einsatz und Grenzen</h3><p>Beschreibe Aufgabe, System, erlaubte Eingaben, betroffene Personen und Freigabe.</p></li>
+          <li><h3>Rollen und Vorwissen</h3><p>Halte fest, wer mit dem System arbeitet, wer prüft und welche Vorkenntnisse das Team mitbringt.</p></li>
+          <li><h3>Fehlerfall und Lernziel</h3><p>Wähle einen plausiblen Fehler und beschreibe, woran du das richtige Verhalten erkennst.</p></li>
+          <li><h3>Übung und Soll-Ergebnis</h3><p>Verwende einen Testfall mit einer überprüfbaren Entscheidung, etwa einer belegten Zusage oder einer Rückfrage.</p></li>
+          <li><h3>Beobachtung und Nachweis</h3><p>Halte fest, was das Team bei der Übung gezeigt hat und wo der Nachweis liegt.</p></li>
+          <li><h3>Nächster Prüfanlass</h3><p>Lege fest, wer die Übung nach einer Änderung des Systems oder Arbeitsablaufs erneut durchführt.</p></li>
+        </ol>
+      </section>
+      <section id="beispiel"><h2>Beispiel aus dem Kundenservice</h2>
+        <p>Ein KI-Entwurf nennt einen Liefertermin. Das Serviceteam prüft die Zusage am Vorgang. Fehlt die Bestätigung, markiert es den Termin als Rückfrage. Die Teamleitung wiederholt die Übung, sobald sich Werkzeug oder Versandablauf ändern.</p>
+        <p><a href="{PRACTICE}ki-einsatz-freigabe-pruefen/#aufgabe">Drei fiktive Freigabefälle zur Übung öffnen</a></p>
+      </section>
+      <section id="artikel-4"><h2>Was Artikel 4 für die Planung bedeutet</h2>
+        <p>Bei den Maßnahmen zur KI-Kompetenz zählen Vorwissen, Erfahrung, Ausbildung und der konkrete Einsatz. Auch die vom KI-Einsatz betroffenen Personen oder Gruppen spielen eine Rolle. Die Vorlage hilft dir, diese Punkte für einen konkreten Arbeitsablauf festzuhalten.</p>
+        <p><a href="{commission}">Hinweise der EU-Kommission zu KI-Kompetenz</a></p>
+        <p><a href="/selbsttest/">Eigenen KI-Einsatz einordnen</a> · <a href="/artikel/ki-schulungsnachweis/#vorlage">Formblatt für den Schulungsnachweis öffnen</a></p>
+        <p><a class="button button-dark" href="{course}">Passenden Udemy-Kurs zur KI-Kompetenz ansehen</a></p>
+      </section>
+    </article>"""
+    return page(title, description, COMPETENCE_PLAN, body, [
+        {"@type": "Article", "@id": canonical + "#artikel", "headline": title,
+         "description": description, "url": canonical, "mainEntityOfPage": canonical, "inLanguage": "de",
+         "datePublished": PRACTICE_PUBLISHED, "dateModified": PRACTICE_PUBLISHED,
+         "author": {"@type": "Organization", "@id": ORG, "name": BRAND}, "publisher": {"@id": ORG},
+         "citation": commission, "hasPart": {"@type": "MediaObject", "contentUrl": ORIGIN + COMPETENCE_DOCUMENT,
+             "name": "KI-Kompetenzplan mit ausgefülltem Beispiel",
+             "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}},
+        crumb_data([*ancestors, ("KI-Kompetenzplan", COMPETENCE_PLAN)]),
+    ], article_dates=(PRACTICE_PUBLISHED, PRACTICE_PUBLISHED))
+
+
 def render_excel_import_demo():
     rows = csv_rows(ROOT / "assets" / "uebungen", "excel-schluesselvergleich.csv")
     labels = {"bestand": "Bestand", "lieferung": "Lieferung"}
@@ -1134,6 +1264,7 @@ def render_excel_import_demo():
     return f"""<section id="import-test" class="excel-import" data-excel-import>
         <h2>Führende Nullen im Browser testen</h2>
         <p>Vergleiche dieselben neun Zeilen mit zwei Importregeln. Als Text bleiben 0042 und 42 getrennt. Bei der Zahlenerkennung fallen beide unter den Schlüssel 42. Die Übung läuft mit fiktiven Daten im Browser.</p>
+        <p><a class="action-link" href="{CSV_TOOL}">Eigene CSV-Dateien abgleichen</a></p>
         <fieldset data-import-options hidden>
           <legend>Artikelnummern importieren</legend>
           <label><input type="radio" name="excel-import-mode" value="text" checked> Als Text</label>
@@ -1323,7 +1454,22 @@ def render_practice_feed(cases):
 """
 
 
-def render_course(course, courses, topics, guides, ways, cases, start=None):
+def render_course_evidence(course, evidence):
+    if not evidence:
+        return ""
+    duration = course["detail"].get("durationMinutes")
+    video_time = duration_text(duration) + " Video auf Udemy. " if duration else ""
+    return f"""<section class="exercise" id="arbeitsprobe">
+          <h2>Was du vor der Buchung ausprobieren kannst</h2>
+          <p><strong>Ergebnis der Arbeitsprobe.</strong> {escape(evidence["result"])}</p>
+          <p><strong>Werkzeuge.</strong> {escape(evidence["tools"])}</p>
+          <p><strong>Zeitaufwand.</strong> {escape(video_time)}{escape(evidence["time"])}</p>
+          <p><a class="action-link" href="{escape(evidence["url"])}" data-journey="resource_open"
+             data-journey-course="{course["slug"]}">{escape(evidence["label"])}</a></p>
+        </section>"""
+
+
+def render_course(course, courses, topics, guides, ways, cases, start=None, evidence=None):
     path = course_path(course)
     title = escape(course["title"])
     topic = topics[course["topic"]]
@@ -1379,6 +1525,7 @@ def render_course(course, courses, topics, guides, ways, cases, start=None):
         links.extend([
             ("Ist KI-Schulung für Mitarbeitende Pflicht?", "/artikel/ist-ki-schulung-pflicht/"),
             ("Was in einen KI-Schulungsnachweis gehört", "/artikel/ki-schulungsnachweis/"),
+            ("KI-Kompetenzplan mit ausgefülltem Beispiel", COMPETENCE_PLAN),
             ("Fristen zur EU-KI-Verordnung", "/ai-act-fristen/"),
         ])
     resources = ""
@@ -1410,6 +1557,12 @@ def render_course(course, courses, topics, guides, ways, cases, start=None):
     course_goal = escape(course["goals"][1])
     timing = '<p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>' if detail.get("durationMinutes") else ""
     ancestors = [("Startseite", "/"), ("Kurse", "/kurse/")]
+    completion = (
+        '<p class="booking-note" data-completion-note>Der Kurs enthält einen Abschlusstest und ein Udemy-Kurszertifikat. '
+        f'<a class="hero-text-link" href="{COMPETENCE_PLAN}#artikel-4">Maßnahmen zur KI-Kompetenz nach Artikel 4 einordnen</a>.</p>'
+        if course["slug"] == FEATURED[-1] else ""
+    )
+    work_sample = render_course_evidence(course, evidence)
     body = f"""    <section class="page-hero course-hero">
       <div class="wrap">
         {breadcrumb(ancestors, course["title"])}
@@ -1421,14 +1574,14 @@ def render_course(course, courses, topics, guides, ways, cases, start=None):
         <div class="hero-booking" data-inline-booking>
           <a class="button button-outline" data-practice-course="{course["slug"]}" data-practice-position="hero" href="{sample_path}">Arbeitsprobe starten</a>
           {booking_link(course, "hero", label="Kurs auf Udemy ansehen")}
-          {DISCLOSURE}
+          {DISCLOSURE}{completion}
         </div>
         <div class="course-jump"><a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>{preview_link}{open_sample}</div>
       </div>
     </section>
     <div class="wrap detail">
       <div class="prose">
-        {preview}{lesson_example}
+        {work_sample}{preview}{lesson_example}
         <section><h2>Was du aus dem Kurs mitnimmst</h2>{intro}{plain_list(course["goals"], css="goals")}</section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>{escape(course["audience"])}.</p></section>
         {requirements}
@@ -1691,6 +1844,8 @@ def render_knowledge(guides):
          "/artikel/verbotene-ki-praktiken/"),
         ("Maßnahmen zur KI-Kompetenz dokumentieren", "Halte Einsatzfälle, Zielgruppen und Maßnahmen nachvollziehbar fest.",
          "/artikel/ki-schulungsnachweis/"),
+        ("KI-Kompetenzplan mit ausgefülltem Beispiel", "Plane eine Maßnahme für eine konkrete Aufgabe und halte den nächsten Prüfanlass fest.",
+         COMPETENCE_PLAN),
     )
     practice = [(g["title"], g["description"], f'/artikel/{g["slug"]}/') for g in guides]
 
@@ -1710,6 +1865,7 @@ def render_knowledge(guides):
         <a class="action-link" href="{GLOSSARY}">Prüfbegriffe erklärt</a>
         <a class="action-link" data-journey="learning_open" href="{LEARNING}">Kostenlose Aufgaben und Lernwege</a>
         <a class="action-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe">KI-Antworten an Quellen prüfen</a>
+        <a class="action-link" href="{CSV_TOOL}">Eigene CSV-Dateien abgleichen</a>
         <a class="action-link" href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">Zwei Excel-Listen abgleichen</a>
       </nav>
     </div></section>
@@ -1857,6 +2013,7 @@ def generate(courses, topics, portrait):
     guides = read_json("guides.json")
     ways = read_json("lernwege.json")
     cases = read_json("praxisfaelle.json")
+    evidence = read_json("course-evidence.json")
     starts = read_json("einstiege.json")
     article_videos = read_json("article-videos.json")
     guide_chapters = read_json("exercise-chapters.json")["guide"]
@@ -1890,6 +2047,8 @@ def generate(courses, topics, portrait):
         "lernwege/index.html": render_learning_index(ways),
         "hilfe/index.html": render_help(),
         "praxis/index.html": render_practice_index(cases),
+        CSV_TOOL.lstrip("/") + "index.html": render_csv_tool(),
+        COMPETENCE_PLAN.lstrip("/") + "index.html": render_competence_plan(),
         MATERIALS.lstrip("/") + "index.html": render_materials(),
         "pruefbegriffe/index.html": render_glossary(),
         "redaktion/index.html": render_editorial(),
@@ -1900,7 +2059,7 @@ def generate(courses, topics, portrait):
     outputs.update({filename: legacy_page(filename, route) for filename, route in LEGACY_ROUTES.items()})
     outputs.update({
         f"kurse/{course['slug']}/index.html": render_course(
-            course, courses, topics, guides, ways, cases, starts_by_course.get(course["slug"])
+            course, courses, topics, guides, ways, cases, starts_by_course.get(course["slug"]), evidence.get(course["slug"])
         )
         for course in courses
     })
@@ -1942,7 +2101,7 @@ def generate(courses, topics, portrait):
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for path in (COMPARISON, LEARNING, HELP, *(learning_path(way) for way in ways)))
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
-                for path in (PRACTICE, GLOSSARY, EDITORIAL, MATERIALS))
+                for path in (PRACTICE, GLOSSARY, EDITORIAL, MATERIALS, CSV_TOOL, COMPETENCE_PLAN))
     for case in cases:
         modified = case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
         urls.append(f"  <url><loc>{ORIGIN}{practice_path(case)}</loc><lastmod>{modified}</lastmod></url>")
@@ -1972,6 +2131,8 @@ def generate(courses, topics, portrait):
         f"- [Freie KI-Übungen und Lernwege]({ORIGIN}{LEARNING}): Aufgaben, Musterlösungen und Kursfolgen.",
         f"- [Praxisfälle mit Testdaten]({ORIGIN}{PRACTICE}): Nachvollziehbare Aufgaben mit Ergebnissen.",
         f"- [KI-Unterrichtsmaterial]({ORIGIN}{MATERIALS}): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.",
+        f"- [CSV-Dateien im Browser abgleichen]({ORIGIN}{CSV_TOOL}): Lokaler Vergleich nach Schlüsseln und Mengen.",
+        f"- [KI-Kompetenzplan]({ORIGIN}{COMPETENCE_PLAN}): Bearbeitbare Word-Vorlage mit ausgefülltem Beispiel.",
         f"- [Prüfbegriffe]({ORIGIN}{GLOSSARY}): Definitionen anhand der Beispiele.",
         f"- [Redaktionelle Prüfmethodik]({ORIGIN}{EDITORIAL}): Herkunft und Prüfbarkeit der Inhalte.",
         f"- [Dozent {INSTRUCTOR}]({ORIGIN}/dozent/): Informationen zur Lehrmethode.",

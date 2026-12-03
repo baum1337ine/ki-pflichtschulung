@@ -12,7 +12,10 @@ from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import COMPARISON, FEATURED, LEARNING, ORIGIN, ROOT, VIDEO_SITEMAP_PATH, course_booking_positions, course_path, read_catalog, referral_url, versioned_asset
+from build import (
+    COMPARISON, COMPETENCE_DOCUMENT, COMPETENCE_PLAN, CSV_TOOL, FEATURED, LEARNING, ORIGIN, PRACTICE, ROOT,
+    VIDEO_SITEMAP_PATH, course_booking_positions, course_path, read_catalog, referral_url, versioned_asset,
+)
 
 
 class LivePage(HTMLParser):
@@ -59,6 +62,10 @@ def smoke(courses):
         (COMPARISON + "?kurse=" + ",".join(FEATURED[:2]), ('id="vergleich-liste"',)),
         (LEARNING, ('href="/lernwege/daten-pruefen/"',)),
         (LEARNING + "daten-pruefen/", ('id="aufgabe"', 'id="loesung"', versioned_asset("/assets/lernen.js"))),
+        (CSV_TOOL, ('data-csv-tool', "connect-src 'none'", versioned_asset("/assets/csv-abgleich.js"))),
+        (COMPETENCE_PLAN, (COMPETENCE_DOCUMENT, 'id="beispiel"')),
+        (PRACTICE + "lieferantenangebote-auf-100-stueck-umrechnen/", ('id="loesung"', "166,60")),
+        (PRACTICE + "pdf-monatsbericht-anhand-csv-pruefen/", ('id="loesung"', "100,00")),
     ):
         response = get(ORIGIN + path).decode("utf-8")
         page = LivePage()
@@ -95,7 +102,7 @@ def main():
     courses, _, _ = read_catalog()
     if args.smoke:
         smoke(courses)
-        print("Öffentliche Wege: Startseite, Kurssuche, Kursvergleich, Lernübung und Udemy-Empfehlungsziel geprüft.")
+        print("Öffentliche Wege: Kurssuche, Vergleich, Lernübungen, CSV-Werkzeug, KI-Kompetenzplan und Udemy-Empfehlungsziel geprüft.")
         return
     local_sitemap = sitemap_urls((ROOT / "sitemap.xml").read_bytes())
     live_videos = get(ORIGIN + VIDEO_SITEMAP_PATH)

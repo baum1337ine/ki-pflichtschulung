@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Zwei CSV-Dateien online abgleichen | KI-Pflichtschulung</title>
+  <meta name="description" content="Vergleiche CSV- oder TSV-Dateien anhand einer Schlüsselspalte. Prüfe Dubletten, fehlende Einträge und Mengen. Deine Dateien bleiben im Browser.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zwei CSV-Dateien online abgleichen">
+  <meta property="og:description" content="Vergleiche CSV- oder TSV-Dateien anhand einer Schlüsselspalte. Prüfe Dubletten, fehlende Einträge und Mengen. Deine Dateien bleiben im Browser.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=43282cdba0">
+  <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
+  <link rel="stylesheet" href="/assets/csv-abgleich.css?v=ccb257ca41">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/#werkzeug","name":"Zwei CSV-Dateien online abgleichen","url":"https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/","description":"Vergleiche CSV- oder TSV-Dateien anhand einer Schlüsselspalte. Prüfe Dubletten, fehlende Einträge und Mengen. Deine Dateien bleiben im Browser.","applicationCategory":"BusinessApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Praxisfälle","item":"https://ki-pflichtschulung.online/praxis/"},{"@type":"ListItem","position":3,"name":"CSV-Abgleich","item":"https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/"}]}]}</script>
+  <script src="/assets/csv-abgleich-core.js?v=e7a8317a39" defer></script>
+  <script src="/assets/csv-abgleich.js?v=53d175c665" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/" aria-current="location">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/praxis/">Praxisfälle</a></li><li><span aria-current="page">CSV-Abgleich</span></li></ol></nav>
+      <h1>Zwei CSV-Dateien online abgleichen</h1><p>Vergleiche CSV- oder TSV-Dateien anhand einer Schlüsselspalte. Prüfe Dubletten, fehlende Einträge und Mengen. Deine Dateien bleiben im Browser.</p>
+    </div></section>
+    <div class="wrap section prose learning-prose">
+      <section><h2>Dateien und Spalten wählen</h2>
+        <p>Wähle zwei Dateien mit Spaltennamen in der ersten Zeile. Als Schlüssel eignen sich Artikelnummern, Personalnummern oder andere eindeutige IDs. Pro Datei sind bis zu 2 MB, 10.000 Datenzeilen und 80 Spalten möglich.</p>
+        <noscript><p>Aktiviere JavaScript für den lokalen Abgleich. <a href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#loesung">Die Musterlösung der Excel-Arbeitsprobe ansehen</a></p></noscript>
+        <form class="csv-panel" data-csv-tool hidden>
+          <div class="csv-pair"><fieldset data-csv-source>
+          <legend>Liste A</legend>
+          <label for="csv-file-a">CSV- oder TSV-Datei auswählen</label>
+          <input id="csv-file-a" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">
+          <label for="csv-separator-a">Trennzeichen</label>
+          <select id="csv-separator-a" data-separator>
+            <option value="auto">Automatisch erkennen</option><option value="semicolon">Semikolon</option>
+            <option value="comma">Komma</option><option value="tab">Tabulator</option>
+          </select>
+          <label for="csv-key-a">Schlüsselspalte</label>
+          <select id="csv-key-a" data-key disabled><option value="">Spalte auswählen</option></select>
+          <label for="csv-amount-a">Mengenspalte (optional)</label>
+          <select id="csv-amount-a" data-amount disabled><option value="">Keine Mengenprüfung</option></select>
+          <p data-file-feedback role="status"></p>
+        </fieldset><fieldset data-csv-source>
+          <legend>Liste B</legend>
+          <label for="csv-file-b">CSV- oder TSV-Datei auswählen</label>
+          <input id="csv-file-b" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">
+          <label for="csv-separator-b">Trennzeichen</label>
+          <select id="csv-separator-b" data-separator>
+            <option value="auto">Automatisch erkennen</option><option value="semicolon">Semikolon</option>
+            <option value="comma">Komma</option><option value="tab">Tabulator</option>
+          </select>
+          <label for="csv-key-b">Schlüsselspalte</label>
+          <select id="csv-key-b" data-key disabled><option value="">Spalte auswählen</option></select>
+          <label for="csv-amount-b">Mengenspalte (optional)</label>
+          <select id="csv-amount-b" data-amount disabled><option value="">Keine Mengenprüfung</option></select>
+          <p data-file-feedback role="status"></p>
+        </fieldset></div>
+          <p>Schlüssel werden exakt verglichen. Großschreibung, Leerzeichen und führende Nullen bleiben erhalten. Mengen können ein Dezimalkomma oder einen Dezimalpunkt und bis zu sechs Nachkommastellen enthalten. Verwende keine Tausendertrennzeichen.</p>
+          <p class="csv-actions"><button type="submit" class="button button-dark" disabled>Listen abgleichen</button></p>
+          <p role="status" data-csv-message></p>
+          <section data-csv-output hidden aria-labelledby="csv-results">
+            <h2 id="csv-results">Ergebnis des Abgleichs</h2>
+            <p data-csv-totals></p>
+            <p class="csv-scroll-note">Scrolle nach rechts, um Quellzeilen und Mengen zu sehen.</p>
+            <div class="csv-table" role="region" aria-label="Ergebnistabelle horizontal scrollen" tabindex="0">
+              <table class="practice-results"><caption>Abgleich nach Schlüssel</caption>
+                <thead><tr><th scope="col">Schlüssel</th><th scope="col">Ergebnis</th><th scope="col">Zeile A</th><th scope="col">Zeile B</th><th scope="col">Menge A</th><th scope="col">Menge B</th><th scope="col">Differenz B − A</th></tr></thead><tbody data-csv-preview></tbody>
+              </table>
+            </div>
+            <p data-csv-preview-note></p>
+            <p><button class="button button-dark" type="button" data-csv-download>Ergebnis als CSV speichern</button></p>
+            <p>Importiere die Ergebnisdatei in Excel über „Daten“ und „Aus Text/CSV“. Setze die Schlüsselspalte auf Text, damit Excel führende Nullen beibehält.</p>
+          </section>
+        </form>
+      </section>
+      <section><h2>So liest du das Ergebnis</h2>
+        <p>Ein Schlüssel, der in mindestens einer Liste mehrfach vorkommt, bleibt als Dublette offen. Die Zeilennummern führen zu allen Fundstellen. Bei zwei eindeutigen Zeilen vergleicht das Werkzeug auf Wunsch die Mengen. Die Differenz ist Menge B minus Menge A.</p>
+        <p><a href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test">Mit den fiktiven Excel-Listen üben</a></p>
+        <p><a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Passenden Udemy-Kurs zum Listenabgleich ansehen</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

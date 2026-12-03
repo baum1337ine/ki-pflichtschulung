@@ -1,0 +1,3 @@
+﻿angebot;fundstelle;einheit;stueck_pro_einheit;preis_netto_eur;fracht_eur;skonto_prozent;skonto_tage;bestaetigte_ankunft;versanddatum
+A;"A-1; Position 1 und Lieferklausel";Pack;25;40,00;12,00;0;;2027-05-08;
+B;"B-1; Pauschalpreis und Skonto";Los;100;170,00;0,00;2;7;;2027-05-06

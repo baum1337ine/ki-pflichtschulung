@@ -6,9 +6,13 @@ from collections import defaultdict
 from decimal import Decimal
 
 
-def csv_rows(directory, filename):
-    with (directory / filename).open(encoding="utf-8", newline="") as stream:
-        return list(csv.DictReader(stream))
+def csv_rows(directory, filename, *, delimiter=","):
+    with (directory / filename).open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream, delimiter=delimiter))
+
+
+def euros(value):
+    return f"{value:.2f}".replace(".", ",") + " €"
 
 
 def check_practice_material(directory, cases):
@@ -62,6 +66,34 @@ def check_practice_material(directory, cases):
     assert "Fiktive" in cases_by_id["T1"] and review["T1"] == "Im Pilot möglich"
     assert "Freigabe unklar" in cases_by_id["T2"] and review["T2"] == "Eingabe pausieren"
     assert "ohne menschliche Prüfung" in cases_by_id["T3"] and review["T3"] == "Automatik deaktiviert lassen"
+
+    offers = results["lieferantenangebote-auf-100-stueck-umrechnen"]
+    a, b = csv_rows(directory, "lieferantenvergleich-angebote.csv", delimiter=";")
+    assert a["angebot"] == "A" and b["angebot"] == "B"
+    price = {}
+    for offer in (a, b):
+        pack_size = int(offer["stueck_pro_einheit"])
+        packs = (100 + pack_size - 1) // pack_size
+        net = Decimal(offer["preis_netto_eur"].replace(",", "."))
+        freight = Decimal(offer["fracht_eur"].replace(",", "."))
+        price[offer["angebot"]] = packs * net + freight
+        assert offers[offer["angebot"] + " netto"] == euros(price[offer["angebot"]])
+    assert offers["B mit Skonto"] == euros(price["B"] * (1 - Decimal(b["skonto_prozent"]) / 100))
+    assert b["skonto_tage"] == "7" and price["A"] - price["B"] == Decimal("2.00")
+    assert a["bestaetigte_ankunft"] == "2027-05-08" and offers["Ankunft A"] == "Bestätigt am 8. Mai"
+    assert b["versanddatum"] == "2027-05-06" and not b["bestaetigte_ankunft"] and offers["Ankunft B"] == "Offen"
+
+    pdf = results["pdf-monatsbericht-anhand-csv-pruefen"]
+    entries = csv_rows(directory, "pdf-monatsbericht-quelldaten.csv", delimiter=";")
+    selected = [row for row in entries if row["status"] == "freigegeben" and row["datum"].startswith("2026-11-")]
+    assert len(selected) == 3 and selected[0] == selected[1]
+    by_receipt = {row["beleg"]: int(row["netto_cent"]) for row in selected}
+    assert by_receipt == {"M-01": 12000, "M-02": -2000}
+    assert entries[3]["status"] == "offen" and entries[4]["datum"].startswith("2026-10-")
+    correct = Decimal(sum(by_receipt.values())) / 100
+    assert pdf["Sollsumme"] == euros(correct)
+    assert pdf["PDF-Befund"] == euros(Decimal(120) - correct) + " zu hoch"
+    assert (directory / "pdf-monatsbericht-zur-pruefung.pdf").read_bytes().startswith(b"%PDF-")
 
     files = {filename for case in cases for filename, _ in case["files"]}
     assert all((directory / filename).stat().st_size > 0 for filename in files)

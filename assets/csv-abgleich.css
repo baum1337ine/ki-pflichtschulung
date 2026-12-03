@@ -1,0 +1,86 @@
+.csv-panel {
+  background: #fff;
+  border: 1px solid #d5deed;
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.csv-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.csv-pair fieldset {
+  margin: 0;
+  min-inline-size: 0;
+  border: 1px solid #d5deed;
+  border-radius: .75rem;
+  padding: .8rem 1rem;
+}
+
+.csv-pair legend,
+.csv-pair label {
+  font-weight: 700;
+}
+
+.csv-pair input,
+.csv-pair select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin-block: .3rem .8rem;
+  padding: .35rem;
+  border: 1px solid #8794ab;
+  border-radius: .4rem;
+  background: #fff;
+  color: #17213a;
+  font: inherit;
+}
+
+.csv-panel button:disabled {
+  opacity: .63;
+  cursor: default;
+}
+
+.csv-panel [data-file-feedback] {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.csv-actions {
+  margin-block: 1rem;
+}
+
+.csv-table {
+  overflow: auto;
+  margin-block: 1rem;
+}
+
+.csv-table table {
+  width: 100%;
+  min-width: 46rem;
+  table-layout: fixed;
+}
+
+.csv-table th:first-child {
+  width: 7rem;
+}
+
+.csv-table th:nth-child(2) {
+  width: 8.5rem;
+}
+
+.csv-scroll-note {
+  display: none;
+}
+
+@media (max-width: 54rem) {
+  .csv-scroll-note { display: block; }
+}
+
+.csv-table td {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

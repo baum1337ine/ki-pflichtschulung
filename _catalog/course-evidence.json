@@ -1,0 +1,37 @@
+{
+  "mit-chatgpt-zwei-datenlisten-abgleichen": {
+    "result": "0042 bleibt eine eigene Artikelnummer und hat in beiden Listen Menge 8. Bei 42 meldest du ein Stück mehr in der Lieferung. Die zwei Zeilen für 7A bleiben zur Prüfung offen.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die Testdaten. Im Kurs arbeitest du mit ChatGPT und einer Tabellen-App oder einem Texteditor.",
+    "time": "Plane ungefähr 10 Minuten für Importtest und Gegenprobe ein.",
+    "url": "/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe",
+    "label": "Excel-Arbeitsprobe mit Testdaten öffnen"
+  },
+  "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
+    "result": "Der Termin am 19. Mai um 18 Uhr steht in der Freigabe E2. Die spätere Bestätigung R4 ändert ausschließlich den Raum von A auf B.",
+    "tools": "Für die KI-Runde brauchst du ein Google-Konto mit Zugriff auf NotebookLM. Die Quellentexte und die Musterlösung lassen sich auch direkt auf der Seite prüfen.",
+    "time": "Das Unterrichtsblatt sieht etwa 15 Minuten für zwei Prüfrunden vor.",
+    "url": "/artikel/notebooklm-quellen-pruefen/#ausgangsdaten",
+    "label": "NotebookLM-Arbeitsprobe mit Quellentexten öffnen"
+  },
+  "eu-ai-act-ki-schulung-pflichtwissen-praxis": {
+    "result": "Drei Testfälle ergeben drei Maßnahmen. Fiktive Vorgänge eignen sich für den Pilotbetrieb. Bei unklarer Freigabe wird die Eingabe pausiert. Die Automatik bleibt ohne menschliche Prüfung deaktiviert.",
+    "tools": "Für die Arbeitsprobe reicht der Browser. Für den Musterplan kannst du Word oder eine DOCX-kompatible App verwenden.",
+    "time": "Plane ungefähr 10 Minuten für die drei Testfälle und ihre Begründung ein.",
+    "url": "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe",
+    "label": "Arbeitsprobe zur KI-Freigabe öffnen"
+  },
+  "mit-chatgpt-lieferantenangebote-vergleichbar-machen": {
+    "result": "Für 100 Stück liegen die Nettopreise bei 172,00 Euro und 170,00 Euro. Nur für A ist die rechtzeitige Ankunft bestätigt. Der Skontopreis für B beträgt unter der Zahlungsbedingung 166,60 Euro.",
+    "tools": "Für die Arbeitsprobe reichen die Testdaten und ein Taschenrechner oder eine Tabellen-App. Im Kurs baust du die Angebotsmatrix mit ChatGPT.",
+    "time": "Plane ungefähr 15 Minuten für Rechnung und Terminprüfung ein.",
+    "url": "/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#aufgabe",
+    "label": "Arbeitsprobe mit zwei Lieferantenangeboten öffnen"
+  },
+  "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
+    "result": "Nach Ausschluss der Dublette und Abzug der Gutschrift bleiben 100,00 Euro netto. Auf Seite 1 des Prüf-PDFs stehen 120,00 Euro. Der Befund benennt Seite, Istwert und Sollwert.",
+    "tools": "Für die Arbeitsprobe genügen ein PDF-Betrachter und die CSV. Für den vollständigen Kurs arbeitest du in Codex mit Python.",
+    "time": "Plane ungefähr 15 Minuten für den Abgleich von CSV und PDF ein.",
+    "url": "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe",
+    "label": "Arbeitsprobe mit CSV und PDF öffnen"
+  }
+}
