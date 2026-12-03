@@ -31,5 +31,41 @@
     "width": 1280,
     "height": 720,
     "uploadedOn": "2026-12-02"
+  },
+  "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
+    "file": "chatgpt-teilsumme-arbeitsprobe.mp4",
+    "captions": "chatgpt-teilsumme-arbeitsprobe.de.vtt",
+    "title": "ChatGPT-Arbeitsprobe zur fehlenden Menge",
+    "description": "50 Stück sind belegt. Ein Wert fehlt und das Ziel liegt bei 60 Stück. Die redaktionelle Vorschau zeigt, was eine geprüfte Antwort über die Zielerreichung aussagen kann.",
+    "transcript": "ChatGPT findet fünfzig bekannte Stück. Das Tagesziel ist sechzig. Aber ein Wert fehlt. Fünfzig ist eine Teilsumme. Ob das Tagesziel erreicht ist, bleibt offen. Frag nach der fehlenden Angabe und der Quelle. Die vollständige Gegenprobe findest du im verknüpften Video.",
+    "durationSeconds": 19.417,
+    "width": 360,
+    "height": 640,
+    "uploadedOn": "2026-12-03",
+    "kind": "work_sample"
+  },
+  "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {
+    "file": "codex-storno-arbeitsprobe.mp4",
+    "captions": "codex-storno-arbeitsprobe.de.vtt",
+    "title": "Codex-Arbeitsprobe zum ersten Storno-Test",
+    "description": "Der fiktive Kurs hat zwei Plätze, eine aktive und eine stornierte Buchung. Die redaktionelle Vorschau zeigt, welchen Sollwert der erste Regressionstest braucht.",
+    "transcript": "Zwei Plätze. Eine aktive und eine stornierte Buchung. Der aktuelle Code meldet null freie Plätze. Schreib zuerst den Test mit dem Sollwert eins und lass ihn einmal fehlschlagen. Erst dann lässt du Codex nur die Funktion ändern. Die Tests behalten ihre Sollwerte. Im verknüpften Video siehst du alle drei Fälle.",
+    "durationSeconds": 20.042,
+    "width": 360,
+    "height": 640,
+    "uploadedOn": "2026-12-03",
+    "kind": "work_sample"
+  },
+  "ollama-im-buro-dokumente-lokal-prufen-und-belegen": {
+    "file": "ollama-stichtag-arbeitsprobe.mp4",
+    "captions": "ollama-stichtag-arbeitsprobe.de.vtt",
+    "title": "Ollama-Arbeitsprobe zum Quellenstichtag",
+    "description": "Zwei Stichtage für dasselbe Lager führen zu unterschiedlichen Fristen. Die redaktionelle Vorschau zeigt, welche Fundstelle eine Antwort belegen soll.",
+    "transcript": "Lager Nord am zwanzigsten April: sieben Tage. Am achten Mai: fünf Tage. Ändere in deiner Frage nur das Datum. Der Einsatzort bleibt gleich. Lass dir in beiden Antworten die Dokumentkennung und den Belegsatz geben. Die vollständige Übung findest du im verknüpften Video.",
+    "durationSeconds": 18.333,
+    "width": 360,
+    "height": 640,
+    "uploadedOn": "2026-12-03",
+    "kind": "work_sample"
   }
 }

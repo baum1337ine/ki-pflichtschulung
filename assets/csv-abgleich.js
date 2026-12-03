@@ -7,6 +7,9 @@
   const output = tool.querySelector('[data-csv-output]');
   const preview = tool.querySelector('[data-csv-preview]');
   const previewNote = tool.querySelector('[data-csv-preview-note]');
+  const cards = tool.querySelector('[data-csv-cards]');
+  const resultFilter = tool.querySelector('[data-csv-filter]');
+  const nextResults = tool.querySelector('[data-csv-more]');
   const totals = tool.querySelector('[data-csv-totals]');
   const submit = tool.querySelector('[type=submit]');
   const download = tool.querySelector('[data-csv-download]');
@@ -16,6 +19,7 @@
   const sources = [...tool.querySelectorAll('[data-csv-source]')].map(group => ({
     file: group.querySelector('input'),
     separator: group.querySelector('[data-separator]'),
+    sheets: group.querySelector('[data-sheets]'),
     key: group.querySelector('[data-key]'),
     amount: group.querySelector('[data-amount]'),
     feedback: group.querySelector('[data-file-feedback]'),
@@ -25,11 +29,13 @@
   const filesReady = () => sources.every(source => source.table);
   let results = [];
   let usingExample = false;
+  let visibleRows = 100;
 
   function clearResult() {
     output.hidden = true;
     results = [];
     preview.replaceChildren();
+    cards.replaceChildren();
     totals.textContent = '';
     message.textContent = '';
   }
@@ -42,6 +48,8 @@
     source.revision++;
     source.table = null;
     source.separator.disabled = false;
+    source.sheets.parentElement.hidden = true;
+    source.book = null;
     source.key.disabled = source.amount.disabled = true;
     source.feedback.textContent = '';
     submit.disabled = true;
@@ -59,9 +67,20 @@
       source.separator.value = 'semicolon';
     }
     source.key.disabled = source.amount.disabled = false;
-    source.separator.disabled = sample;
+    source.separator.disabled = sample || Boolean(source.book);
     const label = sample ? 'Beispieldaten geladen. ' : '';
     source.feedback.textContent = label + table.rows.length.toLocaleString('de-DE') + ' Datenzeilen erkannt.';
+  }
+
+  function showSheet(source) {
+    try {
+      showSource(source, window.csvXlsx.rows(source.book, source.sheets.value));
+    } catch (error) {
+      source.table = null;
+      source.key.disabled = source.amount.disabled = true;
+      source.feedback.textContent = error.message;
+    }
+    submit.disabled = !filesReady();
   }
 
   async function load(source) {
@@ -74,7 +93,19 @@
       if (file.size > maxBytes) throw new Error('Die Datei ist größer als 2 MB.');
       const buffer = await file.arrayBuffer();
       if (source.revision !== revision) return;
-      showSource(source, read(decode(buffer), source.separator.value));
+      if (/\.xlsx$/i.test(file.name)) {
+        source.separator.disabled = true;
+        const workbook = await window.csvXlsx.open(buffer);
+        if (source.revision !== revision) return;
+        const names = workbook.SheetNames.filter((name, index) => !workbook.Workbook?.Sheets?.[index]?.Hidden);
+        if (!names.length) throw new Error('Das Arbeitsbuch enthält keine sichtbaren Tabellenblätter.');
+        source.book = workbook;
+        source.sheets.replaceChildren(...names.map(name => new Option(name, name)));
+        source.sheets.parentElement.hidden = names.length < 2;
+        showSheet(source);
+      } else {
+        showSource(source, read(decode(buffer), source.separator.value));
+      }
     } catch (error) {
       if (source.revision !== revision) return;
       source.feedback.textContent = error.message || 'Die Datei konnte nicht gelesen werden.';
@@ -94,6 +125,7 @@
       load(source);
     });
     source.separator.addEventListener('change', () => load(source));
+    source.sheets.addEventListener('change', () => { clearResult(); showSheet(source); });
     source.key.addEventListener('change', clearResult);
     source.amount.addEventListener('change', clearResult);
   }
@@ -107,7 +139,6 @@
     });
     submit.disabled = false;
     tool.requestSubmit();
-    output.querySelector('h2').focus();
   });
 
   tool.addEventListener('submit', event => {
@@ -135,9 +166,26 @@
     totals.textContent = Object.entries(status)
       .filter(([kind]) => counts.has(kind))
       .map(([kind, label]) => counts.get(kind).toLocaleString('de-DE') + ' × ' + label).join(' · ');
-    const priority = results.filter(result => !['equal', 'matched'].includes(result.kind));
-    const matches = results.filter(result => ['equal', 'matched'].includes(result.kind));
-    const shown = [...priority, ...matches].slice(0, 100);
+    resultFilter.replaceChildren(new Option('Alle Befunde', ''), ...Object.entries(status)
+      .filter(([kind]) => counts.has(kind))
+      .map(([kind, label]) => new Option(label + ' (' + counts.get(kind) + ')', kind)));
+    visibleRows = 100;
+    showResults();
+    for (const step of nextSteps) {
+      step.hidden = !step.dataset.csvNext.split(' ').some(kind => counts.has(kind));
+    }
+    output.hidden = false;
+    const prefix = usingExample ? 'Beispiel mit fiktiven Daten. ' : '';
+    message.textContent = prefix + results.length.toLocaleString('de-DE')
+      + ' Ergebnisse. Die Vorschau zeigt Auffälligkeiten zuerst.';
+    output.querySelector('h2').focus();
+  });
+
+  function showResults() {
+    const filtered = results.filter(row => !resultFilter.value || row.kind === resultFilter.value);
+    const isMatch = row => ['equal', 'matched'].includes(row.kind);
+    const ordered = [...filtered.filter(row => !isMatch(row)), ...filtered.filter(isMatch)];
+    const shown = ordered.slice(0, visibleRows);
     const rows = shown.map(row => {
       const tr = document.createElement('tr');
       for (const value of [row.key, status[row.kind], row.leftLines, row.rightLines,
@@ -149,16 +197,32 @@
       return tr;
     });
     preview.replaceChildren(...rows);
-    previewNote.textContent = results.length > shown.length
-      ? 'Die Vorschau zeigt 100 Einträge. Der Export enthält alle ' + results.length.toLocaleString('de-DE') + '.'
-      : '';
-    for (const step of nextSteps) {
-      step.hidden = !step.dataset.csvNext.split(' ').some(kind => counts.has(kind));
-    }
-    output.hidden = false;
-    const prefix = usingExample ? 'Beispiel mit fiktiven Daten. ' : '';
-    message.textContent = prefix + results.length.toLocaleString('de-DE')
-      + ' Ergebnisse. Die Vorschau zeigt Auffälligkeiten zuerst.';
+    cards.replaceChildren(...shown.map(row => {
+      const card = document.createElement('li');
+      const key = document.createElement('strong');
+      key.textContent = row.key || 'Ohne Schlüssel';
+      const finding = document.createElement('span');
+      finding.textContent = status[row.kind] + (row.difference ? ' · Differenz ' + row.difference : '');
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Zeilen und Mengen';
+      const note = document.createElement('p');
+      note.textContent = 'Liste A, Zeile ' + (row.leftLines || '–') + ', Menge ' + (row.leftAmount || '–')
+        + '. Liste B, Zeile ' + (row.rightLines || '–') + ', Menge ' + (row.rightAmount || '–') + '.';
+      details.append(summary, note);
+      card.append(key, finding, details);
+      return card;
+    }));
+    previewNote.textContent = shown.length.toLocaleString('de-DE') + ' von ' + ordered.length.toLocaleString('de-DE')
+      + ' passenden Befunden angezeigt. Der Export enthält alle ' + results.length.toLocaleString('de-DE') + ' Befunde.';
+    nextResults.hidden = ordered.length <= shown.length;
+  }
+
+  resultFilter.addEventListener('change', () => { visibleRows = 100; showResults(); });
+  nextResults.addEventListener('click', () => {
+    visibleRows += 100;
+    showResults();
+    if (nextResults.hidden) previewNote.focus();
   });
 
   download.addEventListener('click', () => {

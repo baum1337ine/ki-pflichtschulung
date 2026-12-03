@@ -1,0 +1,7 @@
+@media (max-width: 650px) {
+  .catalog-hero { padding-block: 1.2rem; }
+  .catalog-hero .crumbs { margin-bottom: .65rem; }
+  .catalog-hero .wrap > p { margin-top: .6rem; }
+  .catalog { padding-block-start: 1.25rem; }
+  .search-material h2 { font-size: clamp(1.25rem, 5vw, 1.65rem); }
+}

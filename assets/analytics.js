@@ -208,22 +208,15 @@
   panel.setAttribute('aria-labelledby', 'analytics-heading');
   panel.hidden = true;
   panel.innerHTML = '<div><h2 id="analytics-heading" tabindex="-1">Optionale Statistik</h2>'
-    + '<p>Mit deiner Einwilligung zählen wir Seitenaufrufe, Schritte zur Kurswahl, Klicks auf Downloads und Udemy-Kurslinks. Freiwillige Antworten enthalten keinen Freitext. Bekannte Kampagnen ordnen wir bis zu 30 Minuten im selben Tab zu. '
+    + '<p>Mit deiner Einwilligung zählen wir Besuche, Kurswahl und Klicks auf Downloads und Udemy. Kampagnen können bis zu 30 Minuten im selben Tab zugeordnet werden. '
     + '<a href="/datenschutz.html#statistik">Datenschutz</a></p></div>'
     + '<div class="analytics-actions"><button type="button" value="declined">Ablehnen</button>'
     + '<button type="button" value="accepted">Erlauben</button></div>';
-  document.body.append(panel);
+  const mainContent = document.querySelector('main, [role="main"]');
+  if (mainContent?.before) mainContent.before(panel);
+  else document.body.append(panel);
   const settings = Array.from(document.querySelectorAll('[data-analytics-settings]'));
   let returnTo;
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(() => {
-      if (panel.hidden) return;
-      const {top} = panel.getBoundingClientRect();
-      const reserved = Math.ceil(window.innerHeight - top) + 8;
-      document.documentElement.style.setProperty('--analytics-space', reserved + 'px');
-    });
-    observer.observe(panel);
-  }
   for (const button of settings) {
     button.hidden = false;
     button.addEventListener('click', () => {

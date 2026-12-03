@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ollama-im-buro-dokumente-lokal-prufen-und-belegen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/ollama-stichtag-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Ollama-Arbeitsprobe zum Quellenstichtag</video:title>
+      <video:description>Zwei Stichtage für dasselbe Lager führen zu unterschiedlichen Fristen. Die redaktionelle Vorschau zeigt, welche Fundstelle eine Antwort belegen soll.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/ollama-stichtag-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/softwaretests-mit-codex-vom-fehler-zum-regressionstest/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-storno-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Codex-Arbeitsprobe zum ersten Storno-Test</video:title>
+      <video:description>Der fiktive Kurs hat zwei Plätze, eine aktive und eine stornierte Buchung. Die redaktionelle Vorschau zeigt, welchen Sollwert der erste Regressionstest braucht.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-storno-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-python-vorschau.jpg</video:thumbnail_loc>
@@ -21,6 +43,17 @@
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-listenabgleich-vorschau.mp4</video:content_loc>
       <video:duration>17</video:duration>
       <video:publication_date>2026-12-02</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/chatgpt-antworten-testen-und-prompts-messbar-verbessern/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-teilsumme-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>ChatGPT-Arbeitsprobe zur fehlenden Menge</video:title>
+      <video:description>50 Stück sind belegt. Ein Wert fehlt und das Ziel liegt bei 60 Stück. Die redaktionelle Vorschau zeigt, was eine geprüfte Antwort über die Zielerreichung aussagen kann.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-teilsumme-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
     </video:video>
   </url>
   <url>

@@ -44,16 +44,54 @@ async function checkSearchCoverage(page) {
     ['Lieferkosten und Skonto vergleichen', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
     ['ChatGPT Kurs für absolute Anfänger', 'chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft'],
   ];
-  const search = page.getByRole('searchbox', {name: 'Kurs suchen'});
+  const search = page.getByRole('searchbox', {name: 'Kurse und Materialien suchen'});
   for (const [query, slug] of cases) {
     await search.fill(query);
     const entries = page.locator('#kursliste:visible, #suchvorschlaege:visible');
     assert.ok(await entries.locator('a[href="/kurse/' + slug + '/"]').first().isVisible(), query);
     assert.ok(await page.locator('#suchvorschlaege:visible a').count() <= 3);
   }
+  for (const [query, path] of [
+    ['XVERWEIS', '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden'],
+    ['Power Query führende Nullen', '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden'],
+    ['CSV vergleichen', '/werkzeuge/csv-abgleich/'],
+    ['Schulungsnachweis Vorlage Word', '/artikel/ki-schulungsnachweis/#vorlage'],
+  ]) {
+    await search.fill(query);
+    assert.equal(await page.locator('#suchmaterial a').first().getAttribute('href'), path, query);
+  }
   await search.fill('Kartoffelpuffer Flugzeugtüren');
   assert.equal(await page.locator('#suchvorschlaege').isVisible(), false);
   await search.fill('');
+}
+
+async function checkPublicFallbacks(context, page) {
+  const index = '**/kurse/suchindex.json*';
+  await context.route(index, route => route.abort());
+  try {
+    await page.goto(origin + '/kurse/?q=XVERWEIS');
+    assert.ok(await page.locator('#suche-teilbestand').isVisible());
+    assert.ok(await page.locator('#katalog-seiten a[rel="next"]').isVisible());
+    assert.ok(await page.locator('#suchmaterial a').first().isVisible());
+  } finally {
+    await context.unroute(index);
+  }
+  const valid = 'mit-chatgpt-zwei-datenlisten-abgleichen';
+  await page.goto(origin + '/kurse/vergleichen/?kurse=' + valid + ',nicht-mehr-im-katalog');
+  await page.locator('#kursvergleich-auswahl').waitFor();
+  assert.equal(await page.locator('#vergleich-liste tr').count(), 1);
+  assert.equal(await page.locator('#vergleich-1').inputValue(), valid);
+  assert.match(await page.locator('#vergleich-ladestatus').innerText(), /Verfügbare Kurse bleiben ausgewählt/);
+  await page.goto(origin + '/selbsttest/');
+  for (const answer of ['unklar', 'nein', 'ja', 'ja', 'ja', 'nein', 'nein', 'nichts']) {
+    await page.locator('.opt[data-v="' + answer + '"]').click();
+  }
+  assert.match(await page.locator('#ergebnis h2').first().innerText(), /Klärungsbedarf/);
+  assert.equal(await page.locator('#ergebnis').evaluate(node => node === document.activeElement), true);
+  for (const path of ['/lernwege/', '/unterrichtsmaterial/']) {
+    await page.goto(origin + path);
+    assert.equal(await page.locator('header a[aria-current="location"]').innerText(), 'Wissen');
+  }
 }
 
 async function checkWorkAreas(context, page) {
@@ -117,8 +155,12 @@ async function checkCsvTool(context, page) {
     await page.locator('#csv-amount-b').selectOption({label: 'Zahl'});
     await page.getByRole('button', {name: 'Listen abgleichen'}).click();
     assert.match(await page.locator('[data-csv-totals]').innerText(), /Doppelter Schlüssel.*Schlüssel fehlt/);
-    assert.deepEqual(await page.getByRole('row').filter({hasText: 'Menge geändert'}).locator('td').allTextContents(),
+    assert.deepEqual(await page.locator('[data-csv-preview] tr').filter({hasText: 'Menge geändert'}).locator('td').allTextContents(),
       ['42', 'Menge geändert', '3', '3', '2', '4', '2']);
+    assert.ok(await page.locator('[data-csv-cards] li').filter({hasText: 'Differenz 2'}).first().isVisible());
+    assert.equal(await page.locator('#csv-results').evaluate(node => node === document.activeElement), true);
+    await page.locator('#csv-filter').selectOption('duplicate');
+    assert.equal(await page.locator('[data-csv-cards] li').count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     const [download] = await Promise.all([
       page.waitForEvent('download'), page.getByRole('button', {name: 'Ergebnis als CSV speichern'}).click(),
@@ -126,6 +168,20 @@ async function checkCsvTool(context, page) {
     assert.equal(download.suggestedFilename(), 'csv-abgleich-ergebnis.csv');
     const exported = await readFile(await download.path(), 'utf8');
     assert.match(exported, /"0042";"Gleich"/);
+    const xlsx = require('../assets/vendor/sheetjs-0.20.3.mini.js');
+    const book = xlsx.utils.book_new();
+    const exampleSheet = xlsx.utils.aoa_to_sheet([['ID', 'Menge'], [42, 8], ['42', 2]]);
+    exampleSheet.A2.z = '0000';
+    xlsx.utils.book_append_sheet(book, xlsx.utils.aoa_to_sheet([['Andere'], ['X']]), 'Start');
+    xlsx.utils.book_append_sheet(book, exampleSheet, 'Abgleich');
+    const excelFile = {name: 'bestand.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      buffer: Buffer.from(xlsx.write(book, {type: 'array', bookType: 'xlsx', compression: true}))};
+    await page.locator('#csv-file-a').setInputFiles(excelFile);
+    await page.locator('#csv-sheets-a').selectOption('Abgleich');
+    await page.locator('#csv-key-a').selectOption({label: 'ID'});
+    await page.locator('#csv-amount-a').selectOption({label: 'Menge'});
+    await page.getByRole('button', {name: 'Listen abgleichen'}).click();
+    assert.match(await page.locator('[data-csv-cards] li').filter({hasText: '0042'}).innerText(), /Gleich/);
     await page.locator('#csv-file-a').setInputFiles([]);
     assert.equal(await page.locator('[data-csv-output]').isVisible(), false);
     assert.ok(await page.getByRole('button', {name: 'Listen abgleichen'}).isDisabled());
@@ -159,6 +215,9 @@ async function checkBrowser() {
     page.on('pageerror', error => errors.push(error.message));
 
     await page.goto(origin + '/');
+    const banner = page.locator('.analytics-settings');
+    const main = page.locator('main');
+    assert.ok((await banner.boundingBox()).y + (await banner.boundingBox()).height <= (await main.boundingBox()).y);
     await page.getByRole('button', {name: 'Ablehnen'}).click();
     const launch = page.locator('#kurs .resource-card').filter({hasText: 'Excel-Listen abgleichen'});
     await launch.getByRole('link', {name: 'Kostenlose Arbeitsprobe starten'}).click();
@@ -200,7 +259,7 @@ async function checkBrowser() {
     assert.match(await page.locator('#kurswahl-vorschlaege a').first().getAttribute('href'),
       /mit-chatgpt-lieferantenangebote-vergleichbar-machen/);
 
-    const search = page.getByRole('searchbox', {name: 'Kurs suchen'});
+    const search = page.getByRole('searchbox', {name: 'Kurse und Materialien suchen'});
     await checkSearchCoverage(page);
     const lastCourse = require('./courses.json').at(-1);
     const lastCard = page.locator(`#kursliste .course-card[data-course="${lastCourse.slug}"]`);
@@ -236,7 +295,7 @@ async function checkBrowser() {
     const booking = page.locator('a[data-cta-position="hero"]');
     assert.match(await booking.getAttribute('href'), /^https:\/\/www\.udemy\.com\/course\/[^/]+\/\?referralCode=[-\w]+$/);
     await page.getByRole('link', {name: 'Arbeitsprobe starten', exact: true}).click();
-    assert.match(page.url(), /#praxisbeispiel$/);
+    assert.match(page.url(), /\/praxis\/excel-listen-fuehrende-nullen-abgleichen\/#aufgabe$/);
     assert.equal(requests.length, 0);
 
     await page.getByRole('link', {name: 'Lernwege', exact: true}).click();
@@ -426,6 +485,7 @@ async function checkBrowser() {
     await mobileContext.close();
 
     await page.setViewportSize({width: 320, height: 720});
+    await checkPublicFallbacks(context, page);
     await checkCsvTool(context, page);
     for (const [slug, evidence] of Object.entries(require('./course-evidence.json'))) {
       await page.goto(origin + '/kurse/' + slug + '/');
