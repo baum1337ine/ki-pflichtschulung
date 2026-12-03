@@ -58,14 +58,17 @@ def sitemap_urls(payload):
 def smoke(courses):
     for path, markers in (
         ("/", ('id="startsuche"', f'href="{LEARNING}"')),
-        ("/kurse/?q=python", ('id="kurswahl"', versioned_asset("/kurse/suche.js"), versioned_asset("/kurse/auswahl.js"))),
-        (COMPARISON + "?kurse=" + ",".join(FEATURED[:2]), ('id="vergleich-liste"',)),
+        ("/kurse/?q=python", ('id="kurswahl"', 'id="suchvorschlaege"', versioned_asset("/kurse/suche.js"), versioned_asset("/kurse/auswahl.js"))),
+        (COMPARISON + "?kurse=" + ",".join(FEATURED[:2]), ('id="vergleich-liste"', 'id="vergleich-unterschiede"')),
         (LEARNING, ('href="/lernwege/daten-pruefen/"',)),
         (LEARNING + "daten-pruefen/", ('id="aufgabe"', 'id="loesung"', versioned_asset("/assets/lernen.js"))),
-        (CSV_TOOL, ('data-csv-tool', "connect-src 'none'", versioned_asset("/assets/csv-abgleich.js"))),
+        (CSV_TOOL, ('data-csv-tool', 'data-csv-example', "connect-src 'none'", versioned_asset("/assets/csv-abgleich.js"))),
         (COMPETENCE_PLAN, (COMPETENCE_DOCUMENT, 'id="beispiel"')),
-        (PRACTICE + "lieferantenangebote-auf-100-stueck-umrechnen/", ('id="loesung"', "166,60")),
+        (PRACTICE + "lieferantenangebote-auf-100-stueck-umrechnen/", ('id="loesung"', 'data-cta-position="practice_end"', "166,60")),
         (PRACTICE + "pdf-monatsbericht-anhand-csv-pruefen/", ('id="loesung"', "100,00")),
+        ("/themen/ki-im-einkauf/", ('id="aufgabe"', "180,00")),
+        ("/themen/ki-im-personal/", ('id="aufgabe"', "Bedarf insgesamt")),
+        ("/themen/ki-im-controlling/", ('id="aufgabe"', "Gebuchter Gesamtstand")),
     ):
         response = get(ORIGIN + path).decode("utf-8")
         page = LivePage()

@@ -33,6 +33,60 @@ function checkCsvRules() {
   assert.ok(exportRows(output).includes('"-3"'));
 }
 
+async function checkSearchCoverage(page) {
+  const cases = [
+    ['NotebookLM', 'notebooklm-fur-einsteiger-quellen-prufen-und-auswerten'],
+    ['Lieferantenangebote vergleichen', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
+    ['KI Schulung für Personalabteilung', 'ki-im-personalwesen-kompetenzen-und-feedback-prufen'],
+    ['zwei Excel-Listen mit Artikelnummern vergleichen', 'mit-chatgpt-zwei-datenlisten-abgleichen'],
+    ['PDF gegen Excel prüfen', 'mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen'],
+    ['Was muss ich bei KI im Einkauf beachten', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
+    ['Lieferkosten und Skonto vergleichen', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
+    ['ChatGPT Kurs für absolute Anfänger', 'chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft'],
+  ];
+  const search = page.getByRole('searchbox', {name: 'Kurs suchen'});
+  for (const [query, slug] of cases) {
+    await search.fill(query);
+    const entries = page.locator('#kursliste:visible, #suchvorschlaege:visible');
+    assert.ok(await entries.locator('a[href="/kurse/' + slug + '/"]').first().isVisible(), query);
+    assert.ok(await page.locator('#suchvorschlaege:visible a').count() <= 3);
+  }
+  await search.fill('Kartoffelpuffer Flugzeugtüren');
+  assert.equal(await page.locator('#suchvorschlaege').isVisible(), false);
+  await search.fill('');
+}
+
+async function checkWorkAreas(context, page) {
+  const areas = require('./arbeitsbereiche.json');
+  for (const [slug, area] of Object.entries(areas)) {
+    await page.goto(origin + '/themen/' + slug + '/');
+    assert.equal(await page.getByRole('heading', {name: area.title, exact: true}).count(), 1);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, slug);
+    const first = Object.keys(area.courses)[0];
+    assert.equal(await page.locator('#kurse h3 a').first().getAttribute('href'), '/kurse/' + first + '/');
+    assert.match(await page.locator('#loesung').innerText(), /Musterlösung/);
+    const data = await context.request.get(preview + '/assets/uebungen/' + area.file);
+    assert.ok(data.ok());
+  }
+  const trip = await context.newPage();
+  try {
+    await trip.goto(origin + '/themen/ki-im-einkauf/');
+    const consent = trip.getByRole('button', {name: 'Erlauben', exact: true});
+    if (await consent.isVisible()) await consent.click();
+    await trip.locator('#kurse h3 a').first().click();
+    const button = trip.locator('[data-cta-position="hero"]');
+    await button.evaluate(link => link.addEventListener('click', event => event.preventDefault(), {once: true}));
+    await button.click();
+    const booking = await trip.evaluate(() => Array.from(window.dataLayer || []).find(item =>
+      item[0] === 'event' && item[1] === 'udemy_click'
+    )?.[2]);
+    assert.equal(booking?.entry_page, '/themen/ki-im-einkauf/');
+    assert.equal(booking?.course_slug, 'mit-chatgpt-lieferantenangebote-vergleichbar-machen');
+  } finally {
+    await trip.close();
+  }
+}
+
 async function checkCsvTool(context, page) {
   const destination = origin + '/werkzeuge/csv-abgleich/';
   const traffic = [];
@@ -41,12 +95,20 @@ async function checkCsvTool(context, page) {
   try {
     await page.goto(destination);
     assert.match(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), /connect-src 'none'/);
+    await page.locator('#csv-separator-a').selectOption('comma');
+    await page.getByRole('button', {name: 'Beispiel mit zwei Listen starten'}).click();
+    assert.equal(await page.locator('#csv-separator-a').inputValue(), 'semicolon');
+    assert.match(await page.locator('[data-csv-message]').innerText(), /Beispiel mit fiktiven Daten/);
+    assert.match(await page.locator('[data-csv-totals]').innerText(), /Menge geändert.*Doppelter Schlüssel/);
+    assert.equal(await page.locator('#csv-results').evaluate(node => node === document.activeElement), true);
+    assert.ok(await page.getByRole('link', {name: 'Dubletten und fehlende Schlüssel am Original prüfen'}).isVisible());
     const files = [
       {name: 'bestand.csv', mimeType: 'text/csv', buffer: Buffer.from('ID;Menge\n0042;8\n42;2\nA;1\nA;2\n;4')},
       {name: 'lieferung.tsv', mimeType: 'text/tab-separated-values', buffer: Buffer.from('Artikel\tZahl\n0042\t8\n42\t4\nB\t2')},
     ];
     await page.locator('#csv-file-a').setInputFiles(files[0]);
     await page.locator('#csv-file-b').setInputFiles(files[1]);
+    assert.equal(await page.locator('#csv-separator-a').inputValue(), 'auto');
     await page.locator('#csv-key-a').selectOption({label: 'ID'});
     await page.locator('#csv-key-b').selectOption({label: 'Artikel'});
     await page.locator('#csv-amount-a').selectOption({label: 'Menge'});
@@ -139,6 +201,7 @@ async function checkBrowser() {
       /mit-chatgpt-lieferantenangebote-vergleichbar-machen/);
 
     const search = page.getByRole('searchbox', {name: 'Kurs suchen'});
+    await checkSearchCoverage(page);
     const lastCourse = require('./courses.json').at(-1);
     const lastCard = page.locator(`#kursliste .course-card[data-course="${lastCourse.slug}"]`);
     const extra = page.getByRole('button', {name: /Weitere \d+ Kurse anzeigen/});
@@ -162,6 +225,13 @@ async function checkBrowser() {
     assert.equal(await page.locator('#vergleich-liste tr').count(), 2);
     assert.match(await page.locator('.compare-requirements').nth(1).innerText(), /unabhängigen Kontrollrechnung/);
     assert.ok((await page.locator('#vergleich-liste a[data-udemy-course]').first().getAttribute('href')).includes('?referralCode='));
+    const differences = page.getByRole('checkbox', {name: 'Nur Unterschiede anzeigen'});
+    await differences.check();
+    assert.equal(await page.locator('#vergleich-liste [data-compare-field="level"]').first().isVisible(), false);
+    assert.match(await page.locator('#vergleich-unterschiede-status').innerText(), /gemeinsame Angabe/);
+    assert.ok(await page.locator('#vergleich-liste a[data-udemy-course]').first().isVisible());
+    await differences.uncheck();
+    assert.ok(await page.locator('#vergleich-liste [data-compare-field="level"]').first().isVisible());
     await page.locator('#vergleich-liste th a').first().click();
     const booking = page.locator('a[data-cta-position="hero"]');
     assert.match(await booking.getAttribute('href'), /^https:\/\/www\.udemy\.com\/course\/[^/]+\/\?referralCode=[-\w]+$/);
@@ -244,7 +314,7 @@ async function checkBrowser() {
     assert.match(await staticSolution.getByRole('row', {name: /0042/}).innerText(), /jeweils 8/);
     assert.match(await staticSolution.getByRole('row', {name: /7A/}).innerText(), /Offen, zwei Lieferzeilen/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await page.getByRole('link', {name: 'Passenden Udemy-Kurs ansehen', exact: true}).click();
+    await page.getByRole('link', {name: 'Kursinhalt und Voraussetzungen', exact: true}).click();
     await page.waitForURL(/\/kurse\/mit-chatgpt-zwei-datenlisten-abgleichen\/$/);
     assert.match(await page.locator('a[data-cta-position="hero"]').getAttribute('href'), /referralCode=/);
 
@@ -358,8 +428,14 @@ async function checkBrowser() {
     }
     await page.goto(origin + '/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#loesung');
     assert.match(await page.locator('#loesung').innerText(), /172,00 €.*170,00 €.*166,60 €/s);
+    assert.match(await page.locator('#weiterlernen [data-cta-position="practice_end"]').getAttribute('href'),
+      /mit-chatgpt-lieferantenangebote-vergleichbar-machen.*referralCode=/);
+    assert.match(await page.locator('#pruefweg').innerText(), /geprüft von der Redaktion/);
     await page.goto(origin + '/praxis/pdf-monatsbericht-anhand-csv-pruefen/#loesung');
     assert.match(await page.locator('#loesung').innerText(), /100,00 €.*20,00 € zu hoch/s);
+    assert.match(await page.locator('#weiterlernen [data-cta-position="practice_end"]').getAttribute('href'),
+      /mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen.*referralCode=/);
+    await checkWorkAreas(context, page);
     await page.goto(origin + '/artikel/ki-kompetenzplan/');
     const templateLink = page.getByRole('link', {name: 'KI-Kompetenzplan als Word-Datei herunterladen'});
     const document = await context.request.get(preview + await templateLink.getAttribute('href'));

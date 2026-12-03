@@ -19,6 +19,9 @@
 
 ### Themen
 
+- [Einkauf](https://ki-pflichtschulung.online/themen/ki-im-einkauf/): Rechne drei Lieferangebote auf denselben Bedarf um. Prüfe Packungsgrößen, Fracht und Ankunft und finde den passenden KI-Kurs für den Einkauf.
+- [Personal](https://ki-pflichtschulung.online/themen/ki-im-personal/): Berechne den Lernzeitbedarf von drei fiktiven Teams, dokumentiere eine Freigabe und finde Kurse für Personalplanung und interne Schulung.
+- [Controlling](https://ki-pflichtschulung.online/themen/ki-im-controlling/): Rechne Plan und Ist für drei Kostenpositionen nach, halte eine offene Rechnung separat fest und finde Kurse für Controlling mit KI.
 - [ChatGPT & Gemini Notebook](https://ki-pflichtschulung.online/themen/chatgpt-und-notebooklm/): Mit ChatGPT loslegen, eigene Projekte aufsetzen und Quellen prüfen.
 - [Codex & Programmieren](https://ki-pflichtschulung.online/themen/codex-und-python/): Python-Projekte umsetzen und KI-Änderungen mit Tests und Git prüfen.
 - [KI-Kompetenz & Sicherheit](https://ki-pflichtschulung.online/themen/ki-kompetenz-und-sicherheit/): Den EU AI Act verstehen und digitale Risiken im Alltag erkennen.

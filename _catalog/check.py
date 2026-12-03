@@ -16,7 +16,7 @@ from build import (
     VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, generate,
     learning_path, practice_path, read_catalog, read_json, referral_url, site_header, watch_path,
 )
-from practice_checks import check_practice_material
+from practice_checks import check_area_material, check_practice_material
 
 
 class Page(HTMLParser):
@@ -149,6 +149,7 @@ def main():
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
     cases = read_json("praxisfaelle.json")
     check_practice_material(ROOT / "assets" / "uebungen", cases)
+    check_area_material(ROOT / "assets" / "uebungen", read_json("arbeitsbereiche.json"))
     practice_routes = [practice_path(case) for case in cases]
     feed = ET.fromstring(expected[PRACTICE_FEED.lstrip("/")])
     atom = {"a": "http://www.w3.org/2005/Atom"}
@@ -222,6 +223,10 @@ def main():
         for (slug, position), link in page.booking_positions.items():
             assert link == referral_url(by_slug[slug]), (route, position)
             assert any(link == anchor and "sponsored" in rel.split() for anchor, rel in page.links), route
+    for case in cases:
+        page = pages[practice_path(case)]
+        assert set(page.booking_positions) == {(case["course"], "practice_end")}, case["slug"]
+        assert {"pruefweg", "gegenprobe", "weiterlernen"} <= page.ids, case["slug"]
     for course in courses:
         path = course_path(course)
         course_page = pages[path]

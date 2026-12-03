@@ -1,0 +1,246 @@
+{
+  "ki-im-einkauf": {
+    "label": "Einkauf",
+    "title": "KI im Einkauf lernen und Angebote prüfen",
+    "description": "Rechne drei Lieferangebote auf denselben Bedarf um. Prüfe Packungsgrößen, Fracht und Ankunft und finde den passenden KI-Kurs für den Einkauf.",
+    "intro": "KI kann Belege in eine Angebotsmatrix übertragen. Die Rechnung braucht eine eindeutige Bedarfsmenge. Eine Einkaufsentscheidung braucht außerdem einen bestätigten Ankunftstermin.",
+    "taskTitle": "Drei Lieferangebote für 120 Einheiten prüfen",
+    "task": "Du brauchst mindestens 120 Einheiten bis zum 12. Februar 2027. Kaufe nur ganze Packungen. Vergleiche die Nettokosten mit Fracht und prüfe, welche Anbieter die Ankunft bis zum Stichtag bestätigt haben.",
+    "file": "einkauf-angebote-arbeitsprobe.csv",
+    "columns": [
+      "Angebot",
+      "Menge",
+      "Artikelkosten",
+      "Fracht",
+      "Bestätigte Ankunft"
+    ],
+    "inputs": [
+      [
+        "A",
+        "120 einzeln",
+        "1,35 € je Stück",
+        "18,00 €",
+        "11. Februar"
+      ],
+      [
+        "B",
+        "30 je Packung",
+        "43,00 € je Packung",
+        "12,00 €",
+        "10. Februar"
+      ],
+      [
+        "C",
+        "25 je Packung",
+        "32,00 € je Packung",
+        "0,00 €",
+        "Offen"
+      ]
+    ],
+    "solutionColumns": [
+      "Angebot",
+      "Bestellmenge",
+      "Nettosumme",
+      "Entscheidung"
+    ],
+    "results": [
+      [
+        "A",
+        "120 Stück",
+        "180,00 €",
+        "Günstigstes Angebot mit bestätigter Ankunft"
+      ],
+      [
+        "B",
+        "120 Stück",
+        "184,00 €",
+        "Rechtzeitig bestätigt. Vier Euro teurer"
+      ],
+      [
+        "C",
+        "125 Stück",
+        "160,00 €",
+        "Fünf Stück über Bedarf. Ankunft offen"
+      ]
+    ],
+    "check": "Fordere von C eine Bestätigung für die Ankunft bis 12. Februar an. Bei fristgerechter Bestätigung kostet C 20 Euro weniger als A. Halte die fünf zusätzlichen Einheiten in der Entscheidung fest.",
+    "courses": {
+      "mit-chatgpt-lieferantenangebote-vergleichbar-machen": "Wenn du Angebotspositionen, Lieferkosten und Zahlungsbedingungen systematisch vergleichen willst.",
+      "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": "Wenn Angaben aus Angebot, E-Mail und Bestätigung voneinander abweichen und du jede Entscheidung am Beleg prüfen willst."
+    },
+    "related": [
+      [
+        "Angebote mit Fracht und Skonto nachrechnen",
+        "/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#aufgabe"
+      ],
+      [
+        "Artikelnummern in zwei CSV-Dateien abgleichen",
+        "/werkzeuge/csv-abgleich/"
+      ]
+    ],
+    "image": "/assets/datenkompetenz-vergleich.png"
+  },
+  "ki-im-personal": {
+    "label": "Personal",
+    "title": "KI im Personalwesen lernen und Lernzeit planen",
+    "description": "Berechne den Lernzeitbedarf von drei fiktiven Teams, dokumentiere eine Freigabe und finde Kurse für Personalplanung und interne Schulung.",
+    "intro": "Bei der Personalplanung hilft KI, Annahmen übersichtlich zu machen. Für den Einstieg reicht eine fiktive Tabelle mit aggregierten Teamzahlen. So bleibt jede Rechnung nachvollziehbar und die Teamleitung kann den Plan begründen.",
+    "taskTitle": "Lernzeit für drei Teams aus einem Zeitbudget planen",
+    "task": "Drei fiktive Teams brauchen Zeit für Weiterbildung. Es stehen 20 Stunden zur Verfügung. Team A und Team B müssen die Schulung in dieser Runde vollständig abschließen. Rechne den Bedarf je Team aus und formuliere die offene Entscheidung zu Team C.",
+    "file": "personal-lernzeit-arbeitsprobe.csv",
+    "columns": [
+      "Team",
+      "Teilnehmende",
+      "Stunden pro Person",
+      "Termin"
+    ],
+    "inputs": [
+      [
+        "A",
+        "6",
+        "1,5",
+        "In dieser Runde"
+      ],
+      [
+        "B",
+        "4",
+        "2,5",
+        "In dieser Runde"
+      ],
+      [
+        "C",
+        "5",
+        "1",
+        "Planbar"
+      ]
+    ],
+    "solutionColumns": [
+      "Prüfpunkt",
+      "Stunden",
+      "Erläuterung"
+    ],
+    "results": [
+      [
+        "Team A",
+        "9",
+        "6 × 1,5 Stunden"
+      ],
+      [
+        "Team B",
+        "10",
+        "4 × 2,5 Stunden"
+      ],
+      [
+        "Team C",
+        "5",
+        "5 × 1 Stunde"
+      ],
+      [
+        "Bedarf insgesamt",
+        "24",
+        "Für alle Teams fehlen vier Stunden. Nach A und B bleibt eine Stunde frei"
+      ]
+    ],
+    "check": "Rechne mit 24 statt 20 verfügbaren Stunden erneut. Damit sind alle drei Teams vollständig abgedeckt. Bei 20 Stunden entscheidet die Teamleitung, ob sie vier Stunden zusätzlich freigibt oder Team C in die nächste Runde verschiebt.",
+    "courses": {
+      "personalplanung-mit-ki-skills-und-lernbudget-prufen": "Wenn du Lernbudgets und Kompetenzbedarf als Gesamtplanung prüfen und Annahmen dokumentieren willst.",
+      "ki-im-personalwesen-kompetenzen-und-feedback-prufen": "Wenn du Kompetenzbeschreibungen und Feedback als Entwurf vorbereitest und die Aussagen vor Freigabe prüfst.",
+      "interne-schulungen-mit-chatgpt-erstellen": "Wenn aus dem ermittelten Bedarf eine kurze Übung mit Lernziel und Musterlösung entstehen soll."
+    },
+    "related": [
+      [
+        "KI-Kompetenzplan mit ausgefülltem Beispiel bearbeiten",
+        "/artikel/ki-kompetenzplan/#vorlage"
+      ],
+      [
+        "Drei fiktive Freigabefälle einschätzen",
+        "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe"
+      ]
+    ],
+    "image": "/og-bild.jpg"
+  },
+  "ki-im-controlling": {
+    "label": "Controlling",
+    "title": "KI im Controlling lernen und Plan-Ist-Abweichungen prüfen",
+    "description": "Rechne Plan und Ist für drei Kostenpositionen nach, halte eine offene Rechnung separat fest und finde Kurse für Controlling mit KI.",
+    "intro": "Ein kurzer Monatsbericht braucht überprüfbare Zahlen und klar gekennzeichnete Annahmen. In dieser Arbeitsprobe trennst du den gebuchten Stand von einem möglichen Nachtrag.",
+    "taskTitle": "Gebuchten Stand und offenen Nachtrag getrennt rechnen",
+    "task": "Für einen fiktiven Monat gibt es einen Plan für drei Kostenpositionen. Die Buchhaltung hat zusätzlich eine ungeklärte IT-Rechnung über 250 Euro. Rechne die Abweichung als Ist minus Plan und bilde für den möglichen Nachtrag eine eigene Zeile.",
+    "file": "controlling-plan-ist-arbeitsprobe.csv",
+    "columns": [
+      "Kostenposition",
+      "Plan in Euro",
+      "Ist gebucht in Euro",
+      "Offen in Euro"
+    ],
+    "inputs": [
+      [
+        "Lizenzen",
+        "12.000",
+        "12.600",
+        "0"
+      ],
+      [
+        "Dienstleistungen",
+        "4.000",
+        "3.550",
+        "0"
+      ],
+      [
+        "IT-Material",
+        "2.000",
+        "1.800",
+        "250"
+      ]
+    ],
+    "solutionColumns": [
+      "Prüfpunkt",
+      "Abweichung",
+      "Beleg"
+    ],
+    "results": [
+      [
+        "Lizenzen",
+        "+600 €",
+        "12.600 € minus 12.000 €"
+      ],
+      [
+        "Dienstleistungen",
+        "−450 €",
+        "3.550 € minus 4.000 €"
+      ],
+      [
+        "IT-Material gebucht",
+        "−200 €",
+        "1.800 € minus 2.000 €"
+      ],
+      [
+        "Gebuchter Gesamtstand",
+        "−50 €",
+        "17.950 € Ist minus 18.000 € Plan"
+      ],
+      [
+        "Mit angenommenem Nachtrag",
+        "+200 €",
+        "18.200 € bei Freigabe der offenen Rechnung"
+      ]
+    ],
+    "check": "Setze die offene Rechnung in einer Kopie auf null. Die gebuchte Abweichung bleibt bei 50 Euro unter Plan. Auch der Ausblick liegt dann 50 Euro unter Plan.",
+    "courses": {
+      "ki-im-finanzteam-plan-ist-forecast-und-anomalien": "Wenn du Plan, Ist und Szenarien im Finanzteam getrennt prüfen und Abweichungen erklären willst.",
+      "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": "Wenn du zuerst CSV-Daten bereinigen und daraus einen nachvollziehbaren Monatsbericht erstellen willst.",
+      "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": "Wenn du einen fertigen PDF-Bericht anhand der Quelldaten abnehmen willst."
+    },
+    "related": [
+      [
+        "Monatssumme aus sechs Belegen nachrechnen",
+        "/praxis/csv-monatsbericht-nachrechnen/#aufgabe"
+      ],
+      [
+        "Einen PDF-Bericht anhand seiner CSV prüfen",
+        "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"
+      ]
+    ],
+    "image": "/assets/codex-python-pruefbericht.jpg"
+  }
+}

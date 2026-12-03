@@ -512,7 +512,7 @@ def faq_block(faq):
     )
 
 
-def render_home(courses, topics, portrait, starts):
+def render_home(courses, topics, portrait, starts, areas):
     by_slug = {course["slug"]: course for course in courses}
     start_cards = []
     shortcuts = []
@@ -528,7 +528,7 @@ def render_home(courses, topics, portrait, starts):
             f'data-journey-course="{course["slug"]}">Kostenlose Arbeitsprobe starten</a></p>'
             f'<p>{escape(start["proof"])}</p>'
             f'<p><a class="action-link" href="{course_path(course)}" data-journey="learning_course" '
-            f'data-journey-course="{course["slug"]}">Passenden Udemy-Kurs ansehen</a></p></div>'
+            f'data-journey-course="{course["slug"]}">Kursinhalt und Voraussetzungen</a></p></div>'
         )
     new_courses = [course for course in courses if course.get("listedOn") and course["slug"] not in FEATURED]
     new_courses.sort(key=lambda course: course["listedOn"], reverse=True)
@@ -573,6 +573,7 @@ def render_home(courses, topics, portrait, starts):
         {as_list(start_cards, css="course-grid")}
       </div>
     </section>
+    {render_area_links(areas)}
     <section class="wrap section" id="warum">
       <div class="section-head"><h2>Was möchtest du lernen?</h2><a class="action-link" href="/themen/">Alle Themen</a></div>
       <ul class="theme-grid">{theme_items(topics, courses)}</ul>
@@ -625,7 +626,7 @@ def catalog_pagination(number, total):
     return '<nav class="hero-links course-jump" aria-label="Katalogseiten">' + "".join(links) + "</nav>"
 
 
-def render_catalog(courses, topics):
+def render_catalog(courses, topics, tasks, suggestions):
     counts = Counter(course["topic"] for course in courses)
     descriptions = "Vergleiche deutschsprachige Udemy-Kurse nach Thema, Werkzeug, Niveau und Videolänge. Jede Kursseite zeigt Lernziele und ein Praxisbeispiel."
     options = "\n".join(
@@ -635,20 +636,16 @@ def render_catalog(courses, topics):
     tool_options = "".join(f'<option value="{key}">{label}</option>' for key, label in TOOLS.items())
     level_options = "".join(f'<option value="{key}">{label}</option>' for key, label in LEVELS.items())
     setup_options = "".join(f'<option value="{key}">{label}</option>' for key, label in SETUPS.items())
-    tasks = read_json("kurswahl.json")
-    slugs = {course["slug"] for course in courses}
-    for key, task in tasks.items():
-        if not re.fullmatch(r"[a-z0-9-]+", key) or not task["courses"] or not set(task["courses"]) <= slugs:
-            raise ValueError(f"Ungültige Kurswahl-Aufgabe: {key}")
     task_options = "".join(f'<option value="{key}">{escape(task["label"])}</option>' for key, task in tasks.items())
     task_json = json.dumps(tasks, ensure_ascii=False).replace("<", "\\u003c")
-    catalog_courses = []
-    for course in courses:
-        assigned = {key: task for key, task in tasks.items() if course["slug"] in task["courses"]}
-        catalog_courses.append({**course, "task_keys": assigned,
-                                "task_search": " ".join(task["search"] for task in assigned.values())})
+    suggestions_json = json.dumps(suggestions, ensure_ascii=False).replace("<", "\\u003c")
+    catalog_courses = [
+        {**course, "task_keys": course["tasks"],
+         "task_search": " ".join(task["search"] for task in course["tasks"].values())}
+        for course in courses
+    ]
     chunks = [catalog_courses[offset:offset + CATALOG_PAGE_SIZE]
-              for offset in range(0, len(catalog_courses), CATALOG_PAGE_SIZE)]
+              for offset in range(0, len(courses), CATALOG_PAGE_SIZE)]
     additional_cards = [card(course, topics, compare=True) for course in catalog_courses[CATALOG_PAGE_SIZE:]]
     index = json.dumps(additional_cards, ensure_ascii=False, separators=(",", ":")) + "\n"
     index_url = versioned_generated_asset(CATALOG_INDEX, index)
@@ -676,6 +673,7 @@ def render_catalog(courses, topics):
         </div>
       </details>
       <script type="application/json" id="kurswahl-daten">{task_json}</script>
+      <script type="application/json" id="suchvorschlag-daten">{suggestions_json}</script>
       <form class="filters" role="search" aria-label="Kurssuche" hidden>
         <div><label for="kurssuche">Kurs suchen</label><input id="kurssuche" name="q" type="search" placeholder="z. B. ChatGPT, EU AI Act oder Python" maxlength="160"></div>
         <button type="button" class="reset-button filter-toggle" aria-expanded="false" aria-controls="kursfilter">Filter öffnen</button>
@@ -707,8 +705,13 @@ def render_catalog(courses, topics):
       <a class="button button-dark compare-dock" id="vergleich-direkt" data-journey="compare_open" href="{COMPARISON}" hidden></a>
       <ul class="filter-chips" id="aktive-filter" aria-label="Aktive Filter" hidden></ul>
       <div class="empty" id="keine-kurse" hidden>
-        <p>Keine Kurse gefunden. Entferne einen Filter oder probiere ein verwandtes Thema.</p>
+        <p>Kein Kurs passt zu allen Suchbegriffen und Filtern. Ändere die Suche oder öffne ein verwandtes Thema.</p>
         <button type="button" class="reset-button" id="filter-lockern" hidden></button>
+        <section id="suchvorschlaege" aria-labelledby="suchvorschlaege-titel" hidden>
+          <h2 id="suchvorschlaege-titel">Vorschläge zu deiner Aufgabe</h2>
+          <ul class="text-links" data-suggested-courses hidden></ul>
+          <ul class="text-links" data-suggested-resources hidden></ul>
+        </section>
         <ul class="text-links">
           <li><a href="/themen/chatgpt-und-notebooklm/">ChatGPT und Gemini Notebook</a></li>
           <li><a href="/themen/codex-und-python/">Codex und Python</a></li>
@@ -745,7 +748,7 @@ def render_catalog(courses, topics):
     return outputs
 
 
-def render_topics(topics, courses):
+def render_topics(topics, courses, areas):
     ancestors = [("Startseite", "/")]
     title = "Themen für dein KI-Lernziel"
     description = "Vergleiche Lernwege zu ChatGPT, NotebookLM, Codex, KI-Kompetenz, Datenanalyse und KI im Arbeitsalltag."
@@ -754,9 +757,84 @@ def render_topics(topics, courses):
     </div></section>
     <section class="wrap section"><h2>Wähle das passende Thema</h2>
       <ul class="theme-grid">{theme_items(topics, courses)}</ul>
-    </section>"""
+    </section>
+    {render_area_links(areas)}"""
     return page(title, description, "/themen/", body,
                 [crumb_data([*ancestors, ("Themen", "/themen/")])])
+
+
+def area_path(slug):
+    return f"/themen/{slug}/"
+
+
+def render_area_links(areas):
+    links = as_list([
+        f'<a class="action-link" href="{area_path(slug)}">{escape(area["label"])}</a>'
+        for slug, area in areas.items()
+    ], css="text-links")
+    return f'<section class="wrap section" id="arbeitsbereiche"><h2>KI nach Arbeitsbereich</h2>{links}</section>'
+
+
+def render_area(slug, area, by_slug):
+    path = area_path(slug)
+    canonical = ORIGIN + path
+    ancestors = [("Startseite", "/"), ("Themen", "/themen/")]
+    title, description = area["title"], area["description"]
+    data_file = "/assets/uebungen/" + area["file"]
+    selected = [by_slug[key] for key in area["courses"]]
+    courses = as_list([
+        f'<div class="resource-card"><h3><a data-journey="learning_course" data-journey-course="{course["slug"]}" '
+        f'href="{course_path(course)}">{escape(course["title"])}</a></h3>'
+        f'<p>{escape(area["courses"][course["slug"]])}</p></div>'
+        for course in selected
+    ], css="course-grid")
+    related = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in area["related"]], css="text-links")
+
+    def exercise_table(columns, rows, caption):
+        head = "".join(f'<th scope="col">{escape(label)}</th>' for label in columns)
+        body = "".join(
+            f'<tr><th scope="row">{escape(row[0])}</th>'
+            + "".join(f"<td>{escape(value)}</td>" for value in row[1:]) + "</tr>"
+            for row in rows
+        )
+        return (f'<div class="table-wrap area-table" role="region" aria-label="{escape(caption)}" tabindex="0">'
+                f'<table class="practice-results"><caption>{escape(caption)}</caption>'
+                f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, area["label"])}
+      <h1>{escape(title)}</h1><p>{escape(description)}</p>
+      <nav class="hero-links" aria-label="Aufgabe und Kurse"><a class="action-link" href="#aufgabe">Arbeitsprobe starten</a>
+        <a class="action-link" href="#kurse">Passende Kurse ansehen</a></nav>
+    </div></section>
+    <article class="wrap section prose learning-prose" id="artikel">
+      <p class="guide-byline">Arbeitsprobe der <a href="{EDITORIAL}">Redaktion von {BRAND}</a>
+        · Datenprüfung am <time datetime="{PRACTICE_PUBLISHED}">{visible_date(PRACTICE_PUBLISHED, include_year=True)}</time>.</p>
+      <p>{escape(area["intro"])}</p>
+      <section id="aufgabe"><h2>{escape(area["taskTitle"])}</h2><p>{escape(area["task"])}</p>
+        <p><a href="{data_file}" class="action-link" download>Fiktive Quelldaten als CSV herunterladen</a></p>
+        <p class="area-scroll-note">Scrolle die Tabellen seitlich, um weitere Spalten zu sehen.</p>
+        {exercise_table(area["columns"], area["inputs"], "Fiktive Ausgangsdaten")}
+        <p><a href="#loesung">Zur Musterlösung</a></p>
+      </section>
+      <section id="loesung"><h2>Musterlösung</h2>
+        {exercise_table(area["solutionColumns"], area["results"], "Erwartetes Ergebnis")}
+        <h3 id="gegenprobe">Gegenprobe</h3><p>{escape(area["check"])}</p>
+      </section>
+    </article>
+    <section class="wrap section" id="kurse"><h2>Passende Udemy-Kurse für diese Aufgaben</h2>{courses}
+      <p><a class="action-link" href="{COMPARISON}?kurse={','.join(area["courses"])}">Diese Kurse im Detail vergleichen</a></p>
+      <h3>Weitere kostenlose Arbeitsproben</h3>{related}
+    </section>"""
+    return page(title, description, path, body, [
+        {"@type": "LearningResource", "@id": canonical + "#aufgabe", "url": canonical + "#aufgabe",
+         "name": area["taskTitle"], "description": area["task"], "inLanguage": "de",
+         "isAccessibleForFree": True, "learningResourceType": "Übungsaufgabe",
+         "author": {"@type": "Organization", "@id": ORG, "name": BRAND},
+         "datePublished": PRACTICE_PUBLISHED, "dateModified": PRACTICE_PUBLISHED,
+         "associatedMedia": {"@type": "MediaObject", "contentUrl": ORIGIN + data_file, "encodingFormat": "text/csv"}},
+        item_list(selected), crumb_data([*ancestors, (area["label"], path)]),
+    ], image=area["image"], styles=("/assets/arbeitsbereiche.css",),
+        article_dates=(PRACTICE_PUBLISHED, PRACTICE_PUBLISHED))
 
 
 def render_topic(key, topic, courses, topics):
@@ -892,18 +970,28 @@ def render_lesson_example(course):
 
 
 def related_courses(course, courses):
+    tasks = course["tasks"].keys()
+
     def relevance(other):
         return (
+            len(tasks & other["tasks"].keys()),
             3 * len(set(course["tools"]) & set(other["tools"]) - {"andere"})
             + 2 * (course["topic"] == other["topic"])
-            + (course["level"] == other["level"])
+            + (course["level"] == other["level"]),
         )
-    matches = [other for other in courses if other["id"] != course["id"] and relevance(other) >= 2]
-    ranked = sorted(matches, key=lambda other: (-relevance(other), other["slug"]))
-    if course["level"] == "praxis":
+
+    matches = [
+        (relevance(other), other) for other in courses if other["id"] != course["id"]
+    ]
+    ranked = [other for (common, score), other in
+              sorted(matches, key=lambda match: (-match[0][0], -match[0][1], match[1]["slug"]))
+              if common or score >= 2]
+    if ranked and course["level"] == "praxis":
+        best_tasks = bool(tasks & ranked[0]["tasks"].keys())
         entry = next((other for other in ranked if other["level"] == "einstieg"
-                      and (course["topic"] == other["topic"]
-                           or (set(course["tools"]) & set(other["tools"]) - {"andere"}))), None)
+                      and (bool(tasks & other["tasks"].keys()) if best_tasks else (
+                          course["topic"] == other["topic"]
+                          or bool(set(course["tools"]) & set(other["tools"]) - {"andere"})))), None)
         if entry:
             ranked = [entry, *(other for other in ranked if other is not entry)]
     return ranked[:2]
@@ -1142,6 +1230,11 @@ def render_csv_tool():
     title = "Zwei CSV-Dateien online abgleichen"
     description = "Vergleiche CSV- oder TSV-Dateien anhand einer Schlüsselspalte. Prüfe Dubletten, fehlende Einträge und Mengen. Deine Dateien bleiben im Browser."
     ancestors = [("Startseite", "/"), ("Praxisfälle", PRACTICE)]
+    rows = csv_rows(ROOT / "assets" / "uebungen", "excel-schluesselvergleich.csv")
+    samples = ["Artikelnummer;Menge\n" + "\n".join(
+        f'{row["artikelnummer"]};{row["menge"]}' for row in rows if row["liste"] == name
+    ) for name in ("bestand", "lieferung")]
+    sample_json = json.dumps(samples, ensure_ascii=False).replace("<", "\\u003c")
     fields = []
     for side in ("a", "b"):
         fields.append(f"""<fieldset data-csv-source>
@@ -1163,7 +1256,9 @@ def render_csv_tool():
     headings = "".join(f'<th scope="col">{escape(label)}</th>' for label in columns)
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "CSV-Abgleich")}
       <h1>{title}</h1><p>{description}</p>
+      <p><button class="button" type="button" data-csv-example hidden>Beispiel mit zwei Listen starten</button></p>
     </div></section>
+    <script type="application/json" id="csv-beispieldaten">{sample_json}</script>
     <div class="wrap section prose learning-prose">
       <section><h2>Dateien und Spalten wählen</h2>
         <p>Wähle zwei Dateien mit Spaltennamen in der ersten Zeile. Als Schlüssel eignen sich Artikelnummern, Personalnummern oder andere eindeutige IDs. Pro Datei sind bis zu 2 MB, 10.000 Datenzeilen und 80 Spalten möglich.</p>
@@ -1174,7 +1269,7 @@ def render_csv_tool():
           <p class="csv-actions"><button type="submit" class="button button-dark" disabled>Listen abgleichen</button></p>
           <p role="status" data-csv-message></p>
           <section data-csv-output hidden aria-labelledby="csv-results">
-            <h2 id="csv-results">Ergebnis des Abgleichs</h2>
+            <h2 id="csv-results" tabindex="-1">Ergebnis des Abgleichs</h2>
             <p data-csv-totals></p>
             <p class="csv-scroll-note">Scrolle nach rechts, um Quellzeilen und Mengen zu sehen.</p>
             <div class="csv-table" role="region" aria-label="Ergebnistabelle horizontal scrollen" tabindex="0">
@@ -1182,6 +1277,12 @@ def render_csv_tool():
                 <thead><tr>{headings}</tr></thead><tbody data-csv-preview></tbody>
               </table>
             </div>
+            <ul class="text-links" aria-label="Nächste Schritte zum Ergebnis">
+              <li data-csv-next="duplicate missing" hidden><a href="{PRACTICE}{EXCEL_PRACTICE}/#pruefprotokoll">Dubletten und fehlende Schlüssel am Original prüfen</a></li>
+              <li data-csv-next="changed invalid" hidden><a href="{PRACTICE}{EXCEL_PRACTICE}/#loesung">Mengenänderungen am Beispiel nachvollziehen</a></li>
+              <li data-csv-next="left right" hidden><a href="{PRACTICE}{EXCEL_PRACTICE}/#pruefweg">Einträge prüfen, die nur in einer Liste stehen</a></li>
+              <li data-csv-next="equal matched" hidden><a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Aus einem Abgleich ein Prüfblatt erstellen</a></li>
+            </ul>
             <p data-csv-preview-note></p>
             <p><button class="button button-dark" type="button" data-csv-download>Ergebnis als CSV speichern</button></p>
             <p>Importiere die Ergebnisdatei in Excel über „Daten“ und „Aus Text/CSV“. Setze die Schlüsselspalte auf Text, damit Excel führende Nullen beibehält.</p>
@@ -1191,7 +1292,7 @@ def render_csv_tool():
       <section><h2>So liest du das Ergebnis</h2>
         <p>Ein Schlüssel, der in mindestens einer Liste mehrfach vorkommt, bleibt als Dublette offen. Die Zeilennummern führen zu allen Fundstellen. Bei zwei eindeutigen Zeilen vergleicht das Werkzeug auf Wunsch die Mengen. Die Differenz ist Menge B minus Menge A.</p>
         <p><a href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">Mit den fiktiven Excel-Listen üben</a></p>
-        <p><a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Passenden Udemy-Kurs zum Listenabgleich ansehen</a></p>
+        <p><a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Kursinhalt und Voraussetzungen zum Listenabgleich ansehen</a></p>
       </section>
     </div>"""
     canonical = ORIGIN + CSV_TOOL
@@ -1317,7 +1418,13 @@ def render_practice_case(case, course, start=None):
     )
     steps = as_list([f'<h3>{escape(label)}</h3><p>{escape(copy)}</p>' for label, copy in case["steps"]], "ol", "steps")
     ancestors = [("Startseite", "/"), ("Praxisfälle", PRACTICE)]
-    booking = ""
+    booking = (
+        '<div class="compare-actions">'
+        f'<a class="action-link" data-journey="practice_to_course" data-journey-course="{course["slug"]}" '
+        f'href="{course_path(course)}">Kursinhalt und Voraussetzungen</a>'
+        f'{booking_link(course, "practice_end", "button button-dark", "Auf Udemy ansehen")}'
+        f'</div>{DISCLOSURE}'
+    )
     next_step = ""
     share = ""
     if case.get("share"):
@@ -1330,9 +1437,6 @@ def render_practice_case(case, course, start=None):
             '<p id="material-link-status" role="status"></p></details>'
         )
     if start:
-        booking = (
-            f'\n        <p>{booking_link(course, "practice_end")}</p>\n        {DISCLOSURE}'
-        )
         next_step = f'\n        <p><a href="{escape(start["next"])}" data-journey="learning_open" data-journey-course="{course["slug"]}">Mit einer weiteren Aufgabe üben</a></p>'
     protocol = ""
     excel_demo = case["slug"] == EXCEL_PRACTICE
@@ -1356,17 +1460,20 @@ def render_practice_case(case, course, start=None):
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
         <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
-        <p><a href="{path}#loesung">Direktlink zu dieser Musterlösung</a></p>
+        <p><a href="{path}#loesung">Direktlink zu dieser Musterlösung</a> · <a href="#pruefweg">Ergebnis selbst nachprüfen</a></p>
       </section>
-      <section id="pruefweg"><h2>So prüfst du dein Ergebnis</h2>{steps}</section>
+      <section id="weiterlernen"><h2>Mit dem passenden Kurs weiterüben</h2><p>{escape(case["related"])}</p>{booking}
+        <p><a href="{escape(case["guide"])}">Zur passenden Praxisanleitung</a></p>{next_step}
+      </section>
+      <section id="pruefweg"><h2>So prüfst du dein Ergebnis</h2>{steps}
+        <p class="guide-byline">Testdaten und Soll-Ergebnis geprüft von der <a href="{EDITORIAL}">Redaktion von {BRAND}</a>
+          am <time datetime="{PRACTICE_PUBLISHED}">{visible_date(PRACTICE_PUBLISHED, include_year=True)}</time>.
+          <a href="{path}#pruefweg">Diesen Prüfweg verlinken</a></p>
+      </section>
       <section id="gegenprobe"><h2>Häufiger Fehler und Gegenprobe</h2><p>{escape(case["mistake"])}</p>
         <p><strong>Grenzen des Beispiels.</strong> {escape(case["limit"])}</p>
-      </section>{protocol}
-      <section id="weiterlernen"><h2>Weiterüben</h2><p>{escape(case["related"])}</p>{booking}
-        <p><a class="{'action-link' if start else 'button button-dark'}" data-journey="practice_to_course" data-journey-course="{course["slug"]}" href="{course_path(course)}">Passenden Udemy-Kurs ansehen</a></p>
-        <p><a href="{escape(case["guide"])}">Zur passenden Praxisanleitung</a></p>{next_step}
         {sources}<p>Prüfbegriffe · {terms}</p>
-      </section>
+      </section>{protocol}
     </article>"""
     publisher = {"@type": "Organization", "@id": ORG, "name": BRAND, "url": ORIGIN + "/"}
     return page(title, case["description"], path, body, [
@@ -1680,10 +1787,10 @@ def render_comparison(by_slug):
         conditions = plain_list(detail["requirements"], css="compare-requirements") or "Siehe Kursseite"
         rows.append(f"""<tr role="row">
           <th scope="row" role="rowheader"><a href="{course_path(course)}">{escape(course["title"])}</a></th>
-          <td role="cell"><span class="comparison-key" aria-hidden="true">Ergebnis</span>{outcome}</td>
-          <td role="cell"><span class="comparison-key" aria-hidden="true">Für wen</span>{LEVELS[course["level"]]}</td>
-          <td role="cell"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span>{conditions}</td>
-          <td role="cell"><span class="comparison-key" aria-hidden="true">Videolänge</span>{duration_text(detail["durationMinutes"])} Video</td>
+          <td role="cell" data-compare-field="goal"><span class="comparison-key" aria-hidden="true">Ergebnis</span>{outcome}</td>
+          <td role="cell" data-compare-field="level"><span class="comparison-key" aria-hidden="true">Für wen</span>{LEVELS[course["level"]]}</td>
+          <td role="cell" data-compare-field="requires"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span>{conditions}</td>
+          <td role="cell" data-compare-field="duration"><span class="comparison-key" aria-hidden="true">Videolänge</span>{duration_text(detail["durationMinutes"])} Video</td>
           <td role="cell">{booking_link(course, "comparison", "action-link")}</td>
         </tr>""")
     ancestors = [("Startseite", "/"), ("Kurse", "/kurse/")]
@@ -1694,13 +1801,15 @@ def render_comparison(by_slug):
       <form class="compare-picker" id="kursvergleich-auswahl" data-defaults="{','.join(defaults)}" data-index="{index_url}" hidden>
         <fieldset><legend>Eigene Kurse vergleichen</legend><div class="compare-fields">{selectors}</div></fieldset>
         <button type="submit" class="button button-dark">Auswahl vergleichen</button>
+        <label class="compare-actions"><input id="vergleich-unterschiede" type="checkbox"> Nur Unterschiede anzeigen</label>
+        <p id="vergleich-unterschiede-status" role="status"></p>
         <p id="vergleich-status" role="status"></p>
       </form>
       <p id="vergleich-ladestatus" role="status" hidden></p>
       <div class="table-wrap">
         <table class="comparison" role="table"><caption>Lernziel, Einstieg und Zeitaufwand</caption>
-          <thead role="rowgroup"><tr role="row"><th scope="col">Kurs</th><th scope="col">Ergebnis</th><th scope="col">Für wen</th>
-          <th scope="col">Voraussetzungen</th><th scope="col">Videolänge</th><th scope="col">Buchung</th></tr></thead>
+          <thead role="rowgroup"><tr role="row"><th scope="col">Kurs</th><th scope="col" data-compare-field="goal">Ergebnis</th><th scope="col" data-compare-field="level">Für wen</th>
+          <th scope="col" data-compare-field="requires">Voraussetzungen</th><th scope="col" data-compare-field="duration">Videolänge</th><th scope="col">Buchung</th></tr></thead>
           <tbody id="vergleich-liste" role="rowgroup">{''.join(rows)}</tbody>
         </table>
       </div>
@@ -1955,8 +2064,10 @@ def render_guide(guide, course, topic, cases):
         {summary}{alternate_task}
         <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
         <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{"".join(downloads)}{preview}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}</section>
-        <section id="durchfuehrung"><h2>So gehst du vor</h2>{steps}</section>
+        <section id="durchfuehrung"><h2>So gehst du vor</h2>{steps}
+          <p><a href="{path}#durchfuehrung">Diesen Prüfweg verlinken</a></p></section>
         <section id="soll-ergebnis"><h2>So prüfst du dein Ergebnis</h2><p>{escape(guide["result"])}</p>{pitfall}{guide_followup}
+          <p><a href="{path}#soll-ergebnis">Dieses Soll-Ergebnis verlinken</a></p>
           {booking_link(course, "guide_result", "button button-dark")}{DISCLOSURE}</section>
         {practice_links(cases, "An einem ausführlichen Fall weiterüben")}
         {observation}{sources}
@@ -2010,6 +2121,9 @@ def render_video_sitemap(courses, article_videos):
 
 
 def generate(courses, topics, portrait):
+    tasks = read_json("kurswahl.json")
+    suggestions = read_json("suchvorschlaege.json")
+    areas = read_json("arbeitsbereiche.json")
     guides = read_json("guides.json")
     ways = read_json("lernwege.json")
     cases = read_json("praxisfaelle.json")
@@ -2018,6 +2132,14 @@ def generate(courses, topics, portrait):
     article_videos = read_json("article-videos.json")
     guide_chapters = read_json("exercise-chapters.json")["guide"]
     by_slug = {course["slug"]: course for course in courses}
+    for key, task in tasks.items():
+        if not re.fullmatch(r"[a-z0-9-]+", key) or not task["courses"] or not task["courses"].keys() <= by_slug.keys():
+            raise ValueError(f"Ungültige Kurswahl-Aufgabe: {key}")
+    for suggestion in suggestions:
+        if not set(suggestion["courses"]) <= by_slug.keys():
+            raise ValueError("Ein Suchvorschlag verweist auf einen unbekannten Kurs")
+    for course in courses:
+        course["tasks"] = {key: task for key, task in tasks.items() if course["slug"] in task["courses"]}
     starts_by_case = {start["case"]: start for start in starts}
     starts_by_course = {start["course"]: start for start in starts}
     case_courses = {case["slug"]: case["course"] for case in cases}
@@ -2038,8 +2160,8 @@ def generate(courses, topics, portrait):
     case_topics = {case["topic"] for case in cases}
     comparison, comparison_index = render_comparison(by_slug)
     outputs = {
-        "index.html": render_home(courses, topics, portrait, starts),
-        "themen/index.html": render_topics(topics, courses),
+        "index.html": render_home(courses, topics, portrait, starts, areas),
+        "themen/index.html": render_topics(topics, courses, areas),
         "dozent/index.html": render_instructor(portrait, courses, topics),
         "kurse/vergleichen/index.html": comparison,
         COMPARISON_INDEX.lstrip("/"): comparison_index,
@@ -2054,8 +2176,12 @@ def generate(courses, topics, portrait):
         "redaktion/index.html": render_editorial(),
         PRACTICE_FEED.lstrip("/"): render_practice_feed(cases),
     }
-    catalog_outputs = render_catalog(courses, topics)
+    catalog_outputs = render_catalog(courses, topics, tasks, suggestions)
     outputs.update(catalog_outputs)
+    outputs.update({
+        area_path(slug).lstrip("/") + "index.html": render_area(slug, area, by_slug)
+        for slug, area in areas.items()
+    })
     outputs.update({filename: legacy_page(filename, route) for filename, route in LEGACY_ROUTES.items()})
     outputs.update({
         f"kurse/{course['slug']}/index.html": render_course(
@@ -2101,7 +2227,7 @@ def generate(courses, topics, portrait):
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for path in (COMPARISON, LEARNING, HELP, *(learning_path(way) for way in ways)))
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
-                for path in (PRACTICE, GLOSSARY, EDITORIAL, MATERIALS, CSV_TOOL, COMPETENCE_PLAN))
+                for path in (PRACTICE, GLOSSARY, EDITORIAL, MATERIALS, CSV_TOOL, COMPETENCE_PLAN, *(area_path(slug) for slug in areas)))
     for case in cases:
         modified = case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
         urls.append(f"  <url><loc>{ORIGIN}{practice_path(case)}</loc><lastmod>{modified}</lastmod></url>")
@@ -2138,6 +2264,9 @@ def generate(courses, topics, portrait):
         f"- [Dozent {INSTRUCTOR}]({ORIGIN}/dozent/): Informationen zur Lehrmethode.",
         "", "### Themen", "",
     ]
+    course_links.extend(
+        f'- [{area["label"]}]({ORIGIN}{area_path(slug)}): {area["description"]}' for slug, area in areas.items()
+    )
     course_links.extend(f"- [{topic['label']}]({ORIGIN}{topic_path(topic)}): {topic['short']}" for topic in topics.values())
     course_links.extend(["", "### Arbeitsaufgaben zum Einstieg", ""])
     course_links.extend(f'- [{start["label"]}]({ORIGIN}{PRACTICE}{start["case"]}/#aufgabe): {start["outcome"]}'

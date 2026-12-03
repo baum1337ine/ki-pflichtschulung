@@ -3,6 +3,9 @@
   const table = document.querySelector('#vergleich-liste');
   const status = document.querySelector('#vergleich-status');
   const loadStatus = document.querySelector('#vergleich-ladestatus');
+  const differences = document.querySelector('#vergleich-unterschiede');
+  const differenceStatus = document.querySelector('#vergleich-unterschiede-status');
+  const columns = [['Ergebnis', 'goal'], ['Für wen', 'level'], ['Voraussetzungen', 'requires'], ['Videolänge', 'duration']];
   const tableWrapper = table.closest('.table-wrap');
   const requested = new URLSearchParams(location.search).get('kurse')?.split(',') || [];
   const requestedSelection = requested.length >= 2 && requested.length <= 3;
@@ -22,6 +25,22 @@
   const selectors = [...form.querySelectorAll('select')];
   const defaults = form.dataset.defaults.split(',');
 
+  function showDifferences(selected) {
+    const comparison = selected.map(slug => courses.get(slug));
+    let hiddenCount = 0;
+    for (const [, key] of columns) {
+      const values = comparison.map(course => JSON.stringify(course[key]));
+      const shared = values[0] && values.every(value => value === values[0]);
+      const hide = differences.checked && shared;
+      if (hide) hiddenCount++;
+      tableWrapper.querySelectorAll('[data-compare-field="' + key + '"]').forEach(cell => { cell.hidden = hide; });
+    }
+    differenceStatus.textContent = differences.checked
+      ? (hiddenCount ? hiddenCount + (hiddenCount === 1 ? ' gemeinsame Angabe ausgeblendet.' : ' gemeinsame Angaben ausgeblendet.')
+        : 'Alle sichtbaren Angaben unterscheiden sich.')
+      : '';
+  }
+
   function render(selected) {
     const rows = selected.map(slug => {
       const course = courses.get(slug);
@@ -35,8 +54,10 @@
       titleLink.textContent = course.title;
       title.append(titleLink);
       row.append(title);
-      for (const [label, value] of [['Ergebnis', course.goal], ['Für wen', course.level], ['Voraussetzungen', course.requires], ['Videolänge', course.duration]]) {
+      for (const [label, key] of columns) {
+        const value = course[key];
         const cell = row.insertCell();
+        cell.dataset.compareField = key;
         cell.setAttribute('role', 'cell');
         const caption = document.createElement('span');
         caption.className = 'comparison-key';
@@ -69,12 +90,14 @@
       return row;
     });
     table.replaceChildren(...rows);
+    showDifferences(selected);
     status.textContent = `${selected.length} Kurse im Vergleich.`;
   }
 
   const valid = requestedSelection && new Set(requested).size === requested.length
     && requested.every(slug => courses.has(slug));
-  const current = valid ? requested : defaults;
+  let current = valid ? requested : defaults;
+  differences.addEventListener('change', () => showDifferences(current));
   selectors.forEach((select, index) => {
     for (const [slug, course] of courses) select.add(new Option(course.title, slug));
     select.value = current[index] || '';
@@ -83,6 +106,7 @@
   tableWrapper.hidden = false;
   loadStatus.hidden = true;
   form.hidden = false;
+  showDifferences(current);
 
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -94,6 +118,7 @@
     const url = new URL(location.href);
     url.searchParams.set('kurse', selected.join(','));
     history.replaceState(history.state, '', url);
-    render(selected);
+    current = selected;
+    render(current);
   });
 })();
