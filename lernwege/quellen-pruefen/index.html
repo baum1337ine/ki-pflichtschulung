@@ -17,12 +17,12 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=94f4ae559e">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=5eefa6fde2">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Lernwege","item":"https://ki-pflichtschulung.online/lernwege/"},{"@type":"ListItem","position":3,"name":"Quellen belegen","item":"https://ki-pflichtschulung.online/lernwege/quellen-pruefen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a29a2c1982">
   <script src="/assets/analytics.js?v=53a18bb416" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/assets/lernen.js?v=38ccebf0bf" defer></script>
+  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -43,9 +43,14 @@
       <fieldset><legend>Wähle die passende Antwort</legend><label class="quiz-option"><input type="radio" name="answer" value="a" required> 15 Uhr aus der Einladung</label><label class="quiz-option"><input type="radio" name="answer" value="b" required> 16 Uhr aus dem unterschriebenen Update</label><label class="quiz-option"><input type="radio" name="answer" value="c" required> 15 Uhr aus dem Chat</label></fieldset>
       <button type="submit" class="button button-dark">Antwort prüfen</button>
       <p data-quiz-result role="status"></p>
+      <button type="button" class="reset-button" data-quiz-retry hidden>Erneut versuchen</button>
     </form>
     <script type="application/json" id="antworten">{"a": "Die Einladung enthält die alte Planung. Prüfe, welche Quelle diese ausdrücklich ändert.", "b": "Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt.", "c": "Eine Wiederholung macht die alte Angabe nicht verbindlich. Suche die dokumentierte Änderung."}</script>
     <details id="loesung"><summary>Musterlösung ansehen</summary><p>Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt.</p></details>
+    <div class="quiz-next" data-quiz-next hidden>
+      <p><strong>Dein nächster Schritt.</strong> Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen</p>
+      <a class="button button-dark" data-journey="learning_course" href="/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">Zum passenden Kurs</a>
+    </div>
     <form class="learning-feedback" data-feedback="learning_feedback" data-course="" hidden>
   <label for="learning_feedback">Konntest du die Aufgabe danach selbst lösen?</label>
   <div class="feedback-controls"><select id="learning_feedback" required><option value="">Antwort auswählen</option><option value="self_solved">Ja, ohne Hilfe</option><option value="solved_with_help">Ja, mit Hinweis</option><option value="unclear_task">Die Aufgabe war unklar</option><option value="unclear_solution">Ich verstehe die Lösung noch nicht</option></select>

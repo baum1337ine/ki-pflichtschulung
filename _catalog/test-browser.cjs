@@ -26,34 +26,50 @@ async function checkBrowser() {
     await page.goto(origin + '/');
     await page.getByRole('button', {name: 'Ablehnen'}).click();
     await page.getByRole('link', {name: 'Passenden Kurs finden'}).click();
-    await page.locator('#kurswahl-aufgabe').selectOption('daten');
+    await page.locator('#kurswahl-aufgabe').selectOption('listen-abgleichen');
     await page.getByRole('button', {name: 'Kurse vorschlagen'}).click();
     assert.match(await page.locator('#kurswahl-status').innerText(), /passend zu deiner Auswahl/);
     assert.match(await page.locator('#kurswahl-vorschlaege').innerText(), /Minuten Video/);
+    assert.match(await page.locator('#kurswahl-vorschlaege li').first().innerText(), /zwei Inventurlisten/);
+    assert.match(await page.locator('#kurswahl-vorschlaege li a').first().getAttribute('href'), /mit-chatgpt-zwei-datenlisten-abgleichen/);
     assert.equal(await page.locator('#kurswahl-ergebnis').evaluate(node => node === document.activeElement), true);
 
     const search = page.getByRole('searchbox', {name: 'Kurs suchen'});
     await search.fill('NotebokLM');
     assert.match(await page.locator('#kursanzahl').innerText(), /ähnliche.*Treffer/);
-    await search.fill('codex');
+    await search.fill('Ich habe zwei Excel-Listen und will Abweichungen finden');
+    assert.match(await page.locator('#kursliste .course-card:visible h2 a').first().getAttribute('href'), /mit-chatgpt-zwei-datenlisten-abgleichen/);
     const selected = page.getByRole('button', {name: /Zum Vergleich auswählen/});
     await selected.first().click();
     await selected.first().click();
+    const mobileCompare = page.getByRole('link', {name: '2 Kurse vergleichen'});
+    const bounds = await mobileCompare.boundingBox();
+    assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 800);
     await page.getByRole('button', {name: 'Auf diesem Gerät merken'}).click();
-    await page.getByRole('link', {name: 'Auswahl vergleichen'}).click();
+    await mobileCompare.click();
     await page.waitForURL(/vergleichen\/\?kurse=/);
     assert.equal(await page.locator('#vergleich-liste tr').count(), 2);
+    assert.match(await page.locator('.compare-requirements').nth(1).innerText(), /unabhängigen Kontrollrechnung/);
     assert.ok((await page.locator('#vergleich-liste a[data-udemy-course]').first().getAttribute('href')).includes('?referralCode='));
     await page.locator('#vergleich-liste th a').first().click();
     const booking = page.locator('a[data-cta-position="hero"]');
     assert.match(await booking.getAttribute('href'), /^https:\/\/www\.udemy\.com\/course\/[^/]+\/\?referralCode=[-\w]+$/);
+    await page.getByRole('link', {name: 'Arbeitsprobe starten', exact: true}).click();
+    assert.match(page.url(), /#praxisbeispiel$/);
     assert.equal(requests.length, 0);
 
     await page.getByRole('link', {name: 'Lernwege', exact: true}).click();
     await page.getByRole('link', {name: 'Tabellen prüfen', exact: true}).click();
+    assert.equal(await page.locator('[data-feedback="learning_feedback"]').isVisible(), false);
+    await page.getByLabel('14, inklusive beider Zeilen für ID 101', {exact: true}).check();
+    await page.getByRole('button', {name: 'Antwort prüfen'}).click();
+    assert.match(await page.locator('[data-quiz-result]').innerText(), /Dublette/);
+    await page.getByRole('button', {name: 'Erneut versuchen', exact: true}).click();
+    assert.equal(await page.locator('input[name="answer"]').first().evaluate(node => node === document.activeElement), true);
     await page.getByLabel('10 und ein offener Wert für ID 102', {exact: true}).check();
     await page.getByRole('button', {name: 'Antwort prüfen'}).click();
     assert.match(await page.locator('[data-quiz-result]').innerText(), /^Richtig/);
+    assert.match(await page.getByRole('link', {name: 'Zum passenden Kurs', exact: true}).getAttribute('href'), /mit-chatgpt-zwei-datenlisten-abgleichen/);
     await page.locator('#learning_feedback').selectOption('self_solved');
     await page.getByRole('button', {name: 'Antwort senden'}).click();
     assert.match(await page.locator('[data-feedback-status]').innerText(), /nicht übertragen/);
@@ -71,6 +87,15 @@ async function checkBrowser() {
     await page.setViewportSize({width: 320, height: 720});
     await page.evaluate(() => { document.documentElement.style.fontSize = '24px'; });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    for (const slug of ['notebooklm-fur-einsteiger-quellen-prufen-und-auswerten', 'mit-chatgpt-zwei-datenlisten-abgleichen',
+      'openai-codex-python-praxisprojekt-von-null-bis-release']) {
+      await page.goto(origin + '/vorschauen/' + slug + '/');
+      const video = page.locator('main video');
+      const player = await video.boundingBox();
+      assert.ok(player && player.y < 360);
+      assert.equal(await video.getAttribute('preload'), 'metadata');
+      assert.match(await video.getAttribute('poster'), /\/assets\/vorschauen\/.+\.jpg$/);
+    }
     assert.deepEqual(errors, []);
 
     const plain = await browser.newContext({javaScriptEnabled: false});
@@ -78,6 +103,8 @@ async function checkBrowser() {
     await withoutScripts.goto(preview + '/lernwege/daten-pruefen/');
     assert.equal(await withoutScripts.getByText('Musterlösung ansehen', {exact: true}).isVisible(), true);
     assert.equal(await withoutScripts.getByRole('link', {name: 'Übungsdaten zum Listenabgleich (CSV)'}).isVisible(), true);
+    await withoutScripts.goto(preview + '/kurse/vergleichen/');
+    assert.match(await withoutScripts.locator('.compare-requirements').first().innerText(), /Google-Konto mit Zugriff/);
     console.log('Kurssuche, Vergleich, Empfehlungslink, Quiz, Einwilligung und schmale Ansicht geprüft.');
   } finally {
     await browser.close();

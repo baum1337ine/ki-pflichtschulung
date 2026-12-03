@@ -31,6 +31,7 @@ VIDEO_SITEMAP_PATH = "/sitemap-videos.xml"
 LEARNING = "/lernwege/"
 HELP = "/hilfe/"
 LEARNING_UPDATED = "2026-12-03"
+WATCH_UPDATED = "2026-12-03"
 YOUTUBE_CHANNEL = "https://www.youtube.com/@KI-Pflichtschulung"
 TOOLS = {"chatgpt": "ChatGPT", "gemini-notebook": "Gemini Notebook (NotebookLM)",
          "codex": "OpenAI Codex", "ollama": "Ollama", "andere": "Weitere Themen und Werkzeuge"}
@@ -358,12 +359,14 @@ def card(course, topics, heading="h2", *, compare=False):
     duration = detail.get("durationMinutes")
     path = course_path(course)
     tools = course["tools"]
-    search_text = " ".join((detail["seoTitle"], detail["practice"]["title"], course["audience"], *course["goals"],
+    search_text = " ".join((detail["seoTitle"], detail["practice"]["title"], course["audience"],
+                            course.get("task_search", ""), *course["goals"],
                             *(TOOLS[tool] for tool in tools)))
     duration_label = f"<span>{duration_text(duration)} Video</span>" if duration else ""
     compare_control = ('<button type="button" class="reset-button compare-toggle" data-compare-toggle '
                        f'aria-label="Zum Vergleich auswählen: {escape(course["title"])}" aria-pressed="false" hidden>Vergleichen</button>') if compare else ""
-    return f"""        <li class="course-card" data-topic="{topic_key}" data-tools="{' '.join(tools)}" data-level="{course['level']}" data-search="{escape(search_text)}" data-minutes="{duration or ''}" data-listed="{course.get('listedOn', '')}" data-setup="{course['setup']}" data-course="{course['slug']}">
+    task_attr = f' data-tasks="{" ".join(course["task_keys"])}"' if compare else ""
+    return f"""        <li class="course-card" data-topic="{topic_key}" data-tools="{' '.join(tools)}" data-level="{course['level']}" data-search="{escape(search_text)}" data-minutes="{duration or ''}" data-listed="{course.get('listedOn', '')}" data-setup="{course['setup']}" data-course="{course['slug']}"{task_attr}>
           <div class="card-content">
             <div class="card-meta"><a class="topic-label {topic_key}" href="{topic_path(topic)}">{escape(topic['label'])}</a>{duration_label}<span>{LEVELS[course['level']]}</span></div>
             <{heading}><a href="{path}">{escape(course['title'])}</a></{heading}>
@@ -502,6 +505,18 @@ def render_catalog(courses, topics):
     tool_options = "".join(f'<option value="{key}">{label}</option>' for key, label in TOOLS.items())
     level_options = "".join(f'<option value="{key}">{label}</option>' for key, label in LEVELS.items())
     setup_options = "".join(f'<option value="{key}">{label}</option>' for key, label in SETUPS.items())
+    tasks = read_json("kurswahl.json")
+    slugs = {course["slug"] for course in courses}
+    for key, task in tasks.items():
+        if not re.fullmatch(r"[a-z0-9-]+", key) or not task["courses"] or not set(task["courses"]) <= slugs:
+            raise ValueError(f"Ungültige Kurswahl-Aufgabe: {key}")
+    task_options = "".join(f'<option value="{key}">{escape(task["label"])}</option>' for key, task in tasks.items())
+    task_json = json.dumps(tasks, ensure_ascii=False).replace("<", "\\u003c")
+    catalog_courses = []
+    for course in courses:
+        assigned = {key: task for key, task in tasks.items() if course["slug"] in task["courses"]}
+        catalog_courses.append({**course, "task_keys": assigned,
+                                "task_search": " ".join(task["search"] for task in assigned.values())})
     body = f"""    <section class="page-hero">
       <div class="wrap">
         {breadcrumb([("Startseite", "/")], "Kurse")}
@@ -514,7 +529,7 @@ def render_catalog(courses, topics):
         <summary>Welcher Kurs passt zu mir?</summary>
         <form id="kurswahl-form">
           <div class="compare-fields">
-            <div><label for="kurswahl-aufgabe">Was möchtest du üben?</label><select id="kurswahl-aufgabe" name="thema" required><option value="">Bitte wählen</option>{options}</select></div>
+            <div><label for="kurswahl-aufgabe">Was möchtest du üben?</label><select id="kurswahl-aufgabe" name="aufgabe" required><option value="">Aufgabe auswählen</option>{task_options}</select></div>
             <div><label for="kurswahl-niveau">Welche Vorkenntnisse bringst du mit?</label><select id="kurswahl-niveau" name="niveau"><option value="">Beides passt</option>{level_options}</select></div>
             <div><label for="kurswahl-zeit">Wie viel Videozeit hast du?</label><select id="kurswahl-zeit" name="dauer"><option value="">Flexibel</option><option value="kurz">Bis 60 Min.</option><option value="lang">Mehr als 60 Min.</option></select></div>
           </div>
@@ -525,11 +540,13 @@ def render_catalog(courses, topics):
           <button type="button" class="reset-button" id="kurswahl-filter" hidden>Alle passenden Kurse anzeigen</button>
         </div>
       </details>
+      <script type="application/json" id="kurswahl-daten">{task_json}</script>
       <form class="filters" role="search" aria-label="Kurssuche" hidden>
         <div><label for="kurssuche">Kurs suchen</label><input id="kurssuche" name="q" type="search" placeholder="z. B. ChatGPT, EU AI Act oder Python" maxlength="160"></div>
         <button type="button" class="reset-button filter-toggle" aria-expanded="false" aria-controls="kursfilter">Filter öffnen</button>
         <div class="filter-options" id="kursfilter">
         <div><label for="thema">Thema</label><select id="thema" name="thema"><option value="">Alle Themen</option>{options}</select></div>
+        <div><label for="aufgabe">Aufgabe</label><select id="aufgabe" name="aufgabe"><option value="">Alle Aufgaben</option>{task_options}</select></div>
         <div><label for="werkzeug">Werkzeug</label><select id="werkzeug" name="werkzeug"><option value="">Alle Werkzeuge</option>{tool_options}</select></div>
         <div><label for="niveau">Niveau</label><select id="niveau" name="niveau"><option value="">Alle Niveaus</option>{level_options}</select></div>
         <div><label for="dauer">Videolänge</label><select id="dauer" name="dauer"><option value="">Alle Laufzeiten</option><option value="kurz">Bis 60 Min.</option><option value="lang">Über 60 Min.</option></select></div>
@@ -552,6 +569,7 @@ def render_catalog(courses, topics):
         </div>
       </section>
       <p class="sr-only" id="vergleich-auswahl-status" role="status"></p>
+      <a class="button button-dark compare-dock" id="vergleich-direkt" data-journey="compare_open" href="{COMPARISON}" hidden></a>
       <ul class="filter-chips" id="aktive-filter" aria-label="Aktive Filter" hidden></ul>
       <div class="empty" id="keine-kurse" hidden>
         <p>Keine Kurse gefunden. Entferne einen Filter oder probiere ein verwandtes Thema.</p>
@@ -563,7 +581,7 @@ def render_catalog(courses, topics):
         </ul>
       </div>
       <ul class="course-grid" id="kursliste">
-{cards(courses, topics, compare=True)}
+{cards(catalog_courses, topics, compare=True)}
       </ul>
     </section>"""
     schema = [item_list(courses), crumb_data([("Startseite", "/"), ("Kurse", "/kurse/")])]
@@ -628,10 +646,10 @@ def course_booking_positions(course):
     return (*positions, "exercise") if course["lesson_example"] else positions
 
 
-def booking_link(course, position, css="button buy"):
+def booking_link(course, position, css="button buy", label="Kurs und Preis auf Udemy ansehen"):
     return (f'<a class="{css}" href="{escape(referral_url(course))}" rel="sponsored" '
             f'data-udemy-course="{course["slug"]}" data-cta-position="{position}">'
-            'Kurs und Preis auf Udemy ansehen</a>')
+            f'{escape(label)}</a>')
 
 
 DISCLOSURE = '<p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>'
@@ -641,19 +659,17 @@ def video_poster(video):
     return f'/assets/vorschauen/{video["file"].removesuffix(".mp4")}.jpg'
 
 
-def video_player(course, *, transcript=False):
+def video_player(course, *, preload="none"):
     video = course["video"]
     poster = video_poster(video)
     if not (ROOT / poster.lstrip("/")).is_file():
         raise ValueError(f"Vorschaubild fehlt: {poster}")
     src = "/assets/vorschauen/"
     player = (
-        f'<video controls playsinline preload="none" width="{video["width"]}" height="{video["height"]}" poster="{poster}">'
+        f'<video controls playsinline preload="{preload}" width="{video["width"]}" height="{video["height"]}" poster="{poster}">'
         f'<source src="{src + video["file"]}" type="video/mp4">'
         f'<track src="{src + video["captions"]}" kind="captions" srclang="de" label="Deutsch" default></video>'
     )
-    if transcript:
-        player += f'<section><h2>Transkript</h2><p>{escape(video["transcript"])}</p></section>'
     return player
 
 
@@ -808,6 +824,7 @@ def render_learning_way(way, by_slug):
             f'<p>{escape(course["goals"][0])}</p>'
         )
     compare = ",".join(way["courses"])
+    next_course = by_slug[way["courses"][0]]
     ancestors = [("Startseite", "/"), ("Lernwege", LEARNING)]
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, way["label"])}
 <h1>{escape(way["title"])}</h1><p>{escape(way["result"])}</p></div></section>
@@ -819,9 +836,14 @@ def render_learning_way(way, by_slug):
       <fieldset><legend>Wähle die passende Antwort</legend>{options}</fieldset>
       <button type="submit" class="button button-dark">Antwort prüfen</button>
       <p data-quiz-result role="status"></p>
+      <button type="button" class="reset-button" data-quiz-retry hidden>Erneut versuchen</button>
     </form>
     <script type="application/json" id="antworten">{answers}</script>
     <details id="loesung"><summary>Musterlösung ansehen</summary><p>{solution}</p></details>
+    <div class="quiz-next" data-quiz-next hidden>
+      <p><strong>Dein nächster Schritt.</strong> {escape(next_course["goals"][0])}</p>
+      <a class="button button-dark" data-journey="learning_course" href="{course_path(next_course)}">Zum passenden Kurs</a>
+    </div>
     {feedback_form("learning_feedback", "Konntest du die Aufgabe danach selbst lösen?", (
         ("self_solved", "Ja, ohne Hilfe"), ("solved_with_help", "Ja, mit Hinweis"), ("unclear_task", "Die Aufgabe war unklar"),
         ("unclear_solution", "Ich verstehe die Lösung noch nicht")))}
@@ -889,19 +911,13 @@ def render_course(course, courses, topics, guides, ways):
     if detail.get("lessonCount"):
         facts.append(f'{detail["lessonCount"]} Lektionen')
     facts_list = plain_list(facts, css="facts")
-    outcome = f'<p class="hero-outcome"><strong>Dein Lernziel.</strong> {escape(course["goals"][0])}</p>'
-    sample = course["lesson_example"]
-    sample_link = "#mitmach-ergebnis" if sample else "#praxis-ergebnis"
-    sample_outcome = sample["heroResult"] if sample else detail["practice"]["result"]
-    outcome_label = "Beispielergebnis." if sample else "Woran du dein Ergebnis prüfst."
-    outcome += (f'<p class="hero-prerequisites"><strong>{outcome_label}</strong> '
-                f'{escape(sample_outcome)} <a class="hero-text-link" href="{sample_link}">Im Beispiel ansehen</a></p>')
     prerequisite = detail.get("requirements", [])
-    tools = " · ".join(TOOLS[key] for key in course["tools"] if key != "andere")
-    tool_text = f'<strong>Werkzeug.</strong> {escape(tools)}' if tools else ""
-    requirement_text = f'<strong>Voraussetzungen.</strong> {escape(prerequisite[0])}' if prerequisite else ""
-    essentials = " <span aria-hidden=\"true\">·</span> ".join(filter(None, (tool_text, requirement_text)))
-    short_prerequisite = f'<p class="hero-prerequisites">{essentials}</p>' if essentials else ""
+    details_link = ' <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a>' if len(prerequisite) > 1 else ""
+    short_prerequisite = (
+        f'<p class="hero-prerequisites"><strong>Was du brauchst.</strong> '
+        f'{escape(detail.get("requirementSummary", prerequisite[0]))}{details_link}</p>'
+        if prerequisite else ""
+    )
     intro = "\n".join(f"<p>{escape(paragraph)}</p>" for paragraph in detail["intro"])
     chapters = []
     for item in detail["outline"]:
@@ -961,15 +977,15 @@ def render_course(course, courses, topics, guides, ways):
         {breadcrumb(ancestors, course["title"])}
         <a class="topic-label {course["topic"]}" href="{topic_path(topic)}">{escape(topic["label"])}</a>
         <h1>{title}</h1>
-        <p>{escape(course["description"])}</p>
         {facts_list}
-        {outcome}{short_prerequisite}
-        <div class="hero-booking" data-inline-booking>{booking_link(course, "hero")}{DISCLOSURE}</div>
-        <div class="course-jump">
-          <a class="hero-text-link" data-practice-course="{course["slug"]}" data-practice-position="hero" href="{practice_path}">Praxisbeispiel ansehen</a>
-          <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
-          {preview_link}
+        <p class="hero-outcome">{escape(course["goals"][0])}</p>
+        {short_prerequisite}
+        <div class="hero-booking" data-inline-booking>
+          <a class="button button-outline" data-practice-course="{course["slug"]}" data-practice-position="hero" href="{practice_path}">Arbeitsprobe starten</a>
+          {booking_link(course, "hero", label="Kurs auf Udemy ansehen")}
+          {DISCLOSURE}
         </div>
+        <div class="course-jump"><a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>{preview_link}</div>
       </div>
     </section>
     <div class="wrap detail">
@@ -1063,7 +1079,7 @@ def render_comparison(by_slug):
     )
     compare_data = {
         c["slug"]: {"title": c["title"], "goal": c["goals"][0], "path": course_path(c), "level": LEVELS[c["level"]],
-                    "requires": c["detail"]["requirements"][0] if c["detail"]["requirements"] else "Siehe Kursseite",
+                    "requires": c["detail"]["requirements"],
                     "duration": duration_text(c["detail"]["durationMinutes"]) + " Video" if c["detail"].get("durationMinutes") else "Siehe Kursseite",
                     "udemy": referral_url(c)}
         for c in by_slug.values()
@@ -1071,11 +1087,12 @@ def render_comparison(by_slug):
     compare_json = json.dumps(compare_data, ensure_ascii=False).replace("<", "\\u003c")
     for course, outcome in picks:
         detail = course["detail"]
+        conditions = plain_list(detail["requirements"], css="compare-requirements") or "Siehe Kursseite"
         rows.append(f"""<tr role="row">
           <th scope="row" role="rowheader"><a href="{course_path(course)}">{escape(course["title"])}</a></th>
           <td role="cell"><span class="comparison-key" aria-hidden="true">Ergebnis</span>{outcome}</td>
           <td role="cell"><span class="comparison-key" aria-hidden="true">Für wen</span>{LEVELS[course["level"]]}</td>
-          <td role="cell"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span>{escape(detail["requirements"][0])}</td>
+          <td role="cell"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span>{conditions}</td>
           <td role="cell"><span class="comparison-key" aria-hidden="true">Videolänge</span>{duration_text(detail["durationMinutes"])} Video</td>
           <td role="cell">{booking_link(course, "comparison", "action-link")}</td>
         </tr>""")
@@ -1112,17 +1129,20 @@ def render_watch(course):
     title = video["title"]
     description = video["description"]
     poster = video_poster(video)
-    ancestors = [("Startseite", "/"), ("Kurse", "/kurse/"), (course["title"], course_path(course))]
+    ancestors = [("Startseite", "/"), ("Kurse", "/kurse/"), ("Kursdetails", course_path(course))]
     seconds = round(video["durationSeconds"])
     schema = {"@type": "VideoObject", "name": title, "description": description,
               "duration": f"PT{seconds}S", "thumbnailUrl": ORIGIN + poster,
               "uploadDate": video["uploadedOn"], "contentUrl": ORIGIN + "/assets/vorschauen/" + video["file"],
               "transcript": video["transcript"], "inLanguage": "de"}
-    body = f"""    <section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "Vorschau")}
-      <h1>{escape(title)}</h1><p>{escape(description)}</p>
+    body = f"""    <section class="page-hero watch-heading"><div class="wrap">{breadcrumb(ancestors, "Vorschau")}
+      <h1>{escape(title)}</h1>
     </div></section>
     <article class="wrap section prose course-video watch-page">
-      {video_player(course, transcript=True)}
+      {video_player(course, preload="metadata")}
+      <p>{escape(description)}</p>
+      <p><a href="/assets/vorschauen/{escape(video["file"])}">Video als MP4 öffnen</a></p>
+      <section><h2>Transkript</h2><p>{escape(video["transcript"])}</p></section>
       <section><h2>Zum vollständigen Kurs</h2><p><a href="{course_path(course)}">{escape(course["title"])}</a></p>
       {booking_link(course, "watch", "button button-dark")}{DISCLOSURE}</section>
     </article>"""
@@ -1444,7 +1464,7 @@ def generate(courses, topics, portrait):
         for guide in guides
     )
     urls.extend(
-        f'  <url><loc>{ORIGIN}{watch_path(course)}</loc><lastmod>{course["video"]["uploadedOn"]}</lastmod></url>'
+        f'  <url><loc>{ORIGIN}{watch_path(course)}</loc><lastmod>{max(course["video"]["uploadedOn"], WATCH_UPDATED)}</lastmod></url>'
         for course in videos
     )
     urls.extend(f'  <url><loc>{ORIGIN}{article_video_path(video)}</loc><lastmod>{SITE_STRUCTURE_UPDATED}</lastmod></url>'

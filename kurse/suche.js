@@ -9,9 +9,12 @@ const relax = document.querySelector('#filter-lockern');
 const panel = document.querySelector('#kursfilter');
 const toggle = form.querySelector('.filter-toggle');
 const mobile = matchMedia('(max-width: 650px)');
+const tasks = new Map(Object.entries(JSON.parse(document.querySelector('#kurswahl-daten').textContent)));
+const fillerWords = new Set(['ich', 'habe', 'will', 'mochte', 'wie', 'kann', 'und', 'mit', 'in', 'eine', 'einen', 'die', 'der', 'das']);
 
 const filters = [
   { select: form.elements.thema, label: 'Themenfilter', matches: (data, value) => data.topic === value },
+  { select: form.elements.aufgabe, label: 'Aufgabe', matches: (data, value) => data.tasks.split(' ').includes(value) },
   { select: form.elements.werkzeug, label: 'Werkzeugfilter', matches: (data, value) => data.tools.split(' ').includes(value) },
   { select: form.elements.niveau, label: 'Niveau', matches: (data, value) => data.level === value },
   { select: form.elements.einrichtung, label: 'Einrichtung', matches: (data, value) => data.setup === value },
@@ -107,14 +110,17 @@ function renderFilters() {
 }
 
 function filterCourses() {
-  const tokens = synonyms(normalize(query.value)).split(' ').filter(Boolean);
+  const tokens = synonyms(normalize(query.value)).split(' ').filter(token => token && !fillerWords.has(token));
   const {matches, approximate} = matchingCards(tokens);
   const weight = card => tokens.filter(token => card.title.includes(token)).length;
   const compare = {
     neu: (a, b) => b.element.dataset.listed.localeCompare(a.element.dataset.listed),
     kurz: (a, b) => (Number(a.element.dataset.minutes) || Infinity) - (Number(b.element.dataset.minutes) || Infinity),
   };
-  matches.sort(compare[sorting.value] || ((a, b) => weight(b) - weight(a)));
+  const taskOrder = Object.keys(tasks.get(form.elements.aufgabe.value)?.courses || {});
+  matches.sort(compare[sorting.value] || ((a, b) =>
+    weight(b) - weight(a) || taskOrder.indexOf(a.element.dataset.course) - taskOrder.indexOf(b.element.dataset.course)
+  ));
   const visible = new Set(matches);
   for (const card of cards) card.element.hidden = !visible.has(card);
   list.append(...matches.map(card => card.element), ...cards.filter(card => !visible.has(card)).map(card => card.element));
@@ -207,29 +213,27 @@ let finderChoices = {};
 finderForm.addEventListener('submit', event => {
   event.preventDefault();
   finderChoices = Object.fromEntries(new FormData(finderForm));
+  const task = tasks.get(finderChoices.aufgabe);
+  if (!task) return;
+  const ordered = Object.keys(task.courses);
   const matching = cards.filter(({element}) => filters.every(({select, matches}) =>
     !finderChoices[select.name] || matches(element.dataset, finderChoices[select.name])
   ));
-  if (!finderChoices.niveau) {
-    matching.sort((a, b) => Number(a.element.dataset.level !== 'einstieg') - Number(b.element.dataset.level !== 'einstieg'));
-  }
+  matching.sort((a, b) => ordered.indexOf(a.element.dataset.course) - ordered.indexOf(b.element.dataset.course));
   const suggestions = matching.slice(0, 3).map(({element}) => {
     const item = document.createElement('li');
     const link = element.querySelector('h2 a').cloneNode(true);
-    const goal = element.querySelector('.card-outcome').textContent.trim();
     const reason = document.createElement('p');
-    const level = finderForm.elements.niveau.value === 'praxis' || element.dataset.level !== 'einstieg'
-      ? 'Für dich, wenn du schon Grundkenntnisse mitbringst'
-      : 'Geeignet als Einstieg';
+    const level = element.dataset.level === 'praxis' ? 'Mit Vorkenntnissen' : 'Einstieg';
     const duration = Number(element.dataset.minutes);
-    reason.textContent = duration ? level + ' · ' + duration + ' Minuten Video. ' + goal : level + '. ' + goal;
+    const rationale = task.courses[element.dataset.course];
+    reason.textContent = duration ? level + ' · ' + duration + ' Minuten Video. ' + rationale : level + '. ' + rationale;
     item.append(link, reason);
     return item;
   });
   finderList.replaceChildren(...suggestions);
   finderStatus.textContent = suggestions.length
-    ? hitLabel(matching.length) + ' passend zu deiner Auswahl. '
-      + (finderChoices.niveau ? '' : 'Einstiegskurse erscheinen zuerst.')
+    ? hitLabel(matching.length) + ' passend zu deiner Auswahl.'
     : 'Für diese Kombination gibt es keinen Kurs. Wähle eine flexiblere Videozeit oder ein anderes Niveau.';
   finderFilter.hidden = matching.length <= suggestions.length;
   finderResults.hidden = false;
@@ -258,6 +262,7 @@ for (const {select} of filters) {
   const value = params.get(select.name) ?? saved?.[select.name];
   if ([...select.options].some(option => option.value === value)) select.value = value;
 }
+finderForm.elements.aufgabe.value = form.elements.aufgabe.value;
 sorting.value = params.get('sort') || '';
 expanded = Boolean(saved?.expanded);
 showFilterPanel();

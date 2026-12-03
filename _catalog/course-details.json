@@ -172,6 +172,7 @@
         "check": "Der Test meldet die unbekannte Position separat und zählt die Mengenabweichung beim bekannten Artikel genau einmal."
       }
     },
+    "requirementSummary": "Python, Git und Terminal. Für eigene KI-Durchläufe brauchst du Codex-Zugang.",
     "requirements": [
       "Python, Git und ein Terminal für die lokalen Übungen",
       "Codex-Zugang für eigene Codex-Durchläufe"
@@ -1617,6 +1618,7 @@
         "check": "Die gültige Buchung erhöht den Gesamtwert einmal. Die doppelte und die unvollständige Zeile stehen mit Begründung im Prüfprotokoll."
       }
     },
+    "requirementSummary": "ChatGPT-Zugang und ein Tabellenprogramm oder eine andere Möglichkeit zur Kontrollrechnung.",
     "requirements": [
       "Zugang zu ChatGPT für die gezeigten CSV-Arbeitsschritte.",
       "Ein Tabellenprogramm oder eine andere Möglichkeit zur unabhängigen Kontrollrechnung."
@@ -1680,6 +1682,7 @@
         "check": "Die Fundstelle zum Raum ändert sich. Der Beleg zur Uhrzeit bleibt gültig."
       }
     },
+    "requirementSummary": "Browser, Internet und ein Google-Konto mit Zugriff auf NotebookLM.",
     "requirements": [
       "Browser und Internetverbindung.",
       "Ein Google-Konto mit Zugriff auf NotebookLM beziehungsweise Gemini Notebook. Die fiktiven Quellen sind im Kursmaterial enthalten."
