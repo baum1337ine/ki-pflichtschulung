@@ -128,6 +128,14 @@ async function checkBrowser() {
       page.getByRole('link', {name: 'Beide Excel-Listen als CSV laden', exact: true}).click()
     ]);
     assert.equal(download.suggestedFilename(), 'excel-schluesselvergleich.csv');
+    const [workbook] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', {name: 'Excel-Arbeitsmappe mit Formeln herunterladen', exact: true}).click()
+    ]);
+    assert.equal(workbook.suggestedFilename(), 'Excel-Listenabgleich.xlsx');
+    const workbookResponse = await context.request.get(preview + '/assets/uebungen/Excel-Listenabgleich.xlsx');
+    assert.ok(workbookResponse.ok());
+    assert.equal((await workbookResponse.body()).subarray(0, 4).toString('hex'), '504b0304');
     await page.getByRole('link', {name: 'Zur Musterlösung', exact: true}).click();
     await page.waitForURL(/#loesung$/);
     assert.match(await page.getByRole('row', {name: /0042/}).innerText(), /jeweils 8/);
@@ -136,6 +144,21 @@ async function checkBrowser() {
     await page.getByRole('link', {name: 'Passenden Udemy-Kurs ansehen', exact: true}).click();
     await page.waitForURL(/\/kurse\/mit-chatgpt-zwei-datenlisten-abgleichen\/$/);
     assert.match(await page.locator('a[data-cta-position="hero"]').getAttribute('href'), /referralCode=/);
+
+    await page.goto(origin + '/artikel/ist-ki-schulung-pflicht/');
+    await page.getByRole('link', {name: 'Zu den drei Rollenbeispielen', exact: true}).click();
+    await page.waitForURL(/#mitarbeitende-schulen$/);
+    await page.getByRole('link', {name: 'Word-Vorlage mit ausgefülltem Muster', exact: true}).click();
+    await page.waitForURL(/\/artikel\/ki-schulungsnachweis\/#vorlage$/);
+    const [template] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', {name: 'Word-Vorlage und Muster herunterladen', exact: true}).click()
+    ]);
+    assert.equal(template.suggestedFilename(), 'KI-Schulungsnachweis-Vorlage-und-Muster.docx');
+    const templateResponse = await context.request.get(preview + '/assets/uebungen/KI-Schulungsnachweis-Vorlage-und-Muster.docx');
+    assert.ok(templateResponse.ok());
+    assert.equal((await templateResponse.body()).subarray(0, 4).toString('hex'), '504b0304');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     await page.goto(origin + '/artikel/');
     const knowledgeLinks = page.getByRole('navigation', {name: 'Wissenseinstiege'}).getByRole('link');

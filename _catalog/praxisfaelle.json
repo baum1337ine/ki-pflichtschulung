@@ -1,9 +1,10 @@
 [
   {
     "slug": "excel-listen-fuehrende-nullen-abgleichen",
-    "title": "Excel-Listen abgleichen: Führende Nullen und Dubletten",
+    "title": "Zwei Excel-Listen abgleichen mit Beispieldatei",
     "short": "Zwei Excel-Listen mit uneinheitlichen IDs abgleichen",
-    "description": "Gleiche zwei fiktive Excel-Listen über Textschlüssel ab. Prüfe an einer CSV, wie führende Nullen, Dubletten und fehlende Artikel das Ergebnis verändern.",
+    "description": "Vergleiche Bestand und Lieferung mit einer fertigen Excel-Arbeitsmappe. Prüfe fünf Fälle zu führenden Nullen, Dubletten, Mengen und fehlenden Artikeln.",
+    "updated": "2026-12-03",
     "answer": "Importiere Artikelnummern in beiden Listen als Text. Prüfe doppelte Schlüssel vor dem Abgleich und halte Mehrfachtreffer sowie fehlende Artikel getrennt fest.",
     "task": "Eine Werkstatt vergleicht ihren Bestand mit einer Lieferung. Im Bestand gibt es Artikel 0042 und 42. Beide sind laut Stammdaten verschieden. Erstelle eine Liste mit gleichen Mengen, Abweichungen und Fällen, die du zuerst klären musst.",
     "topic": "daten",
@@ -13,7 +14,10 @@
     "related": "Der Kurs zeigt, wie du Unterschiede zwischen zwei Datenlisten nachvollziehbar dokumentierst.",
     "image": "/assets/listenabgleich-prueftabelle.png",
     "terms": ["schluessel", "dubletten", "offener-pruefpunkt"],
-    "files": [["excel-schluesselvergleich.csv", "Beide Excel-Listen als CSV laden"]],
+    "files": [
+      ["Excel-Listenabgleich.xlsx", "Excel-Arbeitsmappe mit Formeln herunterladen"],
+      ["excel-schluesselvergleich.csv", "Beide Excel-Listen als CSV laden"]
+    ],
     "columns": ["Schlüssel", "Prüfergebnis", "Grund"],
     "rows": [
       ["0042", "Gleich, jeweils 8", "Der Textschlüssel 0042 bleibt eigenständig."],
@@ -26,6 +30,8 @@
       ["Schlüssel beim Import festlegen", "Setze artikelnummer beim CSV-Import in beiden Listen auf Text. Öffnest du die Datei mit automatischer Zahlenerkennung, können die führenden Nullen schon vor dem Abgleich verloren gehen."],
       ["Eindeutigkeit prüfen", "Trenne Bestand und Lieferung anhand der Spalte liste. Zähle pro Liste die Vorkommen jeder Artikelnummer und markiere Mehrfachtreffer vor dem Mengenvergleich."],
       ["Beide Listen vollständig abgleichen", "Prüfe für eindeutige Schlüssel, ob die Gegenseite einen Eintrag enthält. Vergleiche Mengen nur bei zwei eindeutigen Treffern. Halte fehlende Schlüssel und offene Fälle getrennt fest."],
+      ["Den Formelweg in Excel nachvollziehen", "Öffne das Ergebnisblatt Abgleich. ZÄHLENWENNS zählt die Zeilen pro Liste. SUMMEWENNS übernimmt die Menge, wenn ein Artikel in der betreffenden Liste genau einen Eintrag hat. 0042 und 42 bleiben durch die Textschlüssel getrennt. Im Blatt Eingaben kannst du die Mengen ändern und die Differenz im Abgleich prüfen."],
+      ["Den Abgleich in Power Query nachbauen", "Öffne die Tabelle Listen in Power Query. Typisiere die Artikelnummer als Text, gruppiere Bestand und Lieferung getrennt nach Artikelnummer und zähle jeweils die Zeilen. Führe die gruppierten Listen vollständig außen zusammen, damit fehlende Schlüssel auf beiden Seiten sichtbar bleiben. Die Arbeitsmappe enthält die einzelnen Schritte."],
       ["Stichprobe am Original zurückrechnen", "Öffne in der Ausgangsdatei die Zeilen für 0042 und 42. Prüfe beide Schlüssel und die vier Mengen unabhängig vom Ergebnisblatt."]
     ],
     "mistake": "Wird 0042 in eine Zahl umgewandelt, teilen sich zwei verschiedene Artikel denselben Schlüssel. Ziehe in einer Kopie die führenden Nullen ab und beobachte den Mehrfachtreffer für 42. Die Originaldaten bleiben der Referenzstand.",
@@ -41,7 +47,11 @@
       ],
       "score": "Vergib einen Punkt pro vollständig richtigem Prüffall. Die Referenz ergibt 5 von 5 Punkten. Halte Dateiversion, Importregel und gegebenenfalls Modellvariante und Datum fest. Die Punktzahl beschreibt dieses Beispiel."
     },
-    "references": [["Microsoft zum Erhalt führender Nullen", "https://support.microsoft.com/en-us/office/keeping-leading-zeros-and-large-numbers-1bf7b935-36e1-4985-842f-5dfa51f85fe7"]]
+    "references": [
+      ["Microsoft zum Erhalt führender Nullen", "https://support.microsoft.com/de-de/excel/keeping-leading-zeros-and-large-numbers"],
+      ["Microsoft zu Gruppierungen in Power Query", "https://learn.microsoft.com/de-de/power-query/group-by"],
+      ["Microsoft zum Zusammenführen in Power Query", "https://learn.microsoft.com/de-de/power-query/merge-queries-overview"]
+    ]
   },
   {
     "slug": "csv-monatsbericht-nachrechnen",

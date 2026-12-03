@@ -1044,7 +1044,7 @@ def render_practice_case(case, course, start=None):
     )
     terms = " · ".join(f'<a href="{GLOSSARY}#{key}">{escape(PRACTICE_TERMS[key][0])}</a>' for key in case["terms"])
     assets = [(f"/assets/uebungen/{filename}", label) for filename, label in case["files"]]
-    downloads = as_list([f'<a href="{url}" data-journey="resource_open" download>{escape(label)}</a>'
+    downloads = as_list([f'<a href="{url}" data-journey="resource_open" data-journey-course="{course["slug"]}" download>{escape(label)}</a>'
                          for url, label in assets], css="text-links")
     sources = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in case.get("references", [])],
                       css="text-links")
@@ -1807,7 +1807,7 @@ def generate(courses, topics, portrait):
         f'  <url><loc>{ORIGIN}{watch_path(course)}</loc><lastmod>{max(course["video"]["uploadedOn"], WATCH_UPDATED)}</lastmod></url>'
         for course in videos
     )
-    urls.extend(f'  <url><loc>{ORIGIN}{article_video_path(video)}</loc><lastmod>{SITE_STRUCTURE_UPDATED}</lastmod></url>'
+    urls.extend(f'  <url><loc>{ORIGIN}{article_video_path(video)}</loc><lastmod>{video.get("updated", SITE_STRUCTURE_UPDATED)}</lastmod></url>'
                 for video in article_videos)
     outputs["sitemap.xml"] = replace_generated(
         sitemap, "  <!-- Kurskatalog Start -->", "  <!-- Kurskatalog Ende -->", "\n".join(urls)

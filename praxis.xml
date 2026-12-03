@@ -8,11 +8,11 @@
   <author><name>KI-Pflichtschulung</name></author>
   <entry>
     <id>https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/</id>
-    <title>Excel-Listen abgleichen: Führende Nullen und Dubletten</title>
+    <title>Zwei Excel-Listen abgleichen mit Beispieldatei</title>
     <link href="https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/"/>
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>
-    <summary>Gleiche zwei fiktive Excel-Listen über Textschlüssel ab. Prüfe an einer CSV, wie führende Nullen, Dubletten und fehlende Artikel das Ergebnis verändern.</summary>
+    <summary>Vergleiche Bestand und Lieferung mit einer fertigen Excel-Arbeitsmappe. Prüfe fünf Fälle zu führenden Nullen, Dubletten, Mengen und fehlenden Artikeln.</summary>
   </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/praxis/csv-monatsbericht-nachrechnen/</id>
