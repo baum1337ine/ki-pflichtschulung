@@ -1176,6 +1176,7 @@ def render_csv_tool():
           <section data-csv-output hidden aria-labelledby="csv-results">
             <h2 id="csv-results">Ergebnis des Abgleichs</h2>
             <p data-csv-totals></p>
+            <p class="csv-scroll-note">Scrolle nach rechts, um Quellzeilen und Mengen zu sehen.</p>
             <div class="csv-table" role="region" aria-label="Ergebnistabelle horizontal scrollen" tabindex="0">
               <table class="practice-results"><caption>Abgleich nach Schlüssel</caption>
                 <thead><tr>{headings}</tr></thead><tbody data-csv-preview></tbody>
