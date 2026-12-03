@@ -1,8 +1,24 @@
-(() => {
+(async () => {
   const form = document.querySelector('#kursvergleich-auswahl');
   const table = document.querySelector('#vergleich-liste');
   const status = document.querySelector('#vergleich-status');
-  const courses = new Map(Object.entries(JSON.parse(document.querySelector('#vergleich-daten').textContent)));
+  const loadStatus = document.querySelector('#vergleich-ladestatus');
+  const tableWrapper = table.closest('.table-wrap');
+  const requested = new URLSearchParams(location.search).get('kurse')?.split(',') || [];
+  const requestedSelection = requested.length >= 2 && requested.length <= 3;
+  if (requestedSelection) {
+    tableWrapper.hidden = true;
+    loadStatus.textContent = 'Kursauswahl wird geladen.';
+    loadStatus.hidden = false;
+  }
+  const response = await fetch(form.dataset.index).catch(() => null);
+  const data = response?.ok ? await response.json().catch(() => null) : null;
+  if (!data) {
+    tableWrapper.hidden = false;
+    if (requestedSelection) loadStatus.textContent = 'Deine Auswahl konnte nicht geladen werden. Die Tabelle zeigt drei Beispielkurse.';
+    return;
+  }
+  const courses = new Map(Object.entries(data));
   const selectors = [...form.querySelectorAll('select')];
   const defaults = form.dataset.defaults.split(',');
 
@@ -56,12 +72,16 @@
     status.textContent = `${selected.length} Kurse im Vergleich.`;
   }
 
-  const requested = new URLSearchParams(location.search).get('kurse')?.split(',') || [];
-  const valid = requested.length >= 2 && requested.length <= 3
-    && new Set(requested).size === requested.length && requested.every(slug => courses.has(slug));
+  const valid = requestedSelection && new Set(requested).size === requested.length
+    && requested.every(slug => courses.has(slug));
   const current = valid ? requested : defaults;
-  selectors.forEach((select, index) => { select.value = current[index] || ''; });
+  selectors.forEach((select, index) => {
+    for (const [slug, course] of courses) select.add(new Option(course.title, slug));
+    select.value = current[index] || '';
+  });
   if (valid) render(current);
+  tableWrapper.hidden = false;
+  loadStatus.hidden = true;
   form.hidden = false;
 
   form.addEventListener('submit', event => {

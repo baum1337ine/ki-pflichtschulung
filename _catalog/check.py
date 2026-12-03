@@ -11,6 +11,7 @@ from urllib.robotparser import RobotFileParser
 sys.dont_write_bytecode = True
 
 from build import (
+    CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX,
     EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT,
     VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, generate,
     learning_path, practice_path, read_catalog, read_json, referral_url, site_header, watch_path,
@@ -192,7 +193,18 @@ def main():
             if target.fragment and target.path in pages:
                 assert target.fragment in pages[target.path].ids, f"{route} führt zu {link}"
 
-    catalog_links = {link for link, _ in pages["/kurse/"].links}
+    catalog_routes = {path for path in pages if path == "/kurse/" or path.startswith("/kurse/seite/")}
+    catalog_links = {link for path in catalog_routes for link, _ in pages[path].links}
+    for route in catalog_routes:
+        page_courses = {link for link, _ in pages[route].links if re.fullmatch(r"/kurse/[a-z0-9-]+/", link)
+                        and link != "/kurse/vergleichen/"}
+        assert 0 < len(page_courses) <= CATALOG_PAGE_SIZE, route
+    comparison_data = json.loads(expected[COMPARISON_INDEX.lstrip("/")])
+    assert set(comparison_data) == {course["slug"] for course in courses}
+    indexed = json.loads(expected[CATALOG_INDEX.lstrip("/")])
+    assert [re.search(r'data-course="([a-z0-9-]+)"', card)[1] for card in indexed] == [
+        course["slug"] for course in courses[CATALOG_PAGE_SIZE:]
+    ]
     assert {"kurswahl", "kurswahl-vorschlaege", "kurswahl-status", "einrichtung", "vergleich-auswahl"} <= pages["/kurse/"].ids
     for way in read_json("lernwege.json"):
         route = learning_path(way)
@@ -202,7 +214,7 @@ def main():
     inbound = {
         urlsplit(urljoin(ORIGIN + route, link)).path
         for route, page in pages.items()
-        if route.startswith(("/themen/", "/artikel/", LEARNING))
+        if route.startswith(("/themen/", "/artikel/", LEARNING, "/kurse/seite/"))
         for link, _ in page.links
     }
     by_slug = {course["slug"]: course for course in courses}

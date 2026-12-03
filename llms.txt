@@ -22,6 +22,12 @@
 - [Daten & Berichte](https://ki-pflichtschulung.online/themen/datenanalyse-mit-ki/): Tabellen prüfen, Listen abgleichen und Zahlen im Bericht belegen.
 - [KI im Arbeitsalltag](https://ki-pflichtschulung.online/themen/ki-im-arbeitsalltag/): Arbeitsabläufe, Onboarding und KI-Agenten an praktischen Aufgaben üben.
 
+### Arbeitsaufgaben zum Einstieg
+
+- [Excel-Listen abgleichen](https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe): Erstelle aus zwei Listen ein Prüfblatt mit gleichen Mengen, Abweichungen und offenen Fällen.
+- [KI sicher im Beruf einsetzen](https://ki-pflichtschulung.online/praxis/ki-einsatz-freigabe-pruefen/#aufgabe): Prüfe, welche Angaben in einen KI-Auftrag gehören, und halte die nächste Freigabeentscheidung fest.
+- [Python mit Codex testen](https://ki-pflichtschulung.online/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe): Baue einen Wareneingangsprüfer und nimm den Release anhand eigener Tests ab.
+
 ### Kurse und Praxisbeispiele
 
 - [EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde](https://ki-pflichtschulung.online/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/): Sicherer KI-Einsatz am Arbeitsplatz mit Abschlusstest und Vorlagen für den Schulungsnachweis.
