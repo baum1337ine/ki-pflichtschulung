@@ -1,0 +1,67 @@
+"""Reproduce the published results from the public exercise files."""
+
+import csv
+import re
+from collections import defaultdict
+from decimal import Decimal
+
+
+def csv_rows(directory, filename):
+    with (directory / filename).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def check_practice_material(directory, cases):
+    results = {case["slug"]: {row[0]: row[1] for row in case["rows"]} for case in cases}
+
+    excel = results["excel-listen-fuehrende-nullen-abgleichen"]
+    lists = defaultdict(lambda: defaultdict(list))
+    for row in csv_rows(directory, "excel-schluesselvergleich.csv"):
+        lists[row["liste"]][row["artikelnummer"]].append(int(row["menge"]))
+    stock, supplied = lists["bestand"], lists["lieferung"]
+    assert set(excel) == stock.keys() | supplied.keys()
+    assert stock["0042"] == supplied["0042"] and excel["0042"] == f"Gleich, jeweils {stock['0042'][0]}"
+    assert excel["42"] == f"{supplied['42'][0] - stock['42'][0]:+} in der Lieferung"
+    assert len(supplied["7A"]) == 2 and excel["7A"] == "Offen, zwei Lieferzeilen"
+    assert stock.keys() - supplied.keys() == {"9B"} and excel["9B"] == "Nur im Bestand"
+    assert supplied.keys() - stock.keys() == {"11C"} and excel["11C"] == "Nur in der Lieferung"
+
+    month = results["csv-monatsbericht-nachrechnen"]
+    ledger = csv_rows(directory, "monatsbericht-pruefdaten.csv")
+    booked = [row for row in ledger if row["status"] == "verbucht"]
+    november = [row for row in booked if row["datum"].startswith("2026-11-")]
+    total = sum(Decimal(row["betrag"]) for row in november)
+    assert month["Berücksichtigte Belege"] == ", ".join(row["beleg"] for row in november)
+    assert month["Summe"] == f"{total:.2f}".replace(".", ",") + " €"
+    unpriced, = [row for row in ledger if row["status"] == "offen" and not row["betrag"]]
+    assert month["Offener Prüfpunkt"] == f'{unpriced["beleg"]} ohne Betrag'
+    assert sum(Decimal(row["betrag"]) for row in booked) - total == Decimal("15.00")
+
+    source = (directory / "quellen-fundstellen-werkstatt.txt").read_text(encoding="utf-8")
+    sources = re.split(r"\[([A-Z][0-9])\]", source)
+    by_ref = dict(zip(sources[1::2], sources[2::2], strict=True))
+    citations = results["ki-antworten-mit-fundstellen-pruefen"]
+    assert len(by_ref) == 3 and set(by_ref) == {"A1", "B2", "C3"}
+    for claim, reference in citations.items():
+        assert claim.replace(" Uhr", "") in by_ref[reference], claim
+    assert "statt 14:00 Uhr" in by_ref[citations["15:30 Uhr"]]
+    assert "Bestätigung steht noch aus" in by_ref[citations["Raum C"]]
+
+    imported = csv_rows(directory, "python-csv-abnahme.csv")
+    acceptance = results["ki-generierten-python-csv-import-pruefen"]
+    by_article = {row["artikel"]: row for row in imported}
+    assert acceptance["Importierte Datensätze"] == str(len(imported))
+    assert acceptance["Hinweis bei A1"] == by_article["A1"]["hinweis"]
+    assert acceptance["Menge B2"] == by_article["B2"]["menge"] == "0"
+    assert acceptance["Menge C3"] == "leer" and by_article["C3"]["menge"] == ""
+
+    controls = (directory / "ki-freigabe-testfaelle.txt").read_text(encoding="utf-8")
+    cases_by_id = dict(re.findall(r"(?m)^(T[0-9]) \| (.+)$", controls))
+    review = results["ki-einsatz-freigabe-pruefen"]
+    assert set(cases_by_id) == set(review)
+    assert "Fiktive" in cases_by_id["T1"] and review["T1"] == "Im Pilot möglich"
+    assert "Freigabe unklar" in cases_by_id["T2"] and review["T2"] == "Eingabe pausieren"
+    assert "ohne menschliche Prüfung" in cases_by_id["T3"] and review["T3"] == "Automatik deaktiviert lassen"
+
+    files = {filename for case in cases for filename, _ in case["files"]}
+    assert all((directory / filename).stat().st_size > 0 for filename in files)

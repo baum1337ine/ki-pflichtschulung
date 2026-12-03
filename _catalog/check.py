@@ -6,10 +6,16 @@ import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 sys.dont_write_bytecode = True
 
-from build import LEARNING, LEGACY_ROUTES, ORIGIN, ROOT, VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, generate, learning_path, read_catalog, read_json, referral_url, site_header, watch_path
+from build import (
+    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT,
+    VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, generate,
+    learning_path, practice_path, read_catalog, read_json, referral_url, site_header, watch_path,
+)
+from practice_checks import check_practice_material
 
 
 class Page(HTMLParser):
@@ -44,7 +50,7 @@ class Page(HTMLParser):
             self.links.append((attributes["poster"], ""))
         if name == "img" and "srcset" in attributes:
             self.links.extend((candidate.strip().split()[0], "") for candidate in attributes["srcset"].split(","))
-        if name == "link" and attributes.get("rel") == "stylesheet":
+        if name == "link" and attributes.get("rel") in ("stylesheet", "alternate"):
             self.links.append((attributes["href"], ""))
         if name == "link" and attributes.get("rel") == "canonical":
             self.canonical = attributes["href"]
@@ -77,6 +83,7 @@ def main():
     budgets = {
         "index.html": 8, "kurse/index.html": 22, "kurse/vergleichen/index.html": 18,
         "lernwege/daten-pruefen/index.html": 7, "videos/ki-schulung-artikel-4/index.html": 7,
+        "praxis/excel-listen-fuehrende-nullen-abgleichen/index.html": 8,
         "kurse/katalog.css": 12, "assets/analytics.js": 7,
     }
     for filename, limit in budgets.items():
@@ -139,6 +146,32 @@ def main():
         assert not re.search(r'<script[^>]+src="https://[^"]*(?:googletagmanager|google-analytics)', contents), filename
         pages[route] = page
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
+    cases = read_json("praxisfaelle.json")
+    check_practice_material(ROOT / "assets" / "uebungen", cases)
+    practice_routes = [practice_path(case) for case in cases]
+    feed = ET.fromstring(expected[PRACTICE_FEED.lstrip("/")])
+    atom = {"a": "http://www.w3.org/2005/Atom"}
+    assert [entry.text for entry in feed.findall("a:entry/a:id", atom)] == [ORIGIN + p for p in practice_routes]
+    assert len(set(practice_routes)) == len(cases)
+    assert {PRACTICE, GLOSSARY, EDITORIAL} <= pages.keys()
+    robots_parser = RobotFileParser()
+    robots_parser.parse(robots.splitlines())
+    for route in [PRACTICE, *practice_routes]:
+        for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot"):
+            assert robots_parser.can_fetch(bot, ORIGIN + route), (bot, route)
+        assert (PRACTICE_FEED, "") in pages[route].links, route
+    for case in cases:
+        route = practice_path(case)
+        case_page = pages[route]
+        assert {"kurzantwort", "aufgabe", "loesung", "pruefweg", "gegenprobe", "weiterlernen"} <= case_page.ids, route
+        article, = [item for item in case_page.structured_data if item["@type"] == "Article"]
+        learning, = [item for item in case_page.structured_data if item["@type"] == "LearningResource"]
+        assert article["url"] == case_page.canonical and learning["url"] == case_page.canonical + "#aufgabe", route
+        assert (route, "") in pages[PRACTICE].links and len({row[0] for row in case["rows"]}) == len(case["rows"]), route
+        assert all(len(row) == len(case["columns"]) for row in case["rows"]), route
+        assert all((f"/assets/uebungen/{filename}", "") in case_page.links for filename, _ in case["files"]), route
+        assert (f'/kurse/{case["course"]}/', "") in case_page.links and (case["guide"], "") in case_page.links, route
+        assert all((f"{GLOSSARY}#{key}", "") in case_page.links for key in case["terms"]), route
     for video in article_videos:
         route = article_video_path(video)
         source = f'/artikel/{video["article"]}/'

@@ -96,6 +96,21 @@ async function checkBrowser() {
       assert.equal(await video.getAttribute('preload'), 'metadata');
       assert.match(await video.getAttribute('poster'), /\/assets\/vorschauen\/.+\.jpg$/);
     }
+    await page.goto(origin + '/praxis/');
+    await page.getByRole('link', {name: 'Zwei Excel-Listen mit uneinheitlichen IDs abgleichen', exact: true}).click();
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', {name: 'Beide Excel-Listen als CSV laden', exact: true}).click()
+    ]);
+    assert.equal(download.suggestedFilename(), 'excel-schluesselvergleich.csv');
+    await page.getByRole('link', {name: 'Zur Musterlösung', exact: true}).click();
+    await page.waitForURL(/#loesung$/);
+    assert.match(await page.getByRole('row', {name: /0042/}).innerText(), /jeweils 8/);
+    assert.match(await page.getByRole('row', {name: /7A/}).innerText(), /Offen, zwei Lieferzeilen/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.getByRole('link', {name: 'Passenden Udemy-Kurs ansehen', exact: true}).click();
+    await page.waitForURL(/\/kurse\/mit-chatgpt-zwei-datenlisten-abgleichen\/$/);
+    assert.match(await page.locator('a[data-cta-position="hero"]').getAttribute('href'), /referralCode=/);
     assert.deepEqual(errors, []);
 
     const plain = await browser.newContext({javaScriptEnabled: false});
@@ -105,6 +120,9 @@ async function checkBrowser() {
     assert.equal(await withoutScripts.getByRole('link', {name: 'Übungsdaten zum Listenabgleich (CSV)'}).isVisible(), true);
     await withoutScripts.goto(preview + '/kurse/vergleichen/');
     assert.match(await withoutScripts.locator('.compare-requirements').first().innerText(), /Google-Konto mit Zugriff/);
+    await withoutScripts.goto(preview + '/praxis/csv-monatsbericht-nachrechnen/');
+    assert.match(await withoutScripts.getByRole('row', {name: /Summe 260,00/}).innerText(), /260,00/);
+    assert.equal(await withoutScripts.getByRole('link', {name: 'Sechs Belege als CSV laden', exact: true}).isVisible(), true);
     console.log('Kurssuche, Vergleich, Empfehlungslink, Quiz, Einwilligung und schmale Ansicht geprüft.');
   } finally {
     await browser.close();

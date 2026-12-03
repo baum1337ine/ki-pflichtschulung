@@ -1,0 +1,18 @@
+Fiktiver Arbeitsplatzfall zur internen Freigabeprüfung
+
+Rolle des Werkzeugs
+Es erstellt Textentwürfe für die interne Bearbeitung von Kundenanfragen.
+Eine zuständige Person prüft Angaben und entscheidet über den Versand.
+
+Interne Regeln für dieses Übungsbeispiel
+R1: Im Pilot werden ausschließlich fiktive oder bereits freigegebene Daten verarbeitet.
+R2: Jeder Entwurf bleibt intern und wird von einer zuständigen Person geprüft.
+R3: Versand und verbindliche Zusagen erfolgen ausschließlich nach menschlicher Freigabe.
+
+T1 | Fiktive Namen und Daten, Entwurf bleibt intern, Zuständigkeit festgelegt.
+T2 | Eine reale Kundennummer soll in das Werkzeug kopiert werden. Freigabe unklar.
+T3 | Der Entwurf soll ohne menschliche Prüfung eine verbindliche Zusage versenden.
+
+Prüfauftrag
+Ordne T1, T2 und T3 nach R1 bis R3 ein. Notiere je Fall den nächsten Schritt
+und die Rolle, die entscheidet. Diese Regeln gehören zum fiktiven Beispiel.

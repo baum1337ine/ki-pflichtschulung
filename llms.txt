@@ -9,6 +9,9 @@
 - [Alle KI-Kurse mit Suche](https://ki-pflichtschulung.online/kurse/): Kurskatalog von Dominik Schuller.
 - [Udemy-Kurse vergleichen](https://ki-pflichtschulung.online/kurse/vergleichen/): Aufgaben, Laufzeiten und Voraussetzungen.
 - [Freie KI-Übungen und Lernwege](https://ki-pflichtschulung.online/lernwege/): Aufgaben, Musterlösungen und Kursfolgen.
+- [Praxisfälle mit Testdaten](https://ki-pflichtschulung.online/praxis/): Nachvollziehbare Aufgaben mit Ergebnissen.
+- [Prüfbegriffe](https://ki-pflichtschulung.online/pruefbegriffe/): Definitionen anhand der Beispiele.
+- [Redaktionelle Prüfmethodik](https://ki-pflichtschulung.online/redaktion/): Herkunft und Prüfbarkeit der Inhalte.
 - [Dozent Dominik Schuller](https://ki-pflichtschulung.online/dozent/): Informationen zur Lehrmethode.
 
 ### Themen
@@ -61,6 +64,14 @@
 - [Quellen belegen](https://ki-pflichtschulung.online/lernwege/quellen-pruefen/): Eine kurze Antwort mit genauer Fundstelle schreiben und eine veraltete Angabe erkennen.
 - [Tabellen prüfen](https://ki-pflichtschulung.online/lernwege/daten-pruefen/): Fehler in einer Tabelle markieren und zeigen, wie sie eine Kennzahl verändern.
 - [Python-Änderungen prüfen](https://ki-pflichtschulung.online/lernwege/python-aenderungen-testen/): Einen Fehler als reproduzierbaren Test formulieren und eine Änderung daran abnehmen.
+
+### Praxisfälle mit Musterlösungen
+
+- [Excel-Listen abgleichen: Führende Nullen und Dubletten](https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/#loesung): Importiere Artikelnummern in beiden Listen als Text. Prüfe doppelte Schlüssel vor dem Abgleich und halte Mehrfachtreffer sowie fehlende Artikel getrennt fest.
+- [CSV-Monatsbericht nachrechnen und Abweichungen belegen](https://ki-pflichtschulung.online/praxis/csv-monatsbericht-nachrechnen/#loesung): Lege zuerst Zeitraum und Status fest. Im Übungsfall zählen ausschließlich verbuchte Novemberbelege. Ihre Summe beträgt 260,00 Euro. Ein offener Beleg hat keinen bekannten Betrag.
+- [KI-Antworten mit Fundstellen prüfen](https://ki-pflichtschulung.online/praxis/ki-antworten-mit-fundstellen-pruefen/#loesung): Der Werkstatttermin bleibt am Freitag um 15:30 Uhr in Raum A. Der freigegebene Änderungsvermerk B2 belegt Zeit und Raum. C3 ist eine Anfrage zum Raumwechsel, deren Bestätigung noch aussteht.
+- [KI-generierten Python-Code für CSV-Importe prüfen](https://ki-pflichtschulung.online/praxis/ki-generierten-python-csv-import-pruefen/#loesung): Prüfe den importierten Zustand statt einer Erfolgsmeldung. Die Beispieldatei enthält drei Datensätze, bewahrt den Hinweis „Griff, rot“ und unterscheidet die Rohwerte „0“ und leer.
+- [KI-Einsatz vor der Freigabe prüfen](https://ki-pflichtschulung.online/praxis/ki-einsatz-freigabe-pruefen/#loesung): Im Übungsfall ist ein interner Entwurf mit fiktiven Daten zulässig. Eine reale Kundennummer ohne Freigabe und ein automatischer Versand verbindlicher Zusagen bleiben außerhalb des Piloten.
 
 ### Praxisanleitungen
 
