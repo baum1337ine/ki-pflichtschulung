@@ -8,7 +8,11 @@ from datetime import date
 from functools import cache
 from hashlib import sha256
 from html import escape
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZipFile, ZipInfo
+
+from practice_checks import csv_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://ki-pflichtschulung.online"
@@ -34,6 +38,31 @@ VIDEO_SITEMAP_PATH = "/sitemap-videos.xml"
 LEARNING = "/lernwege/"
 HELP = "/hilfe/"
 PRACTICE = "/praxis/"
+EXCEL_PRACTICE = "excel-listen-fuehrende-nullen-abgleichen"
+MATERIALS = "/unterrichtsmaterial/"
+MATERIAL_DOWNLOAD = "/assets/uebungen/KI-Unterrichtsmaterial.zip"
+MATERIAL_UPDATED = "2026-12-03"
+MATERIAL_ITEMS = (
+    ("excel", "Zwei Excel-Listen abgleichen",
+     "Führende Nullen erhalten, Mehrfachtreffer erkennen und die fehlenden Positionen in beiden Listen prüfen.",
+     PRACTICE + EXCEL_PRACTICE + "/#import-test",
+     ("Excel-Listenabgleich.xlsx", "excel-schluesselvergleich.csv")),
+    ("quellen", "KI-Antworten an Quellen prüfen",
+     "In etwa 15 Minuten erst einen Termin belegen und dann prüfen, warum eine neue Nachricht nur den Raum ändert.",
+     "/artikel/notebooklm-quellen-pruefen/#ausgangsdaten", ("notebooklm-lehruebung.txt",)),
+    ("python", "Einen Python-CSV-Import abnehmen",
+     "Mit vier Sollwerten prüfen, ob Anzahl, Komma im Text, Null und leere Zelle korrekt übernommen werden.",
+     "/praxis/ki-generierten-python-csv-import-pruefen/#loesung",
+     ("python-csv-abnahme.csv", "python-csv-abnahme-arbeitsblatt.txt")),
+    ("ki-kompetenz", "Eine KI-Übung im Kundenservice dokumentieren",
+     "In einer ausgefüllten Word-Vorlage nachvollziehen, wie Lernziel, Beobachtung und nächste Gegenprobe zusammenpassen.",
+     "/artikel/ki-schulungsnachweis/#vorlage", ("KI-Schulungsnachweis-Vorlage-und-Muster.docx",)),
+)
+MATERIAL_USAGE = (
+    "Das Quellen-Arbeitsblatt und seine fiktiven Texte dürfen für Unterricht und Weiterbildung kostenlos kopiert, "
+    "bearbeitet und mit Nennung von KI-Pflichtschulung und der Originalseite weitergegeben werden. "
+    "Die übrigen Materialien stehen kostenlos zum Ausprobieren bereit. Verwende zum Weitergeben ihre öffentlichen Links."
+)
 GLOSSARY = "/pruefbegriffe/"
 EDITORIAL = "/redaktion/"
 PRACTICE_FEED = "/praxis.xml"
@@ -297,7 +326,7 @@ def versioned_generated_asset(path, contents):
     return f"{path}?v={digest}"
 
 
-def page(title, description, path, body, data, *, script="", image="", article_dates=None, feed=False):
+def page(title, description, path, body, data, *, script="", styles=(), image="", article_dates=None, feed=False):
     canonical = ORIGIN + path
     schema = json.dumps(
         {"@context": "https://schema.org", "@graph": data},
@@ -306,6 +335,7 @@ def page(title, description, path, body, data, *, script="", image="", article_d
     ).replace("<", "\\u003c")
     scripts = (script,) if isinstance(script, str) else script
     script_tag = "".join(f'  <script src="{versioned_asset(src)}" defer></script>\n' for src in scripts if src)
+    style_tags = "".join(f'  <link rel="stylesheet" href="{versioned_asset(src)}">\n' for src in styles)
     analytics = analytics_tags()
     kind = "article" if article_dates else "website"
     articles = ""
@@ -336,7 +366,7 @@ def page(title, description, path, body, data, *, script="", image="", article_d
   <meta name="twitter:card" content="summary_large_image">
 {articles}{discovery}  <link rel="stylesheet" href="{versioned_asset('/kurse/katalog.css')}">
   <link rel="stylesheet" href="{versioned_asset('/assets/navigation.css')}">
-  <script type="application/ld+json">{schema}</script>
+{style_tags}  <script type="application/ld+json">{schema}</script>
 {analytics}{script_tag}</head>
 <body>
 {site_header(path)}
@@ -1018,7 +1048,8 @@ def render_practice_index(cases):
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Praxisfälle")}
       <h1>{title}</h1><p>{description}</p></div></section>
     <section class="wrap section practice-index" aria-label="Praxisfälle">
-      {cards}<p><a href="{GLOSSARY}">Prüfbegriffe nachschlagen</a> · <a href="{EDITORIAL}">So prüfen wir die Beispiele</a>
+      {cards}<p><a href="{MATERIALS}">Arbeitsblätter für Unterricht und Weiterbildung</a>
+      · <a href="{GLOSSARY}">Prüfbegriffe nachschlagen</a> · <a href="{EDITORIAL}">So prüfen wir die Beispiele</a>
       · <a href="{PRACTICE_FEED}">Neue Fälle als Atom-Feed abonnieren</a></p>
     </section>"""
     collection = ORIGIN + PRACTICE
@@ -1030,6 +1061,101 @@ def render_practice_index(cases):
          ]}},
         crumb_data([("Startseite", "/"), ("Praxisfälle", PRACTICE)]),
     ], feed=True)
+
+
+def material_zip():
+    buffer = BytesIO()
+    prefix = "KI-Unterrichtsmaterial"
+    readme = [
+        "KI-Unterrichtsmaterial für den Berufsalltag",
+        "KI-Pflichtschulung", f"Stand {MATERIAL_UPDATED}", ORIGIN + MATERIALS, "",
+        MATERIAL_USAGE, "Originalseite zum Quellen-Arbeitsblatt:", ORIGIN + "/artikel/notebooklm-quellen-pruefen/", "",
+    ]
+    stamp = (*date.fromisoformat(MATERIAL_UPDATED).timetuple()[:3], 0, 0, 0)
+    practice = {case["slug"]: case for case in read_json("praxisfaelle.json")}
+    solution_cases = {"excel": EXCEL_PRACTICE, "python": "ki-generierten-python-csv-import-pruefen"}
+    with ZipFile(buffer, "w") as archive:
+        for key, title, summary, url, files in MATERIAL_ITEMS:
+            readme.extend((title, summary, ORIGIN + url, ", ".join(files), ""))
+            for filename in files:
+                data = (ROOT / "assets" / "uebungen" / filename).read_bytes()
+                archive.writestr(ZipInfo(f"{prefix}/{key}/{filename}", stamp), data)
+            if key in solution_cases:
+                case = practice[solution_cases[key]]
+                solution = "\n".join([
+                    case["title"], "", case["task"], "",
+                    *(" | ".join(row) for row in case["rows"]),
+                    "", ORIGIN + practice_path(case) + "#loesung", "",
+                ])
+                archive.writestr(ZipInfo(f"{prefix}/{key}/Musterloesung.txt", stamp), solution.encode("utf-8"))
+        archive.writestr(ZipInfo(f"{prefix}/START-HIER.txt", stamp), "\n".join(readme).encode("utf-8"))
+    return buffer.getvalue()
+
+
+def render_materials():
+    title = "KI-Unterrichtsmaterial mit Aufgaben und Lösungen"
+    description = "Vier kostenlose Unterrichtsmaterialien zu Excel, Quellenprüfung, Python-CSV-Import und KI-Kompetenz. Mit Testdaten, Lösungen und Vorlagen zum Download."
+    sections = []
+    items = []
+    for key, label, summary, url, files in MATERIAL_ITEMS:
+        downloads = as_list([
+            f'<a href="/assets/uebungen/{escape(filename)}" download>{escape(filename)}</a>' for filename in files
+        ], css="text-links")
+        sections.append(f'<section id="{key}"><h2>{escape(label)}</h2><p>{escape(summary)}</p>'
+                        f'<p><a href="{url}">Aufgabe und Lösung öffnen</a></p>{downloads}</section>')
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": label, "url": ORIGIN + url})
+    ancestors = [("Startseite", "/"), ("Praxisfälle", PRACTICE)]
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "Unterrichtsmaterial")}
+      <h1>{title}</h1><p>{description}</p></div></section>
+    <article class="wrap section prose learning-prose">
+      <p><a class="button button-dark" href="{MATERIAL_DOWNLOAD}" download>Alle vier Materialien als ZIP laden</a></p>
+      <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Stand {visible_date(MATERIAL_UPDATED, include_year=True)}</p>
+      {"".join(sections)}
+      <section id="nutzung"><h2>Material verwenden und weitergeben</h2><p>{escape(MATERIAL_USAGE)}</p>
+      <p><a href="/artikel/notebooklm-quellen-pruefen/">Originalseite zum Quellen-Arbeitsblatt</a></p>
+      <p>Zitiere die Sammlung als <a href="{ORIGIN}{MATERIALS}">„{title}“ von KI-Pflichtschulung</a>.</p></section>
+    </article>"""
+    return page(title, description, MATERIALS, body, [
+        {"@type": "CollectionPage", "name": title, "url": ORIGIN + MATERIALS, "inLanguage": "de",
+         "mainEntity": {"@type": "ItemList", "itemListElement": items}},
+        crumb_data([*ancestors, ("Unterrichtsmaterial", MATERIALS)]),
+    ])
+
+
+def render_excel_import_demo():
+    rows = csv_rows(ROOT / "assets" / "uebungen", "excel-schluesselvergleich.csv")
+    labels = {"bestand": "Bestand", "lieferung": "Lieferung"}
+    input_rows = "".join(
+        f'<tr data-list="{row["liste"]}"><td>{labels[row["liste"]]}</td>'
+        f'<td data-article>{escape(row["artikelnummer"])}</td><td>{escape(row["bezeichnung"])}</td>'
+        f'<td data-quantity>{int(row["menge"])}</td></tr>'
+        for row in rows
+    )
+    return f"""<section id="import-test" class="excel-import" data-excel-import>
+        <h2>Führende Nullen im Browser testen</h2>
+        <p>Vergleiche dieselben neun Zeilen mit zwei Importregeln. Als Text bleiben 0042 und 42 getrennt. Bei der Zahlenerkennung fallen beide unter den Schlüssel 42. Die Übung läuft mit fiktiven Daten im Browser.</p>
+        <fieldset data-import-options hidden>
+          <legend>Artikelnummern importieren</legend>
+          <label><input type="radio" name="excel-import-mode" value="text" checked> Als Text</label>
+          <label><input type="radio" name="excel-import-mode" value="number"> Mit Zahlenerkennung</label>
+        </fieldset>
+        <div data-import-output hidden>
+          <p role="status" data-import-message></p>
+          <table class="practice-results excel-import-table">
+            <caption>Abgleich nach der gewählten Importregel</caption>
+            <thead><tr><th scope="col">Artikel</th><th scope="col">Bestand</th><th scope="col">Lieferung</th><th scope="col">Ergebnis</th></tr></thead>
+            <tbody data-import-results></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Neun Originalzeilen ansehen</summary>
+          <table class="practice-results excel-source-table">
+            <caption>Originaldaten aus der Beispieldatei</caption>
+            <thead><tr><th scope="col">Liste</th><th scope="col">Artikel</th><th scope="col">Bezeichnung</th><th scope="col">Menge</th></tr></thead>
+            <tbody data-import-source>{input_rows}</tbody>
+          </table>
+        </details>
+      </section>"""
 
 
 def render_practice_case(case, course, start=None):
@@ -1078,6 +1204,9 @@ def render_practice_case(case, course, start=None):
         )
         next_step = f'\n        <p><a href="{escape(start["next"])}" data-journey="learning_open" data-journey-course="{course["slug"]}">Mit einer weiteren Aufgabe üben</a></p>'
     protocol = ""
+    excel_demo = case["slug"] == EXCEL_PRACTICE
+    demo_link = '<p><a class="button button-dark" href="#import-test">Listenabgleich im Browser testen</a></p>' if excel_demo else ""
+    demo = "\n      " + render_excel_import_demo() if excel_demo else ""
     if case.get("protocol"):
         content = case["protocol"]
         protocol = (
@@ -1092,7 +1221,7 @@ def render_practice_case(case, course, start=None):
       <p class="guide-byline">{authorship}</p>
       <section id="kurzantwort"><h2>Kurzantwort</h2><p>{escape(case["answer"])}</p></section>
       <p><a href="#aufgabe">Zur Aufgabe und den Testdaten</a> · <a href="#loesung">Zur Musterlösung</a></p>
-      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>{downloads}{share}</section>
+      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>{demo_link}{downloads}{share}</section>{demo}
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
         <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
@@ -1120,7 +1249,9 @@ def render_practice_case(case, course, start=None):
          "isPartOf": {"@id": canonical + "#artikel"}, "teaches": case["answer"],
          "associatedMedia": [{"@type": "MediaObject", "contentUrl": ORIGIN + url, "name": label} for url, label in assets]},
         crumb_data([*ancestors, (case["short"], path)]),
-    ], script="/assets/uebung.js" if share else "", image=case["image"], article_dates=(published, updated), feed=True)
+    ], script=("/assets/uebung.js" if share else "", "/assets/excel-import.js" if excel_demo else ""),
+        styles=("/assets/excel-import.css",) if excel_demo else (), image=case["image"],
+        article_dates=(published, updated), feed=True)
 
 
 def render_glossary():
@@ -1578,12 +1709,12 @@ def render_knowledge(guides):
         <a class="action-link" href="{PRACTICE}">Praxisfälle mit Musterlösungen</a>
         <a class="action-link" href="{GLOSSARY}">Prüfbegriffe erklärt</a>
         <a class="action-link" data-journey="learning_open" href="{LEARNING}">Kostenlose Aufgaben und Lernwege</a>
-        <a class="action-link" href="/artikel/notebooklm-quellen-pruefen/">Quellen überprüfen</a>
-        <a class="action-link" href="/artikel/datenlisten-mit-chatgpt-abgleichen/">Mit Daten üben</a>
+        <a class="action-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe">KI-Antworten an Quellen prüfen</a>
+        <a class="action-link" href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">Zwei Excel-Listen abgleichen</a>
       </nav>
     </div></section>
     <section class="wrap section" id="praxisanleitungen">
-      <div class="section-head"><h2>Praxisanleitungen</h2><a class="action-link" href="/kurse/vergleichen/">Kurse vergleichen</a></div>
+      <div class="section-head"><h2>Praxisanleitungen</h2><a class="action-link" href="{MATERIALS}">Unterrichtsmaterial herunterladen</a></div>
       {article_cards(practice)}
     </section>
     <section class="featured" id="eu-ai-act"><div class="wrap section">
@@ -1649,6 +1780,10 @@ def render_guide(guide, course, topic, cases):
         if chapter else ""
     )
     summary = f'<p class="guide-summary"><strong>Kurzantwort.</strong> {escape(guide["summary"])}</p>' if guide.get("summary") else ""
+    alternate_task = ""
+    if guide["slug"] == "datenlisten-mit-chatgpt-abgleichen":
+        alternate_task = (f'<p>Du arbeitest in Excel? <a href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">'
+                          'Teste den Listenabgleich und führende Nullen direkt im Browser</a>.</p>')
     preview = (
         f'<p><a class="action-link" href="{watch_path(course)}">Passende Videovorschau mit Transkript</a></p>'
         if course["video"] else ""
@@ -1661,7 +1796,7 @@ def render_guide(guide, course, topic, cases):
     <div class="wrap section topic-body">
       <article class="prose">
         <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Stand {visible_date(guide["updated"], include_year=True)}</p>
-        {summary}
+        {summary}{alternate_task}
         <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
         <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{"".join(downloads)}{preview}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}</section>
         <section id="durchfuehrung"><h2>So gehst du vor</h2>{steps}</section>
@@ -1755,6 +1890,7 @@ def generate(courses, topics, portrait):
         "lernwege/index.html": render_learning_index(ways),
         "hilfe/index.html": render_help(),
         "praxis/index.html": render_practice_index(cases),
+        MATERIALS.lstrip("/") + "index.html": render_materials(),
         "pruefbegriffe/index.html": render_glossary(),
         "redaktion/index.html": render_editorial(),
         PRACTICE_FEED.lstrip("/"): render_practice_feed(cases),
@@ -1806,7 +1942,7 @@ def generate(courses, topics, portrait):
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for path in (COMPARISON, LEARNING, HELP, *(learning_path(way) for way in ways)))
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
-                for path in (PRACTICE, GLOSSARY, EDITORIAL))
+                for path in (PRACTICE, GLOSSARY, EDITORIAL, MATERIALS))
     for case in cases:
         modified = case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
         urls.append(f"  <url><loc>{ORIGIN}{practice_path(case)}</loc><lastmod>{modified}</lastmod></url>")
@@ -1835,6 +1971,7 @@ def generate(courses, topics, portrait):
         f"- [Udemy-Kurse vergleichen]({ORIGIN}{COMPARISON}): Aufgaben, Laufzeiten und Voraussetzungen.",
         f"- [Freie KI-Übungen und Lernwege]({ORIGIN}{LEARNING}): Aufgaben, Musterlösungen und Kursfolgen.",
         f"- [Praxisfälle mit Testdaten]({ORIGIN}{PRACTICE}): Nachvollziehbare Aufgaben mit Ergebnissen.",
+        f"- [KI-Unterrichtsmaterial]({ORIGIN}{MATERIALS}): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.",
         f"- [Prüfbegriffe]({ORIGIN}{GLOSSARY}): Definitionen anhand der Beispiele.",
         f"- [Redaktionelle Prüfmethodik]({ORIGIN}{EDITORIAL}): Herkunft und Prüfbarkeit der Inhalte.",
         f"- [Dozent {INSTRUCTOR}]({ORIGIN}/dozent/): Informationen zur Lehrmethode.",
@@ -1883,6 +2020,13 @@ def main():
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
+    package = ROOT / MATERIAL_DOWNLOAD.lstrip("/")
+    package_bytes = material_zip()
+    if not package.is_file() or package.read_bytes() != package_bytes:
+        if args.check:
+            stale.append(MATERIAL_DOWNLOAD.lstrip("/"))
+        else:
+            package.write_bytes(package_bytes)
     for pattern in ("kurse/*/index.html", "kurse/seite/*/index.html", "themen/*/index.html", "lernwege/*/index.html", "praxis/*/index.html",
                     "vorschauen/*/index.html", "videos/*/index.html"):
         stale.extend(str(path.relative_to(ROOT)) for path in ROOT.glob(pattern)
