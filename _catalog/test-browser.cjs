@@ -25,6 +25,13 @@ async function checkBrowser() {
 
     await page.goto(origin + '/');
     await page.getByRole('button', {name: 'Ablehnen'}).click();
+    const launch = page.locator('#kurs .resource-card').filter({hasText: 'Excel-Listen abgleichen'});
+    await launch.getByRole('link', {name: 'Kostenlose Arbeitsprobe starten'}).click();
+    await page.waitForURL(/excel-listen-fuehrende-nullen-abgleichen\/#aufgabe$/);
+    assert.equal(await page.getByRole('heading', {name: 'Prüfprotokoll für Excel und KI-Ausgaben'}).count(), 1);
+    assert.match(await page.locator('[data-cta-position="practice_end"]').getAttribute('href'),
+      /^https:\/\/www\.udemy\.com\/course\/mit-chatgpt-zwei-datenlisten-abgleichen\/\?referralCode=/);
+    await page.goBack();
     await page.getByRole('link', {name: 'Passenden Kurs finden'}).click();
     await page.locator('#kurswahl-aufgabe').selectOption('listen-abgleichen');
     await page.getByRole('button', {name: 'Kurse vorschlagen'}).click();
@@ -35,6 +42,12 @@ async function checkBrowser() {
     assert.equal(await page.locator('#kurswahl-ergebnis').evaluate(node => node === document.activeElement), true);
 
     const search = page.getByRole('searchbox', {name: 'Kurs suchen'});
+    const lastCourse = require('./courses.json').at(-1);
+    const lastCard = page.locator(`#kursliste .course-card[data-course="${lastCourse.slug}"]`);
+    const extra = page.getByRole('button', {name: /Weitere \d+ Kurse anzeigen/});
+    assert.ok(await extra.isVisible());
+    await search.fill(lastCourse.title);
+    await lastCard.waitFor({state: 'visible'});
     await search.fill('NotebokLM');
     assert.match(await page.locator('#kursanzahl').innerText(), /ähnliche.*Treffer/);
     await search.fill('Ich habe zwei Excel-Listen und will Abweichungen finden');
@@ -48,6 +61,7 @@ async function checkBrowser() {
     await page.getByRole('button', {name: 'Auf diesem Gerät merken'}).click();
     await mobileCompare.click();
     await page.waitForURL(/vergleichen\/\?kurse=/);
+    await page.locator('#kursvergleich-auswahl').waitFor({state: 'visible'});
     assert.equal(await page.locator('#vergleich-liste tr').count(), 2);
     assert.match(await page.locator('.compare-requirements').nth(1).innerText(), /unabhängigen Kontrollrechnung/);
     assert.ok((await page.locator('#vergleich-liste a[data-udemy-course]').first().getAttribute('href')).includes('?referralCode='));
@@ -83,6 +97,16 @@ async function checkBrowser() {
       item[0] === 'event' && item[1] === 'site_journey'
     )?.[2]);
     assert.equal(event.journey_value, 'self_solved');
+
+    await page.goto(origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/#weiterlernen');
+    const practiceBooking = page.locator('[data-cta-position="practice_end"]');
+    await practiceBooking.evaluate(link => link.addEventListener('click', event => event.preventDefault(), {once: true}));
+    await practiceBooking.click();
+    const bookingEvent = await page.evaluate(() => Array.from(window.dataLayer).find(item =>
+      item[0] === 'event' && item[1] === 'udemy_click'
+    )?.[2]);
+    assert.equal(bookingEvent.cta_position, 'practice_end');
+    assert.equal(bookingEvent.course_slug, 'mit-chatgpt-zwei-datenlisten-abgleichen');
 
     await page.setViewportSize({width: 320, height: 720});
     await page.evaluate(() => { document.documentElement.style.fontSize = '24px'; });
@@ -144,6 +168,10 @@ async function checkBrowser() {
 
     const plain = await browser.newContext({javaScriptEnabled: false});
     const withoutScripts = await plain.newPage();
+    await withoutScripts.goto(preview + '/kurse/');
+    await withoutScripts.getByRole('link', {name: 'Nächste Kursseite'}).click();
+    assert.equal(await withoutScripts.getByRole('heading', {name: 'KI-Kurskatalog · Seite 2', exact: true}).count(), 1);
+    assert.ok(await withoutScripts.locator('.course-card h2 a').count());
     await withoutScripts.goto(preview + '/lernwege/daten-pruefen/');
     assert.equal(await withoutScripts.getByText('Musterlösung ansehen', {exact: true}).isVisible(), true);
     assert.equal(await withoutScripts.getByRole('link', {name: 'Übungsdaten zum Listenabgleich (CSV)'}).isVisible(), true);

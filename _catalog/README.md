@@ -1,6 +1,6 @@
 # Udemy-Kurskatalog
 
-Die veröffentlichte Website bietet deutschsprachige Udemy-Kurse von Dominik Schuller. Ihr kurzfristiges bis mittelfristiges Wachstumsziel sind mehr als 20.000 Website-Klicks im Monat und möglichst viele Buchungen über die offiziellen Udemy-Empfehlungslinks.
+Die veröffentlichte Website bietet deutschsprachige Udemy-Kurse von Dominik Schuller. Das erste Reichweitenziel sind mehr als 20.000 monatliche Suchklicks zur Website. Die Geschäftsziele betragen 100.000 EUR monatlichen Dozentenerlös und über einen Horizont von zwei bis drei Jahren mehr als 500.000 EUR im Monat. Die Website und eigene Kanäle führen organisch zu den offiziellen Udemy-Empfehlungslinks.
 
 ## Neue Kurse veröffentlichen
 
@@ -10,6 +10,10 @@ Die veröffentlichte Website bietet deutschsprachige Udemy-Kurse von Dominik Sch
 4. In `course-details.json` zwei eigene Einleitungsabsätze, mindestens drei Lernschritte, eine konkrete Aufgabe mit Prüfergebnis, zwei kursbezogene FAQs und belegte Anforderungen ergänzen. `practice.extension` hält fest, welche Angabe sich für die Gegenprobe ändert (`task`) und welches Ergebnis dadurch erwartet wird (`check`). Für jeden neuen Lernschritt einen festen `anchor` wie `kursabschnitt-quellen-vergleichen` vergeben. Bestehende `anchor`- und `legacyAnchor`-Werte bei Umstellungen behalten. Videodauer und Lektionszahl nur bei bestätigtem Stand eintragen. Optionale Bilder aus eigenem freigegebenem Material unter `assets/` ablegen und in `media.json` mit Maßen, Alt-Text und Bildunterschrift erfassen.
 5. In einer Arbeitskopie vom aktuellen `main` bauen und prüfen. `python3 _catalog/build.py` erzeugt Startseite, Katalog, Kursdetails, Themen- und Anleitungsseiten sowie Sitemap und `llms.txt`. `python3 _catalog/check.py`, `node --check kurse/suche.js` und `git diff --check` prüfen die Ausgabe.
 6. Website-Änderungen in einem separaten Branch mit Pull Request veröffentlichen. Nach erfolgreicher Prüfung und konfliktfreiem Merge die neuen URLs, die exakten Empfehlungslinks und die Sitemap auf der Live-Domain abrufen. Udemy bleibt dabei eine Lesequelle. Die Kursproduktion und Udemy-Freigaben werden separat betrieben.
+
+Für den täglichen Stapel zuerst die vollständige Dozentenübersicht über alle Seiten und Status erfassen und die eindeutigen IDs gegen das aktuelle `main` abgleichen. `python3 _catalog/intake.py /privater/pfad/udemy-inventar.csv --expected-total <GESAMTZAHL>` prüft die Spalten `course_id,status,language,public_url,recommendation_url` und stellt neue bestätigte deutschsprachige Angebote zur Ausarbeitung zusammen. Der Abgleich verarbeitet ausschließlich die gelesene Bestandsaufnahme. Link, Kurs-ID und sichtbarer Veröffentlichungsstatus stammen von Udemy. Vorläufige Fälle bleiben im nächsten Abgleich sichtbar. Pro Tag die fertig geprüften Kurse gesammelt veröffentlichen und die knappen Ergebnisnotizen zu offenen Fällen privat halten.
+
+Der Katalog liefert 24 Kurskarten pro statischer Seite. Die Suche lädt die weiteren Karten aus einem versionierten Suchindex und zeigt passende Treffer in Blöcken. Die Seitenlinks bieten Zugriff auf den gesamten Katalog, auch wenn der Index vorübergehend fehlt oder JavaScript deaktiviert ist. Die Vergleichsseite lädt ihre vollständige Kursliste separat. Themen- und Katalogseiten verlinken auf die kanonischen Kursseiten.
 
 ## SEO und Erfolg messen
 
@@ -49,9 +53,12 @@ Für den rollierenden Bericht sind die letzten 30 vollständigen Tage zu verwend
 | `--search` | `engine,intent,page,clicks,impressions`. Je Suchmaschine eine einheitliche Datentabelle verwenden. Fehlende Suchanfragen unter `unbekannt` ausweisen, sofern sie in Seitensummen bestimmbar sind. |
 | `--site` | `entry_type,sessions,sessions_with_next_step,sessions_with_udemy_exit`. Eindeutige einwilligende Sitzungen aus der GA4-Auswertung verwenden. |
 | `--udemy` | `course_id,purchases,refunds,net_revenue,currency`. Nur im Bericht bestätigte eigene Aktionen verwenden und die Währung des Reports beibehalten. |
+| `--launch` | `course_slug,sessions,sessions_with_practice,sessions_with_udemy_exit`. Je Startweg eine Zeile mit einwilligenden Sitzungen. Arbeitsproben über `resource_open` mit Kurs-Slug oder `course_practice_click` bestimmen. Für Udemy-Abgänge `udemy_click` und denselben Kurs-Slug verwenden. |
 | `--feedback` | `value,responses`. Freiwillige Antworten mit `journey_action=learning_feedback` auswerten. |
 
 Der Vergleichswert von 20.000 bezieht sich auf Suchklicks zur eigenen Domain. Für Entscheidungen zuerst die Beobachtungen zu Suchanfragen, Kaufhindernissen und Lernproblemen festhalten. Je Woche je eine prüfbare Änderung auswählen. Vor der Änderung den Ausgangswert und das Ziel notieren. Kleine Stichproben mit freiwilligen Aufgaben-Tests ergänzen. Ein Vergleich bei gleicher Reichweite ist ein Szenario, kein Rankingversprechen.
+
+Die drei Startwege in `einstiege.json` verbinden Arbeitsprobe, Kursseite und offizielle Udemy-Buchung. Die Fortschritte für 100.000 EUR und 500.000 EUR verwenden den Dozentenerlös nach Erstattungen. GA4 misst Sitzungen und Abgänge. Bestätigte Verkäufe und Erlöse stammen aus dem Udemy-Bericht und werden nach Währung ausgewertet.
 
 ## Veröffentlichung und Fehlerbehandlung
 

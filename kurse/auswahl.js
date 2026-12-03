@@ -1,5 +1,5 @@
-(() => {
-  const list = document.querySelector('#kursliste');
+catalogReady.then(cardElements => {
+  if (!cardElements.length) return;
   const selection = document.querySelector('#vergleich-auswahl');
   const items = document.querySelector('#vergleich-auswahl-liste');
   const status = document.querySelector('#vergleich-auswahl-status');
@@ -8,7 +8,7 @@
   const share = document.querySelector('#vergleich-teilen');
   const remember = document.querySelector('#vergleich-merken');
   const storageKey = 'kip-course-selection';
-  const courses = new Map([...list.querySelectorAll('[data-course]')].map(card => [
+  const courses = new Map(cardElements.map(card => [
     card.dataset.course, {title: card.querySelector('h2 a').textContent, button: card.querySelector('[data-compare-toggle]')}
   ]));
   const sanitize = values => Array.isArray(values) ? [...new Set(values.filter(slug => courses.has(slug)))].slice(0, 3) : [];
@@ -68,7 +68,7 @@
     render();
     if (fromSelection) {
       const cardButton = courses.get(slug).button;
-      const next = items.querySelector('button') || (!cardButton.closest('[hidden]') && cardButton)
+      const next = items.querySelector('button') || (cardButton.isConnected && cardButton)
         || document.querySelector('#kurssuche');
       next.focus();
     }
@@ -103,4 +103,4 @@
     observer.observe(dock);
   }
   render();
-})();
+});

@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Excel-Listen abgleichen",
+    "outcome": "Erstelle aus zwei Listen ein Prüfblatt mit gleichen Mengen, Abweichungen und offenen Fällen.",
+    "proof": "Zwei fiktive Excel-Listen mit fünf nachrechenbaren Prüffällen.",
+    "case": "excel-listen-fuehrende-nullen-abgleichen",
+    "course": "mit-chatgpt-zwei-datenlisten-abgleichen",
+    "next": "/lernwege/daten-pruefen/"
+  },
+  {
+    "label": "KI sicher im Beruf einsetzen",
+    "outcome": "Prüfe, welche Angaben in einen KI-Auftrag gehören, und halte die nächste Freigabeentscheidung fest.",
+    "proof": "Drei fiktive Freigabefälle mit Soll-Ergebnis und Kontrollfragen.",
+    "case": "ki-einsatz-freigabe-pruefen",
+    "course": "eu-ai-act-ki-schulung-pflichtwissen-praxis",
+    "next": "/selbsttest/"
+  },
+  {
+    "label": "Python mit Codex testen",
+    "outcome": "Baue einen Wareneingangsprüfer und nimm den Release anhand eigener Tests ab.",
+    "proof": "CSV-Testdaten mit einer echten Null, einem leeren Feld und einer Referenzausgabe.",
+    "case": "ki-generierten-python-csv-import-pruefen",
+    "course": "openai-codex-python-praxisprojekt-von-null-bis-release",
+    "next": "/lernwege/python-aenderungen-testen/"
+  }
+]

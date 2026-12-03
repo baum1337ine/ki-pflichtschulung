@@ -2,9 +2,10 @@
 
 import argparse
 import csv
+import json
 from collections import defaultdict
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -110,6 +111,7 @@ def udemy_report(source):
         print("Udemy-Export fehlt. Käufe, Erstattungen und Nettoerlös bleiben offen.")
         return
     fields = ("course_id", "purchases", "refunds", "net_revenue", "currency")
+    totals = defaultdict(lambda: {"purchases": 0, "refunds": 0, "revenue": Decimal(0)})
     print("| Kurs-ID | Käufe | Erstattungen | Nettoerlös |")
     print("| --- | ---: | ---: | ---: |")
     for row in export_rows(source, fields):
@@ -118,8 +120,61 @@ def udemy_report(source):
         revenue = Decimal(row["net_revenue"])
         if not revenue.is_finite():
             raise ValueError("Ungültiger Nettoerlös.")
-        print(f'| {row["course_id"]} | {count(row, "purchases")} | {count(row, "refunds")} | {revenue:.2f} {row["currency"]} |')
+        purchases = count(row, "purchases")
+        refunds = count(row, "refunds")
+        print(f'| {row["course_id"]} | {purchases} | {refunds} | {revenue:.2f} {row["currency"]} |')
+        total = totals[row["currency"]]
+        total["purchases"] += purchases
+        total["refunds"] += refunds
+        total["revenue"] += revenue
     print("\nEigene Aktionen können mehrere Verteilungskanäle enthalten. Die Herkunft einzelner Käufe bleibt offen.")
+    if not totals:
+        print("Der Export enthält keine Datensätze. Der Dozentenerlös bleibt offen.")
+        return
+    for currency, total in sorted(totals.items()):
+        print(f'- {currency}: {total["purchases"]:,} Käufe, {total["refunds"]:,} Erstattungen, '
+              f'{total["revenue"]:.2f} {currency} Dozentenerlös.')
+    euro = totals.get("EUR")
+    if euro is None:
+        print("- Für EUR-Ziele bleibt der Abstand offen. Währungen werden getrennt geführt.")
+        return
+    if len(totals) > 1:
+        print("- Die Zielrechnung verwendet den EUR-Anteil. Andere Währungen sind separat ausgewiesen.")
+    average = euro["revenue"] / euro["purchases"] if euro["purchases"] else None
+    if average is not None and average > 0:
+        print(f"- Beobachteter Erlös nach Erstattungen je erfasstem EUR-Kauf: {average:.2f} EUR.")
+    for target in (100_000, 500_000):
+        gap = max(Decimal(0), target - euro["revenue"])
+        print(f"- Abstand zum Monatsziel von {target:,} EUR: {gap:.2f} EUR.")
+        if average is not None and average > 0:
+            purchases = (Decimal(target) / average).to_integral_value(rounding=ROUND_CEILING)
+            print(f"  Bei gleichem Erlös je Kauf wären {purchases:,} Käufe im Monat nötig.")
+
+
+def launch_report(source):
+    section("Buchungswege zum Start")
+    if source is None:
+        print("GA4-Auszug für die Schwerpunktkurse fehlt. Besuche, Arbeitsproben und Abgänge bleiben offen.")
+        return
+    starts = json.loads(Path(__file__).with_name("einstiege.json").read_text(encoding="utf-8"))
+    labels = {start["course"]: start["label"] for start in starts}
+    seen = set()
+    print("| Aufgabe | Einwilligende Sitzungen | Sitzungen mit Arbeitsprobe | Sitzungen mit Udemy-Abgang |")
+    print("| --- | ---: | ---: | ---: |")
+    for row in export_rows(source, ("course_slug", "sessions", "sessions_with_practice", "sessions_with_udemy_exit")):
+        slug = row["course_slug"]
+        if slug not in labels or slug in seen:
+            raise ValueError("Schwerpunktkurs im GA4-Auszug fehlt in der Startliste oder kommt doppelt vor.")
+        seen.add(slug)
+        sessions = count(row, "sessions")
+        practice = count(row, "sessions_with_practice")
+        exits = count(row, "sessions_with_udemy_exit")
+        if max(practice, exits) > sessions:
+            raise ValueError("Zahlen des Startwegs widersprechen sich. Prüfe, ob Sitzungen statt Ereignissen exportiert wurden.")
+        print(f"| {labels[slug]} | {sessions:,} | {rate(practice, sessions)} | {rate(exits, sessions)} |")
+    for slug in labels.keys() - seen:
+        print(f"- {labels[slug]}: kein Auszug vorhanden.")
+    print("\nDieselbe Sitzung kann mehrere Aufgaben aufrufen. Udemy-Zuordnung bleibt separat.")
 
 
 def feedback_report(source):
@@ -146,7 +201,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--from", type=date.fromisoformat, required=True, dest="start")
     parser.add_argument("--through", type=date.fromisoformat, required=True)
-    for key in ("search", "site", "udemy", "feedback"):
+    for key in ("search", "site", "udemy", "feedback", "launch"):
         parser.add_argument("--" + key, type=Path)
     args = parser.parse_args()
     days = (args.through - args.start).days + 1
@@ -155,6 +210,7 @@ def main():
     print(f"# Website-Wachstumsbericht\n\nZeitraum: {args.start} bis {args.through} einschließlich.")
     search_report(args.search, 20_000)
     website_report(args.site)
+    launch_report(args.launch)
     udemy_report(args.udemy)
     feedback_report(args.feedback)
     section("Nächste Entscheidungen")
