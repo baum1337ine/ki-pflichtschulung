@@ -5,6 +5,7 @@
   --muted: #4a5269;
   --soft: #f4f4fa;
   --line: #dce0ee;
+  --control-border: #6d7897;
   --gold: #ffd850;
   --gold-hover: #efc628;
   --white: #fff;
@@ -35,6 +36,7 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
     var(--navy);
   border-top: 1px solid #ffffff21;
 }
+.home-hero :focus-visible, .page-hero :focus-visible { outline-color: var(--gold); }
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.16fr) minmax(18rem, .84fr);
@@ -66,6 +68,8 @@ h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
   border-radius: .65rem;
 }
 .hero-search input { min-width: 0; flex: 1; border: 0; border-radius: .3rem; padding: .45rem .7rem; font: inherit; color: var(--ink); }
+.hero-search :focus-visible { outline: 3px solid #625cea; outline-offset: -3px; }
+.hero-search input::placeholder, .filters input::placeholder { color: var(--muted); opacity: 1; }
 .hero-link { font-weight: 650; color: #fff; }
 .hero-portrait {
   position: relative;
@@ -182,8 +186,8 @@ details > p { margin-top: .4rem; }
 .catalog { padding-top: 1.65rem; }
 .filters { display: block; }
 .filters label { display: block; margin-bottom: .3rem; font-weight: 680; }
-.filters input, .filters select { min-height: 2.9rem; width: 100%; padding: .55rem .65rem; color: var(--ink); border: 1px solid #9da6c3; border-radius: .5rem; font: inherit; background: white; }
-.reset-button { min-height: 2.9rem; border: 1px solid #9da6c3; border-radius: .5rem; color: #243373; font: inherit; font-weight: 660; padding: .45rem .65rem; background: white; cursor: pointer; }
+.filters input, .filters select { min-height: 2.9rem; width: 100%; padding: .55rem .65rem; color: var(--ink); border: 1px solid var(--control-border); border-radius: .5rem; font: inherit; background: white; }
+.reset-button { min-height: 2.9rem; border: 1px solid var(--control-border); border-radius: .5rem; color: #243373; font: inherit; font-weight: 660; padding: .45rem .65rem; background: white; cursor: pointer; }
 .reset-button:hover { background: var(--soft); }
 .result-bar { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; margin: 1.3rem 0 .85rem; }
 .result-count { color: var(--muted); font-weight: 650; }
@@ -300,7 +304,7 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
   font: inherit;
   color: #233270;
   background: #f0f3ff;
-  border: 1px solid #aeb8db;
+  border: 1px solid var(--control-border);
   border-radius: 2rem;
   cursor: pointer;
 }
@@ -310,11 +314,13 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
 details > summary { min-block-size: 44px; padding-block: .5rem; }
 .hero-text-link, .course-shortcuts a, .hero-links a { display: inline-flex; min-block-size: 44px; align-items: center; }
 .course-shortcuts, .hero-links, .course-jump { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.hero-links .action-link { color: inherit; }
+.page-hero .hero-links .action-link:hover { color: var(--gold); }
 .course-shortcuts a { padding-inline: .75rem; border: 1px solid #8e97be; border-radius: 2rem; font-size: .9rem; }
 .course-shortcuts { gap: .45rem; margin-bottom: .45rem; }
 .course-jump { margin-top: .5rem; }
 .recent .listed-on { display: inline-block; margin-inline-start: .45rem; color: var(--muted); font-size: .9rem; }
-.course-card h2 a, .course-card h3 a { text-decoration: underline; text-decoration-color: #9da6c3; }
+.course-card h2 a, .course-card h3 a { text-decoration: underline; text-decoration-color: var(--control-border); }
 .exercise .copy-data { margin-top: .65rem; }
 .exercise .chapter-bridge { margin-block: .85rem; }
 .data-status { margin-inline-start: .55rem; font-size: .9rem; color: var(--muted); }
@@ -384,7 +390,7 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .compare-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
 .compare-fields div { min-width: 0; }
 .compare-fields label, .compare-fields select { display: block; width: 100%; }
-.compare-fields select { min-height: 44px; margin-top: .2rem; padding: .4rem; border: 1px solid var(--line); border-radius: .45rem; color: inherit; background: white; font: inherit; }
+.compare-fields select { min-height: 44px; margin-top: .2rem; padding: .4rem; border: 1px solid var(--control-border); border-radius: .45rem; color: inherit; background: white; font: inherit; }
 .course-finder { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .65rem; }
 .course-finder summary { cursor: pointer; font-weight: 720; }
 .course-finder form, .course-finder form > button, .course-finder #kurswahl-ergebnis { margin-top: .8rem; }
@@ -452,7 +458,7 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
   max-width: 100%;
   min-height: 2.9rem;
   padding: .45rem;
-  border: 1px solid #9da6c3;
+  border: 1px solid var(--control-border);
   border-radius: .5rem;
   background: white;
   color: var(--ink);

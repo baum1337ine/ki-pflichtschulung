@@ -111,6 +111,35 @@ async function checkBrowser() {
     await page.getByRole('link', {name: 'Passenden Udemy-Kurs ansehen', exact: true}).click();
     await page.waitForURL(/\/kurse\/mit-chatgpt-zwei-datenlisten-abgleichen\/$/);
     assert.match(await page.locator('a[data-cta-position="hero"]').getAttribute('href'), /referralCode=/);
+
+    await page.goto(origin + '/artikel/');
+    const knowledgeLinks = page.getByRole('navigation', {name: 'Wissenseinstiege'}).getByRole('link');
+    assert.ok(await knowledgeLinks.count() > 0, 'Wissenseinstiege fehlen');
+    const contrast = await knowledgeLinks.evaluateAll(links => {
+      const channels = color => color.match(/[\d.]+/g).map(Number);
+      const blend = ([r, g, b, alpha = 1], background) =>
+        [r, g, b].map((value, i) => value * alpha + background[i] * (1 - alpha));
+      const luminance = color => color.map(value => value / 255)
+        .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4)
+        .reduce((sum, value, i) => sum + value * [.2126, .7152, .0722][i], 0);
+
+      const hero = getComputedStyle(links[0].closest('.page-hero'));
+      const base = channels(hero.backgroundColor);
+      const stops = hero.backgroundImage.match(/rgba?\([^)]+\)/g) || [];
+      const backgrounds = [base, ...stops.map(color => blend(channels(color), base))];
+      return links.map(link => {
+        const style = getComputedStyle(link);
+        const ratios = backgrounds.map(background => {
+          const surface = blend(channels(style.backgroundColor), background);
+          const text = luminance(blend(channels(style.color), surface));
+          const behind = luminance(surface);
+          return (Math.max(text, behind) + .05) / (Math.min(text, behind) + .05);
+        });
+        return { label: link.textContent.trim(), ratio: Math.min(...ratios) };
+      });
+    });
+    for (const {label, ratio} of contrast) assert.ok(ratio >= 4.5, `${label}: Kontrast ${ratio}`);
+
     assert.deepEqual(errors, []);
 
     const plain = await browser.newContext({javaScriptEnabled: false});

@@ -22,8 +22,8 @@
 <style>
   :root{
     --navy:#1E2761; --navy2:#141A45; --navy3:#0E1233;
-    --ice:#CADCFC; --ice2:#8FA0D8;
-    --gold:#FFCC00; --gold2:#E5B700; --gold3:#B8930A;
+    --ice:#CADCFC; --ice2:#CADCFC;
+    --gold:#FFCC00; --gold2:#E5B700; --gold3:#765900;
     --text:#22263B; --muted:#5A5F7A;
     --bg:#FFFFFF; --bg2:#F5F7FE;
     --radius:16px;
@@ -69,11 +69,13 @@
       linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
     background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
   .head{position:relative;padding:62px 0 66px}
+  .head a:not(.btn), .head strong{color:inherit}
   .crumb{font-size:.85rem;color:var(--ice2);margin-bottom:18px}
   .crumb a{color:var(--ice2);text-decoration:none}
   .crumb a:hover{color:#fff}
+  .head-outer :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
   .kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,204,0,.13);
-    border:1px solid rgba(255,204,0,.35);color:var(--gold);font-weight:600;font-size:.85rem;
+    border:1px solid rgba(255,204,0,.35);color:#FFE074;font-weight:600;font-size:.85rem;
     padding:7px 16px;border-radius:999px;margin-bottom:22px}
   h1{font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px;max-width:800px}
   .meta{color:var(--ice2);font-size:.9rem;margin-bottom:26px}
@@ -147,7 +149,7 @@
   summary{cursor:pointer;font-family:'Manrope',sans-serif;font-weight:700;color:var(--navy);
     font-size:1.03rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:1.5rem;color:var(--gold2);transition:transform .2s;flex:0 0 auto}
+  summary::after{content:"+";font-size:1.5rem;color:var(--gold3);transition:transform .2s;flex:0 0 auto}
   details[open] summary::after{transform:rotate(45deg)}
   details p{margin-top:12px;color:var(--muted);font-size:.96rem}
 
