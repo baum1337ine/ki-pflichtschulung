@@ -9,6 +9,9 @@ async function checkBrowser() {
   const browser = await runtime.launch();
   try {
     const context = await browser.newContext({viewport: {width: 360, height: 800}});
+    await context.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: {writeText: async value => { window.copiedForTest = value; }}
+    }));
     const requests = [];
     const errors = [];
     await context.route('https://www.googletagmanager.com/**', route => {
@@ -136,6 +139,11 @@ async function checkBrowser() {
     const workbookResponse = await context.request.get(preview + '/assets/uebungen/Excel-Listenabgleich.xlsx');
     assert.ok(workbookResponse.ok());
     assert.equal((await workbookResponse.body()).subarray(0, 4).toString('hex'), '504b0304');
+    await page.getByText('Arbeitsprobe teilen', {exact: true}).click();
+    await page.getByRole('button', {name: 'Link kopieren', exact: true}).click();
+    await page.getByText('Link kopiert.', {exact: true}).waitFor();
+    assert.equal(await page.evaluate(() => window.copiedForTest),
+      origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe');
     await page.getByRole('link', {name: 'Zur Musterlösung', exact: true}).click();
     await page.waitForURL(/#loesung$/);
     assert.match(await page.getByRole('row', {name: /0042/}).innerText(), /jeweils 8/);
@@ -158,6 +166,11 @@ async function checkBrowser() {
     const templateResponse = await context.request.get(preview + '/assets/uebungen/KI-Schulungsnachweis-Vorlage-und-Muster.docx');
     assert.ok(templateResponse.ok());
     assert.equal((await templateResponse.body()).subarray(0, 4).toString('hex'), '504b0304');
+    await page.getByText('Vorlage teilen', {exact: true}).click();
+    await page.getByRole('button', {name: 'Link kopieren', exact: true}).click();
+    await page.getByText('Link kopiert.', {exact: true}).waitFor();
+    assert.equal(await page.evaluate(() => window.copiedForTest),
+      origin + '/artikel/ki-schulungsnachweis/#vorlage');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     await page.goto(origin + '/artikel/');

@@ -25,6 +25,9 @@ function setup(url, session = new Map(), choice = undefined) {
   return {
     session, head, window, choose:index=>buttons[index].click(),
     click:()=>handlers.click({type:'click',target:{closest:s=>s.includes('data-udemy-course')?link:null}}),
+    download:value=>handlers.click({type:'click',target:{closest:s=>s==='a[data-journey]'
+      ? {origin:new URL(url).origin, hasAttribute:name=>name==='download',
+          dataset:{journey:'resource_open',journeyDownload:value,journeyCourse:'codex'}} : null}}),
     practice:(url)=>handlers.click({type:'click',target:{closest:s=>s.includes('data-practice-course')?
       {origin:url,dataset:{practiceCourse:'codex',practicePosition:'hero'}}:null}}),
     event:(name,detail)=>{
@@ -32,7 +35,7 @@ function setup(url, session = new Map(), choice = undefined) {
       handlers[name]?.({detail, cancelable: true, preventDefault(){recorded = true;}});
       return recorded;
     },
-    fields:name=>(window.dataLayer??[]).find(x=>x[0]==='event'&&x[1]===name)?.[2],
+    fields:(name, predicate=()=>true)=>(window.dataLayer??[]).find(x=>x[0]==='event'&&x[1]===name&&predicate(x[2]))?.[2],
     settings:()=>window.dataLayer?.find(x=>x[0]==='config')?.[2]
   };
 }
@@ -111,6 +114,42 @@ const invalidStore = new Map([['kip-traffic-channel',JSON.stringify({channel:'__
 const invalidNavigation = setup(origin+coursePath,invalidStore,'accepted');
 invalidNavigation.click();
 assert.equal(invalidNavigation.fields('udemy_click').traffic_channel,undefined);
+const wordPath = '/artikel/ki-schulungsnachweis/';
+const excelPartner = '?utm_source=excel-nervt&utm_medium=referral&utm_campaign=excel-dezember-2026';
+const wordPartner = '?utm_source=wb-web&utm_medium=referral&utm_campaign=ki-kompetenz-dezember-2026';
+const community = '?utm_source=youtube&utm_medium=community&utm_campaign=excel-dezember-2026';
+const linkedIn = '?utm_source=linkedin&utm_medium=organic_social&utm_campaign=ki-kompetenz-dezember-2026';
+const excelCampaign = setup(origin+excelPath+excelPartner+'&q=interne-eingabe#aufgabe');
+excelCampaign.download('excel_workbook');
+assert.equal(excelCampaign.session.size,0);
+assert.equal(excelCampaign.fields('site_journey'),undefined);
+excelCampaign.choose(1);
+excelCampaign.download('excel_workbook');
+const excelDownload = excelCampaign.fields('site_journey', e=>e.journey_action==='resource_download');
+assert.equal(excelDownload.journey_value,'excel_workbook');
+assert.equal(excelDownload.traffic_channel,'excel_nervt');
+assert.equal(excelDownload.entry_page,excelPath);
+assert.equal(excelCampaign.settings().page_location,origin+excelPath);
+assert.equal(JSON.stringify(excelCampaign.window.dataLayer).includes('interne-eingabe'),false);
+const referredCourse = setup(origin+coursePath,excelCampaign.session,'accepted');
+referredCourse.click();
+assert.equal(referredCourse.fields('udemy_click').traffic_channel,'excel_nervt');
+const wordCampaign = setup(origin+wordPath+wordPartner,excelCampaign.session,'accepted');
+wordCampaign.download('training_template');
+assert.equal(wordCampaign.fields('site_journey', e=>e.journey_action==='resource_download').traffic_channel,'wb_web');
+assert.equal(wordCampaign.settings().campaign_name,'ki-kompetenz-dezember-2026');
+assert.equal(setup(origin+excelPath+community,new Map(),'accepted').fields('page_view').traffic_channel,'youtube_community');
+assert.equal(setup(origin+wordPath+linkedIn,new Map(),'accepted').fields('page_view').traffic_channel,'linkedin_organic');
+for (const url of [excelPath+excelPartner+'&utm_medium=referral', wordPath+excelPartner,
+  excelPath+excelPartner.replace('excel-nervt','unbekannter-partner'), coursePath+excelPartner]) {
+  const invalid = setup(origin+url,new Map(),'accepted');
+  invalid.click();
+  assert.equal(invalid.fields('udemy_click').traffic_channel,undefined);
+}
+const preferredVideo = setup(origin+excelPath+community+'&video=yt-000018',excelCampaign.session,'accepted');
+preferredVideo.click();
+assert.equal(preferredVideo.fields('udemy_click').youtube_video,'yt-000018');
+assert.equal(preferredVideo.fields('udemy_click').traffic_channel,undefined);
 const search = setup(origin+'/kurse/?q=fiktive-private-anfrage');
 const searchResult = {course: 'beispielkurs', source: 'finder'};
 search.event('catalog_result_click', searchResult);

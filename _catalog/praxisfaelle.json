@@ -18,6 +18,8 @@
       ["Excel-Listenabgleich.xlsx", "Excel-Arbeitsmappe mit Formeln herunterladen"],
       ["excel-schluesselvergleich.csv", "Beide Excel-Listen als CSV laden"]
     ],
+    "downloadEvents": {"Excel-Listenabgleich.xlsx": "excel_workbook"},
+    "share": "Arbeitsprobe teilen",
     "columns": ["Schlüssel", "Prüfergebnis", "Grund"],
     "rows": [
       ["0042", "Gleich, jeweils 8", "Der Textschlüssel 0042 bleibt eigenständig."],

@@ -20,12 +20,33 @@
     google_business: {campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'unternehmensprofil'},
     chatgpt_search: {campaign_source: 'chatgpt.com', campaign_medium: 'referral', campaign_name: 'ki-suche'},
   };
+  const releaseCampaigns = {
+    '/praxis/excel-listen-fuehrende-nullen-abgleichen/': {
+      name: 'excel-dezember-2026',
+      partners: ['excel-nervt', 'dach-excel-meetup', 'excel-stammtisch', 'excel-ganster', 'herbers-excel'],
+    },
+    '/artikel/ki-schulungsnachweis/': {
+      name: 'ki-kompetenz-dezember-2026',
+      partners: ['wb-web', 'digitalzentrum-berlin', 'personalwirtschaft', 'sveb', 'wko'],
+    },
+  };
+  const releaseSocial = [
+    {source: 'youtube', medium: 'community', channel: 'youtube_community'},
+    {source: 'linkedin', medium: 'organic_social', channel: 'linkedin_organic'},
+  ];
+  const partnerChannel = source => source.replaceAll('-', '_');
+  const knownAcquisition = new Set([
+    ...Object.keys(acquisitionChannels),
+    ...releaseSocial.map(item => item.channel),
+    ...Object.values(releaseCampaigns).flatMap(item => item.partners.map(partnerChannel)),
+  ]);
   const disabled = 'ga-disable-' + id;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = location.origin + path;
   const journey = {
     finder_open: ['open'], finder_result: ['match', 'empty'], compare_open: ['open'],
     learning_open: ['open'], learning_course: ['open'], practice_to_course: ['open'], resource_open: ['open'],
+    resource_download: ['excel_workbook', 'training_template'], share_copy: ['open'],
     exercise_checked: ['correct', 'retry'],
     learning_feedback: ['self_solved', 'solved_with_help', 'unclear_task', 'unclear_solution'],
     course_fit_feedback: ['criteria_clear', 'level_unclear', 'tool_unclear', 'time_unclear']
@@ -78,10 +99,21 @@
   function acquisitionOnCurrentPage() {
     const params = new URLSearchParams(location.search);
     const exactly = (key, value) => params.getAll(key).length === 1 && params.get(key) === value;
-    if (exactly('utm_source', 'chatgpt.com')) return 'chatgpt_search';
+    const known = channel => ({channel, settings: acquisitionChannels[channel]});
+    if (exactly('utm_source', 'chatgpt.com')) return known('chatgpt_search');
     if (exactly('utm_source', 'google') && exactly('utm_medium', 'organic')
-        && exactly('utm_campaign', 'unternehmensprofil')) return 'google_business';
-    return null;
+        && exactly('utm_campaign', 'unternehmensprofil')) return known('google_business');
+    const release = releaseCampaigns[path];
+    if (!release || !exactly('utm_campaign', release.name)) return null;
+    const source = params.get('utm_source');
+    if (!source || !exactly('utm_source', source)) return null;
+    const social = releaseSocial.find(item => item.source === source && exactly('utm_medium', item.medium));
+    const partner = exactly('utm_medium', 'referral') && release.partners.includes(source);
+    if (!social && !partner) return null;
+    return {
+      channel: social ? social.channel : partnerChannel(source),
+      settings: {campaign_source: source, campaign_medium: social ? social.medium : 'referral', campaign_name: release.name},
+    };
   }
 
   let pageAcquisition;
@@ -97,7 +129,7 @@
   function continuingAcquisition() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(acquisitionKey));
-      if (saved && Object.hasOwn(acquisitionChannels, saved.channel) && saved.until > Date.now()) return saved.channel;
+      if (saved && knownAcquisition.has(saved.channel) && saved.until > Date.now()) return saved.channel;
       sessionStorage.removeItem(acquisitionKey);
     } catch { /* An invalid or unavailable entry has no attribution. */ }
     return pageAcquisition?.until > Date.now() ? pageAcquisition.channel : null;
@@ -116,7 +148,7 @@
       try { sessionStorage.removeItem(acquisitionKey); } catch { /* Optional storage. */ }
     } else if (acquisition) {
       try { sessionStorage.removeItem(videoKey); } catch { /* Optional storage. */ }
-      rememberAcquisition(acquisition);
+      rememberAcquisition(acquisition.channel);
     }
     try {
       entry = firstVideoVisit || acquisition ? path : sessionStorage.getItem(landingKey) || path;
@@ -134,7 +166,7 @@
     const campaign = arrival ? {
       campaign_source: 'youtube', campaign_medium: 'video',
       campaign_name: 'ki-kurse', campaign_content: arrival
-    } : (acquisitionChannels[acquisition] || {});
+    } : (acquisition?.settings || {});
     gtag('config', id, {
       send_page_view: false, page_location: page, page_referrer: referrer,
       allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000,
@@ -176,7 +208,7 @@
   panel.setAttribute('aria-labelledby', 'analytics-heading');
   panel.hidden = true;
   panel.innerHTML = '<div><h2 id="analytics-heading" tabindex="-1">Optionale Statistik</h2>'
-    + '<p>Mit deiner Einwilligung zählen wir Seitenaufrufe, Schritte zur Kurswahl, Udemy-Klicks und freiwillige Antworten ohne Freitext. Bekannte Kampagnen von YouTube, dem Google-Unternehmensprofil und ChatGPT ordnen wir bis zu 30 Minuten im selben Tab zu. '
+    + '<p>Mit deiner Einwilligung zählen wir Seitenaufrufe, Schritte zur Kurswahl, Klicks auf Downloads und Udemy-Kurslinks. Freiwillige Antworten enthalten keinen Freitext. Bekannte Kampagnen ordnen wir bis zu 30 Minuten im selben Tab zu. '
     + '<a href="/datenschutz.html#statistik">Datenschutz</a></p></div>'
     + '<div class="analytics-actions"><button type="button" value="declined">Ablehnen</button>'
     + '<button type="button" value="accepted">Erlauben</button></div>';
@@ -242,7 +274,12 @@
         });
       }
       const step = event.target.closest('a[data-journey]');
-      if (step && step.origin === location.origin) recordJourney(step.dataset.journey, 'open', step.dataset.journeyCourse);
+      if (step && step.origin === location.origin) {
+        recordJourney(step.dataset.journey, 'open', step.dataset.journeyCourse);
+        if (step.hasAttribute('download') && step.dataset.journeyDownload) {
+          recordJourney('resource_download', step.dataset.journeyDownload, step.dataset.journeyCourse);
+        }
+      }
       return;
     }
     if (link.hostname !== 'www.udemy.com') return;
