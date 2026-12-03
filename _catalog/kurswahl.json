@@ -12,7 +12,9 @@
     "search": "CSV Monatsbericht Excel Auswertung Zahlen nachrechnen",
     "courses": {
       "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": "Du rechnest Kennzahlen nach und belegst sie im Monatsbericht.",
-      "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": "Passt, wenn du zuerst die Herkunft und Qualität der Daten bewerten willst."
+      "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": "Passt, wenn du zuerst die Herkunft und Qualität der Daten bewerten willst.",
+      "ki-im-finanzteam-plan-ist-forecast-und-anomalien": "Du rechnest Plan-Ist-Abweichungen nach und trennst sie von möglichen Ursachen.",
+      "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": "Du prüfst die Belegliste vor der Übergabe und hältst offene Angaben separat fest."
     }
   },
   "quellen-pruefen": {
@@ -21,7 +23,9 @@
     "courses": {
       "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": "Du belegst Aussagen aus mehreren Dokumenten direkt mit Fundstellen.",
       "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": "Passt, wenn du in ChatGPT ein Belegregister für mehrere Fassungen erstellen willst.",
-      "ollama-im-buro-dokumente-lokal-prufen-und-belegen": "Passt, wenn du die Aufgabe mit einem lokal laufenden Modell üben willst."
+      "ollama-im-buro-dokumente-lokal-prufen-und-belegen": "Passt, wenn du die Aufgabe mit einem lokal laufenden Modell üben willst.",
+      "gemini-notebook-forschungsstand-mit-quellen-prufen": "Du belegst Aussagen zum Forschungsstand und hältst offene Fragen getrennt fest.",
+      "rag-zum-nachbauen-mit-einem-lokalen-handbuch": "Du suchst im lokalen Handbuch und prüfst, ob die Fundstellen die Antwort tragen."
     }
   },
   "python-testen": {
@@ -38,7 +42,9 @@
     "search": "KI-Verordnung EU AI Act KI-Kompetenz KI-Schulung",
     "courses": {
       "eu-ai-act-ki-schulung-pflichtwissen-praxis": "Du ordnest typische Risiken bei der Nutzung von KI im Beruf ein.",
-      "ki-agenten-im-buro-mit-freigabepunkten-steuern": "Passt, wenn du konkret Zuständigkeiten und Freigaben für einen Agenten planst."
+      "ki-agenten-im-buro-mit-freigabepunkten-steuern": "Passt, wenn du konkret Zuständigkeiten und Freigaben für einen Agenten planst.",
+      "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": "Du entscheidest an Arbeitsfällen, welche Daten in ein KI-System gehören und wer das Ergebnis prüft.",
+      "ki-im-team-einfuhren-kommunikation-mit-chatgpt": "Du formulierst klare Zuständigkeiten und Grenzen für die Einführung im Team."
     }
   },
   "schulung-erstellen": {
@@ -48,6 +54,107 @@
       "interne-schulungen-mit-chatgpt-erstellen": "Du entwickelst aus einem vorhandenen Arbeitsablauf eine kurze interne Schulung.",
       "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": "Passt, wenn du eine Einarbeitung mit konkreten Aufgaben für die ersten 30 Tage planst.",
       "chatgpt-fur-weiterbildung-lernpfade-und-assessments": "Passt, wenn du mehrere Lernpfade aufbauen und die Ergebnisse auswerten willst."
+    }
+  },
+  "angebote-vergleichen": {
+    "label": "Lieferantenangebote vergleichen",
+    "search": "Angebotsvergleich Einkauf Lieferanten Stückpreis Verpackung Mengen Rabatt",
+    "courses": {
+      "mit-chatgpt-lieferantenangebote-vergleichbar-machen": "Du rechnest Packungen auf dieselbe Bedarfsmenge um und belegst Rabatt und Lieferkosten."
+    }
+  },
+  "dateien-berichte-pruefen": {
+    "label": "Dateien und PDF-Berichte prüfen",
+    "search": "PDF-Bericht geprüfte Quelldaten Tabelle Abweichung Auftragsmappe Kontrollrechnung",
+    "courses": {
+      "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": "Du prüfst einen erzeugten PDF-Bericht anhand der zugrunde liegenden Tabelle.",
+      "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen": "Du prüfst Dateien und legst nachvollziehbare Auftragsmappen mit getrennten Ausgaben an."
+    }
+  },
+  "wissen-dokumentieren": {
+    "label": "Fachwissen und Begriffe dokumentieren",
+    "search": "Fachbegriffe Glossar technische Dokumentation Wissensprojekt konsistent zweisprachig",
+    "courses": {
+      "mit-chatgpt-fachbegriffe-konsistent-verwenden": "Du legst ein Glossar mit freigegebenen Benennungen und nachvollziehbaren Fundstellen an.",
+      "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": "Du hältst Quellen und Arbeitsaufträge in einem Wissensprojekt zusammen."
+    }
+  },
+  "ki-ergebnisse-pruefen": {
+    "label": "KI-Ausgaben und Modelle vergleichen",
+    "search": "ChatGPT Antworten testen Prompt Gegenprobe JSON Ausgabe Modell Ollama Qualität Sollwert",
+    "courses": {
+      "chatgpt-antworten-testen-und-prompts-messbar-verbessern": "Du vergleichst zwei Prompts an denselben Aufgaben und dokumentierst die Gegenproben.",
+      "json-ausgaben-mit-chatgpt-erzeugen-und-prufen": "Du prüfst, ob eine JSON-Ausgabe die erwarteten Felder und Werte enthält.",
+      "lokale-ki-mit-ollama-modelle-fair-vergleichen": "Du vergleichst zwei lokale Modelle mit denselben Aufgaben und festgelegten Sollwerten."
+    }
+  },
+  "oberflaechen-testen": {
+    "label": "Web-Oberflächen bauen und testen",
+    "search": "Web-App Barrierefreiheit mehrsprachig offline Formular Tastatur",
+    "courses": {
+      "mit-codex-eine-webseite-auf-barrieren-prufen": "Du prüfst eine Seite auf Hindernisse bei Tastaturbedienung und Navigation.",
+      "mit-openai-codex-ein-gepruftes-webformular-bauen": "Du baust ein Formular und prüfst gültige und ungültige Eingaben.",
+      "mit-codex-eine-web-app-mehrsprachig-machen": "Du prüfst Sprachwechsel, Datumsformate und Pluralformen einer Web-App.",
+      "mit-codex-eine-browser-app-offline-bereitstellen": "Du prüfst eine Browser-App darauf, ob sie auch ohne Verbindung sinnvoll benutzbar bleibt."
+    }
+  },
+  "schnittstellen-pruefen": {
+    "label": "Schnittstellen und Abfragen prüfen",
+    "search": "API MCP OpenAPI Schnittstelle Vertragstest JSON SQLite SQL Abfrage",
+    "courses": {
+      "mit-codex-eine-api-dokumentation-bauen-und-testen": "Du prüfst die API-Dokumentation gegen echte Antworten des Übungsservers.",
+      "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": "Du prüfst, ob die Antworten eines MCP-Werkzeugs seinem vereinbarten Vertrag entsprechen.",
+      "einen-lokalen-mcp-server-mit-openai-codex-verbinden": "Du verbindest einen lokalen MCP-Server und prüfst seine Werkzeuge.",
+      "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": "Du rechnest SQLite-Abfragen mit kleinen Testfällen nach."
+    }
+  },
+  "code-aenderungen-absichern": {
+    "label": "Codex-Aufträge und Git-Änderungen absichern",
+    "search": "Codex AGENTS Git Arbeitsauftrag Änderung Test Rücknahme Repository",
+    "courses": {
+      "mit-agents-dateien-verlassliche-codex-auftrage-bauen": "Du schreibst verlässliche Codex-Aufträge mit überprüfbaren Abnahmekriterien.",
+      "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": "Du prüfst einen Git-Diff und kannst eine fehlerhafte Änderung gezielt zurücknehmen."
+    }
+  },
+  "arbeitsablaeufe-planen": {
+    "label": "KI-Arbeitsabläufe und Übergaben planen",
+    "search": "KI Agent Prozess Freigabe Pilot Schicht Übergabe Human Review",
+    "courses": {
+      "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": "Du zeichnest einen Ablauf mit getrennten Aufgaben für Menschen und KI.",
+      "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": "Du prüfst Rückstände und Übergaben mit einem fiktiven Schichtplan.",
+      "ki-agenten-im-buro-mit-freigabepunkten-steuern": "Du legst fest, an welchen Stellen ein Agent auf Freigabe wartet.",
+      "einen-ki-pilotversuch-im-team-auswerten": "Du wertest einen fiktiven Pilotversuch aus und leitest eine Entscheidung aus den Werten ab."
+    }
+  },
+  "personalplanung-pruefen": {
+    "label": "Personal, Kompetenzen und Lernbudget planen",
+    "search": "Personalwesen HR Personalplanung Skills Lernbudget Kompetenzen Mitarbeiter Feedback",
+    "courses": {
+      "personalplanung-mit-ki-skills-und-lernbudget-prufen": "Du prüfst, ob ein Lernbudget zu den belegten Kompetenzlücken und verfügbaren Mitteln passt.",
+      "ki-im-personalwesen-kompetenzen-und-feedback-prufen": "Du prüfst Aussagen über Kompetenzen und Feedback an fiktiven Quellen."
+    }
+  },
+  "kundenfeedback-auswerten": {
+    "label": "Kunden- und Produktfeedback auswerten",
+    "search": "Kundenfeedback Kundenservice Customer Success Abwanderung Produktfeedback priorisieren",
+    "courses": {
+      "produktfeedback-mit-chatgpt-priorisieren-und-belegen": "Du belegst die Priorität von Produktproblemen an den Originalmeldungen.",
+      "ki-fur-customer-success-abwanderung-fruh-erkennen": "Du prüfst Warnsignale für Abwanderung anhand fiktiver Kontodaten und Nachrichten."
+    }
+  },
+  "ki-ausprobieren": {
+    "label": "KI-Grundlagen an Beispielen ausprobieren",
+    "search": "KI Grundlagen ChatGPT Einsteiger Alltag neuronale Netze ausprobieren",
+    "courses": {
+      "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": "Du beginnst mit kleinen Aufgaben und kontrollierst Antworten anhand eines Mitmachhefts.",
+      "neuronale-netze-verstehen-und-im-browser-trainieren": "Du trainierst ein kleines neuronales Netz im Browser und vergleichst die Ergebnisse."
+    }
+  },
+  "konten-schuetzen": {
+    "label": "Konten und digitale Identität schützen",
+    "search": "digitaler Selbstschutz Sicherheit Konten Identität Zugang Smartphone Einstellungen",
+    "courses": {
+      "digitaler-selbstschutz-konten-geld-identitat-sichern": "Du prüfst typische Sicherheitsrisiken und Einstellungen an einem eigenen Gerät."
     }
   }
 }

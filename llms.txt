@@ -11,6 +11,8 @@
 - [Freie KI-Übungen und Lernwege](https://ki-pflichtschulung.online/lernwege/): Aufgaben, Musterlösungen und Kursfolgen.
 - [Praxisfälle mit Testdaten](https://ki-pflichtschulung.online/praxis/): Nachvollziehbare Aufgaben mit Ergebnissen.
 - [KI-Unterrichtsmaterial](https://ki-pflichtschulung.online/unterrichtsmaterial/): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.
+- [CSV-Dateien im Browser abgleichen](https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/): Lokaler Vergleich nach Schlüsseln und Mengen.
+- [KI-Kompetenzplan](https://ki-pflichtschulung.online/artikel/ki-kompetenzplan/): Bearbeitbare Word-Vorlage mit ausgefülltem Beispiel.
 - [Prüfbegriffe](https://ki-pflichtschulung.online/pruefbegriffe/): Definitionen anhand der Beispiele.
 - [Redaktionelle Prüfmethodik](https://ki-pflichtschulung.online/redaktion/): Herkunft und Prüfbarkeit der Inhalte.
 - [Dozent Dominik Schuller](https://ki-pflichtschulung.online/dozent/): Informationen zur Lehrmethode.
@@ -93,6 +95,8 @@
 - [KI-Antworten an Originalquellen prüfen](https://ki-pflichtschulung.online/praxis/ki-antworten-mit-fundstellen-pruefen/#loesung): Der Werkstatttermin bleibt am Freitag um 15:30 Uhr in Raum A. Der freigegebene Änderungsvermerk B2 belegt Zeit und Raum. C3 ist eine Anfrage zum Raumwechsel, deren Bestätigung noch aussteht.
 - [Python-CSV-Import mit Testdaten prüfen](https://ki-pflichtschulung.online/praxis/ki-generierten-python-csv-import-pruefen/#loesung): Prüfe den importierten Zustand statt einer Erfolgsmeldung. Die Beispieldatei enthält drei Datensätze, bewahrt den Hinweis „Griff, rot“ und unterscheidet die Rohwerte „0“ und leer.
 - [KI-Einsatz vor der Freigabe prüfen](https://ki-pflichtschulung.online/praxis/ki-einsatz-freigabe-pruefen/#loesung): Im Übungsfall ist ein interner Entwurf mit fiktiven Daten zulässig. Eine reale Kundennummer ohne Freigabe und ein automatischer Versand verbindlicher Zusagen bleiben außerhalb des Piloten.
+- [Lieferantenangebote auf 100 Stück umrechnen](https://ki-pflichtschulung.online/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#loesung): A kostet 172,00 Euro und erfüllt die bestätigte Lieferfrist. B kostet ohne Skonto 170,00 Euro, hat aber noch keinen bestätigten Ankunftstermin. 166,60 Euro werden nur bei erfüllter Skontobedingung fällig.
+- [Einen PDF-Monatsbericht anhand der CSV prüfen](https://ki-pflichtschulung.online/praxis/pdf-monatsbericht-anhand-csv-pruefen/#loesung): Der Novemberbericht muss 100,00 Euro netto ausweisen. M-01 zählt einmal mit 120,00 Euro, M-02 mindert die Summe um 20,00 Euro. Das Beispiel-PDF weist 120,00 Euro aus und liegt damit 20,00 Euro zu hoch.
 
 ### Praxisanleitungen
 

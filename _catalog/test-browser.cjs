@@ -1,11 +1,81 @@
 const assert = require('node:assert/strict');
+const {readFile} = require('node:fs/promises');
 const {chromium, webkit} = require('playwright');
+const csvTool = require('../assets/csv-abgleich-core.js');
 
 const preview = process.env.KIP_PREVIEW || 'http://127.0.0.1:8765';
 const origin = 'https://ki-pflichtschulung.online';
 const runtime = process.argv.includes('--webkit') ? webkit : chromium;
 
+function checkCsvRules() {
+  const {decode, read, compare, exportRows} = csvTool;
+  const windowsBytes = Uint8Array.from([73, 68, 59, 78, 97, 109, 101, 10, 52, 50, 59, 77, 252, 108, 108, 101, 114]);
+  assert.deepEqual(read(decode(windowsBytes)).rows[0].values, ['42', 'Müller']);
+  const quoted = read('\ufeffID,Name\r\n0042,"A, ""B""\r\nC"\r\n42,D');
+  assert.deepEqual(quoted.rows, [
+    {line: 2, values: ['0042', 'A, "B"\r\nC']}, {line: 4, values: ['42', 'D']},
+  ]);
+  assert.deepEqual(read('ID\n""\nB').rows[0].values, ['']);
+  assert.throws(() => read('ID;Menge\n1;2;3'), /Trennzeichen/);
+  assert.throws(() => read('ID;ID\n1;2', 'semicolon'), /eindeutigen Namen/);
+  assert.throws(() => read('ID,"Name\n1,A', 'comma'), /offenes Anführungszeichen/);
+  const a = read('ID;Menge\n0042;0,2\n42;0,1\n"=1+2";K.A.\nA;2\nA;3\n;4\nL;7');
+  const b = read('Artikel\tZahl\n42\t0.3\n0042\t0.2\n=1+2\t4\nA\t3\nB\t-3\n');
+  const settings = [{key: 0, amount: 1}, {key: 0, amount: 1}];
+  const output = compare([a, b], settings);
+  assert.deepEqual(output.map(row => [row.key, row.kind, row.difference]), [
+    ['0042', 'equal', '0'], ['42', 'changed', '0,2'], ['=1+2', 'invalid', ''],
+    ['A', 'duplicate', ''], ['L', 'left', ''], ['B', 'right', ''], ['', 'missing', ''],
+  ]);
+  assert.equal(output[3].leftLines, '5, 6');
+  assert.match(exportRows(output), /^\ufeff"Schlüssel"/);
+  assert.ok(exportRows(output).includes("\"'=1+2\";\"Menge unlesbar\""));
+  assert.ok(exportRows(output).includes('"-3"'));
+}
+
+async function checkCsvTool(context, page) {
+  const destination = origin + '/werkzeuge/csv-abgleich/';
+  const traffic = [];
+  const ownAssets = request => traffic.push(request.url());
+  context.on('request', ownAssets);
+  try {
+    await page.goto(destination);
+    assert.match(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), /connect-src 'none'/);
+    const files = [
+      {name: 'bestand.csv', mimeType: 'text/csv', buffer: Buffer.from('ID;Menge\n0042;8\n42;2\nA;1\nA;2\n;4')},
+      {name: 'lieferung.tsv', mimeType: 'text/tab-separated-values', buffer: Buffer.from('Artikel\tZahl\n0042\t8\n42\t4\nB\t2')},
+    ];
+    await page.locator('#csv-file-a').setInputFiles(files[0]);
+    await page.locator('#csv-file-b').setInputFiles(files[1]);
+    await page.locator('#csv-key-a').selectOption({label: 'ID'});
+    await page.locator('#csv-key-b').selectOption({label: 'Artikel'});
+    await page.locator('#csv-amount-a').selectOption({label: 'Menge'});
+    await page.getByRole('button', {name: 'Listen abgleichen'}).click();
+    assert.match(await page.locator('[data-csv-message]').innerText(), /beiden Dateien eine Mengenspalte/);
+    await page.locator('#csv-amount-b').selectOption({label: 'Zahl'});
+    await page.getByRole('button', {name: 'Listen abgleichen'}).click();
+    assert.match(await page.locator('[data-csv-totals]').innerText(), /Doppelter Schlüssel.*Schlüssel fehlt/);
+    assert.deepEqual(await page.getByRole('row').filter({hasText: 'Menge geändert'}).locator('td').allTextContents(),
+      ['42', 'Menge geändert', '3', '3', '2', '4', '2']);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    const [download] = await Promise.all([
+      page.waitForEvent('download'), page.getByRole('button', {name: 'Ergebnis als CSV speichern'}).click(),
+    ]);
+    assert.equal(download.suggestedFilename(), 'csv-abgleich-ergebnis.csv');
+    const exported = await readFile(await download.path(), 'utf8');
+    assert.match(exported, /"0042";"Gleich"/);
+    await page.locator('#csv-file-a').setInputFiles([]);
+    assert.equal(await page.locator('[data-csv-output]').isVisible(), false);
+    assert.ok(await page.getByRole('button', {name: 'Listen abgleichen'}).isDisabled());
+    assert.ok(traffic.every(url => url.startsWith(origin + '/')), traffic.join('\n'));
+    assert.equal(await page.evaluate(() => window.dataLayer), undefined);
+  } finally {
+    context.off('request', ownAssets);
+  }
+}
+
 async function checkBrowser() {
+  checkCsvRules();
   const browser = await runtime.launch();
   try {
     const context = await browser.newContext({viewport: {width: 360, height: 800}});
@@ -62,6 +132,11 @@ async function checkBrowser() {
     assert.match(await page.locator('#kurswahl-vorschlaege li').first().innerText(), /zwei Inventurlisten/);
     assert.match(await page.locator('#kurswahl-vorschlaege li a').first().getAttribute('href'), /mit-chatgpt-zwei-datenlisten-abgleichen/);
     assert.equal(await page.locator('#kurswahl-ergebnis').evaluate(node => node === document.activeElement), true);
+
+    await page.locator('#kurswahl-aufgabe').selectOption('angebote-vergleichen');
+    await page.getByRole('button', {name: 'Kurse vorschlagen'}).click();
+    assert.match(await page.locator('#kurswahl-vorschlaege a').first().getAttribute('href'),
+      /mit-chatgpt-lieferantenangebote-vergleichbar-machen/);
 
     const search = page.getByRole('searchbox', {name: 'Kurs suchen'});
     const lastCourse = require('./courses.json').at(-1);
@@ -268,6 +343,29 @@ async function checkBrowser() {
       assert.equal(handoff.at(-1), expected);
     }
     await mobileContext.close();
+
+    await page.setViewportSize({width: 320, height: 720});
+    await checkCsvTool(context, page);
+    for (const [slug, evidence] of Object.entries(require('./course-evidence.json'))) {
+      await page.goto(origin + '/kurse/' + slug + '/');
+      const trial = page.locator('#arbeitsprobe');
+      assert.match(await trial.innerText(), /Video auf Udemy/);
+      assert.equal(await trial.getByRole('link').getAttribute('href'), evidence.url);
+      assert.match(await page.locator('[data-cta-position="hero"]').getAttribute('href'), /referralCode=/);
+      if (slug.startsWith('eu-ai-act-')) {
+        assert.match(await page.locator('[data-completion-note]').innerText(), /Abschlusstest und ein Udemy-Kurszertifikat/);
+      }
+    }
+    await page.goto(origin + '/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#loesung');
+    assert.match(await page.locator('#loesung').innerText(), /172,00 €.*170,00 €.*166,60 €/s);
+    await page.goto(origin + '/praxis/pdf-monatsbericht-anhand-csv-pruefen/#loesung');
+    assert.match(await page.locator('#loesung').innerText(), /100,00 €.*20,00 € zu hoch/s);
+    await page.goto(origin + '/artikel/ki-kompetenzplan/');
+    const templateLink = page.getByRole('link', {name: 'KI-Kompetenzplan als Word-Datei herunterladen'});
+    const document = await context.request.get(preview + await templateLink.getAttribute('href'));
+    assert.ok(document.ok());
+    assert.equal((await document.body()).subarray(0, 4).toString('hex'), '504b0304');
+    assert.deepEqual(errors, []);
 
     const plain = await browser.newContext({javaScriptEnabled: false});
     const withoutScripts = await plain.newPage();

@@ -177,5 +177,153 @@
     ],
     "mistake": "Ein erfolgreicher Test mit fiktiven Daten gibt noch keine Antwort auf automatische Außenwirkung. Prüfe T3 separat und kontrolliere, ob vor einer verbindlichen Zusage tatsächlich ein Mensch freigibt.",
     "limit": "Die Regeln R1 bis R3 gehören zur fiktiven Organisation. Für einen echten Einsatz muss die zuständige Stelle die konkreten Regeln und Anforderungen bestimmen."
+  },
+  {
+    "slug": "lieferantenangebote-auf-100-stueck-umrechnen",
+    "title": "Lieferantenangebote auf 100 Stück umrechnen",
+    "short": "Zwei Lieferantenangebote vergleichbar machen",
+    "description": "Rechne zwei fiktive Lieferantenangebote auf 100 Stück um. Vergleiche Nettopreis, Fracht, Skonto und den bestätigten Ankunftstermin mit Beispieldatei.",
+    "answer": "A kostet 172,00 Euro und erfüllt die bestätigte Lieferfrist. B kostet ohne Skonto 170,00 Euro, hat aber noch keinen bestätigten Ankunftstermin. 166,60 Euro werden nur bei erfüllter Skontobedingung fällig.",
+    "task": "Das fiktive Forum Falzsteg braucht 100 Mappen bis 9. Mai 2027. Vergleiche beide Angebote netto und prüfe, ob die Ware rechtzeitig eintrifft. Die Bestandteile der zwei fiktiven Angebotsbelege stehen in der CSV.",
+    "topic": "chatgpt",
+    "course": "mit-chatgpt-lieferantenangebote-vergleichbar-machen",
+    "guide": "/artikel/datenlisten-mit-chatgpt-abgleichen/",
+    "related": "Im Udemy-Kurs baust du eine Angebotsmatrix für drei Originalbelege und dokumentierst die offenen Rückfragen für den Einkauf.",
+    "image": "/assets/datenkompetenz-vergleich.png",
+    "terms": [
+      "fundstelle",
+      "gegenprobe",
+      "offener-pruefpunkt"
+    ],
+    "files": [
+      [
+        "lieferantenvergleich-angebote.csv",
+        "Zwei Angebote mit Fundstellen als CSV laden"
+      ]
+    ],
+    "columns": [
+      "Prüfpunkt",
+      "Ergebnis",
+      "Grund"
+    ],
+    "rows": [
+      [
+        "A netto",
+        "172,00 €",
+        "Vier Packungen zu je 40,00 € plus 12,00 € Fracht."
+      ],
+      [
+        "B netto",
+        "170,00 €",
+        "Ein Los mit 100 Stück. Fracht ist enthalten."
+      ],
+      [
+        "B mit Skonto",
+        "166,60 €",
+        "Zwei Prozent Ermäßigung bei Zahlung innerhalb von sieben Tagen."
+      ],
+      [
+        "Ankunft A",
+        "Bestätigt am 8. Mai",
+        "Die Angebotsklausel nennt ausdrücklich die Ankunft."
+      ],
+      [
+        "Ankunft B",
+        "Offen",
+        "Der Versandtag 6. Mai gibt keinen bestätigten Ankunftstermin."
+      ]
+    ],
+    "steps": [
+      [
+        "Gleiche Bedarfsmenge festlegen",
+        "Teile die benötigten 100 Stück durch die Packungsgröße. Setze nur ganze Packungen an."
+      ],
+      [
+        "Fracht und Skonto getrennt schreiben",
+        "Vergleiche zuerst die Nettosummen inklusive Fracht. Stelle einen möglichen Zahlbetrag daneben und halte die Bedingung fest."
+      ],
+      [
+        "Den Termin am Beleg prüfen",
+        "Verlange für die Entscheidung einen bestätigten Ankunftstermin. Formuliere für B die konkrete Rückfrage nach einer Ankunft bis 9. Mai."
+      ]
+    ],
+    "mistake": "Wer Versand und Ankunft gleichsetzt, kann voreilig das günstigere, aber zeitlich ungeklärte Angebot auswählen. Bestätigt B die Ankunft bis 9. Mai schriftlich, erfüllt auch B die Frist und kostet 2,00 Euro weniger.",
+    "limit": "Der Fall vergleicht fiktive Nettopreise und einen Muss-Termin. Zusätzliche Kriterien wie Qualität oder Zahlungsrisiken müssten in einem echten Vergleich separat belegt werden."
+  },
+  {
+    "slug": "pdf-monatsbericht-anhand-csv-pruefen",
+    "title": "Einen PDF-Monatsbericht anhand der CSV prüfen",
+    "short": "Einen Summenfehler in einem PDF-Bericht belegen",
+    "description": "Prüfe einen fiktiven PDF-Monatsbericht anhand fünf CSV-Zeilen. Rechne Gutschrift und Dublette unabhängig nach und dokumentiere die Abweichung.",
+    "answer": "Der Novemberbericht muss 100,00 Euro netto ausweisen. M-01 zählt einmal mit 120,00 Euro, M-02 mindert die Summe um 20,00 Euro. Das Beispiel-PDF weist 120,00 Euro aus und liegt damit 20,00 Euro zu hoch.",
+    "task": "Das fiktive Servicewerk Mühlenbogen legt einen PDF-Bericht zur Abnahme vor. Laut Berichtsregel zählen nur freigegebene Novemberzeilen, identische Belege einmal und Gutschriften mit ihrem Vorzeichen. Vergleiche PDF und CSV.",
+    "topic": "entwicklung",
+    "course": "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen",
+    "guide": "/artikel/codex-regressionstest-python-unittest/",
+    "related": "Im Udemy-Kurs baust du einen ausführlicheren A4-Bericht und prüfst Belegkennungen, Beträge sowie Tabellenköpfe über mehrere Seiten.",
+    "image": "/assets/codex-python-pruefbericht.jpg",
+    "terms": [
+      "soll-ergebnis",
+      "dubletten",
+      "gegenprobe"
+    ],
+    "files": [
+      [
+        "pdf-monatsbericht-quelldaten.csv",
+        "Fünf Quelldatensätze als CSV laden"
+      ],
+      [
+        "pdf-monatsbericht-zur-pruefung.pdf",
+        "PDF-Bericht zur Abnahme laden"
+      ]
+    ],
+    "columns": [
+      "Prüfpunkt",
+      "Soll bzw. Befund",
+      "Grund"
+    ],
+    "rows": [
+      [
+        "M-01",
+        "120,00 € einmal",
+        "Die zweite Zeile ist eine identische Dublette."
+      ],
+      [
+        "M-02",
+        "−20,00 €",
+        "Die freigegebene Gutschrift mindert die Summe."
+      ],
+      [
+        "M-03 und M-04",
+        "Nicht in der Summe",
+        "M-03 ist offen. M-04 gehört in den Oktober."
+      ],
+      [
+        "Sollsumme",
+        "100,00 €",
+        "12.000 Cent minus 2.000 Cent."
+      ],
+      [
+        "PDF-Befund",
+        "20,00 € zu hoch",
+        "Auf Seite 1 steht eine Berichtssumme von 120,00 €."
+      ]
+    ],
+    "steps": [
+      [
+        "Nach Zeitraum und Freigabe trennen",
+        "Wähle die freigegebenen Novemberzeilen. Protokolliere den Grund für jede ausgeschlossene Zeile."
+      ],
+      [
+        "Unabhängig in Cent rechnen",
+        "Vergleiche doppelte Belegzeilen. Zähle M-01 einmal und übernimm M-02 mit seinem negativen Wert."
+      ],
+      [
+        "PDF visuell abnehmen",
+        "Prüfe sichtbare Belegnummern, Beträge und Tabellenkopf. Trage für Seite 1 die angezeigte und die erwartete Summe ein."
+      ]
+    ],
+    "mistake": "Wer nur die sichtbaren Belegzeilen liest, kann die falsche Berichtssumme übersehen. Ändere in einer Kopie die Gutschrift auf offen. Dann stimmen 120,00 Euro als Sollsumme, M-02 gehört aber auch aus der Tabelle der berücksichtigten Belege entfernt.",
+    "limit": "Die Arbeitsprobe deckt einen Summenfehler auf einer Seite ab. Ein mehrseitiger Bericht braucht zusätzliche Sichtprüfungen für Seitenumbrüche und wiederkehrende Tabellenköpfe."
   }
 ]
