@@ -3,6 +3,13 @@
   const id = script.dataset.measurementId;
   if (!/^G-[A-Z0-9]+$/.test(id) || location.hostname !== 'ki-pflichtschulung.online') return;
 
+  const qa = new URLSearchParams(location.search).getAll('analytics_test');
+  if (qa.length === 1 && qa[0] === '1') {
+    try { sessionStorage.setItem('kip-analytics-qa', '1'); } catch { /* Current document only. */ }
+    return;
+  }
+  try { if (sessionStorage.getItem('kip-analytics-qa') === '1') return; } catch { /* Storage is optional. */ }
+
   const key = 'kip-analytics-choice-v1';
   const landingKey = 'kip-analytics-entry';
   const videoKey = 'kip-youtube-campaign';
@@ -16,6 +23,13 @@
   const disabled = 'ga-disable-' + id;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = location.origin + path;
+  const journey = {
+    finder_open: ['open'], finder_result: ['match', 'empty'], compare_open: ['open'],
+    learning_open: ['open'], learning_course: ['open'], resource_open: ['open'],
+    exercise_checked: ['correct', 'retry'],
+    learning_feedback: ['self_solved', 'solved_with_help', 'unclear_task', 'unclear_solution'],
+    course_fit_feedback: ['criteria_clear', 'level_unclear', 'tool_unclear', 'time_unclear']
+  };
   const denied = {
     analytics_storage: 'denied', ad_storage: 'denied',
     ad_user_data: 'denied', ad_personalization: 'denied'
@@ -160,7 +174,7 @@
   panel.setAttribute('aria-labelledby', 'analytics-heading');
   panel.hidden = true;
   panel.innerHTML = '<div><h2 id="analytics-heading" tabindex="-1">Optionale Statistik</h2>'
-    + '<p>Mit deiner Einwilligung zählen wir Seitenaufrufe und Udemy-Klicks. Bekannte Kampagnen von YouTube, dem Google-Unternehmensprofil und ChatGPT ordnen wir bis zu 30 Minuten im selben Tab zu. '
+    + '<p>Mit deiner Einwilligung zählen wir Seitenaufrufe, Schritte zur Kurswahl, Udemy-Klicks und freiwillige Antworten ohne Freitext. Bekannte Kampagnen von YouTube, dem Google-Unternehmensprofil und ChatGPT ordnen wir bis zu 30 Minuten im selben Tab zu. '
     + '<a href="/datenschutz.html#statistik">Datenschutz</a></p></div>'
     + '<div class="analytics-actions"><button type="button" value="declined">Ablehnen</button>'
     + '<button type="button" value="accepted">Erlauben</button></div>';
@@ -202,6 +216,18 @@
   if (choice === 'accepted') start();
   else if (choice !== 'declined') panel.hidden = false;
 
+  function recordJourney(action, value, course) {
+    if (!active || !Object.hasOwn(journey, action) || !journey[action].includes(value)) return false;
+    const channel = continuingAcquisition();
+    const video = continuingVideo();
+    gtag('event', 'site_journey', {
+      journey_action: action, journey_value: value, entry_page: entry, page_location: page,
+      ...(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(course || '') ? {course_slug: course} : {}),
+      ...(video ? {youtube_video: video} : channel ? {traffic_channel: channel} : {})
+    });
+    return true;
+  }
+
   function recordAction(event) {
     if (!active || (event.type === 'auxclick' && event.button !== 1)) return;
     const link = event.target.closest('a[data-udemy-course][data-cta-position]');
@@ -213,6 +239,8 @@
           entry_page: entry, page_location: page, page_referrer: referrer
         });
       }
+      const step = event.target.closest('a[data-journey]');
+      if (step && step.origin === location.origin) recordJourney(step.dataset.journey, 'open');
       return;
     }
     if (link.hostname !== 'www.udemy.com') return;
@@ -236,6 +264,7 @@
       search_action: detail.action, search_result: detail.result,
       tool_filter: detail.tool, level_filter: detail.level,
       topic_filter: detail.topic, duration_filter: detail.duration,
+      ...(typeof detail.setup === 'string' && ['alle', 'browser', 'lokal'].includes(detail.setup) ? {setup_filter: detail.setup} : {}),
       page_location: page, page_referrer: referrer
     });
   });
@@ -246,5 +275,9 @@
       course_slug: detail.course, result_source: detail.source,
       page_location: page, page_referrer: referrer, transport_type: 'beacon'
     });
+  });
+  document.addEventListener('site_journey', event => {
+    const {action, value, course} = event.detail || {};
+    if (recordJourney(action, value, course) && event.cancelable) event.preventDefault();
   });
 })();

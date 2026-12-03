@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ki-pflichtschulung.online/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/selbsttest/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/ai-act-fristen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/artikel/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/artikel/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/artikel/ist-ki-schulung-pflicht/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/artikel/ai-act-risikoklassen/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/artikel/kundendaten-in-chatgpt/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/artikel/verbotene-ki-praktiken/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/artikel/ki-schulungsnachweis/</loc><lastmod>2026-12-02</lastmod></url>
   <!-- Kurskatalog Start -->
-  <url><loc>https://ki-pflichtschulung.online/kurse/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/themen/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/dozent/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/themen/chatgpt-und-notebooklm/</loc><lastmod>2026-12-02</lastmod></url>
@@ -18,41 +18,46 @@
   <url><loc>https://ki-pflichtschulung.online/themen/ki-kompetenz-und-sicherheit/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/themen/datenanalyse-mit-ki/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/themen/ki-im-arbeitsalltag/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/vergleichen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/ki-fur-customer-success-abwanderung-fruh-erkennen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/neuronale-netze-verstehen-und-im-browser-trainieren/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/rag-zum-nachbauen-mit-einem-lokalen-handbuch/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/mit-codex-eine-webseite-auf-barrieren-prufen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/produktfeedback-mit-chatgpt-priorisieren-und-belegen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/ki-agenten-im-buro-mit-freigabepunkten-steuern/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/mit-chatgpt-einen-30-tage-onboardingplan-erstellen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/json-ausgaben-mit-chatgpt-erzeugen-und-prufen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/einen-ki-pilotversuch-im-team-auswerten/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/mit-agents-dateien-verlassliche-codex-auftrage-bauen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/chatgpt-antworten-testen-und-prompts-messbar-verbessern/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/mit-openai-codex-ein-gepruftes-webformular-bauen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/ki-im-team-einfuhren-kommunikation-mit-chatgpt/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/interne-schulungen-mit-chatgpt-erstellen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ki-pflichtschulung.online/kurse/digitaler-selbstschutz-konten-geld-identitat-sichern/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/vergleichen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/lernwege/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/hilfe/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/lernwege/quellen-pruefen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/lernwege/daten-pruefen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/lernwege/python-aenderungen-testen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/ki-fur-customer-success-abwanderung-fruh-erkennen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/neuronale-netze-verstehen-und-im-browser-trainieren/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/rag-zum-nachbauen-mit-einem-lokalen-handbuch/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/mit-codex-eine-webseite-auf-barrieren-prufen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/produktfeedback-mit-chatgpt-priorisieren-und-belegen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/ki-agenten-im-buro-mit-freigabepunkten-steuern/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/mit-chatgpt-einen-30-tage-onboardingplan-erstellen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/json-ausgaben-mit-chatgpt-erzeugen-und-prufen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/einen-ki-pilotversuch-im-team-auswerten/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/mit-agents-dateien-verlassliche-codex-auftrage-bauen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/chatgpt-antworten-testen-und-prompts-messbar-verbessern/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/mit-openai-codex-ein-gepruftes-webformular-bauen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/ki-im-team-einfuhren-kommunikation-mit-chatgpt/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/interne-schulungen-mit-chatgpt-erstellen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ki-pflichtschulung.online/kurse/digitaler-selbstschutz-konten-geld-identitat-sichern/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/</loc><lastmod>2026-12-02</lastmod></url>

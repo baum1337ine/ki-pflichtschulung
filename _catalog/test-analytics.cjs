@@ -27,7 +27,11 @@ function setup(url, session = new Map(), choice = undefined) {
     click:()=>handlers.click({type:'click',target:{closest:s=>s.includes('data-udemy-course')?link:null}}),
     practice:(url)=>handlers.click({type:'click',target:{closest:s=>s.includes('data-practice-course')?
       {origin:url,dataset:{practiceCourse:'codex',practicePosition:'hero'}}:null}}),
-    event:(name,detail)=>handlers[name]({detail}),
+    event:(name,detail)=>{
+      let recorded = false;
+      handlers[name]?.({detail, cancelable: true, preventDefault(){recorded = true;}});
+      return recorded;
+    },
     fields:name=>(window.dataLayer??[]).find(x=>x[0]==='event'&&x[1]===name)?.[2],
     settings:()=>window.dataLayer?.find(x=>x[0]==='config')?.[2]
   };
@@ -111,4 +115,19 @@ search.event('catalog_result_click', searchResult);
 assert.equal(search.fields('catalog_result_click').course_slug, 'beispielkurs');
 assert.equal(search.fields('catalog_result_click').result_source, 'finder');
 assert.equal(JSON.stringify(search.window.dataLayer).includes('fiktive-private-anfrage'), false);
+const noConsent = setup(origin+'/lernwege/daten-pruefen/');
+assert.equal(noConsent.event('site_journey', {action:'learning_feedback',value:'self_solved'}), false);
+assert.equal(noConsent.head.length, 0);
+noConsent.choose(1);
+assert.equal(noConsent.event('site_journey', {action:'learning_feedback',value:'private note'}), false);
+assert.equal(noConsent.event('site_journey', {action:'learning_feedback',value:'self_solved'}), true);
+assert.equal(noConsent.fields('site_journey').journey_value, 'self_solved');
+assert.equal(noConsent.fields('site_journey').entry_page, '/lernwege/daten-pruefen/');
+noConsent.choose(0);
+assert.equal(noConsent.event('site_journey', {action:'exercise_checked',value:'correct'}), false);
+const qa = setup(origin+'/?analytics_test=1', new Map(), 'accepted');
+assert.equal(qa.head.length, 0);
+const navigatingQa = setup(origin+coursePath, qa.session, 'accepted');
+assert.equal(navigatingQa.head.length, 0);
+assert.equal(navigatingQa.window.dataLayer, undefined);
 console.log('Einwilligung, bereinigte URLs, Kurssuche und Klickzuordnung für YouTube, Google-Profil und ChatGPT geprüft.');

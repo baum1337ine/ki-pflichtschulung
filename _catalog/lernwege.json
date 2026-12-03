@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "quellen-pruefen",
+    "title": "KI-Lernpfad: Quellen prüfen und belegen",
+    "description": "Lerne an einer fiktiven Veranstaltung, welche von drei widersprüchlichen Quellen du für eine Antwort zitieren kannst.",
+    "label": "Quellen belegen",
+    "result": "Eine kurze Antwort mit genauer Fundstelle schreiben und eine veraltete Angabe erkennen.",
+    "file": "notebooklm-lehruebung.txt",
+    "fileLabel": "Übungsquellen und Bewertungsraster (TXT)",
+    "guide": "/artikel/notebooklm-quellen-pruefen/",
+    "courses": ["notebooklm-fur-einsteiger-quellen-prufen-und-auswerten", "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen", "ollama-im-buro-dokumente-lokal-prufen-und-belegen"],
+    "task": "Eine Einladung vom 5. Mai nennt 15 Uhr. Das unterschriebene Update vom 7. Mai verlegt den Start auf 16 Uhr. Ein älterer Chat wiederholt 15 Uhr. Welche Angabe gehört in dein Briefing?",
+    "hint": "Prüfe zuerst die Gültigkeit. Ein später datiertes Dokument reicht nur dann aus, wenn es die ältere Angabe tatsächlich ersetzt.",
+    "answers": {
+      "a": ["15 Uhr aus der Einladung", "Die Einladung enthält die alte Planung. Prüfe, welche Quelle diese ausdrücklich ändert."],
+      "b": ["16 Uhr aus dem unterschriebenen Update", "Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt."],
+      "c": ["15 Uhr aus dem Chat", "Eine Wiederholung macht die alte Angabe nicht verbindlich. Suche die dokumentierte Änderung."]
+    },
+    "correct": "b",
+    "transfer": "Wähle zwei freigegebene Quellen zu einer Änderung. Notiere Aussage, Datum, gültige Fundstelle und den Grund, warum du die andere Quelle verwirfst.",
+    "teaching": "Gib der Gruppe zuerst nur die ältere Einladung und ergänze dann den Änderungsvermerk. Lass jeweils Datum, Aussage und Fundstelle in eine Tabelle eintragen. Prüfe am Ende gemeinsam, ob der Beleg die zitierte Aussage wirklich trägt."
+  },
+  {
+    "slug": "daten-pruefen",
+    "title": "KI-Lernpfad: Tabellen und Monatsberichte prüfen",
+    "description": "Prüfe eine CSV auf doppelte Zeilen und fehlende Werte und leite daraus eine belegbare Kennzahl ab.",
+    "label": "Tabellen prüfen",
+    "result": "Fehler in einer Tabelle markieren und zeigen, wie sie eine Kennzahl verändern.",
+    "file": "inventur-und-stammdaten.csv",
+    "fileLabel": "Übungsdaten zum Listenabgleich (CSV)",
+    "guide": "/artikel/datenlisten-mit-chatgpt-abgleichen/",
+    "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen", "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht", "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung"],
+    "task": "Eine CSV enthält ID 101 mit Menge 4 zweimal, ID 102 mit leerer Menge und ID 103 mit Menge 6. Für jede ID zählt höchstens eine Zeile. Wie lautet die Summe der eindeutig erfassten Mengen?",
+    "hint": "Zähle 101 einmal. Eine leere Menge bleibt unbekannt und sollte getrennt im Prüfvermerk stehen.",
+    "answers": {
+      "a": ["14, inklusive beider Zeilen für ID 101", "Hier ist die Dublette von 101 noch enthalten. Zähle pro ID höchstens eine Zeile."],
+      "b": ["10 und ein offener Wert für ID 102", "Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen."],
+      "c": ["10 und eine bestätigte Menge von null bei ID 102", "Die Summe stimmt. Aus einer leeren Zelle folgt aber keine bestätigte Null."]
+    },
+    "correct": "b",
+    "transfer": "Prüfe eine freigegebene Beispieltabelle. Halte Regel, betroffene Zeile und Einfluss auf die Kennzahl in einem kurzen Prüfprotokoll fest.",
+    "teaching": "Lass die Gruppe erst unabhängig rechnen und anschließend zwei Ergebnisse vergleichen. Bewertet werden die richtige Summe, der Hinweis auf die Dublette und der offene Wert."
+  },
+  {
+    "slug": "python-aenderungen-testen",
+    "title": "KI-Lernpfad: Python-Änderungen testen",
+    "description": "Reproduziere einen Buchungsfehler, formuliere eine prüfbare Erwartung und sichere den Fix mit einem Regressionstest ab.",
+    "label": "Python-Änderungen prüfen",
+    "result": "Einen Fehler als reproduzierbaren Test formulieren und eine Änderung daran abnehmen.",
+    "file": "wareneingang-prueffaelle.csv",
+    "fileLabel": "Prüffälle für das Python-Projekt (CSV)",
+    "guide": "/artikel/codex-regressionstest-python-unittest/",
+    "courses": ["openai-codex-python-praxisprojekt-von-null-bis-release", "softwaretests-mit-codex-vom-fehler-zum-regressionstest", "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen"],
+    "task": "Eine Buchung mit Menge 3 wurde storniert. Ein erneut eintreffendes Storno mit derselben Kennung soll den Stand unverändert lassen. Welche Prüfung erfasst den Fehler?",
+    "hint": "Führe beide Stornos im selben Test aus. Vergleiche den gespeicherten Stand nach dem ersten und nach dem zweiten Aufruf.",
+    "answers": {
+      "a": ["Prüfen, ob ein einzelnes Storno ohne Fehler läuft", "Damit siehst du die Wiederholung nicht. Führe das Storno zweimal mit derselben Kennung aus."],
+      "b": ["Prüfen, ob der Stand nach dem zweiten Storno unverändert ist", "Richtig. Prüfe außerdem, dass das erste Storno die erwartete Änderung tatsächlich ausführt."],
+      "c": ["Nur prüfen, ob eine Meldung im Terminal erscheint", "Eine Meldung belegt den gespeicherten Stand nicht. Prüfe den Zustand direkt."]
+    },
+    "correct": "b",
+    "transfer": "Wähle einen wiederholbaren Vorgang in einem Übungsprojekt. Notiere Startzustand, Aktion und beobachtbaren Endzustand, bevor du den Code änderst.",
+    "teaching": "Lass zuerst nur einen erfolgreichen Aufruf testen. Führt den Test anschließend mit wiederholtem Aufruf aus und vergleicht den gespeicherten Zustand."
+  }
+]

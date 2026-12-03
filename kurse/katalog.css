@@ -377,6 +377,43 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .course-finder summary { cursor: pointer; font-weight: 720; }
 .course-finder form, .course-finder form > button, .course-finder #kurswahl-ergebnis { margin-top: .8rem; }
 .course-finder li + li { margin-top: .5rem; }
+.course-finder li p { margin-top: .2rem; color: var(--muted); }
+.compare-toggle { align-self: flex-start; margin-top: auto; }
+.compare-selection { margin-block: 1rem; }
+.compare-selection h2 { font-size: 1.3rem; }
+.compare-actions, .feedback-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.compare-toggle[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: white; }
+.learning-choices { margin-block-end: 1.6rem; }
+.learning-prose { max-width: 52rem; }
+.exercise-quiz { margin-block: 1rem; }
+.exercise-quiz fieldset { margin: 0 0 .75rem; border: 0; padding: 0; }
+.exercise-quiz legend, .learning-feedback label { display: block; font-weight: 720; margin-bottom: .35rem; }
+.quiz-option { display: flex; align-items: center; gap: .55rem; padding: .5rem 0; min-height: 2.75rem; }
+.quiz-option input { margin-inline: .25rem; flex-shrink: 0; }
+.exercise-quiz [role="status"]:empty, .learning-feedback [role="status"]:empty { margin: 0; }
+.learning-feedback { padding: .85rem 1rem; margin-block: 1rem; border: 1px solid var(--line); border-radius: .65rem; }
+.feedback-controls select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.9rem;
+  padding: .45rem;
+  border: 1px solid #9da6c3;
+  border-radius: .5rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+.learning-feedback small { display: block; margin-top: .4rem; color: var(--muted); }
+
+@media print {
+  body:has(.teaching-sheet) .site-header,
+  body:has(.teaching-sheet) .site-footer,
+  body:has(.teaching-sheet) .analytics-settings,
+  body:has(.teaching-sheet) .page-hero,
+  .learning-prose:has(.teaching-sheet) > :not(.teaching-sheet),
+  .teaching-sheet button { display: none !important; }
+  .learning-prose:has(.teaching-sheet) { width: auto; padding: 0; }
+}
 .chapter-link { color: inherit; text-decoration-thickness: .075em; text-underline-offset: .15em; }
 [id^="kursabschnitt-"], #mitmach-ergebnis, #praxis-ergebnis { scroll-margin-top: 5rem; }
 .hero-main-actions { align-items: center; margin-block: 1.3rem .85rem; }

@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlsplit
 
 sys.dont_write_bytecode = True
 
-from build import LEGACY_ROUTES, ORIGIN, ROOT, VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, generate, read_catalog, read_json, referral_url, site_header, watch_path
+from build import LEARNING, LEGACY_ROUTES, ORIGIN, ROOT, VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, generate, learning_path, read_catalog, read_json, referral_url, site_header, watch_path
 
 
 class Page(HTMLParser):
@@ -151,7 +151,18 @@ def main():
                 assert target.fragment in pages[target.path].ids, f"{route} führt zu {link}"
 
     catalog_links = {link for link, _ in pages["/kurse/"].links}
-    assert {"kurswahl", "kurswahl-vorschlaege", "kurswahl-status"} <= pages["/kurse/"].ids
+    assert {"kurswahl", "kurswahl-vorschlaege", "kurswahl-status", "einrichtung", "vergleich-auswahl"} <= pages["/kurse/"].ids
+    for way in read_json("lernwege.json"):
+        route = learning_path(way)
+        assert any(link == route for link, _ in pages[LEARNING].links), route
+        assert {"aufgabe", "material", "loesung", "transfer", "unterricht"} <= pages[route].ids
+    assert any(link == LEARNING for link, _ in pages["/"].links)
+    inbound = {
+        urlsplit(urljoin(ORIGIN + route, link)).path
+        for route, page in pages.items()
+        if route.startswith(("/themen/", "/artikel/", LEARNING))
+        for link, _ in page.links
+    }
     by_slug = {course["slug"]: course for course in courses}
     for route, page in pages.items():
         for (slug, position), link in page.booking_positions.items():
@@ -161,6 +172,8 @@ def main():
         path = course_path(course)
         course_page = pages[path]
         assert path in catalog_links and {"praxisbeispiel", "praxis-ergebnis", "gegenprobe"} <= course_page.ids, path
+        assert path in inbound, f"Kurs hat außerhalb des Katalogs keinen Einstieg: {path}"
+        assert {"buchungsfragen", "course_fit_feedback"} <= course_page.ids, path
         for chapter in course["detail"]["outline"]:
             assert chapter["anchor"] in course_page.ids, path
             assert chapter.get("legacyAnchor", chapter["anchor"]) in course_page.ids, path

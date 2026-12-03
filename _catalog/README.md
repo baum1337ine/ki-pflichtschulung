@@ -33,3 +33,29 @@ Die veröffentlichte Website bietet deutschsprachige Udemy-Kurse von Dominik Sch
 - Monatsauswertung je URL mit Suchanfrage, Land, Impressionen, Suchklicks, Besuchen und Udemy-Klicks führen. Zuerst URLs mit substantiellen Impressionen ohne gute Klickrate priorisieren. Text- und Conversion-Änderungen samt Datum im Änderungsprotokoll erfassen. Zitate in KI-Suche mit denselben deutschsprachigen Aufgaben und belegbaren Quellen-URLs vergleichen.
 
 Für YouTube-Kurslinks den Parameter `video` mit einer freigegebenen Kennung verwenden, zum Beispiel `?video=yt-000001`. Neue Kennungen fortlaufend vergeben und die Obergrenze in `assets/analytics.js` auf die letzte tatsächlich freigegebene Kennung setzen. Analytics erhält nach Einwilligung ausschließlich die validierte Kennung, niemals die vollständige URL mit Suchparametern. `youtube_landing` zählt den Einstieg über ein Video. `udemy_click` enthält dieselbe Videokennung, wenn der Besuch noch dem Einstieg zugeordnet ist. Die Zuordnung wird spätestens 30 Minuten nach der letzten erfassten auf die Kampagne bezogenen Interaktion ungültig. Ein Short mit verknüpfter Demo kann Reichweite erzeugen. Der Website-Besuch wird dem Link in der Demo zugeordnet.
+
+## Lernwege, Kurswahl und Antwortdaten
+
+- `lernwege.json` enthält die geordnete Kursfolge, Aufgabe, Hinweis, Musterlösung, Material und die Transferaufgabe. Die Übungsseite bleibt auch ohne JavaScript über die Musterlösung und den Download benutzbar. Ein Arbeitsblatt lässt sich lokal drucken. Kursvergleiche greifen auf dieselben Lernziele, Einstufungen und Anforderungen wie die Kursseiten zu.
+- Der Vergleich hält zunächst bis zu drei Kurse auf der aktuellen Seite. „Auf diesem Gerät merken“ speichert nur angeklickte Katalogkennungen. Gespeicherte Auswahlen bleiben auf dem Gerät löschbar. Der Link zur Auswahl kann unabhängig davon kopiert werden.
+- Das Ereignis `site_journey` enthält `journey_action`, `journey_value`, den bereinigten Einstieg und bei einem Kursbezug den Slug. Die Analyse nutzt ausschließlich die dokumentierten Kategorien aus `assets/analytics.js`. Die Antwortfelder speichern keinen Freitext und funktionieren als freiwillige Statistik. Testläufe im jeweiligen Produktions-Tab mit `?analytics_test=1` an der ersten URL starten. Dieser Tab sendet bis zum Schließen keine Statistik.
+
+## Monatliches Ziel und Wochenentscheidung
+
+Für den rollierenden Bericht sind die letzten 30 vollständigen Tage zu verwenden. Aus den jeweiligen Systemen stammende Exporte getrennt und privat außerhalb des Repositories ablegen. Die Spalten für `python3 _catalog/weekly.py --from YYYY-MM-DD --through YYYY-MM-DD` sind:
+
+| Argument | Spalten (UTF-8 CSV) |
+| --- | --- |
+| `--search` | `engine,intent,page,clicks,impressions`. Je Suchmaschine eine einheitliche Datentabelle verwenden. Fehlende Suchanfragen unter `unbekannt` ausweisen, sofern sie in Seitensummen bestimmbar sind. |
+| `--site` | `entry_type,sessions,sessions_with_next_step,sessions_with_udemy_exit`. Eindeutige einwilligende Sitzungen aus der GA4-Auswertung verwenden. |
+| `--udemy` | `course_id,purchases,refunds,net_revenue,currency`. Nur im Bericht bestätigte eigene Aktionen verwenden und die Währung des Reports beibehalten. |
+| `--feedback` | `value,responses`. Freiwillige Antworten mit `journey_action=learning_feedback` auswerten. |
+
+Der Vergleichswert von 20.000 bezieht sich auf Suchklicks zur eigenen Domain. Für Entscheidungen zuerst die Beobachtungen zu Suchanfragen, Kaufhindernissen und Lernproblemen festhalten. Je Woche je eine prüfbare Änderung auswählen. Vor der Änderung den Ausgangswert und das Ziel notieren. Kleine Stichproben mit freiwilligen Aufgaben-Tests ergänzen. Ein Vergleich bei gleicher Reichweite ist ein Szenario, kein Rankingversprechen.
+
+## Veröffentlichung und Fehlerbehandlung
+
+- `python3 _catalog/live.py --smoke` kontrolliert die kanonischen Hauptwege und die veröffentlichten Such- und Übungsskripte. Die CI ruft nach einer Veröffentlichung mehrfach ab, damit eine kurzfristige Verzögerung allein keinen Fehler auslöst.
+- Wenn ein Import weniger Kurse als erwartet findet, den Revisionsstand beibehalten, die fraglichen veröffentlichen IDs erneut bestätigen und erst nach dieser Prüfung einen Website-PR öffnen. Für neue IDs prüfen, ob Empfehlungslink, tatsächliche Voraussetzungen und Beispielmaterial abgesichert sind.
+- Wenn ein Release die Buchung oder Navigation beeinträchtigt, zuerst den letzten erfolgreichen Website-Commit und den Live-Zustand feststellen. Dann den ursächlichen Website-PR mit einem Revert-PR zurücknehmen und dieselben statischen und Browser-Tests ausführen.
+- Laufende Wiedervorlagen priorisieren Seiten zu Recht, Werkzeugoberflächen und Buchungsbedingungen. Öffentlich datierte Prüfungen beziehen sich auf einen tatsächlichen Test oder eine überprüfte Quelle. Neue Termine und unbestätigte Preise gehören ausschließlich in die private Planung.
