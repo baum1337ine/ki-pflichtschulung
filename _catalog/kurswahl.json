@@ -1,0 +1,53 @@
+{
+  "listen-abgleichen": {
+    "label": "Zwei Listen abgleichen",
+    "search": "zwei Excel-Listen abgleichen Abweichungen finden Inventurlisten vergleichen Dubletten",
+    "courses": {
+      "mit-chatgpt-zwei-datenlisten-abgleichen": "Du vergleichst zwei Inventurlisten und hältst jede Abweichung prüfbar fest.",
+      "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": "Passt, wenn aus den bereinigten Daten anschließend ein Monatsbericht entstehen soll."
+    }
+  },
+  "monatsbericht-pruefen": {
+    "label": "Einen Monatsbericht prüfen",
+    "search": "CSV Monatsbericht Excel Auswertung Zahlen nachrechnen",
+    "courses": {
+      "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": "Du rechnest Kennzahlen nach und belegst sie im Monatsbericht.",
+      "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": "Passt, wenn du zuerst die Herkunft und Qualität der Daten bewerten willst."
+    }
+  },
+  "quellen-pruefen": {
+    "label": "Widersprüche in Dokumenten klären",
+    "search": "Widersprüche Quellen prüfen Dokumentversionen vergleichen Belege Fundstellen",
+    "courses": {
+      "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": "Du belegst Aussagen aus mehreren Dokumenten direkt mit Fundstellen.",
+      "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": "Passt, wenn du in ChatGPT ein Belegregister für mehrere Fassungen erstellen willst.",
+      "ollama-im-buro-dokumente-lokal-prufen-und-belegen": "Passt, wenn du die Aufgabe mit einem lokal laufenden Modell üben willst."
+    }
+  },
+  "python-testen": {
+    "label": "Eine Python-Änderung testen",
+    "search": "Codex Python Änderung Test Fehler Regressionstest",
+    "courses": {
+      "softwaretests-mit-codex-vom-fehler-zum-regressionstest": "Du reproduzierst einen Fehler und sicherst den Fix mit einem Regressionstest ab.",
+      "openai-codex-python-praxisprojekt-von-null-bis-release": "Passt, wenn du ein vollständiges Projekt samt Tests und Release bauen willst.",
+      "ein-bestehendes-python-projekt-mit-codex-ubernehmen": "Passt, wenn du zuerst ein vorhandenes Projekt verstehen und eine Änderung daran abnehmen willst."
+    }
+  },
+  "ki-einsatz-einordnen": {
+    "label": "Einen KI-Einsatz im Beruf einordnen",
+    "search": "KI-Verordnung EU AI Act KI-Kompetenz KI-Schulung",
+    "courses": {
+      "eu-ai-act-ki-schulung-pflichtwissen-praxis": "Du ordnest typische Risiken bei der Nutzung von KI im Beruf ein.",
+      "ki-agenten-im-buro-mit-freigabepunkten-steuern": "Passt, wenn du konkret Zuständigkeiten und Freigaben für einen Agenten planst."
+    }
+  },
+  "schulung-erstellen": {
+    "label": "Eine Schulung oder Einarbeitung vorbereiten",
+    "search": "Weiterbildung interne Schulung Onboarding Einarbeitung Lernpfad",
+    "courses": {
+      "interne-schulungen-mit-chatgpt-erstellen": "Du entwickelst aus einem vorhandenen Arbeitsablauf eine kurze interne Schulung.",
+      "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": "Passt, wenn du eine Einarbeitung mit konkreten Aufgaben für die ersten 30 Tage planst.",
+      "chatgpt-fur-weiterbildung-lernpfade-und-assessments": "Passt, wenn du mehrere Lernpfade aufbauen und die Ergebnisse auswerten willst."
+    }
+  }
+}

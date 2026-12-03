@@ -17,12 +17,12 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=94f4ae559e">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=5eefa6fde2">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Lernwege","item":"https://ki-pflichtschulung.online/lernwege/"},{"@type":"ListItem","position":3,"name":"Python-Änderungen prüfen","item":"https://ki-pflichtschulung.online/lernwege/python-aenderungen-testen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a29a2c1982">
   <script src="/assets/analytics.js?v=53a18bb416" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/assets/lernen.js?v=38ccebf0bf" defer></script>
+  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -43,9 +43,14 @@
       <fieldset><legend>Wähle die passende Antwort</legend><label class="quiz-option"><input type="radio" name="answer" value="a" required> Prüfen, ob ein einzelnes Storno ohne Fehler läuft</label><label class="quiz-option"><input type="radio" name="answer" value="b" required> Prüfen, ob der Stand nach dem zweiten Storno unverändert ist</label><label class="quiz-option"><input type="radio" name="answer" value="c" required> Nur prüfen, ob eine Meldung im Terminal erscheint</label></fieldset>
       <button type="submit" class="button button-dark">Antwort prüfen</button>
       <p data-quiz-result role="status"></p>
+      <button type="button" class="reset-button" data-quiz-retry hidden>Erneut versuchen</button>
     </form>
     <script type="application/json" id="antworten">{"a": "Damit siehst du die Wiederholung nicht. Führe das Storno zweimal mit derselben Kennung aus.", "b": "Richtig. Prüfe außerdem, dass das erste Storno die erwartete Änderung tatsächlich ausführt.", "c": "Eine Meldung belegt den gespeicherten Stand nicht. Prüfe den Zustand direkt."}</script>
     <details id="loesung"><summary>Musterlösung ansehen</summary><p>Richtig. Prüfe außerdem, dass das erste Storno die erwartete Änderung tatsächlich ausführt.</p></details>
+    <div class="quiz-next" data-quiz-next hidden>
+      <p><strong>Dein nächster Schritt.</strong> Einen Parser und ein Datenmodell für Wareneingänge entwerfen</p>
+      <a class="button button-dark" data-journey="learning_course" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/">Zum passenden Kurs</a>
+    </div>
     <form class="learning-feedback" data-feedback="learning_feedback" data-course="" hidden>
   <label for="learning_feedback">Konntest du die Aufgabe danach selbst lösen?</label>
   <div class="feedback-controls"><select id="learning_feedback" required><option value="">Antwort auswählen</option><option value="self_solved">Ja, ohne Hilfe</option><option value="solved_with_help">Ja, mit Hinweis</option><option value="unclear_task">Die Aufgabe war unklar</option><option value="unclear_solution">Ich verstehe die Lösung noch nicht</option></select>

@@ -4,6 +4,7 @@
   const items = document.querySelector('#vergleich-auswahl-liste');
   const status = document.querySelector('#vergleich-auswahl-status');
   const open = document.querySelector('#vergleich-oeffnen');
+  const dock = document.querySelector('#vergleich-direkt');
   const share = document.querySelector('#vergleich-teilen');
   const remember = document.querySelector('#vergleich-merken');
   const storageKey = 'kip-course-selection';
@@ -40,6 +41,9 @@
     open.hidden = selected.length < 2;
     share.hidden = open.hidden || !navigatorCanCopy;
     open.href = '/kurse/vergleichen/?kurse=' + encodeURIComponent(selected.join(','));
+    dock.hidden = open.hidden;
+    dock.href = open.href;
+    dock.textContent = selected.length + ' Kurse vergleichen';
     remember.textContent = saved === null ? 'Auf diesem Gerät merken' : 'Auf diesem Gerät löschen';
     remember.hidden = !storageAvailable || (!selected.length && saved === null);
     if (!selected.length && saved !== null) selection.hidden = false;
@@ -92,5 +96,11 @@
     } catch { status.textContent = 'Du kannst die Auswahl öffnen und den Link aus der Adresszeile kopieren.'; }
   });
   for (const [slug, {button}] of courses) button.addEventListener('click', () => toggle(slug));
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--compare-dock-space', dock.offsetHeight + 24 + 'px');
+    });
+    observer.observe(dock);
+  }
   render();
 })();

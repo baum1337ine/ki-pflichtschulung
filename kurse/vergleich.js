@@ -26,7 +26,19 @@
         caption.className = 'comparison-key';
         caption.setAttribute('aria-hidden', 'true');
         caption.textContent = label;
-        cell.append(caption, value);
+        cell.append(caption);
+        if (Array.isArray(value) && value.length) {
+          const requirements = document.createElement('ul');
+          requirements.className = 'compare-requirements';
+          for (const requirement of value) {
+            const item = document.createElement('li');
+            item.textContent = requirement;
+            requirements.append(item);
+          }
+          cell.append(requirements);
+        } else {
+          cell.append(Array.isArray(value) ? 'Siehe Kursseite' : value);
+        }
       }
       const cell = row.insertCell();
       cell.setAttribute('role', 'cell');
