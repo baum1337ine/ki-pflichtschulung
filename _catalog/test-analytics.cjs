@@ -62,7 +62,7 @@ assert.equal(b.fields('udemy_click').youtube_video,'yt-000001');
 b.choose(0);
 assert.equal(b.session.has('kip-youtube-campaign'),false);
 assert.equal(b.window['ga-disable-G-TEST123'],true);
-for(const fragment of ['arbitrary','yt-000000','yt-000018','yt-00000001','yt-000001&video=yt-000002']){
+for(const fragment of ['arbitrary','yt-000000','yt-000019','yt-00000001','yt-000001&video=yt-000002']){
  const c=setup(origin+coursePath+'?video='+fragment,new Map(),'accepted');
  c.click();
  assert.equal(c.fields('youtube_landing'),undefined);
@@ -77,6 +77,16 @@ const catalog=setup(origin+'/kurse/vergleichen/?video=yt-000001',new Map(),'acce
 assert.equal(catalog.fields('youtube_landing'),undefined);
 const weekTwo = setup(origin+coursePath+'?video=yt-000017',new Map(),'accepted');
 assert.equal(weekTwo.fields('youtube_landing').youtube_video,'yt-000017');
+const excelPath = '/praxis/excel-listen-fuehrende-nullen-abgleichen/';
+const excelVideo = setup(origin + excelPath + '?video=yt-000018#aufgabe');
+excelVideo.click();
+assert.equal(excelVideo.fields('youtube_landing'), undefined);
+excelVideo.choose(1);
+excelVideo.click();
+assert.equal(excelVideo.fields('youtube_landing').youtube_video, 'yt-000018');
+assert.equal(excelVideo.fields('youtube_landing').page_location, origin + excelPath);
+assert.equal(excelVideo.fields('udemy_click').youtube_video, 'yt-000018');
+assert.equal(setup(origin + '/praxis/?video=yt-000018', new Map(), 'accepted').fields('youtube_landing'), undefined);
 const profileEntry = setup(origin+'/?utm_source=google&utm_medium=organic&utm_campaign=unternehmensprofil&q=private',new Map());
 assert.equal(profileEntry.session.size,0);
 profileEntry.choose(1);

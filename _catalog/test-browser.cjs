@@ -98,7 +98,7 @@ async function checkBrowser() {
     )?.[2]);
     assert.equal(event.journey_value, 'self_solved');
 
-    await page.goto(origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/#weiterlernen');
+    await page.goto(origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/?video=yt-000018#weiterlernen');
     const practiceBooking = page.locator('[data-cta-position="practice_end"]');
     await practiceBooking.evaluate(link => link.addEventListener('click', event => event.preventDefault(), {once: true}));
     await practiceBooking.click();
@@ -106,6 +106,7 @@ async function checkBrowser() {
       item[0] === 'event' && item[1] === 'udemy_click'
     )?.[2]);
     assert.equal(bookingEvent.cta_position, 'practice_end');
+    assert.equal(bookingEvent.youtube_video, 'yt-000018');
     assert.equal(bookingEvent.course_slug, 'mit-chatgpt-zwei-datenlisten-abgleichen');
 
     await page.setViewportSize({width: 320, height: 720});
