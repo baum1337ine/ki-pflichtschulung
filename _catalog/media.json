@@ -110,6 +110,13 @@
       "width": 1480,
       "height": 468,
       "small": "ollama-dokumentpruefung-ergebnisse-480.png"
+    },
+    "mit-chatgpt-fachbegriffe-konsistent-verwenden": {
+      "file": "chatgpt-fachbegriffe-kurscover.jpg",
+      "alt": "Kurscover mit einem Dozentenavatar, der eine Karte aus einem farbig sortierten Kartensatz hält",
+      "caption": "Original-Kurscover zum deutsch-englischen Fachglossar.",
+      "width": 750,
+      "height": 422
     }
   }
 }

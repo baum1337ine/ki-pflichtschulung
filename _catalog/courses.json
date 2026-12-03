@@ -15,6 +15,22 @@
     "updated": "2026-12-02"
   },
   {
+    "id": 7477091,
+    "slug": "mit-chatgpt-fachbegriffe-konsistent-verwenden",
+    "title": "Mit ChatGPT Fachbegriffe konsistent verwenden",
+    "topic": "chatgpt",
+    "referralCode": "7738DB3A836FAF6D18E6",
+    "description": "Baue mit ChatGPT ein deutsch-englisches Fachglossar und prüfe zwölf Stellen in drei Fassungen fiktiver Werkstattunterlagen.",
+    "audience": "Redaktion, technische Dokumentation, Qualitätssicherung und zweisprachige Büroteams",
+    "goals": [
+      "Freigegebene Benennungen, Bedeutungen und Fundstellen in einem zweisprachigen Glossar festhalten",
+      "Zwölf Textstellen auf Begriff, Bedeutung und Sprache prüfen",
+      "Eine Korrektur nachvollziehbar abnehmen und das Prüfschema auf eigene Fachbegriffe übertragen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
     "id": 7476751,
     "slug": "mit-chatgpt-lieferantenangebote-vergleichbar-machen",
     "title": "Mit ChatGPT Lieferantenangebote vergleichbar machen",

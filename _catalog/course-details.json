@@ -2846,5 +2846,70 @@
     ],
     "durationMinutes": 63,
     "lessonCount": 39
+  },
+  "mit-chatgpt-fachbegriffe-konsistent-verwenden": {
+    "seoTitle": "Fachbegriffe mit ChatGPT prüfen und ein Glossar erstellen",
+    "intro": [
+      "In einer zweisprachigen Anleitung entscheidet die Bedeutung darüber, welcher Ausdruck passt. Eine Arbeitskarte kann bereits prüfbereit sein, sobald die Unterlagen vollständig sind. Die Freigabe folgt nach der Prüfung. Im fiktiven Betrieb Auensteg sicherst du diese Unterscheidung in einem zweisprachigen Glossar für die Dokumentation.",
+      "Du lässt ChatGPT Vorschläge zu sechs Konzepten aus ausgewählten Unterlagen sammeln. Für die Abnahme prüfst du zwölf Textstellen in drei Dokumentfassungen am Original. Am Ende hältst du fest, welche Änderung belegt ist und welche Benennungen noch auf eine Freigabe warten."
+    ],
+    "outline": [
+      {
+        "title": "Benennungen und Bedeutungen abgrenzen",
+        "copy": "Vergib stabile Kennungen, trenne Prozesszustände und lege fest, für welche Texte, Sprachen und Fassungen das Glossar gilt.",
+        "anchor": "kursabschnitt-begriffe-abgrenzen"
+      },
+      {
+        "title": "Ein Glossar mit Fundstellen aufbauen",
+        "copy": "Beschränke den ChatGPT-Auftrag auf die vorliegenden Quellen. Ergänze zu jedem Vorschlag die Belegstelle und prüfe die Zuordnung im Original.",
+        "anchor": "kursabschnitt-glossar-aufbauen"
+      },
+      {
+        "title": "Drei Fassungen unabhängig vergleichen",
+        "copy": "Arbeite das Prüfblatt zeilenweise durch. Kontrolliere an zwölf Stellen, ob erwartetes Konzept, Sprache und freigegebene Benennung zusammenpassen.",
+        "anchor": "kursabschnitt-dokumentfassungen-vergleichen"
+      },
+      {
+        "title": "Eine gezielte Korrektur abnehmen",
+        "copy": "Prüfe die korrigierte Arbeitskarte erneut und bestätige anhand der übrigen Felder, welche Befunde bestehen bleiben.",
+        "anchor": "kursabschnitt-korrektur-abnehmen"
+      }
+    ],
+    "practice": {
+      "title": "Zwei Werkstattzustände im Glossar voneinander abgrenzen",
+      "brief": "Auf einer fiktiven Arbeitskarte steht in A01, dass die Unterlagen vollständig sind und die Prüfung noch aussteht. A02 dokumentiert die abgeschlossene Prüfung mit Freigabe. Die Arbeitsfassung verwendet in beiden Zeilen das Wort „freigegeben“.",
+      "steps": [
+        "Ordne A01 dem Zustand „prüfbereit“ mit der Kennung T01 zu. Trage A01 als Beleg zu T01 ein.",
+        "Ordne A02 dem Zustand „freigegeben“ mit der Kennung T02 zu. Trage A02 als Beleg zu T02 ein.",
+        "Korrigiere A01 in der Arbeitsfassung und prüfe beide Textstellen erneut anhand der Zustandsbeschreibung."
+      ],
+      "result": "Die beiden Zeilen erhalten getrennte Zuordnungen. A01 ist nach der Korrektur prüfbereit. A02 bleibt freigegeben.",
+      "extension": {
+        "task": "Setze in A01 testweise wieder die im Glossar vorhandene Benennung „freigegeben“ ein.",
+        "check": "Der Befund zu A01 wechselt auf T02 statt T01. A02 bleibt korrekt. Die Benennung „freigegeben“ ist für andere Stellen weiterhin gültig."
+      },
+      "explanation": "Das Glossar verbindet eine Benennung mit einem bestimmten Zustand. Der Beleg zur einzelnen Textstelle entscheidet, ob dieser Zustand zutrifft."
+    },
+    "requirements": [
+      "Computer mit Browser und eigenem ChatGPT-Zugang für die KI-Demo.",
+      "Einfache englische Lesekenntnisse genügen. Die Ausdrücke stehen im Kursmaterial.",
+      "Python ab Version 3.10 ist für den optionalen lokalen Prüflauf erforderlich. Das Prüfblatt kannst du im Browser oder auf Papier bearbeiten."
+    ],
+    "faq": [
+      {
+        "question": "Wie viel Zeit soll ich für die Videolektionen einplanen?",
+        "answer": "Die 27 Lektionen umfassen laut Udemy rund 45 Minuten Video. Plane zusätzlich Zeit für den eigenen Vergleich der drei Fassungen ein."
+      },
+      {
+        "question": "Wann ist eine englische Variante im Glossar verwendbar?",
+        "answer": "Prüfe, welche Benennung die gültige Quelle für die betreffende Bedeutung und Sprache freigibt. Eine Variante aus einem Entwurf oder einem offenen Änderungsvorschlag behält ihren vorläufigen Status."
+      },
+      {
+        "question": "Kann ich die Aufgabe ohne Python bearbeiten?",
+        "answer": "Ja. Du kannst die Originalstellen mit dem Prüfblatt vergleichen. Python brauchst du nur für den zusätzlichen lokalen Prüflauf."
+      }
+    ],
+    "durationMinutes": 45,
+    "lessonCount": 27
   }
 }
