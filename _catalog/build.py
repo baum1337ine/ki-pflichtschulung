@@ -49,12 +49,19 @@ LOCAL_SETUP = {
     "ein-bestehendes-python-projekt-mit-codex-ubernehmen", "json-ausgaben-mit-chatgpt-erzeugen-und-prufen",
     "mit-agents-dateien-verlassliche-codex-auftrage-bauen", "mit-openai-codex-ein-gepruftes-webformular-bauen",
     "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen", "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen",
+    "lokale-ki-mit-ollama-modelle-fair-vergleichen", "mcp-werkzeuge-mit-codex-und-vertragstests-prufen",
+    "mit-codex-eine-web-app-mehrsprachig-machen", "mit-codex-eine-api-dokumentation-bauen-und-testen",
+    "mit-codex-eine-browser-app-offline-bereitstellen", "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen",
 }
 BROWSER_SETUP = {
     "eu-ai-act-ki-schulung-pflichtwissen-praxis", "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft",
     "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen", "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
     "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen", "ki-agenten-im-buro-mit-freigabepunkten-steuern",
     "neuronale-netze-verstehen-und-im-browser-trainieren", "ki-fur-customer-success-abwanderung-fruh-erkennen",
+    "mit-chatgpt-lieferantenangebote-vergleichbar-machen",
+    "gemini-notebook-forschungsstand-mit-quellen-prufen", "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen",
+    "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben", "personalplanung-mit-ki-skills-und-lernbudget-prufen",
+    "ki-im-finanzteam-plan-ist-forecast-und-anomalien", "ki-im-personalwesen-kompetenzen-und-feedback-prufen",
 }
 NAV = (("Kurse", "/kurse/"), ("Themen", "/themen/"), ("Wissen", "/artikel/"), ("Dozent", "/dozent/"))
 LEGACY_ROUTES = {

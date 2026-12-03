@@ -15,6 +15,214 @@
     "updated": "2026-12-02"
   },
   {
+    "id": 7476751,
+    "slug": "mit-chatgpt-lieferantenangebote-vergleichbar-machen",
+    "title": "Mit ChatGPT Lieferantenangebote vergleichbar machen",
+    "topic": "chatgpt",
+    "referralCode": "A2A36E7127CC8648F22F",
+    "description": "Vergleiche drei Lieferantenangebote mit ChatGPT, prüfe Nettopreise und Lieferfristen und erstelle eine belegte Einkaufsentscheidung.",
+    "audience": "Einkauf, Assistenz und Veranstaltungsorganisation mit Grundkenntnissen in Prozentrechnung",
+    "goals": [
+      "Angebotsdaten mit Fundstellen in eine gemeinsame Vergleichsmatrix übertragen",
+      "Packungspreise, Zusatzkosten, Warenrabatt und Skonto nachrechnen",
+      "Lieferbedingungen prüfen und eine Entscheidungsnotiz mit offenen Rückfragen schreiben"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7476737,
+    "slug": "lokale-ki-mit-ollama-modelle-fair-vergleichen",
+    "title": "Lokale KI mit Ollama: Modelle fair vergleichen",
+    "topic": "entwicklung",
+    "referralCode": "BB3C64393A34C4420838",
+    "description": "Vergleiche zwei lokale KI-Modelle mit Ollama anhand gleicher Aufgaben, fachlicher Sollwerte und gemessener Kalt- und Warmstarts.",
+    "audience": "Menschen mit ersten Python-Kenntnissen, die ein lokales Sprachmodell für einen konkreten Arbeitsablauf auswählen",
+    "goals": [
+      "Aufgaben, Modelleinstellungen und Startzustände für einen fairen Vergleich festhalten",
+      "Antwortformat und richtige Feldwerte jeweils am definierten Soll prüfen",
+      "Ladezeiten, Laufzeiten und Streuung für die erprobte Umgebung einordnen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7476711,
+    "slug": "mcp-werkzeuge-mit-codex-und-vertragstests-prufen",
+    "title": "MCP-Werkzeuge mit Codex und Vertragstests prüfen",
+    "topic": "entwicklung",
+    "referralCode": "C7D40B094D55513529BB",
+    "description": "Prüfe mit Codex an einem lokalen MCP-Beispieldienst, ob Werkzeugschema, strukturierte Rückgabe und bestehende Clients zusammenpassen.",
+    "audience": "Entwickelnde mit ersten JSON- und Python-Kenntnissen, die Änderungen an einem MCP-Werkzeug abnehmen",
+    "goals": [
+      "Angekündigte Werkzeuge, Eingabeschema und tatsächliche Antworten vergleichen",
+      "Abweichungen bei Pflichtfeldern und sichtbaren Ausgaben für bestehende Clients nachweisen",
+      "Einen Codex-Auftrag mit reproduzierbaren Vertragstests vorbereiten"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7476693,
+    "slug": "mit-codex-eine-web-app-mehrsprachig-machen",
+    "title": "Mit Codex eine Web-App mehrsprachig machen",
+    "topic": "entwicklung",
+    "referralCode": "27ED45682E07DA4B532A",
+    "description": "Lokalisiere eine Web-App mit Codex auf Deutsch und Englisch und teste UTC-Termine, Eurobeträge, Platzanzahl und mobile Darstellung.",
+    "audience": "Entwickelnde und QA-Einsteigende, die eine zweisprachige Weboberfläche bauen oder prüfen",
+    "goals": [
+      "Übersetzbare Beschriftungen von festen Buchungsdaten und Zeitzonen trennen",
+      "Zahlen, Termine und die Pluralformen für null, einen und mehrere Plätze prüfen",
+      "Sprachwechsel per Tastatur, Ersatztexte und schmale Ansichten im Browser abnehmen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7476661,
+    "slug": "mit-codex-eine-api-dokumentation-bauen-und-testen",
+    "title": "Mit Codex eine API-Dokumentation bauen und testen",
+    "topic": "entwicklung",
+    "referralCode": "A96B7B265279460FEE1F",
+    "description": "Dokumentiere eine lokale API mit OpenAPI und prüfe mit Codex, ob Beispiele, Feldtypen und bestehende Clients zu echten Antworten passen.",
+    "audience": "Entwickelnde und technische Redaktionen mit ersten Erfahrungen in JSON und der Kommandozeile",
+    "goals": [
+      "HTTP-Anfrage, Antwort und OpenAPI-Vertrag für denselben Vorgang zuordnen",
+      "Normale Treffer, leere Trefferlisten und ungültige Anfragen als Fälle prüfen",
+      "Schema und Beispiele korrigieren und die Kompatibilität zum bestehenden Verbraucher testen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7476343,
+    "slug": "mit-codex-eine-browser-app-offline-bereitstellen",
+    "title": "Mit Codex eine Browser-App offline bereitstellen",
+    "topic": "entwicklung",
+    "referralCode": "1013A57F049FB8BCEC60",
+    "description": "Mache eine Wartungsliste mit Service Worker und IndexedDB offline verfügbar und teste einen Versionswechsel mit gespeicherten Aufgaben.",
+    "audience": "Webentwickelnde, die mit Codex eine lokal funktionierende Browser-App bauen und prüfen",
+    "goals": [
+      "Einen echten Offline-Neuaufruf nach dem Stopp des lokalen Servers nachweisen",
+      "Aufgabenänderungen mit IndexedDB speichern und beim Neustart kontrollieren",
+      "Eine neue App-Version übernehmen und den bestehenden Arbeitsstand prüfen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7475767,
+    "slug": "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen",
+    "title": "Mit Codex PDF-Berichte aus Tabellen bauen und prüfen",
+    "topic": "entwicklung",
+    "referralCode": "B5421CA4EA1FE4703E95",
+    "description": "Erzeuge aus einer CSV einen mehrseitigen A4-Bericht und kontrolliere Positionen, Eurobeträge und Seitenumbrüche unabhängig.",
+    "audience": "Entwickelnde und datenaffine Fachteams, die wiederkehrende Berichte aus Tabellen abnehmen",
+    "goals": [
+      "Berichtszeitraum, CSV-Schema und Prüfkriterien für Codex festlegen",
+      "Gutschriften, Duplikate und freigegebene Positionen in Euro-Cent berechnen",
+      "A4-Layout und Bereichssummen mit Sichtprüfung und unabhängiger Gegenrechnung abnehmen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7475525,
+    "slug": "gemini-notebook-forschungsstand-mit-quellen-prufen",
+    "title": "Gemini Notebook: Forschungsstand mit Quellen prüfen",
+    "topic": "chatgpt",
+    "referralCode": "DBC458DEAD1107D7F7F7",
+    "description": "Vergleiche vier Originalstudien mit Gemini Notebook, kontrolliere Zitate und erstelle eine belegte Vorlage für einen begrenzten KI-Pilot.",
+    "audience": "Fachteams und Recherchierende, die Studien mit Gemini Notebook beziehungsweise NotebookLM für Entscheidungen aufbereiten",
+    "goals": [
+      "Vier Studien nach Design, Vergleich, Zielgröße und Fundstelle auswerten",
+      "Prozentpunkte, relative Änderungen und Messungen während oder nach KI-Nutzung unterscheiden",
+      "Behauptungen an Originalquellen abgleichen und Grenzen für einen Pilotversuch festhalten"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7475273,
+    "slug": "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen",
+    "title": "KI-Kompetenz im Job: Ausgaben und Datennutzung prüfen",
+    "topic": "compliance",
+    "referralCode": "0908B9B70D96CA376210",
+    "description": "Prüfe KI-Entwürfe am Original und entscheide anhand von Belegen, welche Informationen intern, extern oder öffentlich weitergegeben werden dürfen.",
+    "audience": "Beschäftigte und Teamverantwortliche, die KI-generierte Texte vor der Weitergabe fachlich prüfen",
+    "goals": [
+      "Entwurfsstand, Zweck, Empfänger und Originalquelle auf einer Prüfkarte festhalten",
+      "Belegte Sachangaben, offene Aussagen und Freigabe der Weitergabe einzeln bewerten",
+      "Korrigierte Entwürfe neu prüfen und eine Versandentscheidung begründen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7475007,
+    "slug": "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben",
+    "title": "KI-Agenten im Schichtbetrieb: Rückstände und Übergaben",
+    "topic": "teams",
+    "referralCode": "B5AEA999971465CF7AC7",
+    "description": "Prüfe Vorschläge von KI-Agenten, plane qualifizierte Bearbeitungszeit und dokumentiere die bestätigte Übernahme im Schichtbuch.",
+    "audience": "Schichtleitungen, Disposition und Service-Teams, die KI-Vorschläge für Arbeitsplanung und Übergabe prüfen",
+    "goals": [
+      "Bearbeitungsstand und Quellenversion für offene Fälle eindeutig erfassen",
+      "Qualifizierte Dienstfenster, Vertretungen und Rückstände selbst nachrechnen",
+      "Nächste Handlung, Zuständigkeit und bestätigte Übernahme ins Schichtbuch eintragen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7474807,
+    "slug": "personalplanung-mit-ki-skills-und-lernbudget-prufen",
+    "title": "Personalplanung mit KI: Skills und Lernbudget prüfen",
+    "topic": "teams",
+    "referralCode": "512A64C26B5BD336ACA6",
+    "description": "Leite Lernplätze aus bestätigten Rollenbelegen ab, rechne Gruppenkosten und Kapazitäten nach und prüfe Vorschläge von ChatGPT.",
+    "audience": "Personalentwicklung, Teamleitungen und Weiterbildungsteams, die Trainingskapazität planen",
+    "goals": [
+      "Bestätigte Basis- und Vertiefungsbedarfe aus beobachtbaren Aufgaben ableiten",
+      "Rollenübergreifende und getrennte Gruppen mit denselben Kapazitätsregeln rechnen",
+      "Teilnahmezeit, Traineraufwand und Kosten getrennt vergleichen und Annahmen dokumentieren"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7474537,
+    "slug": "ki-im-finanzteam-plan-ist-forecast-und-anomalien",
+    "title": "KI im Finanzteam: Plan-Ist, Forecast und Anomalien",
+    "topic": "daten",
+    "referralCode": "FF5EDDC47F66B5B9A622",
+    "description": "Prüfe einen fiktiven Monatsabschluss mit ChatGPT, rechne Plan-Ist-Abweichung und Forecast nach und dokumentiere offene Nachmeldungen.",
+    "audience": "Controlling und Fachteams mit Erfahrung in Tabellen und Prozentrechnung",
+    "goals": [
+      "Plan, bestätigtes Ist und offene Meldungen nach Zeitraum und Quelle trennen",
+      "Gesamtabweichung mit dem passenden Nenner ausrechnen",
+      "Basisforecast und Belastungsszenario separat aufbauen und belegen"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
+    "id": 7473451,
+    "slug": "ki-im-personalwesen-kompetenzen-und-feedback-prufen",
+    "title": "KI im Personalwesen: Kompetenzen und Feedback prüfen",
+    "topic": "teams",
+    "referralCode": "270E50B3FF757B1512C9",
+    "description": "Prüfe fiktive Rollenprofile, Ausschreibungen, aggregierte Teamdaten und Feedback-Entwürfe aus ChatGPT anhand freigegebener Quellen.",
+    "audience": "Personalwesen und Teamleitungen, die Rollenbeschreibungen, Lernbefragungen und Entwicklungsfeedback vorbereiten",
+    "goals": [
+      "Beobachtbare Rollenkompetenzen aus gültigen Arbeitsbelegen ableiten",
+      "Ausschreibungsentwürfe und aggregierte Teamquoten gegen Quellen und Bezugsgrößen prüfen",
+      "Entwicklungsgespräche mit konkreten Beobachtungen und belegten Rückfragen vorbereiten"
+    ],
+    "updated": "2026-12-03",
+    "listedOn": "2026-12-03"
+  },
+  {
     "id": 7472947,
     "slug": "ki-fur-customer-success-abwanderung-fruh-erkennen",
     "title": "KI für Customer Success: Abwanderung früh erkennen",

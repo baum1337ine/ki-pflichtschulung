@@ -10,5 +10,16 @@
   "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {"level": "praxis"},
   "ki-fur-customer-success-abwanderung-fruh-erkennen": {"tools": ["chatgpt"]},
   "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {"tools": ["chatgpt"]},
-  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {"tools": ["codex"]}
+  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {"tools": ["codex"]},
+  "lokale-ki-mit-ollama-modelle-fair-vergleichen": {"level": "praxis"},
+  "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {"level": "praxis"},
+  "mit-codex-eine-web-app-mehrsprachig-machen": {"level": "praxis"},
+  "mit-codex-eine-api-dokumentation-bauen-und-testen": {"level": "praxis"},
+  "mit-codex-eine-browser-app-offline-bereitstellen": {"level": "praxis"},
+  "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {"level": "praxis"},
+  "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {"level": "einstieg", "tools": ["chatgpt"]},
+  "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {"level": "einstieg", "tools": ["chatgpt"]},
+  "personalplanung-mit-ki-skills-und-lernbudget-prufen": {"level": "einstieg", "tools": ["chatgpt"]},
+  "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {"level": "einstieg", "tools": ["chatgpt"]},
+  "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {"level": "einstieg", "tools": ["chatgpt"]}
 }
