@@ -32,6 +32,25 @@ async function checkBrowser() {
     await launch.getByRole('link', {name: 'Kostenlose Arbeitsprobe starten'}).click();
     await page.waitForURL(/excel-listen-fuehrende-nullen-abgleichen\/#aufgabe$/);
     assert.equal(await page.getByRole('heading', {name: 'Prüfprotokoll für Excel und KI-Ausgaben'}).count(), 1);
+    const importTest = page.locator('#import-test');
+    const importRows = importTest.locator('[data-import-results] tr');
+    assert.equal(await importRows.count(), 5);
+    assert.deepEqual(await importRows.allTextContents(), [
+      '004288Gleiche Menge', '4234+1 in der Lieferung', '7A62 ZeilenOffen: Mehrfachtreffer prüfen',
+      '9B2FehltNur im Bestand', '11CFehlt1Nur in der Lieferung'
+    ]);
+    await importTest.getByLabel('Als Text', {exact: true}).focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await importTest.getByLabel('Mit Zahlenerkennung').isChecked(), true);
+    assert.equal(await importRows.count(), 4);
+    assert.match(await importRows.first().innerText(), /zwei Artikel mit demselben Schlüssel/);
+    await importTest.getByText('Neun Originalzeilen ansehen').click();
+    assert.equal(await importTest.locator('[data-import-source] tr').count(), 9);
+    await importTest.getByLabel('Als Text', {exact: true}).check();
+    assert.equal(await importRows.count(), 5);
+    await page.setViewportSize({width: 320, height: 720});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.setViewportSize({width: 360, height: 800});
     assert.match(await page.locator('[data-cta-position="practice_end"]').getAttribute('href'),
       /^https:\/\/www\.udemy\.com\/course\/mit-chatgpt-zwei-datenlisten-abgleichen\/\?referralCode=/);
     await page.goBack();
@@ -146,12 +165,24 @@ async function checkBrowser() {
       origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe');
     await page.getByRole('link', {name: 'Zur Musterlösung', exact: true}).click();
     await page.waitForURL(/#loesung$/);
-    assert.match(await page.getByRole('row', {name: /0042/}).innerText(), /jeweils 8/);
-    assert.match(await page.getByRole('row', {name: /7A/}).innerText(), /Offen, zwei Lieferzeilen/);
+    const staticSolution = page.locator('#loesung');
+    assert.match(await staticSolution.getByRole('row', {name: /0042/}).innerText(), /jeweils 8/);
+    assert.match(await staticSolution.getByRole('row', {name: /7A/}).innerText(), /Offen, zwei Lieferzeilen/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.getByRole('link', {name: 'Passenden Udemy-Kurs ansehen', exact: true}).click();
     await page.waitForURL(/\/kurse\/mit-chatgpt-zwei-datenlisten-abgleichen\/$/);
     assert.match(await page.locator('a[data-cta-position="hero"]').getAttribute('href'), /referralCode=/);
+
+    await page.goto(origin + '/praxis/');
+    await page.getByRole('link', {name: 'Arbeitsblätter für Unterricht und Weiterbildung', exact: true}).click();
+    await page.waitForURL(/\/unterrichtsmaterial\/$/);
+    const [materialPackage] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', {name: 'Alle vier Materialien als ZIP laden', exact: true}).click()
+    ]);
+    assert.equal(materialPackage.suggestedFilename(), 'KI-Unterrichtsmaterial.zip');
+    assert.equal(await page.getByRole('link', {name: 'Aufgabe und Lösung öffnen', exact: true}).count(), 4);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     await page.goto(origin + '/artikel/ist-ki-schulung-pflicht/');
     await page.getByRole('link', {name: 'Zu den drei Rollenbeispielen', exact: true}).click();
@@ -203,6 +234,41 @@ async function checkBrowser() {
 
     assert.deepEqual(errors, []);
 
+    const mobileContext = await browser.newContext({
+      viewport: {width: 360, height: 800}, isMobile: true, hasTouch: true,
+    });
+    await mobileContext.route(origin + '/**', async route => {
+      const requestURL = new URL(route.request().url());
+      await route.fulfill({response: await route.fetch({url: preview + requestURL.pathname + requestURL.search})});
+    });
+    const handoff = [];
+    await mobileContext.route('https://www.udemy.com/**', route => {
+      handoff.push(route.request().url());
+      return route.fulfill({contentType: 'text/html', body: '<title>Udemy-Testziel</title>'});
+    });
+    const mobilePage = await mobileContext.newPage();
+    const checkoutCourses = require('./courses.json');
+    for (const slug of ['mit-chatgpt-zwei-datenlisten-abgleichen', 'openai-codex-python-praxisprojekt-von-null-bis-release',
+      'eu-ai-act-ki-schulung-pflichtwissen-praxis']) {
+      const course = checkoutCourses.find(item => item.slug === slug);
+      const expected = `https://www.udemy.com/course/${course.udemySlug || slug}/?referralCode=${course.referralCode}`;
+      await mobilePage.goto(origin + '/kurse/' + slug + '/');
+      const reject = mobilePage.getByRole('button', {name: 'Ablehnen'});
+      if (await reject.isVisible()) await reject.tap();
+      const buttons = mobilePage.locator('a[data-udemy-course]');
+      assert.ok(await buttons.count() >= 3);
+      assert.ok((await buttons.evaluateAll(links => links.map(link => link.href))).every(url => url === expected));
+      await mobilePage.locator('#praxisbeispiel').scrollIntoViewIfNeeded();
+      const mobileBooking = mobilePage.locator('a[data-cta-position="mobile"]');
+      await mobileBooking.waitFor({state: 'visible'});
+      await Promise.all([
+        mobilePage.waitForURL(expected),
+        mobileBooking.tap(),
+      ]);
+      assert.equal(handoff.at(-1), expected);
+    }
+    await mobileContext.close();
+
     const plain = await browser.newContext({javaScriptEnabled: false});
     const withoutScripts = await plain.newPage();
     await withoutScripts.goto(preview + '/kurse/');
@@ -217,7 +283,11 @@ async function checkBrowser() {
     await withoutScripts.goto(preview + '/praxis/csv-monatsbericht-nachrechnen/');
     assert.match(await withoutScripts.getByRole('row', {name: /Summe 260,00/}).innerText(), /260,00/);
     assert.equal(await withoutScripts.getByRole('link', {name: 'Sechs Belege als CSV laden', exact: true}).isVisible(), true);
-    console.log('Kurssuche, Vergleich, Empfehlungslink, Quiz, Einwilligung und schmale Ansicht geprüft.');
+    await withoutScripts.goto(preview + '/praxis/excel-listen-fuehrende-nullen-abgleichen/');
+    assert.equal(await withoutScripts.locator('[data-import-options]').isVisible(), false);
+    assert.match(await withoutScripts.locator('#loesung').innerText(), /jeweils 8/);
+    assert.equal(await withoutScripts.getByText('Neun Originalzeilen ansehen').isVisible(), true);
+    console.log('Kurssuche, Excel-Test, Unterrichtsdownload, Empfehlungslink, Einwilligung und mobile Ansichten geprüft.');
   } finally {
     await browser.close();
   }

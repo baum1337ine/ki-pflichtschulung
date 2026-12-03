@@ -8,11 +8,11 @@
   <author><name>KI-Pflichtschulung</name></author>
   <entry>
     <id>https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/</id>
-    <title>Zwei Excel-Listen abgleichen mit Beispieldatei</title>
+    <title>Zwei Excel-Listen abgleichen mit Test und Vorlage</title>
     <link href="https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/"/>
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>
-    <summary>Vergleiche Bestand und Lieferung mit einer fertigen Excel-Arbeitsmappe. Prüfe fünf Fälle zu führenden Nullen, Dubletten, Mengen und fehlenden Artikeln.</summary>
+    <summary>Gleiche zwei Excel-Listen ab. Teste führende Nullen und Dubletten im Browser und lade die Excel-Arbeitsmappe mit fünf Prüffällen herunter.</summary>
   </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/praxis/csv-monatsbericht-nachrechnen/</id>
@@ -24,7 +24,7 @@
   </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/praxis/ki-antworten-mit-fundstellen-pruefen/</id>
-    <title>KI-Antworten mit Fundstellen prüfen</title>
+    <title>KI-Antworten an Originalquellen prüfen</title>
     <link href="https://ki-pflichtschulung.online/praxis/ki-antworten-mit-fundstellen-pruefen/"/>
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>
@@ -32,7 +32,7 @@
   </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/praxis/ki-generierten-python-csv-import-pruefen/</id>
-    <title>KI-generierten Python-Code für CSV-Importe prüfen</title>
+    <title>Python-CSV-Import mit Testdaten prüfen</title>
     <link href="https://ki-pflichtschulung.online/praxis/ki-generierten-python-csv-import-pruefen/"/>
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>

@@ -1,9 +1,9 @@
 [
   {
     "slug": "excel-listen-fuehrende-nullen-abgleichen",
-    "title": "Zwei Excel-Listen abgleichen mit Beispieldatei",
+    "title": "Zwei Excel-Listen abgleichen mit Test und Vorlage",
     "short": "Zwei Excel-Listen mit uneinheitlichen IDs abgleichen",
-    "description": "Vergleiche Bestand und Lieferung mit einer fertigen Excel-Arbeitsmappe. Prüfe fünf Fälle zu führenden Nullen, Dubletten, Mengen und fehlenden Artikeln.",
+    "description": "Gleiche zwei Excel-Listen ab. Teste führende Nullen und Dubletten im Browser und lade die Excel-Arbeitsmappe mit fünf Prüffällen herunter.",
     "updated": "2026-12-03",
     "answer": "Importiere Artikelnummern in beiden Listen als Text. Prüfe doppelte Schlüssel vor dem Abgleich und halte Mehrfachtreffer sowie fehlende Artikel getrennt fest.",
     "task": "Eine Werkstatt vergleicht ihren Bestand mit einer Lieferung. Im Bestand gibt es Artikel 0042 und 42. Beide sind laut Stammdaten verschieden. Erstelle eine Liste mit gleichen Mengen, Abweichungen und Fällen, die du zuerst klären musst.",
@@ -88,7 +88,7 @@
   },
   {
     "slug": "ki-antworten-mit-fundstellen-pruefen",
-    "title": "KI-Antworten mit Fundstellen prüfen",
+    "title": "KI-Antworten an Originalquellen prüfen",
     "short": "Den gültigen Werkstatttermin anhand dreier Quellen belegen",
     "description": "Prüfe mit drei fiktiven Originaldokumenten, was eine KI-Antwort zum Termin wirklich belegt. Unterscheide freigegebene Änderungen und offene Anfragen.",
     "answer": "Der Werkstatttermin bleibt am Freitag um 15:30 Uhr in Raum A. Der freigegebene Änderungsvermerk B2 belegt Zeit und Raum. C3 ist eine Anfrage zum Raumwechsel, deren Bestätigung noch aussteht.",
@@ -119,7 +119,7 @@
   },
   {
     "slug": "ki-generierten-python-csv-import-pruefen",
-    "title": "KI-generierten Python-Code für CSV-Importe prüfen",
+    "title": "Python-CSV-Import mit Testdaten prüfen",
     "short": "Einen CSV-Import mit vier Sollwerten abnehmen",
     "description": "Teste einen vorgeschlagenen Python-CSV-Import mit drei fiktiven Zeilen. Prüfe Anführungszeichen, Zeilenzahl und den Unterschied zwischen Null und fehlendem Wert.",
     "answer": "Prüfe den importierten Zustand statt einer Erfolgsmeldung. Die Beispieldatei enthält drei Datensätze, bewahrt den Hinweis „Griff, rot“ und unterscheidet die Rohwerte „0“ und leer.",
