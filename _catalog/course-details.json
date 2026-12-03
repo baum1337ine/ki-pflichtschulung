@@ -2136,5 +2136,715 @@
     ],
     "durationMinutes": 84,
     "lessonCount": 32
+  },
+  "mit-chatgpt-lieferantenangebote-vergleichbar-machen": {
+    "seoTitle": "Lieferantenangebote mit ChatGPT vergleichen und prüfen",
+    "intro": [
+      "Für eine Tagung braucht das fiktive Forum Falzsteg 100 bedruckte Mappen. Das eine Angebot rechnet nach Packungen, das nächste nennt einen Lospreis und das dritte enthält Zusatzkosten. Du legst zuerst fest, welche Leistung und welcher Ankunftstermin verbindlich sind.",
+      "Anschließend lässt du mit ChatGPT eine Angebotsmatrix entwerfen und prüfst die wichtigsten Angaben an den drei Originalbelegen. Du rechnest den Nettopreis selbst nach, führst bedingtes Skonto getrennt auf und hältst offene Fragen für die Einkaufsentscheidung fest."
+    ],
+    "outline": [
+      {
+        "title": "Bedarf und Muss-Kriterien festlegen",
+        "copy": "Definiere Menge, Leistungsumfang und späteste Ankunft. Ordne jeder Zeile in der Matrix ihre Fundstelle zu.",
+        "anchor": "kursabschnitt-musskriterien-festlegen"
+      },
+      {
+        "title": "Nettopreise und Lieferangaben prüfen",
+        "copy": "Rechne Packungen und Zusatzleistungen auf dieselbe Menge um. Prüfe, wann ein Angebot ankommt und wann es lediglich versandbereit ist.",
+        "anchor": "kursabschnitt-angebote-gegenrechnen"
+      },
+      {
+        "title": "Entscheidung mit Belegen vorbereiten",
+        "copy": "Benenne die Bedingungen deiner Auswahl. Ungeklärte Kosten und Lieferangaben bekommen jeweils eine gezielte Rückfrage.",
+        "anchor": "kursabschnitt-entscheidung-dokumentieren"
+      }
+    ],
+    "practice": {
+      "title": "Zwei fiktive Angebote auf 100 Stück umrechnen",
+      "brief": "Angebot A kostet 40 Euro je 25 Stück plus 12 Euro Fracht. Angebot B kostet pauschal 170 Euro inklusive Fracht. B gewährt zwei Prozent Skonto bei Zahlung innerhalb von sieben Tagen. A nennt eine bestätigte Ankunft am 8. Mai, B nennt nur den Versand am 6. Mai. Die Ware muss bis zum 9. Mai eintreffen.",
+      "steps": [
+        "Berechne beide Nettopreise ohne Skonto und den bedingten Zahlbetrag von B.",
+        "Markiere die Lieferfrist für A als bestätigt und formuliere die fehlende Angabe für B als Rückfrage.",
+        "Schreibe eine Entscheidung unter der Bedingung, dass der Ankunftstermin bestätigt sein muss."
+      ],
+      "result": "A kostet 172 Euro netto und erfüllt die bestätigte Frist. B kostet 170 Euro netto oder 166,60 Euro bei erfüllter Skontobedingung. Für B bleibt die Ankunft offen.",
+      "extension": {
+        "task": "B bestätigt die Ankunft schriftlich für den 9. Mai. Die übrigen Bedingungen sind gleich.",
+        "check": "Jetzt erfüllen beide die Frist. B kostet auch ohne Skonto zwei Euro weniger und ist bei den gegebenen Kriterien vorzuziehen."
+      }
+    },
+    "requirements": [
+      "Browser und Zugang zu ChatGPT für das Mitmachen",
+      "Grundrechenarten und Prozentrechnung",
+      "Python ab 3.10 für die optionale lokale Browseransicht und den Rechenprüfer"
+    ],
+    "faq": [
+      {
+        "question": "Kann ich ohne Python mitmachen?",
+        "answer": "Ja. Die Angebotsprüfung und Sollrechnung lassen sich auf Papier oder in einer Tabelle nachvollziehen. Python brauchst du nur für die ergänzende Browseransicht und den Rechenprüfer."
+      },
+      {
+        "question": "Warum stehen Lieferdatum und Versanddatum getrennt?",
+        "answer": "Die tatsächliche Ankunft entscheidet über die Erfüllung der Frist. Aus einem Versandtag allein lässt sich das Eintreffen ohne bestätigte Laufzeit nicht ableiten."
+      }
+    ],
+    "durationMinutes": 46,
+    "lessonCount": 30
+  },
+  "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
+    "seoTitle": "Ollama-Modelle lokal vergleichen und Laufzeiten messen",
+    "intro": [
+      "Das fiktive Atelier Westlot will Werkstattnotizen einheitlich erfassen. Zwei lokale Modelle erhalten dieselben drei Aufgaben. Du prüfst Kennungen und Mengen, Entscheidungen an einer Zeitgrenze und den Umgang mit einem fehlenden Rückgabetag.",
+      "Ein lokales Messprogramm trennt Ladezeit und Antwortlauf. Du vergleichst Aufrufe mit vorgeladenem und entladenem Modell. In der Browseransicht kannst du anhand protokollierter Ergebnisse nachverfolgen, welche Antwort unter welchen Bedingungen brauchbar war."
+    ],
+    "outline": [
+      {
+        "title": "Prüffälle und gleiche Bedingungen festlegen",
+        "copy": "Lege erwartete Feldwerte und den Umgang mit fehlenden Angaben fest. Halte Modellvariante und Einstellungen für beide Durchläufe fest.",
+        "anchor": "kursabschnitt-vergleichsaufgaben-festlegen"
+      },
+      {
+        "title": "Format und Antwortinhalt prüfen",
+        "copy": "Kontrolliere sowohl die Lesbarkeit als JSON als auch die tatsächlichen Werte. Beobachte getrennt, was sich durch ein Ausgabeschema ändert.",
+        "anchor": "kursabschnitt-antworten-fachlich-pruefen"
+      },
+      {
+        "title": "Kalt- und Warmstart getrennt betrachten",
+        "copy": "Vergleiche Ladezeit, Median und Streuung innerhalb vergleichbarer Läufe. Begrenze deine Empfehlung auf die getestete Hardware und Aufgabe.",
+        "anchor": "kursabschnitt-startzeiten-auswerten"
+      }
+    ],
+    "practice": {
+      "title": "Ein gültiges JSON-Ergebnis fachlich prüfen",
+      "brief": "Eine Werkstattnotiz enthält die Kennung W-18 und vier Kisten. Ein Rückgabetag fehlt. Zwei Modellantworten erfüllen das erwartete Format. A nennt vier Kisten und das Feld rückgabe ist leer. B nennt fünf Kisten und Freitag als Rückgabetag.",
+      "steps": [
+        "Lege Kennung, Menge und fehlende Rückgabe als einzelne Sollwerte fest.",
+        "Bewerte zuerst die Form, anschließend die drei Werte jeder Antwort.",
+        "Halte fest, welche Antwort du für die Übergabe freigibst."
+      ],
+      "result": "Beide Antworten sind formal gültig. A entspricht dem Soll. B braucht eine Korrektur bei Menge und Rückgabe.",
+      "extension": {
+        "task": "Die Originalnotiz wird um den bestätigten Rückgabetag Freitag ergänzt.",
+        "check": "Die Rückgabeangabe von B stimmt nun. Ihre Menge bleibt falsch. A deckt die bestätigte Rückgabe noch nicht ab."
+      }
+    },
+    "requirements": [
+      "Python ab 3.10 und aktueller Browser",
+      "Ollama und die beiden beschriebenen Modellvarianten für eigene Messungen"
+    ],
+    "faq": [
+      {
+        "question": "Brauche ich Ollama für die gesamte Übung?",
+        "answer": "Die vorbereiteten Messergebnisse lassen sich in der Browseransicht nachvollziehen. Ollama und die Modellvarianten brauchst du für eigene lokale Messungen."
+      },
+      {
+        "question": "Welches Modell gewinnt laut Kurs?",
+        "answer": "Die Auswahl hängt von den geprüften Aufgaben, Antwortregeln und Startbedingungen ab. Der Kurs zeigt, wie du die Ergebnisse für deinen eigenen Anwendungsfall begründest."
+      }
+    ],
+    "durationMinutes": 45,
+    "lessonCount": 30
+  },
+  "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
+    "seoTitle": "MCP-Vertragstests mit Codex und einem lokalen Werkzeug",
+    "intro": [
+      "Die fiktive Leihstation Kieselbrück ergänzt am MCP-Werkzeug einen Abholhinweis. Ein Schnittstellenentwurf liefert den Rückgabezeitpunkt unter einem neuen Feldnamen. Außerdem widersprechen sich Uhrzeiten im Antworttext und im strukturierten Resultat.",
+      "Ein lokaler Client führt dieselben Aufrufe gegen drei bereitgestellte Serverfassungen aus. Du siehst, welche Änderungen die bestehende Oberfläche betreffen, formulierst die Korrektur für Codex und wiederholst die Proben nach dem Umbau."
+    ],
+    "outline": [
+      {
+        "title": "Werkzeugschema und Antworten lesen",
+        "copy": "Halte Pflichtfelder und deren Bedeutung fest. Vergleiche anschließend, welche Werte der Client wirklich erhält.",
+        "anchor": "kursabschnitt-werkzeugvertrag-lesen"
+      },
+      {
+        "title": "Fachfälle und Fehlerantworten unterscheiden",
+        "copy": "Vergleiche knappen Bestand, einen ungültigen Tag und eine unbekannte Werkzeugkennung. Dokumentiere, auf welcher Ebene jeder Fall behandelt wird.",
+        "anchor": "kursabschnitt-antwortarten-abgrenzen"
+      },
+      {
+        "title": "Änderung für beide Verbraucher abnehmen",
+        "copy": "Prüfe das bekannte Rückgabefeld im strukturierten Ergebnis und den sichtbaren Zeitpunkt im Text. Der neue Abholhinweis bleibt optional.",
+        "anchor": "kursabschnitt-kompatibilitaet-pruefen"
+      }
+    ],
+    "practice": {
+      "title": "Ein fehlendes Pflichtfeld am Alt-Client erklären",
+      "brief": "Für einen fiktiven Leihvorgang erwartet die bestehende Oberfläche das Feld return_by mit dem Wert 16:00. Ein Entwurf liefert return_time mit dem Wert 16:00. Seine Textantwort nennt 17:00.",
+      "steps": [
+        "Vergleiche die erwarteten Felder mit dem strukturierten Ergebnis.",
+        "Prüfe danach getrennt den Zeitpunkt in der sichtbaren Textantwort.",
+        "Formuliere als Abnahmekriterien, welches Feld und welche Uhrzeiten der nächste Test sehen soll."
+      ],
+      "result": "Dem Alt-Client fehlt return_by. Die Textausgabe widerspricht der strukturierten Zeit. Ein korrigierter Durchlauf liefert return_by und zeigt in beiden Darstellungen 16:00.",
+      "extension": {
+        "task": "Die nächste Fassung enthält zusätzlich einen optionalen Abholhinweis.",
+        "check": "Die drei alten Abnahmekriterien gelten weiterhin. Eine Gegenprobe ohne Abholhinweis funktioniert ebenfalls."
+      }
+    },
+    "requirements": [
+      "Erste Erfahrung mit JSON und lokalen Python-Aufrufen",
+      "Python ab 3.10 und aktueller Browser",
+      "Zugang zu OpenAI Codex für eigene Codex-Schritte"
+    ],
+    "faq": [
+      {
+        "question": "Muss ich für den vorbereiteten Fall einen externen Dienst verbinden?",
+        "answer": "Der beschriebene Prüflauf startet den mitgelieferten Beispieldienst lokal. Die fiktiven Leihdaten reichen für die Übungen aus."
+      },
+      {
+        "question": "Wann ist ein fehlendes Feld ein Vertragsbruch?",
+        "answer": "Wenn das Feld im bestehenden Vertrag als Pflichtfeld beschrieben ist und ein vorhandener Verbraucher es weiterhin braucht. Im Kurs prüfst du beide Signale mit demselben Aufruf."
+      }
+    ],
+    "durationMinutes": 45,
+    "lessonCount": 30
+  },
+  "mit-codex-eine-web-app-mehrsprachig-machen": {
+    "seoTitle": "Web-App mit Codex lokalisieren und zweisprachig testen",
+    "intro": [
+      "Die Buchungsseite des fiktiven Kulturhauses Nordquai soll auf Deutsch und Englisch funktionieren. Die Anzeigetexte ändern sich beim Sprachwechsel. Veranstaltungstermine und Gebühren bleiben fachlich gleich.",
+      "Die Übung zeigt einen Januar- und einen Julitermin mit derselben Berliner Ortszeit, aber unterschiedlichen UTC-Zeitpunkten. Du prüfst zwei sprachabhängige Formate, fehlende Übersetzungen, Tastaturbedienung und lange Hinweise in einer 340 Pixel breiten Ansicht."
+    ],
+    "outline": [
+      {
+        "title": "Buchungsdaten und Übersetzungen trennen",
+        "copy": "Kennzeichne im Auftrag, welche Texte aus der Übersetzung kommen und welche Werte die Buchung fachlich festlegen.",
+        "anchor": "kursabschnitt-daten-von-texten-trennen"
+      },
+      {
+        "title": "Datum, Gebühren und freie Plätze prüfen",
+        "copy": "Stelle beide Sprachen ein. Vergleiche die sichtbaren Angaben für Winter- und Sommertermine sowie für null, einen und mehrere freie Plätze.",
+        "anchor": "kursabschnitt-termine-und-plaetze-formatieren"
+      },
+      {
+        "title": "Sprachwechsel und schmale Ansicht abnehmen",
+        "copy": "Prüfe Fokus und Seitensprache beim Umschalten. Kontrolliere an einem langen Hinweis, ob alle Angaben lesbar und eindeutig zugeordnet bleiben.",
+        "anchor": "kursabschnitt-sprachen-mobil-abnehmen"
+      }
+    ],
+    "practice": {
+      "title": "Zwei UTC-Termine beim Sprachwechsel richtig anzeigen",
+      "brief": "Eine fiktive Buchungsseite speichert am 20. Januar 17:30 UTC und am 20. Juli 16:30 UTC. Der Veranstaltungsort verwendet Europe/Berlin. Die Gebühr beträgt jeweils 24 Euro.",
+      "steps": [
+        "Stelle Deutsch und Englisch ein und prüfe Datum, Uhrzeit und Eurobetrag bei beiden Terminen.",
+        "Wechsle die Sprache per Tastatur und prüfe den sichtbaren Fokus.",
+        "Stelle die Juli-Zeile auf einen freien Platz und kontrolliere die Einzahl in beiden Sprachen."
+      ],
+      "result": "Beide Termine erscheinen um 18:30 Uhr Berliner Zeit, auf Englisch gegebenenfalls als 6:30 PM. Die Währung bleibt EUR. Der einzelne Platz erhält in beiden Sprachen die Einzahl.",
+      "extension": {
+        "task": "Ändere die Platzanzahl von eins auf drei und prüfe die Zeile bei 340 Pixeln.",
+        "check": "Die Beschriftung wechselt in beiden Sprachen in die Mehrzahl. Datum und Eurogebühr bleiben der richtigen Buchung zugeordnet."
+      }
+    },
+    "requirements": [
+      "Aktueller Browser",
+      "Python 3 für die mitgelieferte lokale Übung",
+      "Zugang zu OpenAI Codex für eigene Codex-Schritte"
+    ],
+    "faq": [
+      {
+        "question": "Was überprüfe ich beim Wechsel ins Englische?",
+        "answer": "Neben den Beschriftungen prüfst du das Zahlen- und Datumsformat, die Seitensprache und den Tastaturfokus. Die Geschäftsregeln für Währung und Veranstaltungszeitzone gelten weiterhin."
+      },
+      {
+        "question": "Warum enthält die Übung Termine aus Januar und Juli?",
+        "answer": "Für Berlin gilt in diesen Monaten ein unterschiedlicher UTC-Offset. Beide Termine zeigen, ob die App die Veranstaltungszeitzone korrekt verwendet."
+      }
+    ],
+    "durationMinutes": 49,
+    "lessonCount": 30
+  },
+  "mit-codex-eine-api-dokumentation-bauen-und-testen": {
+    "seoTitle": "OpenAPI-Dokumentation mit Codex schreiben und testen",
+    "intro": [
+      "Die fiktive Abholstation Riedbogen ordnet Arbeitsaufträgen ein Fach zu. Der Dokumentationsentwurf nennt dafür eine Zahl, während die API ein Kürzel für Gang und Fach zurückgibt. Du vergleichst die Dokumentation mit der laufenden Implementierung.",
+      "An einem Treffer, einer leeren Liste und einer ungültigen Eingabe lernst du, Parameterregeln, Antwortschema und Beispiele getrennt zu überprüfen. Nach der Korrektur mit Codex führst du dieselben Anfragen und einen Test für den bisherigen Verbraucher erneut aus."
+    ],
+    "outline": [
+      {
+        "title": "HTTP-Antworten am lokalen Server prüfen",
+        "copy": "Rufe einen Treffer, eine leere Trefferliste und einen überhöhten Grenzwert ab. Halte die reale Antwort für jeden Fall fest.",
+        "anchor": "kursabschnitt-antwortfaelle-beobachten"
+      },
+      {
+        "title": "Schema, Regeln und Beispiele korrigieren",
+        "copy": "Vergleiche Typen und Pflichtfelder sowie die dokumentierte Obergrenze mit den beobachteten Antwortfällen.",
+        "anchor": "kursabschnitt-schema-und-beispiel-abgleichen"
+      },
+      {
+        "title": "Bestehenden Verbraucher und Gegenprobe testen",
+        "copy": "Wiederhole die Proben nach der Änderung und teste, ob der Verbraucher das Fach weiterhin lesen kann. Teste gezielt auch eine falsche Typregel.",
+        "anchor": "kursabschnitt-verbraucher-weiter-pruefen"
+      }
+    ],
+    "practice": {
+      "title": "Den Typ eines Fachkürzels im API-Vertrag abgleichen",
+      "brief": "Eine fiktive Antwort enthält das Feld fach mit dem Wert A-07. Im OpenAPI-Dokument steht integer und das Beispiel lautet 7. Der bisherige Verbraucher zeigt die Zeichenfolge als Fachkürzel an.",
+      "steps": [
+        "Vergleiche den tatsächlichen Wert mit Typregel und Beispielwert.",
+        "Passe in der Dokumentationskopie Typ und Beispiel an die beobachtete Antwort an.",
+        "Prüfe anhand einer Wiederholung, ob derselbe Verbraucher das Fach unverändert anzeigen kann."
+      ],
+      "result": "Im Vertrag steht string und das Beispiel enthält A-07. Die echte Antwort und die Anzeige des Verbrauchers verwenden weiterhin A-07.",
+      "extension": {
+        "task": "Setze in einer Testkopie den Typ wieder auf integer, während die API unverändert antwortet.",
+        "check": "Die Vertragsprüfung schlägt beim Fachkürzel fehl. Der dokumentierte Fehler lässt sich dem Feld eindeutig zuordnen."
+      }
+    },
+    "requirements": [
+      "Python 3 und moderner Browser für den Übungsserver",
+      "Grundkenntnisse in JSON und einfachen Terminalbefehlen",
+      "Zugang zu OpenAI Codex für eigene Codex-Schritte"
+    ],
+    "faq": [
+      {
+        "question": "Was ist der Unterschied zwischen Schema und Beispiel?",
+        "answer": "Das Schema legt Regeln wie den Feldtyp fest. Das Beispiel zeigt einen konkreten Antwortwert, der diese Regeln erfüllen muss."
+      },
+      {
+        "question": "Wie prüfe ich die API nach der Dokumentationsänderung?",
+        "answer": "Wiederhole die dokumentierten Anfragen am laufenden Übungsserver und prüfe den bestehenden Verbraucher. Ein absichtlich falscher Feldtyp zeigt, ob die Vertragsprüfung den Unterschied erkennt."
+      }
+    ],
+    "durationMinutes": 46,
+    "lessonCount": 28
+  },
+  "mit-codex-eine-browser-app-offline-bereitstellen": {
+    "seoTitle": "Offline-Web-App mit Codex, Service Worker und IndexedDB",
+    "intro": [
+      "Die fiktive Werkstatt Hohenrain braucht eine Wartungsliste, die auch bei einem Serverausfall geöffnet werden kann. Mit Codex legst du fest, welche App-Dateien verfügbar sein müssen und wie du prüfst, ob der Server in diesem Moment erreichbar ist.",
+      "Du hakst eine Aufgabe ab, änderst eine zweite offline und überprüfst beide nach einem Neuaufruf. Anschließend übernimmst du die nächste App-Version an derselben Adresse und prüfst, ob die gespeicherten Aufgaben erhalten bleiben."
+    ],
+    "outline": [
+      {
+        "title": "Die App ohne Server neu öffnen",
+        "copy": "Bereite die App-Dateien per Service Worker vor. Stoppe den lokalen Server und prüfe den Neuaufruf sowie eine separate Serverabfrage.",
+        "anchor": "kursabschnitt-offline-neuaufruf-pruefen"
+      },
+      {
+        "title": "Aufgabenänderungen im Browser erhalten",
+        "copy": "Ändere den Status einer Aufgabe offline. Prüfe nach einem Neuaufruf die konkrete Aufgabe und den Zähler.",
+        "anchor": "kursabschnitt-aufgaben-lokal-speichern"
+      },
+      {
+        "title": "Den Versionswechsel abnehmen",
+        "copy": "Beobachte die wartende Fassung und öffne die App kontrolliert neu. Vergleiche anschließend Version und Arbeitsstand.",
+        "anchor": "kursabschnitt-version-kontrolliert-wechseln"
+      }
+    ],
+    "practice": {
+      "title": "Eine offline geänderte Wartungsaufgabe wiederfinden",
+      "brief": "Die vorbereitete Liste liegt unter einer festen lokalen Adresse. Aufgabe A ist erledigt. Nach dem Serverstopp soll auch Aufgabe B als erledigt gespeichert werden.",
+      "steps": [
+        "Prüfe separat, ob die Serveranfrage fehlschlägt.",
+        "Markiere B in der noch nutzbaren App und öffne die Adresse erneut.",
+        "Kontrolliere die beiden Haken und den Zähler."
+      ],
+      "result": "Der Server ist offline. Die App startet an der vorbereiteten Adresse. A und B sind gespeichert und der Zähler zeigt zwei erledigte Aufgaben.",
+      "extension": {
+        "task": "Öffne dieselbe App auf einem bisher unvorbereiteten Port bei gestopptem Server.",
+        "check": "Der ursprüngliche Nachweis gilt nur für die vorbereitete Adresse. Der neue Port hat seinen eigenen Ursprung und startet die Offline-App erst nach vorbereitendem Besuch."
+      }
+    },
+    "requirements": [
+      "Moderner Browser mit Service Worker und IndexedDB",
+      "Python 3 für den lokalen Übungsserver",
+      "Zugang zu OpenAI Codex für eigene Codex-Aufträge"
+    ],
+    "faq": [
+      {
+        "question": "Welche Aufgabe hat der Service Worker?",
+        "answer": "Er vermittelt Browseranfragen und kann vorbereitete App-Dateien aus dem Cache liefern. Die Änderungen an den Wartungsaufgaben werden in IndexedDB gespeichert."
+      },
+      {
+        "question": "Woran erkenne ich einen echten Offline-Test?",
+        "answer": "Die separate Serveranfrage schlägt fehl. Trotzdem öffnet die App an der vorbereiteten Adresse erneut und zeigt den erwarteten Datenstand."
+      }
+    ],
+    "durationMinutes": 63,
+    "lessonCount": 31
+  },
+  "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
+    "seoTitle": "PDF-Berichte mit Codex aus CSV erzeugen und prüfen",
+    "intro": [
+      "Das fiktive Servicewerk Mühlenbogen benötigt einen A4-Monatsbericht aus 38 CSV-Zeilen. Du legst fest, welche Positionen in den Bericht dürfen, und dokumentierst Ausnahmen wie eine Gutschrift, eine Dublette oder einen Beleg aus dem Vormonat.",
+      "Codex hilft beim Aufbau des Berichtsgenerators. Für die Abnahme rechnest du Beträge direkt aus der Originaldatei nach und kontrollierst das PDF Seite für Seite auf vollständige Zeilen, wiederholte Tabellenköpfe und lesbare Sonderzeichen."
+    ],
+    "outline": [
+      {
+        "title": "CSV-Eingabe und Berichtsregeln festlegen",
+        "copy": "Prüfe Zeitraum, Freigabestatus und Belegkennung für jede relevante Position.",
+        "anchor": "kursabschnitt-eingaben-fachlich-filtern"
+      },
+      {
+        "title": "Positionen und Summen unabhängig berechnen",
+        "copy": "Rechne in Euro-Cent. Vergleiche Belegkennungen, Mengen und Summen der Gegenrechnung mit dem PDF.",
+        "anchor": "kursabschnitt-cent-und-summen-abgleichen"
+      },
+      {
+        "title": "A4-Seiten sichtbar abnehmen",
+        "copy": "Kontrolliere Umbrüche, Tabellenköpfe und lange Leistungsnamen anhand der erzeugten Seiten.",
+        "anchor": "kursabschnitt-pdf-seiten-sichten"
+      }
+    ],
+    "practice": {
+      "title": "Eine Gutschrift und eine Dublette im Monatsbericht prüfen",
+      "brief": "Die fiktive CSV enthält zwei identische freigegebene Zeilen für Beleg M-01 zu 120 Euro und eine freigegebene Gutschrift M-02 über minus 20 Euro. Das Berichtsverfahren zählt identische Belege einmal.",
+      "steps": [
+        "Liste beide Belegkennungen mit dem berücksichtigten Betrag auf.",
+        "Berechne die Summe aus der CSV unabhängig vom Bericht.",
+        "Prüfe im PDF die sichtbare Gutschrift und den Tabellenkopf der Folgeseite."
+      ],
+      "result": "M-01 zählt einmal, M-02 mindert die Summe. Der Bericht weist 100 Euro netto aus und die PDF-Ansicht zeigt den vollständigen Tabellenkopf.",
+      "extension": {
+        "task": "Ändere den Status der Gutschrift in offen.",
+        "check": "Die bestätigte Summe steigt auf 120 Euro. M-02 erscheint bei den offenen Ausnahmen, solange die Freigabe fehlt."
+      }
+    },
+    "requirements": [
+      "PDF-Viewer und fiktive Kursdateien",
+      "Python und dokumentierte PDF-Bibliotheken für die lokale Wiederholung",
+      "Codex-Zugang für eigene Codex-Schritte"
+    ],
+    "faq": [
+      {
+        "question": "Warum braucht der Bericht zwei Prüfungen?",
+        "answer": "Die Gegenrechnung prüft Beträge und Positionen. Bei der Sichtprüfung erkennst du abgeschnittene Texte, überlappende Zeilen und fehlende Tabellenköpfe."
+      },
+      {
+        "question": "Weshalb rechnet die Übung in Cent?",
+        "answer": "Ganze Cent geben für die vorgesehenen Euro-Beträge eine eindeutige Grundlage für Summen und Gegenrechnungen."
+      }
+    ],
+    "durationMinutes": 61,
+    "lessonCount": 30
+  },
+  "gemini-notebook-forschungsstand-mit-quellen-prufen": {
+    "seoTitle": "Forschungsstand und Studien mit Gemini Notebook prüfen",
+    "intro": [
+      "Das fiktive Team Lindenhafen prüft, ob es einen KI-Pilot für interne Kurztexte starten soll. Vier Originalstudien untersuchen unterschiedliche Arbeits- und Lernaufgaben. In einer Quellenmatrix hältst du für jede Studie fest, wer womit verglichen wurde und welche Zielgröße gemessen wurde.",
+      "Du verfolgst die Quellenverweise aus Gemini Notebook bis zum Original. Anschließend formulierst du zu weit gehende Behauptungen präziser und entwirfst auf Basis der belegten Aussagen einen begrenzten Pilotversuch."
+    ],
+    "outline": [
+      {
+        "title": "Studien mit ihrer jeweiligen Messfrage erfassen",
+        "copy": "Notiere Zielgruppe, Gruppe, Aufgabe, Einheit und Fundstelle, bevor du Ergebnisse zusammenführst.",
+        "anchor": "kursabschnitt-studien-vergleichbar-erfassen"
+      },
+      {
+        "title": "Notebook-Antworten an Originalen prüfen",
+        "copy": "Kontrolliere Zahlen und Messzeitpunkt. Trenne relative Prozente von absoluten Prozentpunkten.",
+        "anchor": "kursabschnitt-originale-und-aussagen-pruefen"
+      },
+      {
+        "title": "Einen begrenzten Pilotversuch ableiten",
+        "copy": "Lege Ergebnisgröße, Aufgabenrahmen und beobachtbare Grenzen der Übertragung fest.",
+        "anchor": "kursabschnitt-pilot-mit-grenzen-planen"
+      }
+    ],
+    "practice": {
+      "title": "Prozentwerte einer fiktiven Studie korrekt beschreiben",
+      "brief": "Eine Übungsstudie berichtet 60 Prozent richtige Lösungen ohne Assistenz und 72 Prozent während der Assistenz. Der Entwurf behauptet einen dauerhaften Zuwachs um 12 Prozent.",
+      "steps": [
+        "Berechne absolute Differenz und relative Veränderung.",
+        "Lies nach, wann die Studie gemessen hat.",
+        "Formuliere einen neuen Satz mit Zahlen, Vergleich und Messzeitpunkt."
+      ],
+      "result": "Die Differenz beträgt 12 Prozentpunkte oder relativ 20 Prozent. Die Aussage bezieht sich auf die Messung während der Assistenz.",
+      "extension": {
+        "task": "Die Studie erhebt später ohne Assistenz 62 Prozent.",
+        "check": "Der spätere Wert wird separat ausgewiesen. Gegenüber 60 Prozent beträgt seine Differenz zwei Prozentpunkte."
+      }
+    },
+    "requirements": [
+      "Browser",
+      "Google-Zugang für eigene Notizbücher und Modellabfragen"
+    ],
+    "faq": [
+      {
+        "question": "Reicht der Quellenverweis der KI als Beleg?",
+        "answer": "Öffne die Originalquelle und prüfe, ob die Stelle die Zielgröße, den Vergleich und den Messzeitpunkt deiner Aussage tatsächlich bestätigt."
+      },
+      {
+        "question": "Muss ich für die Studienübung ein eigenes Notizbuch anlegen?",
+        "answer": "Für eigene Abfragen brauchst du ein Google-Konto. Die belegten Studienfälle lassen sich auch mit den Kursmaterialien nachvollziehen."
+      }
+    ],
+    "durationMinutes": 44,
+    "lessonCount": 24
+  },
+  "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {
+    "seoTitle": "KI-Ausgaben und erlaubte Datennutzung im Job prüfen",
+    "intro": [
+      "Beim fiktiven Beschaffungsservice Westbogen liegen fünf Entwürfe für Lieferanten, interne Teams und die Öffentlichkeit vor. Du stellst je Fall fest, welche Fassung gilt und welche Aussagen durch das Original belegt sind.",
+      "Danach prüfst du, welche Angaben der jeweilige Empfängerkreis erhalten darf. An einer echten ChatGPT-Korrektur übst du, auch die überarbeitete Fassung wieder mit dem Original und den Freigaben abzugleichen."
+    ],
+    "outline": [
+      {
+        "title": "Empfänger und gültige Quellen zuordnen",
+        "copy": "Notiere Entwurfsversion, Zweck, Empfänger und das Datum des maßgeblichen Originals.",
+        "anchor": "kursabschnitt-empfaenger-quellen-zuordnen"
+      },
+      {
+        "title": "Sachliche Richtigkeit und Freigabe prüfen",
+        "copy": "Gleiche jede wesentliche Aussage ab und dokumentiere offene Fragen zur Nutzung und Weitergabe.",
+        "anchor": "kursabschnitt-aussagen-und-freigabe-pruefen"
+      },
+      {
+        "title": "Korrigierte Versandfassung erneut prüfen",
+        "copy": "Vergleiche den überarbeiteten Text mit dem Original. Halte die Entscheidung für den vorgesehenen Empfänger fest.",
+        "anchor": "kursabschnitt-versandfassung-dokumentieren"
+      }
+    ],
+    "practice": {
+      "title": "Einen fiktiven Lieferantentext versandfertig prüfen",
+      "brief": "Der aktuelle Beleg bestätigt die Abholung am Donnerstag um 14 Uhr. Der Entwurf nennt Mittwoch und enthält eine Einstufung, die laut Fallszenario nur intern verwendet werden darf.",
+      "steps": [
+        "Vergleiche den Termin mit der gültigen Belegfassung.",
+        "Markiere die Einstufung nach der Freigaberegel für den Lieferanten.",
+        "Formuliere eine korrigierte Versandfassung und prüfe sie am Original."
+      ],
+      "result": "Der Lieferantentext enthält Donnerstag um 14 Uhr. Die interne Einstufung fehlt. Der Prüfvermerk nennt die maßgebliche Belegfassung.",
+      "extension": {
+        "task": "Die Abholung am Donnerstag steht im neuesten Beleg nur noch als Vorschlag.",
+        "check": "Die Information bleibt bis zur Bestätigung offen. Die Versandfassung darf Donnerstag nicht als vereinbarten Termin darstellen."
+      }
+    },
+    "requirements": [
+      "Browser für die Übungsdateien",
+      "ChatGPT-Zugang für freiwillige eigene Modellversuche"
+    ],
+    "faq": [
+      {
+        "question": "Warum prüfe ich Empfänger und Quelle separat?",
+        "answer": "Ein bestätigtes Datum kann für eine Lieferantennachricht freigegeben sein. Die dazugehörige interne Einstufung kann im selben Beleg andere Weitergaberegeln haben."
+      },
+      {
+        "question": "Wie gehe ich bei einem offenen Quellenstand vor?",
+        "answer": "Halte die fehlende Bestätigung und die zuständige Stelle fest. Prüfe die überarbeitete Aussage erneut, sobald die maßgebliche Fassung vorliegt."
+      }
+    ],
+    "durationMinutes": 45,
+    "lessonCount": 24
+  },
+  "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {
+    "seoTitle": "KI-Agenten im Schichtbetrieb und Schichtübergaben prüfen",
+    "intro": [
+      "Beim fiktiven Hafenbogen Dokumentenservice übernimmt die neue Schicht acht Vorgänge. Ein KI-Agent hat eine Liste vorbereitet. Du vergleichst sie mit den Belegen und prüfst, welche Fälle innerhalb der verfügbaren qualifizierten Zeit bearbeitet werden können.",
+      "Die Demo vergleicht den Standarddienst mit einer bestätigten Vertretung. Später kommt eine neue Belegfassung hinzu. Du rechnest die Restzeit nach und übergibst die offenen Fälle mit klarer Zuständigkeit und bestätigter Übernahme."
+    ],
+    "outline": [
+      {
+        "title": "Fallstatus und Bearbeitbarkeit prüfen",
+        "copy": "Halte je Fall Fälligkeit, Quellenversion und benötigte Qualifikation fest.",
+        "anchor": "kursabschnitt-bearbeitungsstand-belegen"
+      },
+      {
+        "title": "Qualifizierte Dienstfenster nachrechnen",
+        "copy": "Vergleiche Standarddienst und bestätigte Vertretung. Kennzeichne fehlende Belege und nicht eingeplante Arbeit.",
+        "anchor": "kursabschnitt-fachfenster-nachrechnen"
+      },
+      {
+        "title": "Die bestätigte Übernahme dokumentieren",
+        "copy": "Trage zu offenen Fällen die nächste Handlung, eine verantwortliche Funktion und den Prüfzeitpunkt ein.",
+        "anchor": "kursabschnitt-uebernahme-bestaetigen"
+      }
+    ],
+    "practice": {
+      "title": "Einen verspätet verfügbaren Beleg in der Schichtplanung berücksichtigen",
+      "brief": "Fall H-8 benötigt 25 Minuten Fachprüfung. Das qualifizierte Fenster endet um 15 Uhr. Der Beleg liegt erst ab 14:45 Uhr vollständig vor.",
+      "steps": [
+        "Berechne die verfügbare Fachzeit nach dem Eingang.",
+        "Notiere die Mindestverzögerung bei durchgehend verfügbarer Fachkraft.",
+        "Dokumentiere die nächste Handlung und lasse die Übernahme im Übungsfall bestätigen."
+      ],
+      "result": "Es bleiben 15 Minuten im Fenster. Zur vollständigen Bearbeitung fehlen mindestens zehn Minuten. Die Übergabe enthält den bestätigten Empfänger und den nächsten Prüfzeitpunkt.",
+      "extension": {
+        "task": "Eine qualifizierte Vertretung bestätigt lückenlose Verfügbarkeit bis 15:10 Uhr.",
+        "check": "Der Fall passt gerade in das erweiterte Fenster. Der Plan kann ihn unter dieser bestätigten Annahme bis 15:10 Uhr eintragen."
+      }
+    },
+    "requirements": [
+      "Browser und einfache Uhrzeitrechnungen",
+      "ChatGPT-Zugang für eigene Modellversuche"
+    ],
+    "faq": [
+      {
+        "question": "Was bedeutet bestätigte Übernahme?",
+        "answer": "Die zuständige Funktion bestätigt, dass sie die nächste dokumentierte Handlung übernommen hat. Das reine Lesen des Eintrags zeigt diese Zuständigkeit noch nicht."
+      },
+      {
+        "question": "Kann ich einen fehlenden Beleg mit mehr Fachzeit ausgleichen?",
+        "answer": "Die Bearbeitung bleibt offen, bis der nötige Beleg vorliegt. Zusätzliche Fachzeit hilft bei Fällen, deren Voraussetzungen bereits erfüllt sind."
+      }
+    ],
+    "durationMinutes": 51,
+    "lessonCount": 28
+  },
+  "personalplanung-mit-ki-skills-und-lernbudget-prufen": {
+    "seoTitle": "Personalplanung mit KI für Skills, Lernplätze und Lernbudget",
+    "intro": [
+      "Ein fiktiver Serviceverbund plant eine Schulung für vier Rollen. Du leitest aus Tätigkeitsbelegen die bestätigten Lernplätze ab. Wo ein Nachweis fehlt, hältst du die offene Annahme fest.",
+      "An einem vorbereiteten Dashboard vergleichst du gemeinsame und getrennte Gruppen. Ein neuer bestätigter Bedarf verändert die Terminplanung. Du rechnest einen ChatGPT-Vorschlag nach und hältst fest, welche Änderung eine Neubewertung auslöst."
+    ],
+    "outline": [
+      {
+        "title": "Lernbedarf auf bestätigte Belege stützen",
+        "copy": "Ordne den Rollen die beobachtbaren Aufgaben und jeweils notwendige Zielstufe zu.",
+        "anchor": "kursabschnitt-lernplaetze-aus-belegen"
+      },
+      {
+        "title": "Gruppen, Termine und Aufwand berechnen",
+        "copy": "Prüfe Plätze je Termin, Trainerzeit und Teilnahmezeit für beide Gruppierungsvarianten.",
+        "anchor": "kursabschnitt-gruppen-und-aufwand-berechnen"
+      },
+      {
+        "title": "Neue Belege und KI-Vorschlag abgleichen",
+        "copy": "Prüfe, welche Gruppe einen zusätzlichen Termin braucht und welche Kosten sich dadurch verändern.",
+        "anchor": "kursabschnitt-annahmen-erneut-pruefen"
+      }
+    ],
+    "practice": {
+      "title": "Zusätzliche Lernplätze in zwei Szenarien einplanen",
+      "brief": "Bestätigt sind fünf Plätze für Rolle A und drei für Rolle B. In eine Gruppe passen vier Personen. Der Traineraufwand beträgt je Termin zwei Stunden.",
+      "steps": [
+        "Rechne die Zahl gemeinsamer Gruppentermine.",
+        "Rechne getrennte Termine je Rolle und den jeweiligen Traineraufwand.",
+        "Schreibe die Annahme auf, unter der beide Rollen gemeinsam teilnehmen können."
+      ],
+      "result": "Gemeinsame Gruppen brauchen zwei Termine und vier Trainerstunden. Getrennte Gruppen brauchen drei Termine und sechs Trainerstunden.",
+      "extension": {
+        "task": "Für Rolle B werden zwei weitere Plätze bestätigt.",
+        "check": "Gemeinsame Gruppen benötigen jetzt drei Termine und sechs Stunden. Getrennte Gruppen brauchen vier Termine und acht Stunden."
+      }
+    },
+    "requirements": [
+      "Browser und Grundrechenarten",
+      "Python und ChatGPT-Zugang für optionale Zusatzversuche"
+    ],
+    "faq": [
+      {
+        "question": "Welche Zeiten erfasse ich bei der Lernplanung?",
+        "answer": "Teilnahmezeit und Traineraufwand werden getrennt erfasst. Beide hängen von Gruppenanzahl, Dauer und Zahl der Teilnehmenden ab."
+      },
+      {
+        "question": "Wie gehe ich mit einem unbelegten Lernbedarf um?",
+        "answer": "Halte ihn als offene Annahme fest. Rechne den verbindlichen Plan mit bestätigten Plätzen und prüfe die Auswirkungen nach einem neuen Beleg."
+      }
+    ],
+    "durationMinutes": 46,
+    "lessonCount": 28
+  },
+  "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
+    "seoTitle": "Plan-Ist und Forecast mit ChatGPT im Finanzteam prüfen",
+    "intro": [
+      "Beim fiktiven Nordhafen Werkdienst gibt es einen Jahresplan, einen bestätigten Septemberabschluss und fünf offene Nachmeldungen. Du rechnest den bestätigten Plan-Ist-Vergleich aus und dokumentierst Rückfragen zu möglichen Dubletten oder abweichenden Angaben.",
+      "Für die Hochrechnung bildest du eine Rate aus den letzten drei abgeschlossenen Monaten. Eine August-Einmalposition bleibt Bestandteil des bestätigten Ist und wird bei der fortgeschriebenen Rate separat behandelt. Danach prüfst du einen ChatGPT-Entwurf mit deiner Gegenrechnung."
+    ],
+    "outline": [
+      {
+        "title": "Bestätigten Abschluss und Nachmeldungen trennen",
+        "copy": "Vergleiche Zeitraum, Beleg, Kostenstelle und Währung. Halte offene Angaben im Register fest.",
+        "anchor": "kursabschnitt-abschlussstand-festlegen"
+      },
+      {
+        "title": "Abweichung und Gesamtquote rechnen",
+        "copy": "Nimm für die Gesamtquote den passenden Gesamtplan. Dokumentiere Einzelquoten ohne tragfähigen Nenner als offen.",
+        "anchor": "kursabschnitt-abweichung-eigenstaendig-rechnen"
+      },
+      {
+        "title": "Hochrechnung und Belastungsszenario prüfen",
+        "copy": "Rechne die Rate aus abgeschlossenen Monaten und führe Szenariozuschläge als eigene Annahmen.",
+        "anchor": "kursabschnitt-forecast-und-szenario-belegen"
+      }
+    ],
+    "practice": {
+      "title": "Eine bestätigte Plan-Ist-Quote mit offener Nachmeldung berechnen",
+      "brief": "Zwei fiktive Kostenstellen haben zusammen einen Plan von 100.000 Euro und ein bestätigtes Ist von 106.000 Euro. Eine zusätzliche Meldung über 2.000 Euro wartet auf Prüfung.",
+      "steps": [
+        "Rechne absolute Abweichung und Prozentwert gegen den Gesamtplan.",
+        "Führe die offene Meldung mit ihrer Quelle separat.",
+        "Formuliere die bestätigte Zahl für die Monatsübergabe."
+      ],
+      "result": "Bestätigt sind 6.000 Euro oder 6 Prozent Mehrkosten. Die 2.000 Euro erscheinen als offene Meldung mit Prüfschritt.",
+      "extension": {
+        "task": "Die 2.000 Euro werden vollständig bestätigt und demselben Zeitraum zugeordnet.",
+        "check": "Das Ist steigt auf 108.000 Euro. Bei unverändertem Plan beträgt die Abweichung 8.000 Euro beziehungsweise 8 Prozent."
+      }
+    },
+    "requirements": [
+      "Tabellen- und Prozentrechnungskenntnisse",
+      "Lokaler Browser für das Dashboard",
+      "ChatGPT-Zugang für eigene KI-Durchläufe"
+    ],
+    "faq": [
+      {
+        "question": "Gehen offene Nachmeldungen direkt ins bestätigte Ist ein?",
+        "answer": "Die Übung führt sie in einem eigenen Register. Erst nach fachlicher Bestätigung und korrekter Zuordnung gehen sie in den Abschlussstand ein."
+      },
+      {
+        "question": "Wie behandelt der Forecast eine Einmalposition?",
+        "answer": "Die einmaligen Kosten bleiben im bestätigten Ist enthalten. Für die bereinigte Fortschreibung prüfst du ihren Einfluss auf die Basisrate separat."
+      }
+    ],
+    "durationMinutes": 45,
+    "lessonCount": 24
+  },
+  "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {
+    "seoTitle": "ChatGPT im Personalwesen für Rollenprofile und Feedback prüfen",
+    "intro": [
+      "Die fiktive Nordhafen Gerätepflege führt einen neuen Ablauf für interne Geräteanfragen ein. An diesem Fall prüfst du eine Kompetenzmatrix, einen Ausschreibungsentwurf, aggregierte Teamdaten und ein vorbereitetes Entwicklungsgespräch.",
+      "Du vergleichst die Entwürfe mit freigegebenen Rollenaufgaben und überprüfst die Bezugsgrößen der Lernbefragung. Für das Gespräch verwendest du beobachtbare Beispiele und formulierst daraus eine offene Frage und einen nächsten Lernschritt."
+    ],
+    "outline": [
+      {
+        "title": "Kompetenzen aus dem gültigen Rollenstand ableiten",
+        "copy": "Vergleiche aktuelle und alte Aufgabenbeschreibungen. Formuliere ein beobachtbares Arbeitsergebnis.",
+        "anchor": "kursabschnitt-rollenstand-und-aufgaben-pruefen"
+      },
+      {
+        "title": "Aggregierte Teamwerte nachrechnen",
+        "copy": "Prüfe, welche Gruppen und Antworten zur gewählten Bezugsgröße gehören. Halte fehlende Angaben sichtbar fest.",
+        "anchor": "kursabschnitt-teamdaten-selbst-ausrechnen"
+      },
+      {
+        "title": "Den Gesprächsentwurf am Beispiel prüfen",
+        "copy": "Verwende konkrete Beobachtungen aus Übungsübergaben und leite eine Rückfrage und einen Lernschritt ab.",
+        "anchor": "kursabschnitt-feedback-beobachtbar-vorbereiten"
+      }
+    ],
+    "practice": {
+      "title": "Eine fiktive Ausschreibungsanforderung an der Quelle prüfen",
+      "brief": "Eine freigegebene Rolle prüft Geräteanfragen auf Vollständigkeit und dokumentiert offene Fälle. Der KI-Entwurf ergänzt eine Leitungsfunktion und ein bestimmtes KI-Werkzeug als Voraussetzung.",
+      "steps": [
+        "Markiere im Entwurf die Aufgaben mit Freigabe im aktuellen Rollenbeleg.",
+        "Halte die zusätzlichen Voraussetzungen als offene Rückfragen fest.",
+        "Schreibe eine Kurzfassung mit einem beobachtbaren Arbeitsergebnis."
+      ],
+      "result": "Die Kurzfassung fordert einen nachvollziehbar dokumentierten offenen Fall. Leitungsfunktion und Werkzeugpflicht bleiben bis zu einem gültigen Beleg offen.",
+      "extension": {
+        "task": "Ein älterer Rollenbeleg nennt die Leitungsfunktion, die aktuelle Fassung dokumentiert ihre Streichung.",
+        "check": "Die aktuelle freigegebene Fassung ist maßgeblich. Vermerke die Änderung im Prüfblatt und übernimm die frühere Anforderung nicht in die neue Ausschreibung."
+      }
+    },
+    "requirements": [
+      "Browser und fiktive Kursdateien",
+      "HR-Grundbegriffe sind hilfreich",
+      "ChatGPT-Zugang für freiwillige eigene Durchläufe"
+    ],
+    "faq": [
+      {
+        "question": "Welche Praxisfälle deckt der Kurs ab?",
+        "answer": "Rollenprofil, Ausschreibungsentwurf, aggregierte Lernbefragung und Entwicklungsgespräch. Eine weitere Übung verbindet die Fälle mit Lernkapazität."
+      },
+      {
+        "question": "Welche Grundlage hat das Feedback in der Übung?",
+        "answer": "Konkrete Beobachtungen aus den fiktiven Übergaben liefern den Gesprächseinstieg. Daraus leitest du eine offene Frage und einen nächsten Lernschritt ab."
+      }
+    ],
+    "durationMinutes": 63,
+    "lessonCount": 39
   }
 }
