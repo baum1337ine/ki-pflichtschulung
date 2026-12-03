@@ -7,8 +7,8 @@
   const differenceStatus = document.querySelector('#vergleich-unterschiede-status');
   const columns = [['Ergebnis', 'goal'], ['Für wen', 'level'], ['Voraussetzungen', 'requires'], ['Videolänge', 'duration']];
   const tableWrapper = table.closest('.table-wrap');
-  const requested = new URLSearchParams(location.search).get('kurse')?.split(',') || [];
-  const requestedSelection = requested.length >= 2 && requested.length <= 3;
+  const requested = new URLSearchParams(location.search).get('kurse')?.split(',').filter(Boolean) || [];
+  const requestedSelection = requested.length > 0;
   if (requestedSelection) {
     tableWrapper.hidden = true;
     loadStatus.textContent = 'Kursauswahl wird geladen.';
@@ -91,20 +91,24 @@
     });
     table.replaceChildren(...rows);
     showDifferences(selected);
-    status.textContent = `${selected.length} Kurse im Vergleich.`;
+    status.textContent = selected.length === 1 ? 'Ein Kurs ausgewählt. Wähle einen zweiten Kurs zum Vergleichen.'
+      : selected.length + ' Kurse im Vergleich.';
   }
 
-  const valid = requestedSelection && new Set(requested).size === requested.length
-    && requested.every(slug => courses.has(slug));
-  let current = valid ? requested : defaults;
+  const available = [...new Set(requested)].filter(slug => courses.has(slug)).slice(0, 3);
+  const revised = requestedSelection && available.length !== requested.length;
+  let current = available.length ? available : defaults;
   differences.addEventListener('change', () => showDifferences(current));
   selectors.forEach((select, index) => {
     for (const [slug, course] of courses) select.add(new Option(course.title, slug));
     select.value = current[index] || '';
   });
-  if (valid) render(current);
+  if (available.length) render(current);
   tableWrapper.hidden = false;
-  loadStatus.hidden = true;
+  loadStatus.hidden = !revised;
+  if (revised) loadStatus.textContent = available.length
+    ? 'Die geteilte Auswahl war unvollständig. Verfügbare Kurse bleiben ausgewählt.'
+    : 'Die geteilte Auswahl enthält keine verfügbaren Kurse. Die Tabelle zeigt drei Beispiele.';
   form.hidden = false;
   showDifferences(current);
 
@@ -119,6 +123,7 @@
     url.searchParams.set('kurse', selected.join(','));
     history.replaceState(history.state, '', url);
     current = selected;
+    loadStatus.hidden = true;
     render(current);
   });
 })();

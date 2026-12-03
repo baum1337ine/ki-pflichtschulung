@@ -10,6 +10,9 @@ async function initializeCatalog() {
   const chips = document.querySelector('#aktive-filter');
   const relax = document.querySelector('#filter-lockern');
   const suggestions = document.querySelector('#suchvorschlaege');
+  const material = document.querySelector('#suchmaterial');
+  const materialList = material.querySelector('ul');
+  const resourceData = JSON.parse(document.querySelector('#suchmaterial-daten').textContent);
   const suggestedCourses = suggestions.querySelector('[data-suggested-courses]');
   const suggestedResources = suggestions.querySelector('[data-suggested-resources]');
   const intents = JSON.parse(document.querySelector('#suchvorschlag-daten').textContent);
@@ -62,16 +65,21 @@ async function initializeCatalog() {
   }
 
   const cardElements = [...list.querySelectorAll('.course-card')];
+  let partial = false;
   if (pages.querySelector('a[rel="next"]')) {
-    const response = await fetch(list.dataset.index).catch(() => null);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4000);
+    const response = await fetch(list.dataset.index, {signal: controller.signal}).catch(() => null);
     const additional = response?.ok ? await response.json().catch(() => null) : null;
-    if (!Array.isArray(additional)) {
-      count.textContent += ' · Die Kurssuche ist gerade nicht verfügbar.';
-      return [];
+    clearTimeout(timer);
+    if (Array.isArray(additional)) {
+      const template = document.createElement('template');
+      template.innerHTML = additional.join('');
+      cardElements.push(...template.content.querySelectorAll('.course-card'));
+    } else {
+      partial = true;
+      document.querySelector('#suche-teilbestand').hidden = false;
     }
-    const template = document.createElement('template');
-    template.innerHTML = additional.join('');
-    cardElements.push(...template.content.querySelectorAll('.course-card'));
   }
   const cards = cardElements.map(element => {
     const searchText = searchable(element.textContent + ' ' + element.dataset.search);
@@ -168,6 +176,31 @@ async function initializeCatalog() {
     return suggestedCourses.childElementCount + suggestedResources.childElementCount;
   }
 
+  function showMaterials() {
+    const ignored = new Set(['ki', 'mit', 'und', 'fuer', 'kurs', 'ohne', 'anmeldung']);
+    const tokens = [...new Set(synonyms(normalize(query.value, true)).split(' ')
+      .filter(word => word.length >= 3 && !ignored.has(word) && !fillerWords.has(word)))];
+    const found = [];
+    for (const [type, title, href, words] of resourceData) {
+      const label = synonyms(normalize(title, true));
+      const haystack = synonyms(normalize(words, true)) + ' ' + label;
+      if (!tokens.length || !tokens.every(word => haystack.includes(word))) continue;
+      const weight = tokens.filter(word => label.includes(word)).length;
+      found.push({type, title, href, weight});
+    }
+    found.sort((a, b) => b.weight - a.weight);
+    materialList.replaceChildren(...found.slice(0, 3).map(({type, title, href}) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = title;
+      item.append(type + ' · ', link);
+      return item;
+    }));
+    material.hidden = !materialList.childElementCount;
+    return materialList.childElementCount;
+  }
+
   function filterCourses() {
     const tokens = synonyms(normalize(query.value)).split(' ').filter(token => token && !fillerWords.has(token));
     const {matches, approximate} = matchingCards(tokens);
@@ -185,8 +218,10 @@ async function initializeCatalog() {
     list.replaceChildren(...shown.map(card => card.element));
     const remaining = lastResult - shown.length;
     const nearby = showSuggestions();
+    const resources = showMaterials();
     count.textContent = hitLabel(lastResult, approximate) + (remaining > 0 ? ' · ' + shown.length + ' angezeigt' : '')
-      + (nearby ? ' · ' + nearby + (nearby === 1 ? ' Vorschlag' : ' Vorschläge') + ' zur Aufgabe' : '');
+      + (nearby ? ' · ' + nearby + (nearby === 1 ? ' Vorschlag' : ' Vorschläge') + ' zur Aufgabe' : '')
+      + (resources ? ' · ' + resources + ' Materialtreffer' : '');
     more.parentElement.hidden = remaining === 0;
     more.textContent = 'Weitere ' + Math.min(pageSize, remaining) + ' Kurse anzeigen';
     empty.hidden = lastResult !== 0;
@@ -387,7 +422,7 @@ async function initializeCatalog() {
     }, {once: true});
   }
   form.hidden = false;
-  pages.hidden = true;
+  pages.hidden = !partial;
   filterCourses();
   return cardElements;
 }

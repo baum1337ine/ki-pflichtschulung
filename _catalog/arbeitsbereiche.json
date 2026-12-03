@@ -78,7 +78,13 @@
         "/werkzeuge/csv-abgleich/"
       ]
     ],
-    "image": "/assets/datenkompetenz-vergleich.png"
+    "image": "/assets/datenkompetenz-vergleich.png",
+    "followUp": {
+      "title": "Ersatzlieferant bei geänderter Lieferfrist",
+      "data": "Bedarf: 80 Stück bis Freitag.\nA: 2,10 EUR je Stück + 6 EUR Fracht, Freitag bestätigt.\nB: 1,95 EUR je Stück + 4 EUR Fracht, Montag bestätigt.",
+      "task": "Berechne den Nettogesamtpreis für beide Anbieter. Entscheide, welches Angebot die bestätigte Frist erfüllt.",
+      "result": "A kostet 174,00 Euro und erfüllt die Frist. B kostet 160,00 Euro und liefert am Montag. Wenn B den Freitag verbindlich bestätigt, kann B den Bedarf für 14,00 Euro weniger decken."
+    }
   },
   "ki-im-personal": {
     "label": "Personal",
@@ -157,7 +163,13 @@
         "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe"
       ]
     ],
-    "image": "/og-bild.jpg"
+    "image": "/og-bild.jpg",
+    "followUp": {
+      "title": "Ein Lernzeitbudget auf zwei Gruppen verteilen",
+      "data": "Budget: 6 Stunden Lernzeit.\nService: 4 Beschäftigte × 45 Minuten.\nEinkauf: 5 Beschäftigte × 30 Minuten.",
+      "task": "Berechne Bedarf und Puffer in Minuten. Ermittle den neuen Bedarf, wenn Einkauf eine Person zusätzlich einplant.",
+      "result": "Service braucht 180 Minuten, Einkauf 150. Die Summe ist 330 und der Puffer 30 Minuten. Eine zusätzliche Person im Einkauf verbraucht den gesamten Puffer. Danach bleiben 0 Minuten frei."
+    }
   },
   "ki-im-controlling": {
     "label": "Controlling",
@@ -241,6 +253,12 @@
         "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"
       ]
     ],
-    "image": "/assets/codex-python-pruefbericht.jpg"
+    "image": "/assets/codex-python-pruefbericht.jpg",
+    "followUp": {
+      "title": "Gebuchte Kosten und Prognose auseinanderhalten",
+      "data": "Plan November: 1.000 EUR.\nGebucht: 720 EUR und 340 EUR.\nOffen: Gutschrift über 80 EUR, noch nicht gebucht.",
+      "task": "Berechne den gebuchten Istwert und die Planabweichung. Gib daneben den erwarteten Wert an, falls die Gutschrift noch im November gebucht wird.",
+      "result": "Gebucht sind 1.060 Euro, also 60 Euro über Plan. Die Prognose inklusive Gutschrift liegt bei 980 Euro, also 20 Euro unter Plan. Der offizielle November-Istwert bleibt bis zur Buchung 1.060 Euro."
+    }
   }
 }

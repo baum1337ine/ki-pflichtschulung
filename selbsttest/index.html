@@ -8,10 +8,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1E2761">
-<title>AI-Act-Selbsttest: Betrifft Sie die KI-Verordnung? | KI-Pflichtschulung</title>
-<meta name="description" content="In acht Fragen prüfen, welche Pflichten des EU AI Act für Ihr Unternehmen gelten und wo Lücken bestehen. Kostenlos, ohne Anmeldung, ohne Datenübertragung.">
+<title>AI-Act-Selbsttest: Was bedeutet die KI-Verordnung für deinen Einsatz? | KI-Pflichtschulung</title>
+<meta name="description" content="In acht Fragen prüfen, welche Fragen zum beruflichen KI-Einsatz in deinem Unternehmen offen sind. Kostenlos, ohne Anmeldung, ohne Datenübertragung.">
 <link rel="canonical" href="https://ki-pflichtschulung.online/selbsttest/">
-<meta property="og:title" content="AI-Act-Selbsttest: Betrifft Sie die KI-Verordnung?">
+<meta property="og:title" content="AI-Act-Selbsttest: Was bedeutet die KI-Verordnung für deinen Einsatz?">
 <meta property="og:description" content="Acht Fragen, ein klares Ergebnis. Kostenlos und ohne Anmeldung – Ihre Antworten verlassen den Browser nicht.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ki-pflichtschulung.online/selbsttest/">
@@ -213,9 +213,9 @@
     font-family:'Inter',sans-serif;font-size:.97rem;color:var(--muted);cursor:pointer;margin-top:8px}
   .restart:hover{border-color:var(--gold);color:var(--navy)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI-Act-Selbsttest", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "de-DE", "url": "https://ki-pflichtschulung.online/selbsttest/", "description": "Kostenloser Selbsttest: In acht Fragen prüfen, welche Pflichten des EU AI Act für Ihr Unternehmen gelten und wo Lücken bestehen.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "KI-Pflichtschulung", "url": "https://ki-pflichtschulung.online"}}</script>
-  <link rel="stylesheet" href="/assets/analytics.css?v=a29a2c1982">
-  <script src="/assets/analytics.js?v=7189799292" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI-Act-Selbsttest", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "de-DE", "url": "https://ki-pflichtschulung.online/selbsttest/", "description": "Kostenloser Selbsttest: In acht Fragen prüfen, welche Fragen zum beruflichen KI-Einsatz in deinem Unternehmen offen sind.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "KI-Pflichtschulung", "url": "https://ki-pflichtschulung.online"}}</script>
+  <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
+  <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <link rel="stylesheet" href="/assets/navigation.css">
 </head>
 <body>
@@ -234,10 +234,8 @@
 <div class="head-outer"><div class="wrap"><div class="head">
   <div class="crumb"><a href="../">Start</a> › Selbsttest</div>
   <span class="kicker">Kostenlos · ohne Anmeldung</span>
-  <h1>Betrifft Sie der EU AI Act?</h1>
-  <p class="lead">Acht Fragen, etwa zwei Minuten. Am Ende sehen Sie, ob Sie als Betreiber gelten,
-  welche Pflichten für Sie greifen und wo konkret Lücken bestehen. Ihre Antworten bleiben in Ihrem
-  Browser – es wird nichts übertragen und nichts gespeichert.</p>
+  <h1>Wo steht dein KI-Einsatz?</h1>
+  <p class="lead">Acht Fragen in etwa zwei Minuten. Ordne den KI-Einsatz in deinem Unternehmen ein und finde die nächsten Prüfschritte. Deine Antworten bleiben im Browser und werden beim Verlassen der Seite verworfen.</p>
   <p>Der Test fragt unter anderem, wer die Werkzeuge verwendet, welche Aufgaben sie übernehmen und wie Ergebnisse überprüft werden. Der <a href="/artikel/ist-ki-schulung-pflicht/">Ratgeber zur KI-Kompetenz</a> erklärt den Hintergrund, die <a href="/artikel/ki-schulungsnachweis/#vorlage">Vorlage</a> hilft beim Festhalten der Maßnahmen.</p>
 </div></div></div>
 
@@ -246,17 +244,15 @@
     <div class="prog"><i id="bar"></i></div>
     <div id="frage"></div>
     <button class="back" id="zurueck" style="display:none">← Eine Frage zurück</button>
-    <p class="privacy">Dieser Test wird vollständig in Ihrem Browser ausgeführt. Es werden keine
-    Antworten übertragen, gespeichert oder ausgewertet. Sie können ihn beliebig oft wiederholen.</p>
+    <p class="privacy">Du kannst den Test beliebig oft wiederholen. Die Einordnung läuft vollständig in deinem Browser.</p>
   </div>
 
-  <div id="ergebnis" style="display:none"></div>
+  <div id="ergebnis" tabindex="-1" style="display:none"></div>
 </div>
 
 <div class="final rv in" id="cta" style="display:none">
   <h2>Die Lücken schließen</h2>
-  <p>Die kostenlose Checkliste geht alle Anforderungen Punkt für Punkt durch. Die Schulung liefert
-  Zertifikat, KI-Richtlinie und Schulungsnachweis gleich mit.</p>
+  <p>Mit der kostenlosen Checkliste kannst du offene Fragen festhalten. Auf der Kursseite findest du Lernziele, eine kostenlose Arbeitsprobe und Informationen zum Udemy-Kurszertifikat.</p>
   <div class="row2">
     <a class="btn" href="/checkliste.pdf">Gratis-Checkliste laden <span class="arr">→</span></a>
     <a class="btn btn-ghost" href="/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/">Zur Schulung</a>
@@ -265,7 +261,7 @@
 </article></div>
 
 <div class="wrap legal-note"><p class="fineprint">Der Selbsttest ist eine Orientierungshilfe und ersetzt keine Rechtsberatung
-  im Einzelfall. Rechtsstand: 26. Juli 2026. © 2026 KI-Pflichtschulung.online</p></div>
+  im Einzelfall. Stand des Selbsttests: 3. Dezember 2026. © 2026 KI-Pflichtschulung.online</p></div>
 </main>
 <!-- Navigation Fuß Start -->
   <footer class="site-footer">
@@ -282,7 +278,7 @@
 <!-- Navigation Fuß Ende -->
 
 <script>
-const D = {"q": [{"id": "tools", "t": "Nutzen Beschäftigte bei Ihnen KI-Werkzeuge?", "h": "Gemeint sind ChatGPT, Microsoft Copilot, Gemini, Claude, DeepL und vergleichbare Dienste – auch gelegentlich und auch privat angemeldet.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}, {"t": "Weiß ich nicht sicher", "v": "unklar"}]}, {"id": "software", "t": "Enthält Ihre eingekaufte Software KI-Funktionen?", "h": "Fast jedes CRM, Buchhaltungs- oder Personalprogramm hat inzwischen KI-Funktionen eingebaut – oft ohne dass es so genannt wird.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}, {"t": "Weiß ich nicht sicher", "v": "unklar"}]}, {"id": "inventar", "t": "Gibt es ein Verzeichnis der eingesetzten KI-Systeme?", "h": "Eine einfache Liste genügt: Werkzeug, Zweck, Abteilung, Anbieter.", "o": [{"t": "Ja, schriftlich vorhanden", "v": "ja"}, {"t": "Nein", "v": "nein"}]}, {"id": "schulung", "t": "Wurden die Beschäftigten zu KI geschult – dokumentiert?", "h": "Entscheidend ist nicht die Schulung allein, sondern der Nachweis: Teilnahmeliste mit Namen und Datum.", "o": [{"t": "Ja, mit Nachweis und Datum", "v": "ja"}, {"t": "Es gab etwas, aber ohne Dokumentation", "v": "teilweise"}, {"t": "Nein", "v": "nein"}]}, {"id": "richtlinie", "t": "Gibt es eine schriftliche KI-Richtlinie?", "h": "Also festgehaltene Regeln: erlaubte Werkzeuge, verbotene Daten, Meldewege.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}]}, {"id": "daten", "t": "Werden personenbezogene Daten in KI-Werkzeuge eingegeben?", "h": "Kundennamen, Adressen, Bewerbungsunterlagen, Gesundheits- oder Vertragsdaten.", "o": [{"t": "Ja, über Firmenkonten mit Auftragsverarbeitungsvertrag", "v": "ja_avv"}, {"t": "Ja, ohne Vertrag oder unklar", "v": "ja_ohne"}, {"t": "Nein, ausgeschlossen", "v": "nein"}]}, {"id": "hr", "t": "Setzen Sie KI in der Bewerberauswahl oder bei Personalentscheidungen ein?", "h": "Vorsortieren von Bewerbungen, Bewertung von Kandidaten, Unterstützung bei Beförderungen.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}, {"t": "Weiß ich nicht sicher", "v": "unklar"}]}, {"id": "transparenz", "t": "Kennzeichnen Sie KI nach außen?", "h": "Chatbots auf der Website, KI-erzeugte Bilder, Videos oder Tonaufnahmen in Werbung und sozialen Netzwerken.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}, {"t": "Wir setzen nichts davon ein", "v": "nichts"}]}], "gaps": {"inventar": {"t": "Kein Verzeichnis der KI-Systeme", "x": "Die Verordnung verlangt Kompetenz mit Blick auf den konkreten Einsatzbereich. Ohne Liste der eingesetzten Systeme lässt sich weder der Schulungsbedarf bestimmen noch belegen, worauf sich eine Schulung bezogen hat.", "l": "/artikel/ki-schulungsnachweis/", "ll": "Was zum Nachweis gehört"}, "schulung_nein": {"t": "Keine dokumentierte Schulung", "x": "Artikel 4 gilt seit dem 2. Februar 2025. Nicht geschult ist im Zweifel, wer es nicht belegen kann – und die Nachweislast liegt bei Ihnen.", "l": "/artikel/ist-ki-schulung-pflicht/", "ll": "Was Artikel 4 verlangt"}, "schulung_teil": {"t": "Schulung ohne Dokumentation", "x": "Eine Schulung, die stattgefunden hat, aber nicht dokumentiert ist, hilft im Ernstfall nicht. Es fehlen Curriculum, Teilnahmeliste mit Datum und ein Wissensnachweis.", "l": "/artikel/ki-schulungsnachweis/", "ll": "Die fünf Bestandteile"}, "richtlinie": {"t": "Keine schriftliche KI-Richtlinie", "x": "Die Richtlinie ist nicht nur Organisationsmittel: Der Schutz von Geschäftsgeheimnissen setzt angemessene Geheimhaltungsmaßnahmen voraus. Ohne Regeln fehlt diese Grundlage.", "l": "/artikel/kundendaten-in-chatgpt/", "ll": "Warum das zählt"}, "daten": {"t": "Personenbezogene Daten ohne gesicherte Grundlage", "x": "Ohne Auftragsverarbeitungsvertrag fehlt die datenschutzrechtliche Basis. Bei privaten Gratis-Konten können Eingaben zudem zur Modellverbesserung genutzt werden.", "l": "/artikel/kundendaten-in-chatgpt/", "ll": "Worauf es ankommt"}, "hr": {"t": "KI in der Personalauswahl", "x": "Systeme, die Bewerbungen vorsortieren oder Kandidaten bewerten, gelten als Hochrisiko-Systeme. Die Frist wurde auf Dezember 2027 verschoben – die Kompetenzpflicht gilt jedoch schon heute, und Emotionserkennung im Videointerview ist bereits verboten.", "l": "/artikel/ai-act-risikoklassen/", "ll": "Die Risikoklassen"}, "transparenz": {"t": "KI nach außen nicht gekennzeichnet", "x": "Seit dem 2. August 2026 müssen Chatbots sich als KI zu erkennen geben und KI-erzeugte Medien gekennzeichnet werden. Verstöße können bis zu 15 Millionen Euro oder 3 Prozent des Jahresumsatzes kosten.", "l": "/ai-act-fristen/", "ll": "Alle Fristen"}}, "oks": {"inventar": "Ein Verzeichnis der eingesetzten KI-Systeme liegt vor.", "schulung": "Die Schulung ist dokumentiert und mit Datum belegt.", "richtlinie": "Eine schriftliche KI-Richtlinie ist vorhanden.", "daten": "Personenbezogene Daten gehen nur über Konten mit Auftragsverarbeitungsvertrag in KI-Werkzeuge.", "daten_nein": "Personenbezogene Daten werden bewusst aus KI-Werkzeugen herausgehalten.", "transparenz": "KI-Einsatz nach außen wird gekennzeichnet."}};
+const D = {"q": [{"id": "tools", "t": "Nutzen Beschäftigte bei dir im Unternehmen KI-Werkzeuge?", "h": "Gemeint sind ChatGPT, Microsoft Copilot, Gemini, Claude, DeepL und vergleichbare Dienste – auch gelegentlich und auch privat angemeldet.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}, {"t": "Weiß ich nicht sicher", "v": "unklar"}]}, {"id": "software", "t": "Enthält eure eingekaufte Software KI-Funktionen?", "h": "Prüfe zum Beispiel CRM, Office-Software, Buchhaltung und Personalsoftware auf aktivierte KI-Funktionen.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}, {"t": "Weiß ich nicht sicher", "v": "unklar"}]}, {"id": "inventar", "t": "Gibt es ein Verzeichnis der eingesetzten KI-Systeme?", "h": "Eine einfache Liste genügt: Werkzeug, Zweck, Abteilung, Anbieter.", "o": [{"t": "Ja, schriftlich vorhanden", "v": "ja"}, {"t": "Nein", "v": "nein"}]}, {"id": "schulung", "t": "Wurden die Beschäftigten zu KI geschult – dokumentiert?", "h": "Halte fest, wer welche Übung für welchen Einsatz gemacht hat und wie die Ergebnisse überprüft wurden.", "o": [{"t": "Ja, mit Nachweis und Datum", "v": "ja"}, {"t": "Es gab etwas, aber ohne Dokumentation", "v": "teilweise"}, {"t": "Nein", "v": "nein"}]}, {"id": "richtlinie", "t": "Gibt es eine schriftliche KI-Richtlinie?", "h": "Also festgehaltene Regeln: erlaubte Werkzeuge, verbotene Daten, Meldewege.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}]}, {"id": "daten", "t": "Werden personenbezogene Daten in KI-Werkzeuge eingegeben?", "h": "Kundennamen, Adressen, Bewerbungsunterlagen, Gesundheits- oder Vertragsdaten.", "o": [{"t": "Ja, über Firmenkonten mit Auftragsverarbeitungsvertrag", "v": "ja_avv"}, {"t": "Ja, ohne Vertrag oder unklar", "v": "ja_ohne"}, {"t": "Nein, ausgeschlossen", "v": "nein"}]}, {"id": "hr", "t": "Setzt ihr KI in der Bewerberauswahl oder bei Personalentscheidungen ein?", "h": "Vorsortieren von Bewerbungen, Bewertung von Kandidaten, Unterstützung bei Beförderungen.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}, {"t": "Weiß ich nicht sicher", "v": "unklar"}]}, {"id": "transparenz", "t": "Kennzeichnet ihr KI nach außen?", "h": "Chatbots auf der Website, KI-erzeugte Bilder, Videos oder Tonaufnahmen in Werbung und sozialen Netzwerken.", "o": [{"t": "Ja", "v": "ja"}, {"t": "Nein", "v": "nein"}, {"t": "Wir setzen nichts davon ein", "v": "nichts"}]}], "gaps": {"inventar": {"t": "Kein Verzeichnis der KI-Systeme", "x": "Die Verordnung verlangt Kompetenz mit Blick auf den konkreten Einsatzbereich. Ohne Liste der eingesetzten Systeme lässt sich weder der Schulungsbedarf bestimmen noch belegen, worauf sich eine Schulung bezogen hat.", "l": "/artikel/ki-schulungsnachweis/", "ll": "Was zum Nachweis gehört"}, "schulung_nein": {"t": "Keine dokumentierte Schulung", "x": "Ermittle, welche Kenntnisse für eure Einsatzfälle erforderlich sind. Halte passende Übungen und deren Ergebnisse fest.", "l": "/artikel/ist-ki-schulung-pflicht/", "ll": "Was Artikel 4 verlangt"}, "schulung_teil": {"t": "Schulung ohne Dokumentation", "x": "Ergänze Einsatzfall, Zielgruppe, Datum und beobachtetes Lernergebnis. Nutze dafür die vorhandenen Unterlagen.", "l": "/artikel/ki-schulungsnachweis/", "ll": "Die fünf Bestandteile"}, "richtlinie": {"t": "Keine schriftliche KI-Richtlinie", "x": "Die Richtlinie ist nicht nur Organisationsmittel: Der Schutz von Geschäftsgeheimnissen setzt angemessene Geheimhaltungsmaßnahmen voraus. Ohne Regeln fehlt diese Grundlage.", "l": "/artikel/kundendaten-in-chatgpt/", "ll": "Warum das zählt"}, "daten": {"t": "Personenbezogene Daten ohne gesicherte Grundlage", "x": "Kläre vor der Eingabe die Rechtsgrundlage, die Speichereinstellungen und, falls erforderlich, den Vertrag zur Auftragsverarbeitung.", "l": "/artikel/kundendaten-in-chatgpt/", "ll": "Worauf es ankommt"}, "hr": {"t": "KI in der Personalauswahl", "x": "Kläre mit der verantwortlichen Stelle, ob ein System Bewerbungen bewertet oder Entscheidungen beeinflusst. Welche Vorgaben gelten, hängt vom konkreten Einsatz ab.", "l": "/artikel/ai-act-risikoklassen/", "ll": "Die Risikoklassen"}, "transparenz": {"t": "KI nach außen nicht gekennzeichnet", "x": "Prüfe, welche Transparenzpflichten für das eingesetzte System und die veröffentlichten Inhalte gelten.", "l": "/ai-act-fristen/", "ll": "Alle Fristen"}}, "oks": {"inventar": "Ein Verzeichnis der eingesetzten KI-Systeme liegt vor.", "schulung": "Die Schulung ist dokumentiert und mit Datum belegt.", "richtlinie": "Eine schriftliche KI-Richtlinie ist vorhanden.", "daten": "Personenbezogene Daten gehen nur über Konten mit Auftragsverarbeitungsvertrag in KI-Werkzeuge.", "daten_nein": "Personenbezogene Daten werden bewusst aus KI-Werkzeugen herausgehalten.", "transparenz": "KI-Einsatz nach außen wird gekennzeichnet."}};
 let i = 0; const A = {};
 
 function zeige() {
@@ -304,7 +300,8 @@ function zeige() {
 document.getElementById('zurueck').addEventListener('click', () => { if (i > 0) { i--; zeige(); } });
 
 function auswerten() {
-  const betreiber = ['ja', 'unklar'].includes(A.tools) || ['ja', 'unklar'].includes(A.software);
+  const einsatz = [A.tools, A.software];
+  const bestaetigt = einsatz.includes('ja');
   const luecken = [], oks = [];
 
   if (A.inventar === 'nein') luecken.push('inventar'); else oks.push(D.oks.inventar);
@@ -320,40 +317,34 @@ function auswerten() {
   else if (A.transparenz === 'ja') oks.push(D.oks.transparenz);
 
   let stufe, titel, text;
-  if (!betreiber) {
-    stufe = 'gruen'; titel = 'Vermutlich nicht als Betreiber betroffen';
-    text = 'Nach Ihren Angaben wird bei Ihnen keine KI beruflich eingesetzt. Prüfen Sie das in ein '
-         + 'paar Monaten erneut – KI-Funktionen kommen häufig unbemerkt über Updates gekaufter '
-         + 'Software ins Haus.';
+  if (!bestaetigt && einsatz.includes('unklar')) {
+    stufe = 'gelb'; titel = 'Klärungsbedarf beim KI-Einsatz';
+    text = 'Kläre zuerst, welche Programme Beschäftigte tatsächlich nutzen und welche KI-Funktionen darin aktiv sind. Frag die betroffenen Teams und prüfe die freigegebenen Programme.';
+  } else if (!bestaetigt) {
+    stufe = 'gruen'; titel = 'Derzeit kein KI-Einsatz angegeben';
+    text = 'Prüfe die Einordnung erneut, wenn ihr neue Software einführt oder KI-Funktionen aktiviert.';
   } else if (luecken.length === 0) {
-    stufe = 'gruen'; titel = 'Sie sind Betreiber – und gut aufgestellt';
-    text = 'Sie setzen KI beruflich ein und erfüllen die abgefragten Punkte. Denken Sie an die '
-         + 'jährliche Auffrischung und daran, KI-Kompetenz ins Onboarding aufzunehmen.';
-  } else if (luecken.length <= 2) {
-    stufe = 'gelb'; titel = 'Sie sind Betreiber – mit ' + luecken.length + ' offenen '
-          + (luecken.length === 1 ? 'Punkt' : 'Punkten');
-    text = 'Artikel 4 der KI-Verordnung gilt für Sie seit dem 2. Februar 2025. Die Grundlagen '
-         + 'stehen, es fehlen einzelne Bausteine.';
+    stufe = 'gruen'; titel = 'Für die abgefragten Punkte sind Maßnahmen vorhanden';
+    text = 'Du hast beruflichen KI-Einsatz angegeben. Prüfe bei neuen Aufgaben, eingesetzten Systemen oder beteiligten Personen, ob eure Maßnahmen noch passen.';
   } else {
-    stufe = 'rot'; titel = 'Sie sind Betreiber – mit ' + luecken.length + ' offenen Punkten';
-    text = 'Artikel 4 der KI-Verordnung gilt für Sie seit dem 2. Februar 2025, und seit dem '
-         + '2. August 2026 ist in Deutschland die Bundesnetzagentur zuständig. Hier besteht '
-         + 'Handlungsbedarf.';
+    stufe = luecken.length <= 2 ? 'gelb' : 'rot';
+    titel = 'KI-Einsatz mit ' + luecken.length + (luecken.length === 1 ? ' offenem Punkt' : ' offenen Punkten');
+    text = 'Du hast beruflichen KI-Einsatz angegeben. Kläre die folgenden Punkte für eure Aufgaben und die daran beteiligten Personen.';
   }
 
-  let h = '<div class="verdict v-' + stufe + '"><div class="l">Ihr Ergebnis</div>'
+  let h = '<div class="verdict v-' + stufe + '"><div class="l">Deine Einordnung</div>'
         + '<h2>' + titel + '</h2><p>' + text + '</p></div>';
 
   if (luecken.length) {
-    h += '<h2 style="margin-top:34px">Das fehlt noch</h2>';
+    h += '<h2 style="margin-top:34px">Diese Punkte kannst du prüfen</h2>';
     luecken.forEach(k => {
       const g = D.gaps[k];
       h += '<div class="gap"><b>' + g.t + '</b><p>' + g.x + '</p>'
-         + '<a href="..' + g.l + '">' + g.ll + ' →</a></div>';
+         + '<a href="' + g.l + '">' + g.ll + ' →</a></div>';
     });
   }
   if (oks.length) {
-    h += '<h2 style="margin-top:34px">Das haben Sie bereits</h2>';
+    h += '<h2 style="margin-top:34px">Das hast du bereits angegeben</h2>';
     oks.forEach(o => h += '<div class="ok">' + o + '</div>');
   }
   h += '<button class="restart" id="neu">Test wiederholen</button>';
@@ -368,7 +359,7 @@ function auswerten() {
     const q = document.getElementById('quiz'); q.style.display = 'block'; zeige();
     q.scrollIntoView({behavior: 'smooth', block: 'start'});
   });
-  e.scrollIntoView({behavior: 'smooth', block: 'start'});
+  e.focus();
 }
 
 zeige();

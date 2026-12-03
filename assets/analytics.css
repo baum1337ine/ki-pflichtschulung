@@ -8,18 +8,16 @@
   cursor: pointer;
 }
 .analytics-settings:not([hidden]) {
-  position: fixed;
-  inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)) 1rem;
-  z-index: 20;
-  max-width: 62rem;
+  width: min(62rem, calc(100% - 2rem));
+  margin-block: .6rem;
+  overflow-wrap: anywhere;
   margin-inline: auto;
   box-sizing: border-box;
   background: #fff;
   border: 1px solid #444d68;
   color: #141d3a;
   border-radius: .8rem;
-  box-shadow: 0 8px 36px #10172f33;
-  padding: .85rem 1rem;
+  padding: .55rem .85rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -39,8 +37,4 @@
   color: #152047;
   font: inherit;
   cursor: pointer;
-}
-body:has(.analytics-settings:not([hidden])) .mobile-booking { visibility: hidden; }
-html:has(.analytics-settings:not([hidden])) {
-  scroll-padding-block-end: var(--analytics-space, 12rem);
 }

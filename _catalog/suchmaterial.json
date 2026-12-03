@@ -1,0 +1,16 @@
+[
+  ["Werkzeug", "CSV-Dateien im Browser vergleichen", "/werkzeuge/csv-abgleich/", "CSV vergleichen CSV abgleichen Excel Tabellen Unterschied Dubletten lokal Dateien Mengen"],
+  ["Arbeitsprobe", "Excel-Listen abgleichen mit XVERWEIS und Power Query", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden", "XVERWEIS Power Query führende Nullen Artikelnummer Schlüssel Excel CSV Vorlage Mengen vergleichen Dubletten"],
+  ["Word-Vorlage", "KI-Schulungsnachweis mit ausgefülltem Beispiel", "/artikel/ki-schulungsnachweis/#vorlage", "KI Schulungsnachweis Vorlage Word KI Schulung Nachweis Dokumentation Artikel 4 herunterladen"],
+  ["Word-Vorlage", "KI-Kompetenzplan mit Muster", "/artikel/ki-kompetenzplan/#vorlage", "KI Kompetenzplan Vorlage Word Schulung Lernziel dokumentieren"],
+  ["Arbeitsprobe", "NotebookLM-Quellen prüfen", "/artikel/notebooklm-quellen-pruefen/#ausgangsdaten", "NotebookLM Quellen prüfen ohne Anmeldung Dokumente Freigabe fiktive Quellen Arbeitsblatt"],
+  ["Arbeitsprobe", "Zwei Lieferantenangebote vergleichbar machen", "/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#aufgabe", "Einkauf Lieferantenangebote Skonto Fracht Preis Liefertermin vergleichen Excel"],
+  ["Arbeitsprobe", "PDF-Monatsbericht anhand der CSV prüfen", "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe", "PDF Excel CSV Monatsbericht prüfen Gutschrift Dublette Abnahme"],
+  ["Arbeitsprobe", "Einen Monatsbericht aus sechs Belegen nachrechnen", "/praxis/csv-monatsbericht-nachrechnen/#aufgabe", "KI Buchhaltung Belege CSV prüfen Monatsbericht Beträge Soll Summe"],
+  ["Arbeitsbereich", "Plan und Ist im Controlling prüfen", "/themen/ki-im-controlling/#aufgabe", "KI Controlling Forecast Abweichung Plan Ist Szenario Nachtrag"],
+  ["Arbeitsbereich", "Lernzeit im Personalwesen planen", "/themen/ki-im-personal/#aufgabe", "KI Personal HR Personalabteilung Lernbudget Schulung"],
+  ["Unterrichtsmaterial", "Arbeitsblätter für Unterricht und Weiterbildung", "/unterrichtsmaterial/", "kostenlos Arbeitsblätter Übungen Unterricht Weiterbildung Testdaten Download"],
+  ["Selbsttest", "KI-Einsatz im Beruf einordnen", "/selbsttest/", "KI einsetzen Pflicht Schulung Artikel 4 Unternehmen Selbsttest Organisation"],
+  ["Praxisanleitung", "Einen Python-Regressionstest nachvollziehen", "/artikel/codex-regressionstest-python-unittest/#ausgangsdaten", "Python Test Regressionstest Codex Testfall Fehler Reproduktion"],
+  ["Praxisanleitung", "Ollama-Abfrage an Originalquellen prüfen", "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/#ausgangsdaten", "Ollama lokal Quellen Versionen Frist prüfen"]
+]

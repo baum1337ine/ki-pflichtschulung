@@ -14,16 +14,18 @@
   <meta property="og:description" content="Erzeuge aus einer CSV einen mehrseitigen A4-Bericht und kontrolliere Positionen, Eurobeträge und Seitenumbrüche unabhängig.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/">
   <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
+  <meta property="og:image:alt" content="PDF-Berichte mit Codex aus CSV erzeugen und prüfen">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=43282cdba0">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/#kurs","name":"Mit Codex PDF-Berichte aus Tabellen bauen und prüfen","description":"Erzeuge aus einer CSV einen mehrseitigen A4-Bericht und kontrolliere Positionen, Eurobeträge und Seitenumbrüche unabhängig.","url":"https://ki-pflichtschulung.online/kurse/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/","inLanguage":"de","sameAs":"https://www.udemy.com/course/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Berichtszeitraum, CSV-Schema und Prüfkriterien für Codex festlegen","Gutschriften, Duplikate und freigegebene Positionen in Euro-Cent berechnen","A4-Layout und Bereichssummen mit Sichtprüfung und unabhängiger Gegenrechnung abnehmen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT61M"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Mit Codex PDF-Berichte aus Tabellen bauen und prüfen","item":"https://ki-pflichtschulung.online/kurse/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/"}]}]}</script>
-  <link rel="stylesheet" href="/assets/analytics.css?v=a29a2c1982">
-  <script src="/assets/analytics.js?v=7189799292" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
+  <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/kurse/buchung.js?v=028a972b44" defer></script>
   <script src="/assets/lernen.js?v=0f165e7848" defer></script>
+  <script src="/assets/uebung.js?v=0fbd8a5594" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -41,12 +43,12 @@
         <h1>Mit Codex PDF-Berichte aus Tabellen bauen und prüfen</h1>
         <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>1 Std. 1 Min. Video</li><li>30 Lektionen</li></ul>
         <p class="hero-outcome">Berichtszeitraum, CSV-Schema und Prüfkriterien für Codex festlegen</p>
-        <p class="hero-prerequisites"><strong>Was du brauchst.</strong> PDF-Viewer und fiktive Kursdateien <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
         <div class="hero-booking" data-inline-booking>
-          <a class="button button-outline" data-practice-course="mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen" data-practice-position="hero" href="#praxisbeispiel">Arbeitsprobe starten</a>
+          <a class="button button-outline" data-practice-course="mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen" data-practice-position="hero" href="/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe">Arbeitsprobe starten</a>
           <a class="button buy" href="https://www.udemy.com/course/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/?referralCode=B5421CA4EA1FE4703E95" rel="sponsored" data-udemy-course="mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen" data-cta-position="hero">Kurs auf Udemy ansehen</a>
           <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
         </div>
+        <p class="hero-prerequisites"><strong>Was du brauchst.</strong> PDF-Viewer und fiktive Kursdateien <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
         <div class="course-jump"><a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a></div>
       </div>
     </section>
@@ -54,34 +56,50 @@
       <div class="prose">
         <section class="exercise" id="arbeitsprobe">
           <h2>Was du vor der Buchung ausprobieren kannst</h2>
-          <p><strong>Ergebnis der Arbeitsprobe.</strong> Nach Ausschluss der Dublette und Abzug der Gutschrift bleiben 100,00 Euro netto. Auf Seite 1 des Prüf-PDFs stehen 120,00 Euro. Der Befund benennt Seite, Istwert und Sollwert.</p>
+          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Nach Ausschluss der Dublette und Abzug der Gutschrift bleiben 100,00 Euro netto. Auf Seite 1 des Prüf-PDFs stehen 120,00 Euro. Der Befund benennt Seite, Istwert und Sollwert.</p>
           <p><strong>Werkzeuge.</strong> Für die Arbeitsprobe genügen ein PDF-Betrachter und die CSV. Für den vollständigen Kurs arbeitest du in Codex mit Python.</p>
           <p><strong>Zeitaufwand.</strong> 1 Std. 1 Min. Video auf Udemy. Plane ungefähr 15 Minuten für den Abgleich von CSV und PDF ein.</p>
           <p><a class="action-link" href="/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe" data-journey="resource_open"
              data-journey-course="mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen">Arbeitsprobe mit CSV und PDF öffnen</a></p>
+        </section>
+        <section class="exercise" id="mitmachbeispiel">
+          <h2>Eine falsche PDF-Summe mit einem Test belegen</h2><p>Ein fiktiver Bericht behauptet, zwei Belege ergäben netto 150 Euro. Ermittle zuerst den Sollwert.</p>
+          <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">Beleg;Netto EUR
+A1;150,00
+A2;-12,50
+
+PDF Seite 1: Ausgewiesene Nettosumme 150,00 EUR.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
+          <h3>Aufgabe</h3><ol class="goals"><li>Addiere die Beträge mit Vorzeichen.</li><li>Schreibe eine Prüfmeldung mit Fundstelle, Istwert und Sollwert.</li><li>Wenn du mit Codex arbeitest, lass daraus einen Test machen und ändere in der Gegenprobe genau eine Eingabe.</li></ol>
+          <details id="mitmach-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
+            <p>Auf Seite 1 stehen 150,00 Euro statt 137,50 Euro. Der Bericht weist 12,50 Euro zu viel aus.</p>
+            <h3>Gegenprobe</h3><p>Ändere die Gutschrift auf −30,00 Euro. Der Sollwert muss auf 120,00 Euro sinken. Bleibt die Ausgabe bei 137,50 Euro, prüfe, ob der Test die neuen Daten liest.</p>
+          </details>
+          <p><a href="/praxis/pdf-monatsbericht-anhand-csv-pruefen/">Ausführliche Praxisanleitung</a></p>
+
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/?referralCode=B5421CA4EA1FE4703E95" rel="sponsored" data-udemy-course="mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+        </section>
+        <section class="exercise" id="praxisbeispiel">
+          <p class="section-label">Praxisbeispiel</p>
+          <h2>Eine Gutschrift und eine Dublette im Monatsbericht prüfen</h2><p>Die fiktive CSV enthält zwei identische freigegebene Zeilen für Beleg M-01 zu 120 Euro und eine freigegebene Gutschrift M-02 über minus 20 Euro. Das Berichtsverfahren zählt identische Belege einmal.</p>
+
+
+          <ol class="goals"><li>Liste beide Belegkennungen mit dem berücksichtigten Betrag auf.</li><li>Berechne die Summe aus der CSV unabhängig vom Bericht.</li><li>Prüfe im PDF die sichtbare Gutschrift und den Tabellenkopf der Folgeseite.</li></ol>
+          <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
+            <p>M-01 zählt einmal, M-02 mindert die Summe. Der Bericht weist 100 Euro netto aus und die PDF-Ansicht zeigt den vollständigen Tabellenkopf.</p>
+          </details>
+          <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
+            <p>Ändere den Status der Gutschrift in offen.</p>
+            <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Die bestätigte Summe steigt auf 120 Euro. M-02 erscheint bei den offenen Ausnahmen, solange die Freigabe fehlt.</p></details>
+          </section>
+
+          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Gutschriften, Duplikate und freigegebene Positionen in Euro-Cent berechnen</p>
+
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Das fiktive Servicewerk Mühlenbogen benötigt einen A4-Monatsbericht aus 38 CSV-Zeilen. Du legst fest, welche Positionen in den Bericht dürfen, und dokumentierst Ausnahmen wie eine Gutschrift, eine Dublette oder einen Beleg aus dem Vormonat.</p>
 <p>Codex hilft beim Aufbau des Berichtsgenerators. Für die Abnahme rechnest du Beträge direkt aus der Originaldatei nach und kontrollierst das PDF Seite für Seite auf vollständige Zeilen, wiederholte Tabellenköpfe und lesbare Sonderzeichen.</p><ul class="goals"><li>Berichtszeitraum, CSV-Schema und Prüfkriterien für Codex festlegen</li><li>Gutschriften, Duplikate und freigegebene Positionen in Euro-Cent berechnen</li><li>A4-Layout und Bereichssummen mit Sichtprüfung und unabhängiger Gegenrechnung abnehmen</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Entwickelnde und datenaffine Fachteams, die wiederkehrende Berichte aus Tabellen abnehmen.</p></section>
         <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>PDF-Viewer und fiktive Kursdateien</li><li>Python und dokumentierte PDF-Bibliotheken für die lokale Wiederholung</li><li>Codex-Zugang für eigene Codex-Schritte</li></ul></section>
         <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-eingaben-fachlich-filtern"><a class="chapter-link" href="#kursabschnitt-eingaben-fachlich-filtern">CSV-Eingabe und Berichtsregeln festlegen</a></h3><p>Prüfe Zeitraum, Freigabestatus und Belegkennung für jede relevante Position.</p></li><li><h3 id="kursabschnitt-cent-und-summen-abgleichen"><a class="chapter-link" href="#kursabschnitt-cent-und-summen-abgleichen">Positionen und Summen unabhängig berechnen</a></h3><p>Rechne in Euro-Cent. Vergleiche Belegkennungen, Mengen und Summen der Gegenrechnung mit dem PDF.</p></li><li><h3 id="kursabschnitt-pdf-seiten-sichten"><a class="chapter-link" href="#kursabschnitt-pdf-seiten-sichten">A4-Seiten sichtbar abnehmen</a></h3><p>Kontrolliere Umbrüche, Tabellenköpfe und lange Leistungsnamen anhand der erzeugten Seiten.</p></li></ol></section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
-          <h2>Eine Gutschrift und eine Dublette im Monatsbericht prüfen</h2><p>Die fiktive CSV enthält zwei identische freigegebene Zeilen für Beleg M-01 zu 120 Euro und eine freigegebene Gutschrift M-02 über minus 20 Euro. Das Berichtsverfahren zählt identische Belege einmal.</p>
-
-
-          <details><summary>Aufgabe ansehen</summary>
-            <ol class="goals"><li>Liste beide Belegkennungen mit dem berücksichtigten Betrag auf.</li><li>Berechne die Summe aus der CSV unabhängig vom Bericht.</li><li>Prüfe im PDF die sichtbare Gutschrift und den Tabellenkopf der Folgeseite.</li></ol>
-          </details>
-          <p id="praxis-ergebnis"><strong>So prüfst du dein Ergebnis.</strong> M-01 zählt einmal, M-02 mindert die Summe. Der Bericht weist 100 Euro netto aus und die PDF-Ansicht zeigt den vollständigen Tabellenkopf.</p>
-          <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
-            <p>Ändere den Status der Gutschrift in offen.</p>
-            <p><strong>Erwartetes Ergebnis.</strong> Die bestätigte Summe steigt auf 120 Euro. M-02 erscheint bei den offenen Ausnahmen, solange die Freigabe fehlt.</p>
-          </section>
-
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Gutschriften, Duplikate und freigegebene Positionen in Euro-Cent berechnen</p>
-
-        </section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Warum braucht der Bericht zwei Prüfungen?</summary><p>Die Gegenrechnung prüft Beträge und Positionen. Bei der Sichtprüfung erkennst du abgeschnittene Texte, überlappende Zeilen und fehlende Tabellenköpfe.</p></details>
 <details><summary>Weshalb rechnet die Übung in Cent?</summary><p>Ganze Cent geben für die vorgesehenen Euro-Beträge eine eindeutige Grundlage für Summen und Gegenrechnungen.</p></details></section>
         <section><h2>Zum Nachlesen</h2><ul class="text-links"><li><a href="/praxis/pdf-monatsbericht-anhand-csv-pruefen/">Einen Summenfehler in einem PDF-Bericht belegen</a></li></ul></section>
@@ -106,7 +124,7 @@
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">Dominik Schuller</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" data-practice-course="mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen" data-practice-position="aside" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" data-practice-course="mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen" data-practice-position="aside" href="/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>

@@ -25,7 +25,8 @@
 }
 
 .csv-pair input,
-.csv-pair select {
+.csv-pair select,
+[data-csv-filter] {
   display: block;
   width: 100%;
   min-width: 0;
@@ -72,12 +73,27 @@
   width: 8.5rem;
 }
 
-.csv-scroll-note {
+.csv-result-cards {
   display: none;
 }
 
 @media (max-width: 54rem) {
-  .csv-scroll-note { display: block; }
+  .csv-table { display: none; }
+  .csv-result-cards {
+    display: grid;
+    gap: .55rem;
+    padding: 0;
+    list-style: none;
+  }
+  .csv-result-cards li {
+    display: grid;
+    padding: .65rem .8rem;
+    border: 1px solid #d5deed;
+    border-radius: .55rem;
+    overflow-wrap: anywhere;
+  }
+  .csv-result-cards li details { margin: 0; padding-block: .1rem; border: 0; }
+  .csv-result-cards summary { min-height: 44px; align-content: center; }
 }
 
 .csv-table td {

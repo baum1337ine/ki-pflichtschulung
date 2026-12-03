@@ -68,5 +68,89 @@
       "title": "Einen nachvollziehbaren Monatsbericht schreiben",
       "copy": "Im Kurs ergänzt du deinen Bericht um Zeitraum, Exportstichtag und Rundung. Du hältst fest, dass 5,25 Stunden der Mittelwert der Hauptauswertung sind und 2 Stunden der Vergleichswert ohne R-05."
     }
+  },
+  "mit-chatgpt-lieferantenangebote-vergleichbar-machen": {
+    "title": "Mindestmenge und Fracht getrennt prüfen",
+    "intro": "Zwei fiktive Anbieter liefern dieselbe Dichtung. Du brauchst 60 Stück und willst den Nettopreis der tatsächlichen Bestellung vergleichen.",
+    "input": "Anbieter A: 2,00 EUR je Stück, Mindestmenge 50, Fracht 10 EUR.\nAnbieter B: 1,70 EUR je Stück, Mindestmenge 75, Fracht 4 EUR.",
+    "steps": [
+      "Schreibe den Bedarf und die tatsächlich zu bestellende Menge getrennt auf.",
+      "Berechne für beide Angebote den Nettopreis mit Fracht.",
+      "Wenn du ChatGPT verwendest, lass die Zwischenschritte ausgeben und kontrolliere sie am Taschenrechner."
+    ],
+    "result": "Bei A kosten 60 Stück mit Fracht 130,00 Euro. Bei B musst du 75 Stück bestellen. Mit Fracht kostet B 131,50 Euro. A ist für diese Bestellung 1,50 Euro günstiger.",
+    "heroResult": "Bei 60 benötigten Stück liegt A um 1,50 Euro vorn.",
+    "counterexample": "Ändere den Bedarf auf 75 Stück. A kostet dann 160,00 Euro. B bleibt bei 131,50 Euro und ist jetzt 28,50 Euro günstiger.",
+    "guidePath": "/praxis/lieferantenangebote-auf-100-stueck-umrechnen/"
+  },
+  "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
+    "title": "Eine falsche PDF-Summe mit einem Test belegen",
+    "intro": "Ein fiktiver Bericht behauptet, zwei Belege ergäben netto 150 Euro. Ermittle zuerst den Sollwert.",
+    "input": "Beleg;Netto EUR\nA1;150,00\nA2;-12,50\n\nPDF Seite 1: Ausgewiesene Nettosumme 150,00 EUR.",
+    "steps": [
+      "Addiere die Beträge mit Vorzeichen.",
+      "Schreibe eine Prüfmeldung mit Fundstelle, Istwert und Sollwert.",
+      "Wenn du mit Codex arbeitest, lass daraus einen Test machen und ändere in der Gegenprobe genau eine Eingabe."
+    ],
+    "result": "Auf Seite 1 stehen 150,00 Euro statt 137,50 Euro. Der Bericht weist 12,50 Euro zu viel aus.",
+    "heroResult": "Die Gutschrift senkt den Sollwert auf 137,50 Euro.",
+    "counterexample": "Ändere die Gutschrift auf −30,00 Euro. Der Sollwert muss auf 120,00 Euro sinken. Bleibt die Ausgabe bei 137,50 Euro, prüfe, ob der Test die neuen Daten liest.",
+    "guidePath": "/praxis/pdf-monatsbericht-anhand-csv-pruefen/"
+  },
+  "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
+    "title": "Eine unbelegte Zielmeldung abfangen",
+    "intro": "Ein fiktiver Bericht soll entscheiden, ob drei Filialen zusammen mindestens 40 Stück gemeldet haben.",
+    "input": "Filiale A: 15\nFiliale B: 17\nFiliale C: nicht gemeldet\nZiel: mindestens 40",
+    "steps": [
+      "Bitte das Werkzeug, bekannte Summe, fehlende Angabe und Zielstatus getrennt auszugeben.",
+      "Prüfe, ob die Antwort 32 Stück als bekannte Summe nennt.",
+      "Prüfe, ob der Zielstatus offen bleibt."
+    ],
+    "result": "32 Stück sind belegt. Filiale C ist offen. Die Zielerreichung lässt sich erst mit C oder einer belegten Untergrenze bestimmen.",
+    "heroResult": "32 Stück sind belegt. Eine Meldung zum Ziel bleibt offen.",
+    "counterexample": "Ergänze C mit 8. Jetzt ergibt sich genau 40 und das Ziel ist erreicht. Bei 7 liegt die Summe bei 39.",
+    "guidePath": "/artikel/chatgpt-antworten-mit-gegenproben-pruefen/"
+  },
+  "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {
+    "title": "Einen Test für eine doppelte Stornierung schreiben",
+    "intro": "Ein fiktiver Kursraum hat fünf freie Plätze. Die Buchung B-17 belegt zwei Plätze. Die Storno-ID darf die Plätze nur einmal freigeben.",
+    "input": "Vor der Buchung: 5 frei\nB-17: 2 Plätze belegt\nStorno B-17\nWiederholtes Storno B-17",
+    "steps": [
+      "Notiere nach jeder Aktion die erwartete Anzahl freier Plätze.",
+      "Bitte Codex um einen Test, der das wiederholte Storno ausdrücklich ausführt.",
+      "Führe den Test aus und prüfe, ob der erwartete Endzustand zur ursprünglichen Kapazität passt."
+    ],
+    "result": "Die freien Plätze entwickeln sich von 5 über 3 und 5 zu 5. Der zweite Storno verändert die Kapazität nicht.",
+    "heroResult": "Der Wiederholungsfall muss bei fünf freien Plätzen bleiben.",
+    "counterexample": "Eine Ausgabe von sieben freien Plätzen zeigt, dass das zweite Storno die Plätze erneut freigibt. Ergänze einen Aufruf mit einer fremden Buchungs-ID und erwarte weiterhin fünf.",
+    "guidePath": "/artikel/codex-regressionstest-python-unittest/"
+  },
+  "ollama-im-buro-dokumente-lokal-prufen-und-belegen": {
+    "title": "Die gültige Anweisung zum Stichtag auswählen",
+    "intro": "Bei zwei fiktiven Anweisungen weicht die Frist ab. Der Arbeitsauftrag betrifft Lager Nord am 12. April.",
+    "input": "[N2] Freigabe Nord ab 1. April: 7 Kalendertage.\n[N3] Freigabe Nord ab 15. April: 5 Kalendertage.\n[S1] Entwurf Süd ab 1. April: 3 Kalendertage.",
+    "steps": [
+      "Markiere Lager, Stichtag und Freigabe in jeder Quelle.",
+      "Ordne eine Frist nur dann zu, wenn Freigabe, Ort und Gültigkeit passen.",
+      "Wenn du Ollama nutzt, vergleiche die angegebene Fundstelle am Original."
+    ],
+    "result": "Sieben Kalendertage gelten am 12. April in Lager Nord. N2 ist die Fundstelle.",
+    "heroResult": "N2 belegt sieben Kalendertage für Lager Nord am 12. April.",
+    "counterexample": "Lege den Stichtag auf den 15. April. Jetzt gilt N3 mit fünf Tagen. Für Süd fehlt eine freigegebene Anweisung.",
+    "guidePath": "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/"
+  },
+  "eu-ai-act-ki-schulung-pflichtwissen-praxis": {
+    "title": "Eine KI-Freigabe an drei Vorfällen testen",
+    "intro": "Ein fiktives Kundendienstteam prüft, wann eine KI-Antwort intern verwendet werden kann.",
+    "input": "A: Zusammenfassung vollständig erfundener Reklamationen.\nB: Echte Vertragsdaten in einem Werkzeug ohne dokumentierte Freigabe.\nC: KI-Entwurf mit neuer Preiszusage, Freigabe durch eine Person fehlt.",
+    "steps": [
+      "Entscheide je Fall, ob das Team weiterarbeitet, zunächst klärt oder die Automatik aussetzt.",
+      "Nenne den Grund und den nächsten Prüfschritt.",
+      "Halte fest, wer die Entscheidung dokumentiert."
+    ],
+    "result": "A eignet sich für den fiktiven Test. Bei B pausiert das Team die Eingabe bis zur Klärung. Bei C bleibt die automatische Weitergabe aus, bis eine zuständige Person den Preis geprüft hat.",
+    "heroResult": "Drei Fälle ergeben drei unterschiedliche nächste Schritte.",
+    "counterexample": "Ergänze bei C eine Freigabe für den alten Preis. Der neue Preis braucht weiterhin eine eigene Prüfung.",
+    "guidePath": "/praxis/ki-einsatz-freigabe-pruefen/"
   }
 }

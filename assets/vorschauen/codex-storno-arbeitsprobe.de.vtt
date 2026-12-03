@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.734
+Zwei Plätze. Eine aktive und eine stornierte Buchung. Der
+
+00:00:03.734 --> 00:00:07.228
+aktuelle Code meldet null freie Plätze. Schreib zuerst den
+
+00:00:07.228 --> 00:00:10.722
+Test mit dem Sollwert eins und lass ihn einmal
+
+00:00:10.722 --> 00:00:11.110
+fehlschlagen.
+
+00:00:11.577 --> 00:00:14.796
+Erst dann lässt du Codex nur die Funktion ändern.
+
+00:00:14.796 --> 00:00:18.015
+Die Tests behalten ihre Sollwerte. Im verknüpften Video siehst
+
+00:00:18.015 --> 00:00:19.446
+du alle drei Fälle.
