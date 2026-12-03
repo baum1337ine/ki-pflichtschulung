@@ -1,4 +1,5 @@
 """Check generated routes, discoverability, assets and Udemy referral links."""
+import gzip
 import json
 import sys
 import re
@@ -73,6 +74,14 @@ class Page(HTMLParser):
 def main():
     courses, topics, portrait = read_catalog()
     expected = generate(courses, topics, portrait)
+    budgets = {
+        "index.html": 8, "kurse/index.html": 22, "kurse/vergleichen/index.html": 18,
+        "lernwege/daten-pruefen/index.html": 7, "videos/ki-schulung-artikel-4/index.html": 7,
+        "kurse/katalog.css": 12, "assets/analytics.js": 7,
+    }
+    for filename, limit in budgets.items():
+        compressed_kib = len(gzip.compress((ROOT / filename).read_bytes(), mtime=0)) / 1024
+        assert compressed_kib <= limit, f"{filename}: {compressed_kib:.1f} KiB überschreiten das {limit}-KiB-Ladebudget"
     sitemap = ET.fromstring(expected["sitemap.xml"])
     locations = [element.text for element in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     assert len(locations) == len(set(locations)), "Sitemap enthält doppelte URLs"
