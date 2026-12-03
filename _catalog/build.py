@@ -1044,8 +1044,13 @@ def render_practice_case(case, course, start=None):
     )
     terms = " · ".join(f'<a href="{GLOSSARY}#{key}">{escape(PRACTICE_TERMS[key][0])}</a>' for key in case["terms"])
     assets = [(f"/assets/uebungen/{filename}", label) for filename, label in case["files"]]
-    downloads = as_list([f'<a href="{url}" data-journey="resource_open" data-journey-course="{course["slug"]}" download>{escape(label)}</a>'
-                         for url, label in assets], css="text-links")
+    links = []
+    for (filename, _), (url, label) in zip(case["files"], assets):
+        event = case.get("downloadEvents", {}).get(filename)
+        tracking = f' data-journey-download="{escape(event)}"' if event else ""
+        links.append(f'<a href="{url}" data-journey="resource_open" data-journey-course="{course["slug"]}"'
+                     f'{tracking} download>{escape(label)}</a>')
+    downloads = as_list(links, css="text-links")
     sources = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in case.get("references", [])],
                       css="text-links")
     head = "".join(f'<th scope="col">{escape(label)}</th>' for label in case["columns"])
@@ -1057,6 +1062,16 @@ def render_practice_case(case, course, start=None):
     ancestors = [("Startseite", "/"), ("Praxisfälle", PRACTICE)]
     booking = ""
     next_step = ""
+    share = ""
+    if case.get("share"):
+        share_url = canonical + "#aufgabe"
+        share = (
+            f'<details><summary>{escape(case["share"])}</summary>'
+            f'<p style="overflow-wrap:anywhere"><a id="material-link" href="{share_url}">{share_url}</a></p>'
+            f'<button type="button" class="button button-dark" data-copy="material-link" data-copy-kind="link" '
+            f'data-copy-course="{course["slug"]}" hidden>Link kopieren</button>'
+            '<p id="material-link-status" role="status"></p></details>'
+        )
     if start:
         booking = (
             f'\n        <p>{booking_link(course, "practice_end")}</p>\n        {DISCLOSURE}'
@@ -1077,7 +1092,7 @@ def render_practice_case(case, course, start=None):
       <p class="guide-byline">{authorship}</p>
       <section id="kurzantwort"><h2>Kurzantwort</h2><p>{escape(case["answer"])}</p></section>
       <p><a href="#aufgabe">Zur Aufgabe und den Testdaten</a> · <a href="#loesung">Zur Musterlösung</a></p>
-      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>{downloads}</section>
+      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>{downloads}{share}</section>
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
         <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
@@ -1105,7 +1120,7 @@ def render_practice_case(case, course, start=None):
          "isPartOf": {"@id": canonical + "#artikel"}, "teaches": case["answer"],
          "associatedMedia": [{"@type": "MediaObject", "contentUrl": ORIGIN + url, "name": label} for url, label in assets]},
         crumb_data([*ancestors, (case["short"], path)]),
-    ], image=case["image"], article_dates=(published, updated), feed=True)
+    ], script="/assets/uebung.js" if share else "", image=case["image"], article_dates=(published, updated), feed=True)
 
 
 def render_glossary():
@@ -1525,7 +1540,7 @@ def replace_generated(text, start, end, content):
 def legacy_page(filename, route):
     source = (ROOT / filename).read_text(encoding="utf-8")
     source = replace_generated(source, HEADER_START, HEADER_END, site_header(route))
-    for asset in ("/assets/analytics.js", "/assets/analytics.css"):
+    for asset in ("/assets/analytics.js", "/assets/analytics.css", "/assets/uebung.js"):
         source = re.sub(re.escape(asset) + r"(?:\?v=[a-f0-9]+)?(?=\")", versioned_asset(asset), source)
     return replace_generated(source, FOOTER_START, FOOTER_END, site_footer())
 
