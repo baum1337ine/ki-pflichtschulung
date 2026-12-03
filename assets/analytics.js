@@ -14,7 +14,7 @@
   const landingKey = 'kip-analytics-entry';
   const videoKey = 'kip-youtube-campaign';
   const campaignTimeout = 30 * 60 * 1000;
-  const lastVideoNumber = 17;
+  const lastVideoNumber = 18;
   const acquisitionKey = 'kip-traffic-channel';
   const acquisitionChannels = {
     google_business: {campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'unternehmensprofil'},
@@ -52,7 +52,9 @@
   }
 
   function videoOnCurrentPage() {
-    if (!/^\/kurse\/[a-z0-9-]+\/$/.test(path) || path === '/kurse/vergleichen/') return null;
+    const isCourse = /^\/kurse\/[a-z0-9-]+\/$/.test(path) && path !== '/kurse/vergleichen/';
+    const isPracticeCase = /^\/praxis\/[a-z0-9-]+\/$/.test(path);
+    if (!isCourse && !isPracticeCase) return null;
     const values = new URLSearchParams(location.search).getAll('video');
     return values.length === 1 && isVideoCode(values[0]) ? values[0] : null;
   }
