@@ -19,7 +19,7 @@
       titleLink.textContent = course.title;
       title.append(titleLink);
       row.append(title);
-      for (const [label, value] of [['Ergebnis', course.goal], ['Videolänge', course.duration], ['Voraussetzungen', course.requires]]) {
+      for (const [label, value] of [['Ergebnis', course.goal], ['Für wen', course.level], ['Voraussetzungen', course.requires], ['Videolänge', course.duration]]) {
         const cell = row.insertCell();
         cell.setAttribute('role', 'cell');
         const caption = document.createElement('span');
@@ -55,7 +55,7 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     const selected = selectors.map(select => select.value).filter(Boolean);
-    if (new Set(selected).size !== selected.length) {
+    if (selected.length < 2 || new Set(selected).size !== selected.length) {
       status.textContent = 'Bitte wähle unterschiedliche Kurse aus.';
       return;
     }

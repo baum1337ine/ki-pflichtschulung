@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI-Lernpfad: Python-Änderungen testen | KI-Pflichtschulung</title>
+  <meta name="description" content="Reproduziere einen Buchungsfehler, formuliere eine prüfbare Erwartung und sichere den Fix mit einem Regressionstest ab.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/lernwege/python-aenderungen-testen/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KI-Lernpfad: Python-Änderungen testen">
+  <meta property="og:description" content="Reproduziere einen Buchungsfehler, formuliere eine prüfbare Erwartung und sichere den Fix mit einem Regressionstest ab.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/lernwege/python-aenderungen-testen/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=94f4ae559e">
+  <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Lernwege","item":"https://ki-pflichtschulung.online/lernwege/"},{"@type":"ListItem","position":3,"name":"Python-Änderungen prüfen","item":"https://ki-pflichtschulung.online/lernwege/python-aenderungen-testen/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/analytics.css?v=a29a2c1982">
+  <script src="/assets/analytics.js?v=53a18bb416" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/assets/lernen.js?v=38ccebf0bf" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/lernwege/">Lernwege</a></li><li><span aria-current="page">Python-Änderungen prüfen</span></li></ol></nav>
+<h1>KI-Lernpfad: Python-Änderungen testen</h1><p>Einen Fehler als reproduzierbaren Test formulieren und eine Änderung daran abnehmen.</p></div></section>
+<article class="wrap section prose learning-prose">
+  <section class="exercise" id="aufgabe" aria-labelledby="aufgabe-titel">
+    <h2 id="aufgabe-titel">Probier es selbst aus</h2><p>Eine Buchung mit Menge 3 wurde storniert. Ein erneut eintreffendes Storno mit derselben Kennung soll den Stand unverändert lassen. Welche Prüfung erfasst den Fehler?</p>
+    <details><summary>Hinweis anzeigen</summary><p>Führe beide Stornos im selben Test aus. Vergleiche den gespeicherten Stand nach dem ersten und nach dem zweiten Aufruf.</p></details>
+    <form class="exercise-quiz" data-correct="b" hidden>
+      <fieldset><legend>Wähle die passende Antwort</legend><label class="quiz-option"><input type="radio" name="answer" value="a" required> Prüfen, ob ein einzelnes Storno ohne Fehler läuft</label><label class="quiz-option"><input type="radio" name="answer" value="b" required> Prüfen, ob der Stand nach dem zweiten Storno unverändert ist</label><label class="quiz-option"><input type="radio" name="answer" value="c" required> Nur prüfen, ob eine Meldung im Terminal erscheint</label></fieldset>
+      <button type="submit" class="button button-dark">Antwort prüfen</button>
+      <p data-quiz-result role="status"></p>
+    </form>
+    <script type="application/json" id="antworten">{"a": "Damit siehst du die Wiederholung nicht. Führe das Storno zweimal mit derselben Kennung aus.", "b": "Richtig. Prüfe außerdem, dass das erste Storno die erwartete Änderung tatsächlich ausführt.", "c": "Eine Meldung belegt den gespeicherten Stand nicht. Prüfe den Zustand direkt."}</script>
+    <details id="loesung"><summary>Musterlösung ansehen</summary><p>Richtig. Prüfe außerdem, dass das erste Storno die erwartete Änderung tatsächlich ausführt.</p></details>
+    <form class="learning-feedback" data-feedback="learning_feedback" data-course="" hidden>
+  <label for="learning_feedback">Konntest du die Aufgabe danach selbst lösen?</label>
+  <div class="feedback-controls"><select id="learning_feedback" required><option value="">Antwort auswählen</option><option value="self_solved">Ja, ohne Hilfe</option><option value="solved_with_help">Ja, mit Hinweis</option><option value="unclear_task">Die Aufgabe war unklar</option><option value="unclear_solution">Ich verstehe die Lösung noch nicht</option></select>
+  <button type="submit" class="reset-button">Antwort senden</button></div>
+  <small>Freiwillig. Die Antwort wird mit erlaubter Statistik ohne Freitext gezählt.</small>
+  <p data-feedback-status role="status"></p>
+</form>
+  </section>
+  <section id="material"><h2>Arbeitsmaterial für die nächste Aufgabe</h2>
+    <p><a data-journey="resource_open" href="/assets/uebungen/wareneingang-prueffaelle.csv" download>Prüffälle für das Python-Projekt (CSV)</a>
+    · <a href="/artikel/codex-regressionstest-python-unittest/">Ausführliche Praxisanleitung</a></p>
+    <p><a href="/hilfe/#material">Hilfe bei einer fehlenden oder beschädigten Datei</a></p>
+  </section>
+  <section id="transfer"><h2>Übertrage die Methode auf deinen Alltag</h2><p>Wähle einen wiederholbaren Vorgang in einem Übungsprojekt. Notiere Startzustand, Aktion und beobachtbaren Endzustand, bevor du den Code änderst.</p>
+    <p><a href="/lernwege/python-aenderungen-testen/#transfer">Direktlink zu dieser Aufgabe</a></p>
+  </section>
+  <section id="weiterlernen"><h2>Passende Kurse auf Udemy</h2>
+    <ol class="steps"><li><strong>Einstieg</strong> · <a data-journey="learning_course" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/">OpenAI Codex: Python-Praxisprojekt von Null bis Release</a><p>Einen Parser und ein Datenmodell für Wareneingänge entwerfen</p></li><li><strong>Nächste Stufe</strong> · <a data-journey="learning_course" href="/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/">Softwaretests mit Codex: Vom Fehler zum Regressionstest</a><p>Aus einem Bugreport ein reproduzierbares Soll ableiten</p></li><li><strong>Vertiefung</strong> · <a data-journey="learning_course" href="/kurse/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/">Mit Codex und Git KI-Änderungen prüfen und zurücknehmen</a><p>Einen Git-Diff lesen und passende Tests ausführen</p></li></ol>
+    <p><a class="button button-dark" data-journey="compare_open" href="/kurse/vergleichen/?kurse=openai-codex-python-praxisprojekt-von-null-bis-release,softwaretests-mit-codex-vom-fehler-zum-regressionstest,mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen">Diese Kurse vergleichen</a></p>
+  </section>
+  <section class="teaching-sheet" id="unterricht"><h2>Arbeitsblatt für Weiterbildung und Unterricht</h2>
+    <p><strong>Zeit:</strong> etwa 30 Minuten. 5 Minuten zum Einstieg, 15 Minuten für die Aufgabe, 10 Minuten zum Besprechen.</p>
+    <p>Lass zuerst nur einen erfolgreichen Aufruf testen. Führt den Test anschließend mit wiederholtem Aufruf aus und vergleicht den gespeicherten Zustand.</p><p><strong>Aufgabe:</strong> Eine Buchung mit Menge 3 wurde storniert. Ein erneut eintreffendes Storno mit derselben Kennung soll den Stand unverändert lassen. Welche Prüfung erfasst den Fehler?</p>
+    <p><strong>Musterlösung:</strong> Richtig. Prüfe außerdem, dass das erste Storno die erwartete Änderung tatsächlich ausführt.</p>
+    <p>Dieses Arbeitsblatt darf mit Quellenangabe in der Weiterbildung verwendet werden.</p>
+    <button type="button" class="reset-button" data-print-worksheet hidden>Arbeitsblatt drucken</button>
+  </section>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/lernwege/">Lernwege</a><a href="/hilfe/">Hilfe</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

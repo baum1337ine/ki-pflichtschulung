@@ -13,9 +13,10 @@ const mobile = matchMedia('(max-width: 650px)');
 const filters = [
   { select: form.elements.thema, label: 'Themenfilter', matches: (data, value) => data.topic === value },
   { select: form.elements.werkzeug, label: 'Werkzeugfilter', matches: (data, value) => data.tools.split(' ').includes(value) },
-  { select: form.elements.niveau, label: 'Niveau-Filter', matches: (data, value) => data.level === value },
+  { select: form.elements.niveau, label: 'Niveau', matches: (data, value) => data.level === value },
+  { select: form.elements.einrichtung, label: 'Einrichtung', matches: (data, value) => data.setup === value },
   {
-    select: form.elements.dauer, label: 'Laufzeitfilter',
+    select: form.elements.dauer, label: 'Videolänge',
     matches: (data, value) => Number(data.minutes) > 0
       && (value === 'kurz' ? Number(data.minutes) <= 60 : Number(data.minutes) > 60)
   }
@@ -73,7 +74,7 @@ function matchingCards(tokens, ignore = null) {
 }
 
 function hitLabel(total, approximate = false) {
-  if (approximate) return total === 1 ? '1 ähnlicher Treffer' : total + ' ähnliche Treffer';
+  if (approximate) return total === 1 ? '1 ähnlicher Treffer zur Schreibweise' : total + ' ähnliche Treffer zur Schreibweise';
   return total === 1 ? '1 Kurs' : total + ' Kurse';
 }
 
@@ -138,7 +139,8 @@ function filterCourses() {
   }
   relax.hidden = !recommendation;
   relax.textContent = recommendation
-    ? recommendation.label + ' entfernen · ' + hitLabel(best, suggestedApproximate)
+    ? 'Ohne „' + recommendation.select.selectedOptions[0].textContent.replace(/ \(\d+\)$/, '')
+      + '“ suchen · ' + hitLabel(best, suggestedApproximate)
     : '';
 }
 
@@ -150,6 +152,7 @@ function reportSearch(action) {
     level: form.elements.niveau.value || 'alle',
     topic: form.elements.thema.value || 'alle',
     duration: form.elements.dauer.value || 'alle',
+    setup: form.elements.einrichtung.value || 'alle',
     result: lastResult ? 'treffer' : 'keine_treffer'
   };
   const signature = JSON.stringify([detail, query.value.trim()]);
@@ -207,19 +210,30 @@ finderForm.addEventListener('submit', event => {
   const matching = cards.filter(({element}) => filters.every(({select, matches}) =>
     !finderChoices[select.name] || matches(element.dataset, finderChoices[select.name])
   ));
-  const suggestions = matching.slice(0, 2).map(({element}) => {
+  if (!finderChoices.niveau) {
+    matching.sort((a, b) => Number(a.element.dataset.level !== 'einstieg') - Number(b.element.dataset.level !== 'einstieg'));
+  }
+  const suggestions = matching.slice(0, 3).map(({element}) => {
     const item = document.createElement('li');
     const link = element.querySelector('h2 a').cloneNode(true);
     const goal = element.querySelector('.card-outcome').textContent.trim();
-    item.append(link, document.createTextNode(' · ' + goal));
+    const reason = document.createElement('p');
+    const level = finderForm.elements.niveau.value === 'praxis' || element.dataset.level !== 'einstieg'
+      ? 'Für dich, wenn du schon Grundkenntnisse mitbringst'
+      : 'Geeignet als Einstieg';
+    const duration = Number(element.dataset.minutes);
+    reason.textContent = duration ? level + ' · ' + duration + ' Minuten Video. ' + goal : level + '. ' + goal;
+    item.append(link, reason);
     return item;
   });
   finderList.replaceChildren(...suggestions);
   finderStatus.textContent = suggestions.length
-    ? (suggestions.length === 1 ? 'Dieser Kurs passt zu deiner Auswahl.' : 'Diese zwei Kurse passen zu deiner Auswahl.')
+    ? hitLabel(matching.length) + ' passend zu deiner Auswahl. '
+      + (finderChoices.niveau ? '' : 'Einstiegskurse erscheinen zuerst.')
     : 'Für diese Kombination gibt es keinen Kurs. Wähle eine flexiblere Videozeit oder ein anderes Niveau.';
   finderFilter.hidden = matching.length <= suggestions.length;
   finderResults.hidden = false;
+  document.dispatchEvent(new CustomEvent('site_journey', {detail: {action: 'finder_result', value: matching.length ? 'match' : 'empty'}}));
   finderResults.focus();
 });
 

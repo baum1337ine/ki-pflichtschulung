@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI-Lernpfad: Tabellen und Monatsberichte prüfen | KI-Pflichtschulung</title>
+  <meta name="description" content="Prüfe eine CSV auf doppelte Zeilen und fehlende Werte und leite daraus eine belegbare Kennzahl ab.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/lernwege/daten-pruefen/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KI-Lernpfad: Tabellen und Monatsberichte prüfen">
+  <meta property="og:description" content="Prüfe eine CSV auf doppelte Zeilen und fehlende Werte und leite daraus eine belegbare Kennzahl ab.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/lernwege/daten-pruefen/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=94f4ae559e">
+  <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Lernwege","item":"https://ki-pflichtschulung.online/lernwege/"},{"@type":"ListItem","position":3,"name":"Tabellen prüfen","item":"https://ki-pflichtschulung.online/lernwege/daten-pruefen/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/analytics.css?v=a29a2c1982">
+  <script src="/assets/analytics.js?v=53a18bb416" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/assets/lernen.js?v=38ccebf0bf" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/lernwege/">Lernwege</a></li><li><span aria-current="page">Tabellen prüfen</span></li></ol></nav>
+<h1>KI-Lernpfad: Tabellen und Monatsberichte prüfen</h1><p>Fehler in einer Tabelle markieren und zeigen, wie sie eine Kennzahl verändern.</p></div></section>
+<article class="wrap section prose learning-prose">
+  <section class="exercise" id="aufgabe" aria-labelledby="aufgabe-titel">
+    <h2 id="aufgabe-titel">Probier es selbst aus</h2><p>Eine CSV enthält ID 101 mit Menge 4 zweimal, ID 102 mit leerer Menge und ID 103 mit Menge 6. Für jede ID zählt höchstens eine Zeile. Wie lautet die Summe der eindeutig erfassten Mengen?</p>
+    <details><summary>Hinweis anzeigen</summary><p>Zähle 101 einmal. Eine leere Menge bleibt unbekannt und sollte getrennt im Prüfvermerk stehen.</p></details>
+    <form class="exercise-quiz" data-correct="b" hidden>
+      <fieldset><legend>Wähle die passende Antwort</legend><label class="quiz-option"><input type="radio" name="answer" value="a" required> 14, inklusive beider Zeilen für ID 101</label><label class="quiz-option"><input type="radio" name="answer" value="b" required> 10 und ein offener Wert für ID 102</label><label class="quiz-option"><input type="radio" name="answer" value="c" required> 10 und eine bestätigte Menge von null bei ID 102</label></fieldset>
+      <button type="submit" class="button button-dark">Antwort prüfen</button>
+      <p data-quiz-result role="status"></p>
+    </form>
+    <script type="application/json" id="antworten">{"a": "Hier ist die Dublette von 101 noch enthalten. Zähle pro ID höchstens eine Zeile.", "b": "Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen.", "c": "Die Summe stimmt. Aus einer leeren Zelle folgt aber keine bestätigte Null."}</script>
+    <details id="loesung"><summary>Musterlösung ansehen</summary><p>Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen.</p></details>
+    <form class="learning-feedback" data-feedback="learning_feedback" data-course="" hidden>
+  <label for="learning_feedback">Konntest du die Aufgabe danach selbst lösen?</label>
+  <div class="feedback-controls"><select id="learning_feedback" required><option value="">Antwort auswählen</option><option value="self_solved">Ja, ohne Hilfe</option><option value="solved_with_help">Ja, mit Hinweis</option><option value="unclear_task">Die Aufgabe war unklar</option><option value="unclear_solution">Ich verstehe die Lösung noch nicht</option></select>
+  <button type="submit" class="reset-button">Antwort senden</button></div>
+  <small>Freiwillig. Die Antwort wird mit erlaubter Statistik ohne Freitext gezählt.</small>
+  <p data-feedback-status role="status"></p>
+</form>
+  </section>
+  <section id="material"><h2>Arbeitsmaterial für die nächste Aufgabe</h2>
+    <p><a data-journey="resource_open" href="/assets/uebungen/inventur-und-stammdaten.csv" download>Übungsdaten zum Listenabgleich (CSV)</a>
+    · <a href="/artikel/datenlisten-mit-chatgpt-abgleichen/">Ausführliche Praxisanleitung</a></p>
+    <p><a href="/hilfe/#material">Hilfe bei einer fehlenden oder beschädigten Datei</a></p>
+  </section>
+  <section id="transfer"><h2>Übertrage die Methode auf deinen Alltag</h2><p>Prüfe eine freigegebene Beispieltabelle. Halte Regel, betroffene Zeile und Einfluss auf die Kennzahl in einem kurzen Prüfprotokoll fest.</p>
+    <p><a href="/lernwege/daten-pruefen/#transfer">Direktlink zu dieser Aufgabe</a></p>
+  </section>
+  <section id="weiterlernen"><h2>Passende Kurse auf Udemy</h2>
+    <ol class="steps"><li><strong>Einstieg</strong> · <a data-journey="learning_course" href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Mit ChatGPT zwei Datenlisten abgleichen</a><p>Widersprüchliche IDs, Dubletten und ähnliche Namen erkennen</p></li><li><strong>Nächste Stufe</strong> · <a data-journey="learning_course" href="/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/">Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht</a><p>Dubletten und Lücken in einer CSV identifizieren</p></li><li><strong>Vertiefung</strong> · <a data-journey="learning_course" href="/kurse/datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung/">Datenkompetenz mit KI: Vom Datenfehler zur Entscheidung</a><p>Erhebungsfehler in einem Übungsdatensatz finden</p></li></ol>
+    <p><a class="button button-dark" data-journey="compare_open" href="/kurse/vergleichen/?kurse=mit-chatgpt-zwei-datenlisten-abgleichen,daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht,datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung">Diese Kurse vergleichen</a></p>
+  </section>
+  <section class="teaching-sheet" id="unterricht"><h2>Arbeitsblatt für Weiterbildung und Unterricht</h2>
+    <p><strong>Zeit:</strong> etwa 30 Minuten. 5 Minuten zum Einstieg, 15 Minuten für die Aufgabe, 10 Minuten zum Besprechen.</p>
+    <p>Lass die Gruppe erst unabhängig rechnen und anschließend zwei Ergebnisse vergleichen. Bewertet werden die richtige Summe, der Hinweis auf die Dublette und der offene Wert.</p><p><strong>Aufgabe:</strong> Eine CSV enthält ID 101 mit Menge 4 zweimal, ID 102 mit leerer Menge und ID 103 mit Menge 6. Für jede ID zählt höchstens eine Zeile. Wie lautet die Summe der eindeutig erfassten Mengen?</p>
+    <p><strong>Musterlösung:</strong> Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen.</p>
+    <p>Dieses Arbeitsblatt darf mit Quellenangabe in der Weiterbildung verwendet werden.</p>
+    <button type="button" class="reset-button" data-print-worksheet hidden>Arbeitsblatt drucken</button>
+  </section>
+</article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/lernwege/">Lernwege</a><a href="/hilfe/">Hilfe</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

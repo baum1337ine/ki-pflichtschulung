@@ -8,6 +8,7 @@
 
 - [Alle KI-Kurse mit Suche](https://ki-pflichtschulung.online/kurse/): Kurskatalog von Dominik Schuller.
 - [Udemy-Kurse vergleichen](https://ki-pflichtschulung.online/kurse/vergleichen/): Aufgaben, Laufzeiten und Voraussetzungen.
+- [Freie KI-Übungen und Lernwege](https://ki-pflichtschulung.online/lernwege/): Aufgaben, Musterlösungen und Kursfolgen.
 - [Dozent Dominik Schuller](https://ki-pflichtschulung.online/dozent/): Informationen zur Lehrmethode.
 
 ### Themen
@@ -54,6 +55,12 @@
 - [ChatGPT Projekte für Einsteiger: Wissensprojekte bauen](https://ki-pflichtschulung.online/kurse/chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen/): Richte ein ChatGPT-Projekt mit eigenen Anweisungen und Dateien ein und teste seine Antworten.
 - [ChatGPT für Einsteiger: 10 Alltagsaufgaben mit Mitmachheft](https://ki-pflichtschulung.online/kurse/chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft/): Lerne ChatGPT anhand alltäglicher Aufgaben und mit einem Mitmachheft kennen.
 - [Digitaler Selbstschutz: Konten, Geld & Identität sichern](https://ki-pflichtschulung.online/kurse/digitaler-selbstschutz-konten-geld-identitat-sichern/): Entwickle eine persönliche Routine für Kontoschutz und das Erkennen digitaler Betrugsversuche.
+
+### Lernwege mit Arbeitsmaterial
+
+- [Quellen belegen](https://ki-pflichtschulung.online/lernwege/quellen-pruefen/): Eine kurze Antwort mit genauer Fundstelle schreiben und eine veraltete Angabe erkennen.
+- [Tabellen prüfen](https://ki-pflichtschulung.online/lernwege/daten-pruefen/): Fehler in einer Tabelle markieren und zeigen, wie sie eine Kennzahl verändern.
+- [Python-Änderungen prüfen](https://ki-pflichtschulung.online/lernwege/python-aenderungen-testen/): Einen Fehler als reproduzierbaren Test formulieren und eine Änderung daran abnehmen.
 
 ### Praxisanleitungen
 
