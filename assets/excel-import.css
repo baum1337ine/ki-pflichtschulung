@@ -54,13 +54,20 @@
   padding-inline: clamp(.25rem, 1.5vw, .65rem);
 }
 
-.excel-import-table th:first-child {
-  width: 16%;
+.excel-import .practice-results thead th {
+  font-size: .9rem;
 }
 
-.excel-import-table th:nth-child(2),
-.excel-import-table th:nth-child(3) {
+.excel-import-table th:first-child {
+  width: 18%;
+}
+
+.excel-import-table th:nth-child(2) {
   width: 22%;
+}
+
+.excel-import-table th:nth-child(3) {
+  width: 25%;
 }
 
 .excel-source-table th:nth-child(3) {
