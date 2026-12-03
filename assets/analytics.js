@@ -25,7 +25,7 @@
   const page = location.origin + path;
   const journey = {
     finder_open: ['open'], finder_result: ['match', 'empty'], compare_open: ['open'],
-    learning_open: ['open'], learning_course: ['open'], resource_open: ['open'],
+    learning_open: ['open'], learning_course: ['open'], practice_to_course: ['open'], resource_open: ['open'],
     exercise_checked: ['correct', 'retry'],
     learning_feedback: ['self_solved', 'solved_with_help', 'unclear_task', 'unclear_solution'],
     course_fit_feedback: ['criteria_clear', 'level_unclear', 'tool_unclear', 'time_unclear']
@@ -240,7 +240,7 @@
         });
       }
       const step = event.target.closest('a[data-journey]');
-      if (step && step.origin === location.origin) recordJourney(step.dataset.journey, 'open');
+      if (step && step.origin === location.origin) recordJourney(step.dataset.journey, 'open', step.dataset.journeyCourse);
       return;
     }
     if (link.hostname !== 'www.udemy.com') return;

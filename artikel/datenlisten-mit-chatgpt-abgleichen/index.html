@@ -17,11 +17,11 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=5eefa6fde2">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=31215a5bc7">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/","headline":"Zwei Datenlisten mit ChatGPT kontrolliert abgleichen","description":"Gleiche zwei CSV-Listen mit ChatGPT ab und finde einen Treffer, eine Dublette, eine Mengenabweichung sowie je zwei IDs, die in der anderen Liste fehlen.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Zwei Datenlisten mit ChatGPT kontrolliert abgleichen","item":"https://ki-pflichtschulung.online/artikel/datenlisten-mit-chatgpt-abgleichen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a29a2c1982">
-  <script src="/assets/analytics.js?v=53a18bb416" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/assets/analytics.js?v=1c862b81ed" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/assets/uebung.js?v=8cf950c9cc" defer></script>
 </head>
 <body>
@@ -58,6 +58,7 @@ Stammdaten,A-118,Schachtel,1</pre><button type="button" class="reset-button copy
         <section id="durchfuehrung"><h2>So gehst du vor</h2><ol class="steps"><li><h3>Schlüssel und Prüfreihenfolge bestimmen</h3><p>Teile die CSV anhand der Spalte liste in Inventur und Stammdaten. Prüfe zuerst, wie oft eine ID auf jeder Seite vorkommt. Gleiche die Menge erst ab, wenn die ID auf beiden Seiten eindeutig vorkommt. Verwende die Artikelbezeichnung für Hinweise im Prüfprotokoll.</p></li><li><h3>Die gewünschten Statuswerte festlegen</h3><p>Bitte ChatGPT um je eine Zeile pro ID. Nutze fünf Statuswerte. Als bestätigt gilt ein eindeutiger Treffer mit gleicher Menge. Doppelte IDs bleiben offen. Eindeutige Treffer mit abweichender Menge werden als Mengenabweichung geführt. Die übrigen Statuswerte sind nur Inventur und nur Stammdaten.</p></li><li><h3>Die Detailfälle am Original kontrollieren</h3><p>A-101 hat auf beiden Seiten die Menge 8. Bei A-109 stehen 6 und 9 gegenüber. A-107 darf trotz eines plausiblen Namens und gleicher Menge vorerst offenbleiben, da die Stammdaten zwei Zeilen für diese ID enthalten. Markiere A-104 und A-114 getrennt als Kandidaten für eine manuelle Prüfung.</p></li><li><h3>Die Gesamtausgabe auf Vollständigkeit prüfen</h3><p>Vergleiche die Ergebnistabelle mit der Menge aller vorkommenden IDs. Es sind sieben IDs. Beide Ausgangslisten und die Gründe im Prüfprotokoll sollen ausreichen, um jede Zeile der Ergebnistabelle nachzuvollziehen.</p></li><li><h3>Die Regel mit einer neuen Zeile testen</h3><p>Ergänze in einer Kopie der Inventur eine zweite Zeile für A-101 und wiederhole den Abgleich. A-101 muss nun als doppelte ID behandelt werden. Hier ändert sich der Status durch eine Dublette auf der Inventurseite.</p></li></ol></section>
         <section id="soll-ergebnis"><h2>So prüfst du dein Ergebnis</h2><p>Das Soll-Ergebnis umfasst eine Bestätigung (A-101), eine Dublette (A-107), eine Mengenabweichung (A-109), zwei IDs nur in der Inventur (A-104 und A-116) und zwei IDs nur in den Stammdaten (A-114 und A-118). Für A-109 steht die Differenz Inventur minus Stammdaten bei −3.</p><p><strong>Häufiger Fehler.</strong> Gleicher Artikelname und gleiche Menge wirken bei A-104 und A-114 überzeugend. Ein unbemerkter Namensabgleich würde sie zusammenführen. Lass beide IDs im Protokoll stehen und prüfe die Ursache manuell.</p><p><strong>Passender Kursabschnitt.</strong> <a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/#kursabschnitt-dubletten-und-auslassungen-finden">Dubletten und Auslassungen finden</a></p>
           <a class="button button-dark" href="https://www.udemy.com/course/mit-chatgpt-zwei-datenlisten-abgleichen/?referralCode=D2F90E251A61D5318162" rel="sponsored" data-udemy-course="mit-chatgpt-zwei-datenlisten-abgleichen" data-cta-position="guide_result">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></section>
+        <div><h3>An einem ausführlichen Fall weiterüben</h3><ul class="text-links"><li><a href="/praxis/excel-listen-fuehrende-nullen-abgleichen/">Zwei Excel-Listen mit uneinheitlichen IDs abgleichen</a></li><li><a href="/praxis/csv-monatsbericht-nachrechnen/">Einen Monatsbericht aus sechs Belegen nachrechnen</a></li></ul></div>
 
 
       </article>
@@ -73,7 +74,7 @@ Stammdaten,A-118,Schachtel,1</pre><button type="button" class="reset-button copy
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

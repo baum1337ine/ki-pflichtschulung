@@ -422,6 +422,22 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .compare-toggle[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: white; }
 .learning-choices { margin-block-end: 1.6rem; }
 .learning-prose { max-width: 52rem; }
+.practice-index h2 { font-size: clamp(1.2rem, 2.4vw, 1.65rem); }
+.practice-results { width: 100%; margin-block: 1rem; border-collapse: collapse; table-layout: fixed; }
+.practice-results caption { padding: .5rem 0; text-align: left; color: var(--muted); }
+.practice-results th, .practice-results td {
+  padding: .55rem;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  text-align: left;
+  vertical-align: top;
+}
+.practice-results thead th { background: var(--soft); }
+.practice-results th:first-child { width: 26%; }
+.practice-case #kurzantwort { padding: 1rem; border-inline-start: .25rem solid var(--navy); background: var(--soft); }
+.practice-terms div { margin-block: 1.35rem; }
+.practice-terms dt { font-weight: 720; }
+.practice-terms dd { margin-inline-start: 0; }
 .exercise-quiz { margin-block: 1rem; }
 .quiz-next { margin-block: 1rem; }
 .quiz-next p { margin-bottom: .6rem; }

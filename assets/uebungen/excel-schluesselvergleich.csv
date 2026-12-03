@@ -1,0 +1,10 @@
+liste,artikelnummer,bezeichnung,menge
+bestand,0042,Schraube kurz,8
+bestand,42,Schraube lang,3
+bestand,7A,Mutter,6
+bestand,9B,Scheibe,2
+lieferung,0042,Schraube kurz,8
+lieferung,42,Schraube lang,4
+lieferung,7A,Mutter,3
+lieferung,7A,Mutter,3
+lieferung,11C,Stift,1

@@ -1,0 +1,13 @@
+Fiktiver Code-Review-Fall zur CSV-Abnahme
+
+Lade python-csv-abnahme.csv. Der vorgeschlagene Import zählt Datensätze
+und bereitet die Menge vor. Prüfe diese vier Eigenschaften unabhängig.
+
+1. Wie viele Datensätze enthält die Datei ohne Kopfzeile?
+2. Welchen vollständigen Hinweis enthält die Zeile A1?
+3. Welcher Rohwert steht in der Mengenspalte von B2?
+4. Welcher Rohwert steht in der Mengenspalte von C3?
+
+Führe die Prüfungen zunächst mit dem Ausgangszustand und erneut nach der
+Änderung aus. Halte verwendete Datei, erwarteten Wert und Istwert fest.
+Eine erfolgreiche Ausführung allein belegt den korrekten Import nicht.

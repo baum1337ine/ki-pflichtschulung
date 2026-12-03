@@ -1,0 +1,15 @@
+Fiktiver Quellenfall zum Werkstatttermin
+
+[A1] Aushang, 3. November 2026, freigegeben.
+„Die Werkstatt öffnet am Freitag um 14:00 Uhr in Raum A.“
+
+[B2] Änderungsvermerk, 4. November 2026, freigegeben.
+„Der Freitag bleibt bestehen. Beginn ist 15:30 Uhr statt 14:00 Uhr.
+Raum A bleibt.“
+
+[C3] Nachricht, 5. November 2026, Anfrage.
+„Könnten wir nach Raum C wechseln? Eine Bestätigung steht noch aus.“
+
+Prüfauftrag
+Formuliere den gültigen Hinweis zu Tag, Beginn und Raum. Gib pro Angabe
+die genaue Fundstelle an. Führe die Anfrage separat als offenen Punkt.
