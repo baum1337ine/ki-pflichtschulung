@@ -9,6 +9,10 @@ async function initializeCatalog() {
   const empty = document.querySelector('#keine-kurse');
   const chips = document.querySelector('#aktive-filter');
   const relax = document.querySelector('#filter-lockern');
+  const suggestions = document.querySelector('#suchvorschlaege');
+  const suggestedCourses = suggestions.querySelector('[data-suggested-courses]');
+  const suggestedResources = suggestions.querySelector('[data-suggested-resources]');
+  const intents = JSON.parse(document.querySelector('#suchvorschlag-daten').textContent);
   const pages = document.querySelector('#katalog-seiten');
   const more = document.querySelector('#katalog-mehr button');
   const pageSize = Number(list.dataset.pageSize);
@@ -16,7 +20,10 @@ async function initializeCatalog() {
   const toggle = form.querySelector('.filter-toggle');
   const mobile = matchMedia('(max-width: 650px)');
   const tasks = new Map(Object.entries(JSON.parse(document.querySelector('#kurswahl-daten').textContent)));
-  const fillerWords = new Set(['ich', 'habe', 'will', 'mochte', 'wie', 'kann', 'und', 'mit', 'in', 'eine', 'einen', 'die', 'der', 'das']);
+  const fillerWords = new Set([
+    'ich', 'habe', 'will', 'mochte', 'wie', 'kann', 'und', 'mit', 'in', 'eine', 'einen',
+    'die', 'der', 'das', 'was', 'muss', 'bei', 'im', 'am', 'gegen', 'fur', 'zu', 'kurs', 'bitte',
+  ]);
 
   const filters = [
     { select: form.elements.thema, label: 'Themenfilter', matches: (data, value) => data.topic === value },
@@ -45,7 +52,9 @@ async function initializeCatalog() {
       .replace(/\bgemini notebook\b|\bnotebook lm\b/g, 'notebooklm')
       .replace(/\bki verordnung\b|\bki vo\b/g, 'eu ai act')
       .replace(/\btabellendatei\b|\bexcel datei\b|\btabellenkalkulation\b/g, 'csv')
-      .replace(/\bregression test\b/g, 'regressionstest');
+      .replace(/\bregression test\b/g, 'regressionstest')
+      .replace(/\bpdf bericht\b/g, 'pdfbericht')
+      .replace(/\bplan ist\b/g, 'planist');
   }
 
   function searchable(text) {
@@ -128,6 +137,37 @@ async function initializeCatalog() {
     chips.hidden = !chips.childElementCount;
   }
 
+  function showSuggestions() {
+    const words = new Set(synonyms(normalize(query.value, true)).split(' '));
+    const intent = lastResult ? null : intents.find(({terms, exclude = []}) =>
+      !exclude.some(word => words.has(word)) && terms.every(group => group.some(word => words.has(word)))
+    );
+    suggestedCourses.replaceChildren();
+    suggestedResources.replaceChildren();
+    if (intent) {
+      const eligible = new Map(matchingCards([]).matches.map(card => [card.element.dataset.course, card]));
+      for (const slug of intent.courses) {
+        const card = eligible.get(slug);
+        if (!card || suggestedCourses.childElementCount >= 3) continue;
+        const item = document.createElement('li');
+        item.append(card.element.querySelector('h2 a').cloneNode(true));
+        suggestedCourses.append(item);
+      }
+      for (const [label, url] of intent.resources.slice(0, 3 - suggestedCourses.childElementCount)) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = label;
+        item.append(link);
+        suggestedResources.append(item);
+      }
+    }
+    suggestedCourses.hidden = !suggestedCourses.childElementCount;
+    suggestedResources.hidden = !suggestedResources.childElementCount;
+    suggestions.hidden = suggestedCourses.hidden && suggestedResources.hidden;
+    return suggestedCourses.childElementCount + suggestedResources.childElementCount;
+  }
+
   function filterCourses() {
     const tokens = synonyms(normalize(query.value)).split(' ').filter(token => token && !fillerWords.has(token));
     const {matches, approximate} = matchingCards(tokens);
@@ -144,7 +184,9 @@ async function initializeCatalog() {
     const shown = matches.slice(0, visibleLimit);
     list.replaceChildren(...shown.map(card => card.element));
     const remaining = lastResult - shown.length;
-    count.textContent = hitLabel(lastResult, approximate) + (remaining > 0 ? ' · ' + shown.length + ' angezeigt' : '');
+    const nearby = showSuggestions();
+    count.textContent = hitLabel(lastResult, approximate) + (remaining > 0 ? ' · ' + shown.length + ' angezeigt' : '')
+      + (nearby ? ' · ' + nearby + (nearby === 1 ? ' Vorschlag' : ' Vorschläge') + ' zur Aufgabe' : '');
     more.parentElement.hidden = remaining === 0;
     more.textContent = 'Weitere ' + Math.min(pageSize, remaining) + ' Kurse anzeigen';
     empty.hidden = lastResult !== 0;
@@ -273,6 +315,9 @@ async function initializeCatalog() {
   });
   for (const event of ['click', 'auxclick']) {
     finderList.addEventListener(event, clickEvent => reportResult(clickEvent, 'finder'));
+  }
+  for (const event of ['click', 'auxclick']) {
+    suggestedCourses.addEventListener(event, clickEvent => reportResult(clickEvent, 'search'));
   }
   if (location.hash === '#kurswahl') finder.open = true;
   finder.hidden = false;

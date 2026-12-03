@@ -1,0 +1,60 @@
+[
+  {
+    "terms": [
+      ["excel", "csv", "tabelle", "tabellen", "artikelliste", "artikelnummer", "artikelnummern", "sku"],
+      ["artikelnummer", "artikelnummern", "sku", "schluessel", "abgleich", "abgleichen", "vergleichen", "bestandsliste", "inventur"]
+    ],
+    "exclude": ["pdf"],
+    "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen"],
+    "resources": [
+      ["Eigene CSV-Dateien direkt abgleichen", "/werkzeuge/csv-abgleich/"],
+      ["Excel-Listen mit Testdaten vergleichen", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe"]
+    ]
+  },
+  {
+    "terms": [
+      ["pdf", "pdfbericht"],
+      ["csv", "excel", "tabelle", "tabellen", "kontrollieren", "bericht", "abnehmen", "pruefen"]
+    ],
+    "courses": ["mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen"],
+    "resources": [["PDF-Bericht an den CSV-Quelldaten prüfen", "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"]]
+  },
+  {
+    "terms": [
+      ["angebot", "angebote", "lieferanten", "lieferantenangebot", "lieferantenangebote", "lieferkosten", "fracht", "skonto", "einkauf", "beschaffung"],
+      ["skonto", "rabatt", "zahlungsfrist", "stueckpreis", "liefertermin", "fracht", "vergleichen", "vergleich", "ki", "chatgpt"]
+    ],
+    "courses": ["mit-chatgpt-lieferantenangebote-vergleichbar-machen"],
+    "resources": [
+      ["Skonto, Fracht und Ankunft am Übungsangebot prüfen", "/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#aufgabe"],
+      ["KI im Einkauf anwenden", "/themen/ki-im-einkauf/"]
+    ]
+  },
+  {
+    "terms": [
+      ["hr", "personal", "personalabteilung", "personalwesen", "personalteam"],
+      ["schulung", "trainieren", "lernen", "ki", "recruiting", "feedback", "personalplanung"]
+    ],
+    "courses": ["ki-im-personalwesen-kompetenzen-und-feedback-prufen", "personalplanung-mit-ki-skills-und-lernbudget-prufen", "interne-schulungen-mit-chatgpt-erstellen"],
+    "resources": [["Fiktive Personalplanung ausprobieren", "/themen/ki-im-personal/#aufgabe"]]
+  },
+  {
+    "terms": [
+      ["chatgpt"],
+      ["anfaenger", "einsteiger", "einstieg", "anfang", "grundlagen", "starten", "unerfahren"]
+    ],
+    "courses": ["chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft"],
+    "resources": []
+  },
+  {
+    "terms": [
+      ["forecast", "controlling", "finanzteam", "planist", "monatsbericht"],
+      ["differenz", "pruefen", "nachrechnen", "abweichung", "abweichungen", "ki", "chatgpt", "forecast"]
+    ],
+    "courses": ["ki-im-finanzteam-plan-ist-forecast-und-anomalien", "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht"],
+    "resources": [
+      ["Plan, Ist und offenen Betrag prüfen", "/themen/ki-im-controlling/#aufgabe"],
+      ["Monatsbericht aus CSV nachrechnen", "/praxis/csv-monatsbericht-nachrechnen/#aufgabe"]
+    ]
+  }
+]

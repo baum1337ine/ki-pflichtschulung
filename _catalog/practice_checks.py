@@ -97,3 +97,37 @@ def check_practice_material(directory, cases):
 
     files = {filename for case in cases for filename, _ in case["files"]}
     assert all((directory / filename).stat().st_size > 0 for filename in files)
+
+
+def check_area_material(directory, areas):
+    def result_rows(slug):
+        return {row[0]: row[1:] for row in areas[slug]["results"]}
+
+    purchasing = result_rows("ki-im-einkauf")
+    quotes = csv_rows(directory, areas["ki-im-einkauf"]["file"], delimiter=";")
+    assert set(purchasing) == {row["angebot"] for row in quotes}
+    for quote in quotes:
+        pack = int(quote["menge_pro_pack"])
+        packs = (120 + pack - 1) // pack
+        amount = Decimal(packs * int(quote["preis_cent_pro_pack"]) + int(quote["fracht_cent"])) / 100
+        assert purchasing[quote["angebot"]][:2] == [f"{packs * pack} Stück", euros(amount)]
+    on_time = {row["angebot"] for row in quotes if row["bestaetigte_ankunft"]
+               and row["bestaetigte_ankunft"] <= "2027-02-12"}
+    assert on_time == {"A", "B"} and "Günstigstes" in purchasing["A"][2]
+
+    hr = result_rows("ki-im-personal")
+    teams = csv_rows(directory, areas["ki-im-personal"]["file"], delimiter=";")
+    time = {row["team"]: int(row["teilnehmende"]) * Decimal(row["stunden_je_person"].replace(",", "."))
+            for row in teams}
+    assert all(Decimal(hr["Team " + name][0]) == hours for name, hours in time.items())
+    assert sum(time.values()) == Decimal(hr["Bedarf insgesamt"][0]) == 24
+    assert sum(time[row["team"]] for row in teams if row["in_dieser_runde"] == "ja") == 19
+
+    controlling = result_rows("ki-im-controlling")
+    lines = csv_rows(directory, areas["ki-im-controlling"]["file"], delimiter=";")
+    differences = [int(row["ist_gebucht_eur"]) - int(row["plan_eur"]) for row in lines]
+    expected = [controlling[name][0] for name in ("Lizenzen", "Dienstleistungen", "IT-Material gebucht",
+                                                  "Gebuchter Gesamtstand", "Mit angenommenem Nachtrag")]
+    total = sum(differences)
+    actual = [*differences, total, total + sum(int(row["offen_eur"]) for row in lines)]
+    assert [f"{value:+} €".replace("-", "−") for value in actual] == expected

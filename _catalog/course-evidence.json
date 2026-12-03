@@ -33,5 +33,40 @@
     "time": "Plane ungefähr 15 Minuten für den Abgleich von CSV und PDF ein.",
     "url": "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe",
     "label": "Arbeitsprobe mit CSV und PDF öffnen"
+  },
+  "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
+    "result": "Drei verbuchte Novemberbelege ergeben 260,00 Euro. Beleg RE-04 bleibt als offene Angabe außerhalb der Summe. Ohne Monatsgrenze läge das Ergebnis bei 275,00 Euro.",
+    "tools": "Für die Arbeitsprobe genügen die CSV und eine Tabellen-App oder ein Taschenrechner. Im Kurs nutzt du ChatGPT neben der Kontrollrechnung.",
+    "time": "Plane ungefähr 10 Minuten für Filter, Summe und Gegenprobe ein.",
+    "url": "/praxis/csv-monatsbericht-nachrechnen/#aufgabe",
+    "label": "CSV-Bericht aus sechs Belegen nachrechnen"
+  },
+  "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
+    "result": "B2 bestätigt Freitag um 15:30 Uhr in Raum A. Der in C3 angefragte Wechsel nach Raum C bleibt als Rückfrage dokumentiert.",
+    "tools": "Die fiktiven Texte lassen sich im Browser oder Texteditor prüfen. Für den Kurs brauchst du ChatGPT und eine Tabelle oder ein Textdokument.",
+    "time": "Plane ungefähr 10 Minuten für drei Fundstellen und den Aushang ein.",
+    "url": "/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe",
+    "label": "Arbeitsprobe mit drei Originalquellen öffnen"
+  },
+  "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
+    "result": "Die bekannte Menge beträgt zunächst 50 Stück. Die Zielerreichung bleibt offen. Der nachgereichte Wert hebt die Summe auf 61 Stück und damit um ein Stück über das Ziel.",
+    "tools": "Für die Arbeitsprobe genügen die Quellentexte. Im Kurs prüfst du ChatGPT-Antworten und hältst deine Bewertungen in einer Tabelle fest.",
+    "time": "Plane ungefähr 10 Minuten für Antwort und Gegenprobe ein.",
+    "url": "/artikel/chatgpt-antworten-mit-gegenproben-pruefen/#ausgangsdaten",
+    "label": "ChatGPT-Antwort mit unvollständigen Quellen prüfen"
+  },
+  "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {
+    "result": "Beim Storno schlägt genau ein Test fehl. Nach der Korrektur bestehen alle drei Tests. Ein zusätzlicher Test bestätigt die Freigabe von zwei Plätzen.",
+    "tools": "Die Anleitung zeigt den Testcode und die erwartete Ausgabe. Für die eigene Ausführung brauchst du Python 3 und ein Terminal. Im Kurs setzt du Codex für eigene Aufträge ein.",
+    "time": "Plane ungefähr 15 Minuten für den ersten Testlauf und die Korrektur ein.",
+    "url": "/artikel/codex-regressionstest-python-unittest/#ausgangsdaten",
+    "label": "Regressionstest für ein Storno nachvollziehen"
+  },
+  "ollama-im-buro-dokumente-lokal-prufen-und-belegen": {
+    "result": "WA-3 belegt fünf Kalendertage. Für Lager Nord am 20. April gilt WA-2 mit sieben Tagen. Für Lager Süd fehlt eine freigegebene Frist.",
+    "tools": "Die Quellen lassen sich direkt im Browser prüfen. Für eigene Modellläufe brauchst du Ollama, Python 3 und ein lokal installiertes Modell.",
+    "time": "Plane ungefähr 10 Minuten ein, wenn du die drei Fundstellen am Text prüfst.",
+    "url": "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/#ausgangsdaten",
+    "label": "Quellen und Geltungsbereich der Frist prüfen"
   }
 }
