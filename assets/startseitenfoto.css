@@ -1,0 +1,10 @@
+.hero-portrait img {
+  object-position: 34% center;
+}
+
+@media (max-width: 560px) {
+  .hero-portrait img {
+    width: 72px;
+    flex-shrink: 0;
+  }
+}

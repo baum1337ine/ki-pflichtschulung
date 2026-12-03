@@ -231,7 +231,7 @@ def read_catalog():
     slugs = {course["slug"] for course in courses}
     if set(details) != slugs or not (set(media["courses"]) | set(videos) | set(classification) | set(lesson_examples)) <= slugs:
         raise ValueError("Kursdaten, Details und Medien stimmen nicht überein")
-    for picture in [media["portrait"], *media["courses"].values()]:
+    for picture in [media["portrait"], media["portrait"]["startseite"], *media["courses"].values()]:
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.(jpg|webp|png)", picture["file"]):
             raise ValueError(f"Ungültiger Bilddateiname: {picture['file']}")
         if not (ROOT / "assets" / picture["file"]).is_file() or min(picture["width"], picture["height"]) <= 0:
@@ -563,7 +563,7 @@ def render_home(courses, topics, portrait, starts, areas):
         </div>
         <figure class="hero-portrait">
           {picture(portrait, priority=True)}
-          <figcaption><a href="/dozent/">{INSTRUCTOR}</a><span>Dozent · Kursavatar</span></figcaption>
+          <figcaption><a href="/dozent/">{INSTRUCTOR}</a><span>{escape(portrait["caption"])}</span></figcaption>
         </figure>
       </div>
     </section>
@@ -607,7 +607,7 @@ def render_home(courses, topics, portrait, starts, areas):
         {"@type": "Organization", "@id": ORG, "url": ORIGIN + "/", "name": BRAND,
          "logo": ORIGIN + "/icon-512.png", "sameAs": [YOUTUBE_CHANNEL]},
     ]
-    return page("KI-Kurse auf Deutsch für Beruf und Alltag", description, "/", body, schema)
+    return page("KI-Kurse auf Deutsch für Beruf und Alltag", description, "/", body, schema, styles=("/assets/startseitenfoto.css",))
 
 
 def catalog_page_path(number):
@@ -2160,7 +2160,7 @@ def generate(courses, topics, portrait):
     case_topics = {case["topic"] for case in cases}
     comparison, comparison_index = render_comparison(by_slug)
     outputs = {
-        "index.html": render_home(courses, topics, portrait, starts, areas),
+        "index.html": render_home(courses, topics, portrait["startseite"], starts, areas),
         "themen/index.html": render_topics(topics, courses, areas),
         "dozent/index.html": render_instructor(portrait, courses, topics),
         "kurse/vergleichen/index.html": comparison,
