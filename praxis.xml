@@ -8,11 +8,11 @@
   <author><name>KI-Pflichtschulung</name></author>
   <entry>
     <id>https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/</id>
-    <title>Zwei Excel-Listen abgleichen mit Test und Vorlage</title>
+    <title>Zwei Excel-Listen abgleichen mit XVERWEIS und Power Query</title>
     <link href="https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/"/>
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-03T00:00:00Z</updated>
-    <summary>Gleiche zwei Excel-Listen ab. Teste führende Nullen und Dubletten im Browser und lade die Excel-Arbeitsmappe mit fünf Prüffällen herunter.</summary>
+    <summary>Vergleiche zwei Excel-Listen mit XVERWEIS, Power Query und im Browser. Lade dieselben Testdaten und die Excel-Arbeitsmappe mit fünf Prüffällen als Paket.</summary>
   </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/praxis/csv-monatsbericht-nachrechnen/</id>

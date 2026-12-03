@@ -1,9 +1,9 @@
 [
   {
     "slug": "excel-listen-fuehrende-nullen-abgleichen",
-    "title": "Zwei Excel-Listen abgleichen mit Test und Vorlage",
+    "title": "Zwei Excel-Listen abgleichen mit XVERWEIS und Power Query",
     "short": "Zwei Excel-Listen mit uneinheitlichen IDs abgleichen",
-    "description": "Gleiche zwei Excel-Listen ab. Teste führende Nullen und Dubletten im Browser und lade die Excel-Arbeitsmappe mit fünf Prüffällen herunter.",
+    "description": "Vergleiche zwei Excel-Listen mit XVERWEIS, Power Query und im Browser. Lade dieselben Testdaten und die Excel-Arbeitsmappe mit fünf Prüffällen als Paket.",
     "updated": "2026-12-03",
     "answer": "Importiere Artikelnummern in beiden Listen als Text. Prüfe doppelte Schlüssel vor dem Abgleich und halte Mehrfachtreffer sowie fehlende Artikel getrennt fest.",
     "task": "Eine Werkstatt vergleicht ihren Bestand mit einer Lieferung. Im Bestand gibt es Artikel 0042 und 42. Beide sind laut Stammdaten verschieden. Erstelle eine Liste mit gleichen Mengen, Abweichungen und Fällen, die du zuerst klären musst.",
@@ -39,7 +39,7 @@
     "mistake": "Wird 0042 in eine Zahl umgewandelt, teilen sich zwei verschiedene Artikel denselben Schlüssel. Ziehe in einer Kopie die führenden Nullen ab und beobachte den Mehrfachtreffer für 42. Die Originaldaten bleiben der Referenzstand.",
     "limit": "Hier sind führende Nullen Bestandteil der Artikelnummer. Andere Stammdaten können eine andere Regel verwenden. Führe mehrere Zeilen erst zusammen, wenn ihre Bedeutung geklärt ist.",
     "protocol": {
-      "method": "Verwende für beide Durchläufe dieselbe CSV mit neun Zeilen. Vergleiche einmal in Excel und einmal mit einem KI-Werkzeug deiner Wahl. Gib beiden denselben Auftrag: Artikelnummern als Text behandeln, Vorkommen pro Liste zählen und Mengen nur für eindeutige Treffer vergleichen.",
+      "method": "Vergleiche die drei Verfahren mit denselben neun Zeilen. Behandle Artikelnummern als Text, zähle Vorkommen pro Liste und berechne die Differenz nur bei zwei eindeutigen Treffern. Du kannst dieselbe Prüfung zusätzlich mit einem KI-Werkzeug wiederholen.",
       "checks": [
         "0042 bleibt eigenständig und hat in beiden Listen die Menge 8.",
         "42 hat in der Lieferung die Menge 4 und im Bestand die Menge 3. Die Differenz beträgt +1.",
@@ -50,6 +50,7 @@
       "score": "Vergib einen Punkt pro vollständig richtigem Prüffall. Die Referenz ergibt 5 von 5 Punkten. Halte Dateiversion, Importregel und gegebenenfalls Modellvariante und Datum fest. Die Punktzahl beschreibt dieses Beispiel."
     },
     "references": [
+      ["Microsoft zur XVERWEIS-Funktion", "https://support.microsoft.com/de-de/excel/functions/xlookup-function"],
       ["Microsoft zum Erhalt führender Nullen", "https://support.microsoft.com/de-de/excel/keeping-leading-zeros-and-large-numbers"],
       ["Microsoft zu Gruppierungen in Power Query", "https://learn.microsoft.com/de-de/power-query/group-by"],
       ["Microsoft zum Zusammenführen in Power Query", "https://learn.microsoft.com/de-de/power-query/merge-queries-overview"]

@@ -12,6 +12,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
+from excel_package import CSV_FILES, PACKAGE, POWER_QUERY, XLOOKUP, make_downloads, split_csv
 from practice_checks import csv_rows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1230,10 +1231,7 @@ def render_csv_tool():
     title = "Zwei CSV-Dateien online abgleichen"
     description = "Vergleiche CSV- oder TSV-Dateien anhand einer Schlüsselspalte. Prüfe Dubletten, fehlende Einträge und Mengen. Deine Dateien bleiben im Browser."
     ancestors = [("Startseite", "/"), ("Praxisfälle", PRACTICE)]
-    rows = csv_rows(ROOT / "assets" / "uebungen", "excel-schluesselvergleich.csv")
-    samples = ["Artikelnummer;Menge\n" + "\n".join(
-        f'{row["artikelnummer"]};{row["menge"]}' for row in rows if row["liste"] == name
-    ) for name in ("bestand", "lieferung")]
+    samples = list(split_csv(ROOT / "assets" / "uebungen").values())
     sample_json = json.dumps(samples, ensure_ascii=False).replace("<", "\\u003c")
     fields = []
     for side in ("a", "b"):
@@ -1353,6 +1351,42 @@ def render_competence_plan():
     ], article_dates=(PRACTICE_PUBLISHED, PRACTICE_PUBLISHED))
 
 
+def render_excel_methods():
+    resources = "/assets/uebungen/"
+    return f"""<section id="methoden">
+        <h2>Drei Methoden mit denselben Testdaten</h2>
+        <p>Alle drei Wege vergleichen dieselben neun Zeilen. Die fünf Ergebnisse unter <a href="#loesung">Musterlösung</a> sind deine Kontrolle.</p>
+        <ul class="text-links">
+          <li><a href="#xverweis">XVERWEIS in Excel testen</a></li>
+          <li><a href="#power-query">Power Query in Excel verwenden</a></li>
+          <li><a href="#csv-werkzeug">Im Browser abgleichen</a></li>
+        </ul>
+        <section id="xverweis">
+          <h3>XVERWEIS für eindeutige Treffer</h3>
+          <p>Öffne die Arbeitsmappe im Blatt „Abgleich“. Die Felder in E und F enthalten bereits die geprüften Mengen. Kopiere diese zusätzliche Formel in J8 und ziehe sie bis J12. Verwende eine Excel-Version mit XVERWEIS.</p>
+          <pre class="sample" id="excel-xverweis-formel" tabindex="0">{escape(XLOOKUP)}</pre>
+          <button type="button" class="reset-button" data-copy="excel-xverweis-formel" data-copy-kind="formula" hidden>Formel kopieren</button>
+          <p id="excel-xverweis-formel-status" role="status"></p>
+          <p>Die Formel berechnet die Differenz nur bei zwei geprüften Mengen. Für 0042 erhältst du 0, für 42 erhältst du +1. Bei 7A und bei einseitigen Treffern bleibt das Feld leer. Die Einordnung steht in Spalte H. XVERWEIS unterscheidet beim Textvergleich nicht zwischen Groß- und Kleinschreibung.</p>
+        </section>
+        <section id="power-query">
+          <h3>Power Query für wiederkehrende Abgleiche</h3>
+          <p>Öffne die Arbeitsmappe in Excel mit Power Query. Erstelle eine leere Abfrage, öffne den Erweiterten Editor und ersetze den Inhalt durch die Vorlage. Lade das Ergebnis in ein neues Blatt.</p>
+          <p><a class="action-link" href="{resources}{POWER_QUERY}" download>Power-Query-Abfrage herunterladen</a></p>
+          <p>Die Abfrage liest die Tabelle „Listen“, gruppiert nach Artikelnummer und zählt beide Seiten. Dadurch bleibt 7A ein offener Mehrfachtreffer. Auch 9B und 11C erscheinen im Ergebnis. Die Abfrage behandelt Artikelnummern als Text und berücksichtigt die Großschreibung.</p>
+        </section>
+        <section id="csv-werkzeug">
+          <h3>CSV-Dateien im Browser vergleichen</h3>
+          <p>Öffne den lokalen CSV-Abgleich und starte das eingebaute Beispiel. Für deinen eigenen Import wählst du Bestand als Liste A und Lieferung als Liste B. Setze „Artikelnummer“ als Schlüssel und „Menge“ als Mengenspalte. Die Dateien bleiben im Browser.</p>
+          <ul class="text-links">
+            <li><a href="{CSV_TOOL}">Lokalen CSV-Abgleich öffnen</a></li>
+            <li><a href="{resources}{CSV_FILES["bestand"]}" download>Bestandsliste als CSV herunterladen</a></li>
+            <li><a href="{resources}{CSV_FILES["lieferung"]}" download>Lieferliste als CSV herunterladen</a></li>
+          </ul>
+        </section>
+      </section>"""
+
+
 def render_excel_import_demo():
     rows = csv_rows(ROOT / "assets" / "uebungen", "excel-schluesselvergleich.csv")
     labels = {"bestand": "Bestand", "lieferung": "Lieferung"}
@@ -1441,6 +1475,11 @@ def render_practice_case(case, course, start=None):
     protocol = ""
     excel_demo = case["slug"] == EXCEL_PRACTICE
     demo_link = '<p><a class="button button-dark" href="#import-test">Listenabgleich im Browser testen</a></p>' if excel_demo else ""
+    package_link = (
+        f'<p><a class="button button-dark" href="/assets/uebungen/{PACKAGE}" download>Excel-Paket herunterladen (ZIP)</a></p>'
+        if excel_demo else ""
+    )
+    methods = "\n      " + render_excel_methods() if excel_demo else ""
     demo = "\n      " + render_excel_import_demo() if excel_demo else ""
     if case.get("protocol"):
         content = case["protocol"]
@@ -1456,7 +1495,7 @@ def render_practice_case(case, course, start=None):
       <p class="guide-byline">{authorship}</p>
       <section id="kurzantwort"><h2>Kurzantwort</h2><p>{escape(case["answer"])}</p></section>
       <p><a href="#aufgabe">Zur Aufgabe und den Testdaten</a> · <a href="#loesung">Zur Musterlösung</a></p>
-      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>{demo_link}{downloads}{share}</section>{demo}
+      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>{package_link}{demo_link}{downloads}{share}</section>{methods}{demo}
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
         <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
@@ -2047,8 +2086,8 @@ def render_guide(guide, course, topic, cases):
     summary = f'<p class="guide-summary"><strong>Kurzantwort.</strong> {escape(guide["summary"])}</p>' if guide.get("summary") else ""
     alternate_task = ""
     if guide["slug"] == "datenlisten-mit-chatgpt-abgleichen":
-        alternate_task = (f'<p>Du arbeitest in Excel? <a href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">'
-                          'Teste den Listenabgleich und führende Nullen direkt im Browser</a>.</p>')
+        alternate_task = (f'<p>Du arbeitest in Excel? <a href="{PRACTICE}{EXCEL_PRACTICE}/#methoden">'
+                          'Vergleiche dieselben Listen mit XVERWEIS, Power Query und dem lokalen CSV-Werkzeug</a>.</p>')
     preview = (
         f'<p><a class="action-link" href="{watch_path(course)}">Passende Videovorschau mit Transkript</a></p>'
         if course["video"] else ""
@@ -2310,13 +2349,19 @@ def main():
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
-    package = ROOT / MATERIAL_DOWNLOAD.lstrip("/")
-    package_bytes = material_zip()
-    if not package.is_file() or package.read_bytes() != package_bytes:
+    packages = make_downloads(ROOT / "assets" / "uebungen")
+    binary_outputs = {
+        MATERIAL_DOWNLOAD.lstrip("/"): material_zip(),
+        **{f"assets/uebungen/{name}": content for name, content in packages.items()},
+    }
+    for name, content in binary_outputs.items():
+        path = ROOT / name
+        if path.is_file() and path.read_bytes() == content:
+            continue
         if args.check:
-            stale.append(MATERIAL_DOWNLOAD.lstrip("/"))
+            stale.append(name)
         else:
-            package.write_bytes(package_bytes)
+            path.write_bytes(content)
     for pattern in ("kurse/*/index.html", "kurse/seite/*/index.html", "themen/*/index.html", "lernwege/*/index.html", "praxis/*/index.html",
                     "vorschauen/*/index.html", "videos/*/index.html"):
         stale.extend(str(path.relative_to(ROOT)) for path in ROOT.glob(pattern)

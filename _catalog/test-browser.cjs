@@ -300,6 +300,17 @@ async function checkBrowser() {
       page.getByRole('link', {name: 'Excel-Arbeitsmappe mit Formeln herunterladen', exact: true}).click()
     ]);
     assert.equal(workbook.suggestedFilename(), 'Excel-Listenabgleich.xlsx');
+    const [excelPackage] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', {name: 'Excel-Paket herunterladen (ZIP)', exact: true}).click(),
+    ]);
+    assert.equal(excelPackage.suggestedFilename(), 'Excel-Listenabgleich-Paket.zip');
+    await page.getByRole('button', {name: 'Formel kopieren', exact: true}).click();
+    await page.getByText('Formel kopiert.', {exact: true}).waitFor();
+    assert.match(await page.evaluate(() => window.copiedForTest), /^=WENN\(ANZAHL\(/);
+    assert.ok(await page.locator('#power-query a[download]').isVisible());
+    assert.equal(await page.locator('#csv-werkzeug a[download]').count(), 2);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     const workbookResponse = await context.request.get(preview + '/assets/uebungen/Excel-Listenabgleich.xlsx');
     assert.ok(workbookResponse.ok());
     assert.equal((await workbookResponse.body()).subarray(0, 4).toString('hex'), '504b0304');
