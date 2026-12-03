@@ -4,6 +4,7 @@ import csv
 import re
 from collections import defaultdict
 from decimal import Decimal
+from zipfile import ZipFile
 
 
 def csv_rows(directory, filename, *, delimiter=","):
@@ -15,9 +16,37 @@ def euros(value):
     return f"{value:.2f}".replace(".", ",") + " €"
 
 
+def check_excel_downloads(directory):
+    source = csv_rows(directory, "excel-schluesselvergleich.csv")
+    direct_files = {
+        "bestand": "excel-uebung-bestand.csv",
+        "lieferung": "excel-uebung-lieferung.csv",
+    }
+    package_members = {
+        "START-HIER.txt", "Excel-Listenabgleich.xlsx", "power-query-listenabgleich.txt",
+        "XVERWEIS.txt", *direct_files.values(),
+    }
+    with ZipFile(directory / "Excel-Listenabgleich-Paket.zip") as archive:
+        assert set(archive.namelist()) == package_members
+        for filename in ["Excel-Listenabgleich.xlsx", "power-query-listenabgleich.txt", *direct_files.values()]:
+            assert archive.read(filename) == (directory / filename).read_bytes(), filename
+        formula = archive.read("XVERWEIS.txt").decode()
+        assert formula.startswith('=WENN(ANZAHL($E8:$F8)<>2;"";')
+        assert formula.count("XVERWEIS(") == 2
+
+    for side, filename in direct_files.items():
+        sliced = csv_rows(directory, filename, delimiter=";")
+        expected = [
+            {"Artikelnummer": row["artikelnummer"], "Menge": row["menge"], "Bezeichnung": row["bezeichnung"]}
+            for row in source if row["liste"] == side
+        ]
+        assert sliced == expected, filename
+
+
 def check_practice_material(directory, cases):
     results = {case["slug"]: {row[0]: row[1] for row in case["rows"]} for case in cases}
 
+    check_excel_downloads(directory)
     excel = results["excel-listen-fuehrende-nullen-abgleichen"]
     lists = defaultdict(lambda: defaultdict(list))
     for row in csv_rows(directory, "excel-schluesselvergleich.csv"):

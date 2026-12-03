@@ -1,0 +1,36 @@
+let
+    Quelle = Excel.CurrentWorkbook(){[Name = "Listen"]}[Content],
+    Eingaben = Table.SelectColumns(Quelle, {"Liste", "Artikelnummer", "Menge"}),
+    Geprueft = Table.TransformColumns(Eingaben, {
+        {"Liste", each if List.Contains({"bestand", "lieferung"}, _, Comparer.Ordinal)
+            then _ else error "Liste muss bestand oder lieferung heißen.", type text},
+        {"Artikelnummer", each if Value.Is(_, type text) and Text.Trim(_) <> ""
+            then _ else error "Artikelnummer muss als Text vorliegen.", type text},
+        {"Menge", each if Value.Is(_, type number)
+            then _ else error "Menge muss eine Zahl sein.", type number}
+    }),
+    Gruppiert = Table.Group(Geprueft, "Artikelnummer", {
+        {"Bestand", (Gruppe) => Table.SelectRows(Gruppe, each [Liste] = "bestand")[Menge], type list},
+        {"Lieferung", (Gruppe) => Table.SelectRows(Gruppe, each [Liste] = "lieferung")[Menge], type list}
+    }, GroupKind.Global, Comparer.Ordinal),
+    MitBefund = Table.AddColumn(Gruppiert, "Abgleich", each
+        let
+            AnzahlA = List.Count([Bestand]),
+            AnzahlB = List.Count([Lieferung]),
+            MengeA = if AnzahlA = 1 then [Bestand]{0} else null,
+            MengeB = if AnzahlB = 1 then [Lieferung]{0} else null,
+            Differenz = if AnzahlA = 1 and AnzahlB = 1 then MengeB - MengeA else null,
+            Befund = if AnzahlA > 1 or AnzahlB > 1 then "Mehrfachtreffer"
+                else if AnzahlA = 0 then "Nur Lieferung"
+                else if AnzahlB = 0 then "Nur Bestand"
+                else if Differenz = 0 then "Gleiche Menge"
+                else "Abweichung"
+        in
+            [Bestandszeilen = AnzahlA, Lieferzeilen = AnzahlB, Bestandsmenge = MengeA,
+             Liefermenge = MengeB, Differenz = Differenz, Befund = Befund],
+        type record),
+    Spalten = {"Bestandszeilen", "Lieferzeilen", "Bestandsmenge", "Liefermenge", "Differenz", "Befund"},
+    Ergebnis = Table.ExpandRecordColumn(Table.SelectColumns(MitBefund, {"Artikelnummer", "Abgleich"}),
+        "Abgleich", Spalten)
+in
+    Ergebnis

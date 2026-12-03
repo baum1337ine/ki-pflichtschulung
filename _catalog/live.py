@@ -63,6 +63,9 @@ def smoke(courses):
         (LEARNING, ('href="/lernwege/daten-pruefen/"',)),
         (LEARNING + "daten-pruefen/", ('id="aufgabe"', 'id="loesung"', versioned_asset("/assets/lernen.js"))),
         (CSV_TOOL, ('data-csv-tool', 'data-csv-example', "connect-src 'none'", versioned_asset("/assets/csv-abgleich.js"))),
+        (PRACTICE + "excel-listen-fuehrende-nullen-abgleichen/", (
+            'id="xverweis"', 'id="power-query"', 'id="csv-werkzeug"', 'Excel-Listenabgleich-Paket.zip',
+        )),
         (COMPETENCE_PLAN, (COMPETENCE_DOCUMENT, 'id="beispiel"')),
         (PRACTICE + "lieferantenangebote-auf-100-stueck-umrechnen/", ('id="loesung"', 'data-cta-position="practice_end"', "166,60")),
         (PRACTICE + "pdf-monatsbericht-anhand-csv-pruefen/", ('id="loesung"', "100,00")),
