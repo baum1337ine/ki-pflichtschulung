@@ -95,6 +95,30 @@ async function checkPublicFallbacks(context, page) {
   await page.locator('.filters').waitFor();
   assert.deepEqual([...new URL(page.url()).searchParams], [['q', 'Excel'], ['niveau', 'einstieg']]);
   const index = '**/kurse/suchindex.json*';
+  let releaseIndex;
+  const heldIndex = new Promise(resolve => { releaseIndex = resolve; });
+  await context.route(index, async route => {
+    await heldIndex;
+    await route.fulfill({json: require('../kurse/suchindex.json')});
+  });
+  try {
+    await page.goto(origin + '/kurse/', {waitUntil: 'domcontentloaded'});
+    const query = page.getByLabel('Kurse und Materialien suchen');
+    await query.fill('ChatGPT');
+    assert.match(await page.locator('#suche-teilbestand').innerText(), /Katalog lädt/);
+    assert.ok(await page.locator('#kursliste .course-card').count() > 0);
+    assert.ok(await page.locator('#katalog-seiten a[rel="next"]').isVisible());
+    const last = require('./courses.json').at(-1);
+    await query.fill(last.title);
+    assert.ok(await page.locator('#keine-kurse').isHidden());
+    releaseIndex();
+    await page.locator('#kursliste a[href="/kurse/' + last.slug + '/"]').waitFor();
+    assert.equal(await query.inputValue(), last.title);
+    assert.ok(await page.locator('#suche-teilbestand').isHidden());
+  } finally {
+    releaseIndex();
+    await context.unroute(index);
+  }
   await context.route(index, route => route.abort());
   try {
     await page.goto(origin + '/kurse/?q=XVERWEIS');
@@ -199,6 +223,16 @@ async function checkNewPracticeJourneys(context, page) {
         await page.screenshot({path: process.env.KIP_SHOT_DIR + '/' + width + '-' + (path.replaceAll('/', '-') || 'start') + '.png'});
       }
     }
+  }
+  await page.setViewportSize({width: 320, height: 800});
+  for (const path of ['/', '/kurse/', '/kurse/vergleichen/', '/artikel/', '/praxis/',
+    '/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/', '/vorschauen/id-pruefung-demo/']) {
+    await page.goto(origin + path);
+    const overflow = await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%';
+      return document.documentElement.scrollWidth;
+    });
+    assert.ok(overflow <= 320, '200 % Schriftgröße und 320 px: ' + path + ' → ' + overflow + ' px');
   }
   const media = '**/assets/vorschauen/id-pruefung-demo.mp4*';
   await context.route(media, route => route.abort());
@@ -423,6 +457,18 @@ async function checkBrowser() {
     await lastCard.waitFor({state: 'visible'});
     await search.fill('NotebokLM');
     assert.match(await page.locator('#kursanzahl').innerText(), /ähnliche.*Treffer/);
+    await page.getByRole('button', {name: 'Filter öffnen', exact: true}).click();
+    const tool = page.locator('#werkzeug');
+    const label = await tool.locator('option[value="gemini-notebook"]').innerText();
+    const total = Number(label.match(/\((\d+)\)$/)?.[1]);
+    assert.ok(total > 0);
+    await tool.selectOption('gemini-notebook');
+    assert.equal(await page.locator('#kursliste .course-card').count(), total);
+    await page.getByRole('button', {name: /Werkzeugfilter entfernen/}).click();
+    assert.equal(await tool.inputValue(), '');
+    await tool.press('Escape');
+    assert.equal(await page.getByRole('button', {name: 'Filter öffnen', exact: true})
+      .evaluate(node => node === document.activeElement), true);
     await search.fill('Ich habe zwei Excel-Listen und will Abweichungen finden');
     assert.match(await page.locator('#kursliste .course-card:visible h2 a').first().getAttribute('href'), /mit-chatgpt-zwei-datenlisten-abgleichen/);
     const selected = page.getByRole('button', {name: /Zum Vergleich auswählen/});
