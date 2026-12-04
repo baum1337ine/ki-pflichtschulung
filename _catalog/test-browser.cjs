@@ -71,6 +71,11 @@ async function checkSearchCoverage(page) {
   await search.fill('Ohne Anmeldung ausprobieren');
   assert.equal(await page.locator('#kursliste .course-card').count(), 0);
   assert.ok(await page.locator('#suchmaterial a').count() > 0);
+  await search.fill('Quellen prüfen');
+  const methods = await page.locator('#suchmaterial a').evaluateAll(links => links.map(link => link.pathname));
+  assert.ok(methods.includes('/artikel/notebooklm-quellen-pruefen/'));
+  assert.ok(methods.includes('/artikel/chatgpt-notebooklm-quellen-vergleich/'));
+  assert.ok(methods.includes('/artikel/ollama-dokumente-lokal-quellen-version-pruefen/'));
   await search.fill('Excel');
   assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isVisible());
   await page.getByRole('link', {name: 'Führende Nullen erhalten'}).click();
@@ -173,6 +178,7 @@ async function checkNewPracticeJourneys(context, page) {
   await page.getByRole('button', {name: 'Antwort prüfen'}).click();
   assert.match(await page.locator('[data-quiz-result]').innerText(), /16 Uhr/);
   await page.goto(origin + '/vorschauen/');
+  assert.match(await page.locator('#video-liste li').first().innerText(), /\d+:\d{2} Min\./);
   await page.getByLabel('Kurze Videos nach Aufgabe oder Werkzeug suchen').fill('SQLite');
   assert.ok(await page.locator('#video-liste a[href*="sqlite"]:visible').count());
   const output = await context.request.get(preview + '/kurse.atom');
@@ -688,6 +694,12 @@ async function checkBrowser() {
     assert.equal(await withoutScripts.getByRole('link', {name: 'Übungsdaten zum Listenabgleich (CSV)'}).isVisible(), true);
     await withoutScripts.goto(preview + '/kurse/vergleichen/');
     assert.match(await withoutScripts.locator('.compare-requirements').first().innerText(), /Google-Konto mit Zugriff/);
+    await withoutScripts.goto(preview + '/vorschauen/id-pruefung-demo/');
+    const chapter = withoutScripts.getByRole('link', {name: /^Kapitel lesen ·/}).first();
+    const textTarget = await chapter.getAttribute('href');
+    await chapter.press('Enter');
+    assert.equal(new URL(withoutScripts.url()).hash, textTarget);
+    assert.ok(await withoutScripts.locator(textTarget).isVisible());
     await withoutScripts.goto(preview + '/praxis/csv-monatsbericht-nachrechnen/');
     assert.match(await withoutScripts.getByRole('row', {name: /Summe 260,00/}).innerText(), /260,00/);
     assert.equal(await withoutScripts.getByRole('link', {name: 'Sechs Belege als CSV laden', exact: true}).isVisible(), true);

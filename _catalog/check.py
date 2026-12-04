@@ -5,8 +5,8 @@ import json
 import sys
 import re
 import subprocess
-import xml.etree.ElementTree as ET
 from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
 from itertools import combinations
 from urllib.parse import urljoin, urlsplit
 
@@ -17,10 +17,12 @@ from build import (
     EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT,
     VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, demo_path, generate,
     learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
-    site_header, versioned_generated_asset, watch_path,
+    render_course_feed, render_practice_feed, site_header, versioned_generated_asset, watch_path,
 )
 from practice_checks import check_area_material, check_practice_material
-from crawl_checks import CRAWLERS, CrawlPage, check_robots
+from crawl_checks import CRAWLERS, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
+
+IMAGE_NAMESPACE = {"image": "http://www.google.com/schemas/sitemap-image/1.1"}
 
 
 class Page(CrawlPage):
@@ -123,6 +125,26 @@ def check_sitemap_reachability(pages, locations):
     assert not missing, f"Sitemap-Ziele ohne HTML-Linkpfad von der Startseite: {', '.join(missing)}"
 
 
+def check_robot_rule_precedence():
+    policy = RobotsRules("""User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /*.csv$
+User-agent: Bingbot
+Disallow: /abgleich/
+Allow: /abgleich/beispiel
+User-agent: Bingbot
+Disallow: /ics/
+""")
+    assert not policy.can_fetch("Googlebot", ORIGIN + "/api/termine")
+    assert policy.can_fetch("Bingbot", ORIGIN + "/api/termine")
+    assert policy.can_fetch("Bingbot", ORIGIN + "/abgleich/beispiel")
+    assert not policy.can_fetch("Bingbot", ORIGIN + "/abgleich/intern")
+    assert not policy.can_fetch("Bingbot", ORIGIN + "/ics/")
+    assert not policy.can_fetch("Googlebot", ORIGIN + "/export.csv")
+    assert policy.can_fetch("Googlebot", ORIGIN + "/export.csv?version=1")
+
+
 def check_stable_slugs(courses, base):
     baseline = subprocess.run(
         ["git", "show", f"{base}:_catalog/courses.json"], cwd=ROOT, check=True, capture_output=True, text=True
@@ -132,6 +154,20 @@ def check_stable_slugs(courses, base):
         key = str(course["id"])
         if key in existing and course["slug"] != existing[key]:
             raise ValueError(f'Kurs {key} hat bereits die Website-Adresse /kurse/{existing[key]}/. Verwende udemySlug für die Zieladresse.')
+
+
+def report_sitemap_diff(base, locations, images_by_url, video_urls):
+    names = ("sitemap.xml", VIDEO_SITEMAP_PATH.lstrip("/"))
+    old_site, old_videos = (sitemap_entries(subprocess.run(
+        ["git", "show", f"{base}:{name}"], cwd=ROOT, check=True, capture_output=True,
+    ).stdout) for name in names)
+    old_images = sum(len(entry.findall("image:image", IMAGE_NAMESPACE)) for entry in old_site.values())
+    print(f"Sitemap-Bestand · HTML {len(old_site)} → {len(locations)} · "
+          f"Bilder {old_images} → {sum(map(len, images_by_url.values()))} · Videos {len(old_videos)} → {len(video_urls)}")
+    for label, before, now in (("HTML", old_site, locations), ("Video", old_videos, video_urls)):
+        for marker, urls in (("+", set(now) - before.keys()), ("-", before.keys() - set(now))):
+            for url in sorted(urls):
+                print(f"{marker} {label} {url}")
 
 
 def report_catalog_gaps(courses, evidence):
@@ -155,6 +191,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", help="Git-Referenz zur Prüfung bestehender Kursadressen")
     args = parser.parse_args()
+    check_robot_rule_precedence()
     courses, topics, portrait = read_catalog()
     if args.base:
         check_stable_slugs(courses, args.base)
@@ -165,7 +202,7 @@ def main():
         "index.html": 8, "kurse/index.html": 22, "kurse/vergleichen/index.html": 18,
         "lernwege/daten-pruefen/index.html": 7, "videos/ki-schulung-artikel-4/index.html": 7,
         "praxis/excel-listen-fuehrende-nullen-abgleichen/index.html": 8,
-        "kurse/katalog.css": 12, "assets/analytics.js": 7,
+        "kurse/katalog.css": 12, "assets/analytics.js": 7, "kurse/suche.js": 8, "kurse/vergleich.js": 4,
         CATALOG_INDEX.lstrip("/"): 2 + max(0, len(courses) - CATALOG_PAGE_SIZE) * .32,
         COMPARISON_INDEX.lstrip("/"): 2 + len(courses) * .22,
         "assets/notebooklm-quellen-reihenfolge-480.png": 65,
@@ -174,27 +211,29 @@ def main():
     for filename, limit in budgets.items():
         compressed_kib = len(gzip.compress((ROOT / filename).read_bytes(), mtime=0)) / 1024
         assert compressed_kib <= limit, f"{filename}: {compressed_kib:.1f} KiB überschreiten das {limit}-KiB-Ladebudget"
-    sitemap = ET.fromstring(expected["sitemap.xml"])
-    sitemap_namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
-                         "image": "http://www.google.com/schemas/sitemap-image/1.1"}
-    entries = sitemap.findall("s:url", sitemap_namespace)
-    locations = [entry.findtext("s:loc", namespaces=sitemap_namespace) for entry in entries]
-    assert len(locations) == len(set(locations)), "Sitemap enthält doppelte URLs"
+    sitemap = sitemap_entries(expected["sitemap.xml"])
+    sitemap_namespace = {**SITEMAP, **IMAGE_NAMESPACE}
+    locations = set(sitemap)
     lastmod_by_url = {url: entry.findtext("s:lastmod", namespaces=sitemap_namespace)
-                      for url, entry in zip(locations, entries)}
+                      for url, entry in sitemap.items()}
+    today = datetime.now(timezone.utc).date()
+    for url, lastmod in lastmod_by_url.items():
+        day = date.fromisoformat(lastmod)
+        assert day <= today + timedelta(days=1), f"Sitemap-Änderungsdatum liegt in der Zukunft: {url} · {day}"
+        if day > today:
+            print(f"Sitemap-Änderungsdatum {day} für {url} liegt einen Kalendertag nach UTC.")
     images_by_url = {
         url: [image.text for image in entry.findall("image:image/image:loc", sitemap_namespace)]
-        for url, entry in zip(locations, entries)
+        for url, entry in sitemap.items()
         if entry.find("image:image", sitemap_namespace) is not None
     }
 
     video_namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
                        "v": "http://www.google.com/schemas/sitemap-video/1.1"}
-    videos = ET.fromstring(expected[VIDEO_SITEMAP_PATH.lstrip("/")])
+    videos = sitemap_entries(expected[VIDEO_SITEMAP_PATH.lstrip("/")])
     video_urls = []
     video_payloads = {}
-    for entry in videos.findall("s:url", video_namespace):
-        url = entry.findtext("s:loc", namespaces=video_namespace)
+    for url, entry in videos.items():
         assert url in locations and url.startswith((ORIGIN + "/vorschauen/", ORIGIN + "/videos/")), url
         video_urls.append(url)
         payload = entry.find("v:video", video_namespace)
@@ -227,6 +266,8 @@ def main():
             assert " --> " in time and 1 <= len(lines) <= 2 and max(map(len, lines)) <= 44, video["captions"]
     expected_video_urls.extend(ORIGIN + demo_path(video) for video in demos)
     assert sorted(video_urls) == sorted(expected_video_urls)
+    if args.base:
+        report_sitemap_diff(args.base, locations, images_by_url, video_urls)
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     bots = tuple(CRAWLERS)
 
@@ -247,6 +288,8 @@ def main():
         assert contents.count('aria-label="Hauptnavigation"') == 1 and site_header(route) in contents, filename
         assert contents.count('aria-label="Fußnavigation"') == 1, filename
         assert page.headlines == 1 and page.title.strip(), filename
+        definitions = [record["@id"] for record in page.structured_data if "@id" in record and "@type" in record]
+        assert len(definitions) == len(set(definitions)), f"JSON-LD definiert eine Entität mehrfach: {route}"
         for item in page.structured_data:
             if item["@type"] == "BreadcrumbList":
                 crumbs = item["itemListElement"]
@@ -260,21 +303,23 @@ def main():
         assert not re.search(r'<script[^>]+src="https://[^"]*(?:googletagmanager|google-analytics)', contents), filename
         pages[route] = page
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
+    video_descriptions = [record.description.strip() for route, record in pages.items() if ORIGIN + route in videos]
+    assert all(video_descriptions) and len(set(video_descriptions)) == len(video_descriptions), "Mehrdeutige Video-Beschreibungen"
     check_sitemap_reachability(pages, locations)
     cases = read_json("praxisfaelle.json")
     check_practice_material(ROOT / "assets" / "uebungen", cases)
     check_area_material(ROOT / "assets" / "uebungen", read_json("arbeitsbereiche.json"))
     practice_routes = [practice_path(case) for case in cases]
-    feed = ET.fromstring(expected[PRACTICE_FEED.lstrip("/")])
-    atom = {"a": "http://www.w3.org/2005/Atom"}
-    assert [entry.text for entry in feed.findall("a:entry/a:id", atom)] == [ORIGIN + p for p in practice_routes]
-    course_feed = ET.fromstring(expected[COURSE_FEED.lstrip("/")])
+    check_atom(expected[PRACTICE_FEED.lstrip("/")], ORIGIN + PRACTICE_FEED,
+               expected_items={ORIGIN + practice_path(case): case["title"] for case in cases}, sitemap=locations)
+    check_atom(expected[COURSE_FEED.lstrip("/")], ORIGIN + COURSE_FEED,
+               expected_items={ORIGIN + course_path(course): course["title"] for course in recently_listed(courses)[:40]},
+               sitemap=locations)
+    check_atom(render_practice_feed([]), ORIGIN + PRACTICE_FEED, expected_items={})
+    check_atom(render_course_feed([]), ORIGIN + COURSE_FEED, expected_items={})
     assert (PRACTICE_FEED, "") in pages["/"].links, "Praxis-Feed fehlt auf der Startseite"
     for route in ("/", "/kurse/"):
         assert (COURSE_FEED, "") in pages[route].links, f"Kurs-Feed fehlt auf {route}"
-    assert [entry.text for entry in course_feed.findall("a:entry/a:id", atom)] == [
-        ORIGIN + course_path(course) for course in recently_listed(courses)[:40]
-    ]
     assert len(set(practice_routes)) == len(cases)
     assert {PRACTICE, GLOSSARY, EDITORIAL} <= pages.keys()
     robots_parser = check_robots(robots, ORIGIN,
@@ -344,9 +389,11 @@ def main():
             if target.hostname != host:
                 continue
             path = ROOT / target.path.lstrip("/")
-            assert path.is_file() or (path / "index.html").is_file(), f"{route} führt zu {link}"
+            assert path.is_file() or (path / "index.html").is_file(), f"Internes 404-Ziel: {route} → {link}"
+            if target.path != "/" and (path / "index.html").is_file() and not target.path.endswith("/"):
+                raise ValueError(f"Interner Link löst eine Weiterleitung aus: {route} → {link}")
             if target.fragment and target.path in pages:
-                assert target.fragment in pages[target.path].ids, f"{route} führt zu {link}"
+                assert target.fragment in pages[target.path].ids, f"Internes Ankerziel fehlt: {route} → {link}"
     weak_links = [route for route in sorted(pages) if route != "/" and pages[route].canonical and not content_inbound[route]]
     for route in weak_links:
         print(f"Interne Verlinkung: {route} hat keinen eingehenden Link im Seiteninhalt.")
