@@ -231,16 +231,6 @@ async function checkNewPracticeJourneys(context, page) {
       }
     }
   }
-  await page.setViewportSize({width: 320, height: 800});
-  for (const path of ['/', '/kurse/', '/kurse/vergleichen/', '/artikel/', '/praxis/',
-    '/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/', '/vorschauen/id-pruefung-demo/']) {
-    await page.goto(origin + path);
-    const overflow = await page.evaluate(() => {
-      document.documentElement.style.fontSize = '200%';
-      return document.documentElement.scrollWidth;
-    });
-    assert.ok(overflow <= 320, '200 % Schriftgröße und 320 px: ' + path + ' → ' + overflow + ' px');
-  }
   const media = '**/assets/vorschauen/id-pruefung-demo.mp4*';
   await context.route(media, route => route.abort());
   try {
@@ -368,6 +358,36 @@ async function checkCsvTool(context, page) {
   }
 }
 
+async function checkMobileTextZoom(context) {
+  const page = await context.newPage();
+  try {
+    await page.setViewportSize({width: 320, height: 800});
+    for (const path of ['/', '/kurse/', '/kurse/vergleichen/', '/artikel/', '/praxis/',
+      '/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/', '/vorschauen/id-pruefung-demo/']) {
+      await page.goto(origin + path);
+      const bounds = await page.evaluate(async () => {
+        document.documentElement.style.fontSize = '200%';
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const width = document.documentElement.scrollWidth;
+        if (width <= 320) return {width, viewport: innerWidth};
+        const items = [...document.querySelectorAll('body *')].map(element => {
+          const box = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          const right = Math.round(box.right);
+          const contentRight = Math.round(box.left) + element.scrollWidth;
+          return {tag: element.tagName, id: element.id, css: element.className, right,
+            contentRight, overflow: style.overflowX};
+        }).filter(item => item.right > innerWidth || (item.contentRight > innerWidth && item.overflow === 'visible'));
+        return {width, viewport: innerWidth, items: items.slice(0, 12)};
+      });
+      assert.ok(bounds.width <= 320, '200 % Schriftgröße und 320 px: ' + path + ' · ' + JSON.stringify(bounds));
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
@@ -389,6 +409,7 @@ async function checkBrowser() {
     });
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
+    await checkMobileTextZoom(context);
 
     await page.goto(origin + '/');
     const banner = page.locator('.analytics-settings');
