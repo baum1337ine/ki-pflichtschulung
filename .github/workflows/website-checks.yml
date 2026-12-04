@@ -31,6 +31,9 @@ jobs:
         run: |
           python3 _catalog/build.py --check
           if [ -n "$KIP_BASE_SHA" ]; then
+            if ! git cat-file -e "$KIP_BASE_SHA^{commit}"; then
+              git fetch --no-tags --depth=1 origin "$KIP_BASE_SHA"
+            fi
             python3 _catalog/check.py --base "$KIP_BASE_SHA"
           else
             python3 _catalog/check.py
