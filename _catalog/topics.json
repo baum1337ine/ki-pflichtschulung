@@ -89,7 +89,7 @@
         "Nimm einen fiktiven Fall, etwa eine dringende Zahlungsaufforderung oder einen KI-generierten Text mit unbelegter Aussage. Halte fest, woran du das Problem erkennst und welches Original oder welchen Kontaktweg du zur Prüfung heranziehst."
       ]
     ],
-    "choose": "Wähle die EU-AI-Act-Schulung für KI-Kompetenz im Beruf und einen Überblick über den Rechtsrahmen. Der Kurs zum digitalen Selbstschutz konzentriert sich auf persönliche Konten, Betrugsversuche und Situationen, in denen eine unabhängige Prüfung nötig ist.",
+    "choose": "Wähle die EU-AI-Act-Schulung für KI-Kompetenz im Beruf und einen Überblick über den Rechtsrahmen. Der Kurs zum digitalen Selbstschutz konzentriert sich auf persönliche Konten und Betrugsversuche. Für die Vorbereitung von KI-Eingaben kannst du eine Word-Datei lokal auf Restdaten prüfen.",
     "resources": [
       [
         "Ist eine KI-Schulung Pflicht?",
@@ -106,7 +106,8 @@
     ],
     "picks": [
       "eu-ai-act-ki-schulung-pflichtwissen-praxis",
-      "digitaler-selbstschutz-konten-geld-identitat-sichern"
+      "digitaler-selbstschutz-konten-geld-identitat-sichern",
+      "ki-dokumente-pseudonymisieren-und-restdaten-prufen"
     ]
   },
   "daten": {
@@ -166,7 +167,7 @@
         "Vergleiche ähnliche Fälle mit dokumentierter Bearbeitungszeit und Nacharbeit. Berücksichtige Fehler und fehlende Beobachtungen, bevor du aus einer Zeitmessung auf den ganzen Ablauf schließt."
       ]
     ],
-    "choose": "Für Kommunikation und Planung eignen sich die Kurse zum KI-Pilot und Onboarding. Wer Zuständigkeiten sichtbar machen will, wählt eine Prozesskarte. Für KI-Agenten gibt es ein eigenes Praxisbeispiel mit Freigabepunkten.",
+    "choose": "Für Kommunikation und Planung eignen sich die Kurse zum KI-Pilot und Onboarding. Wer Zuständigkeiten sichtbar machen will, wählt eine Prozesskarte. Für KI-Agenten gibt es ein Praxisbeispiel mit Freigabepunkten. Bei wechselnden Absprachen nach mehreren Meetings hilft ein belegtes Beschlussregister.",
     "resources": [],
     "picks": [
       "ki-im-team-einfuhren-kommunikation-mit-chatgpt",

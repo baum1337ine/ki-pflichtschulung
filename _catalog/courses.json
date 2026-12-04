@@ -15,6 +15,38 @@
     "updated": "2026-12-02"
   },
   {
+    "id": 7477345,
+    "slug": "ki-dokumente-pseudonymisieren-und-restdaten-prufen",
+    "title": "KI-Dokumente pseudonymisieren und Restdaten prüfen",
+    "topic": "compliance",
+    "referralCode": "17EDCFFFE662E4D7B36C",
+    "description": "Prüfe Word-Dateien lokal auf Restdaten und erstelle eine fiktive Arbeitskopie für eine nachvollziehbare ChatGPT-Übung.",
+    "audience": "Büroorganisation, Projektteams und interne Dokumentation, die KI-Eingaben vorbereiten",
+    "goals": [
+      "Kennungen in Text, Dateinamen, Kopfzeilen, Kommentaren und Dateieigenschaften erfassen",
+      "Aus einem Übungsdokument eine Arbeitskopie mit einem funktionsfähigen, klar begrenzten Auftrag erstellen",
+      "Mit Gegenproben bekannte Restdaten und die Grenzen der lokalen Prüfung nachweisen"
+    ],
+    "updated": "2026-12-04",
+    "listedOn": "2026-12-04"
+  },
+  {
+    "id": 7477221,
+    "slug": "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten",
+    "title": "Mit ChatGPT Beschlüsse über mehrere Meetings nachhalten",
+    "topic": "teams",
+    "referralCode": "F9DE713BB64E244FD92A",
+    "description": "Führe drei fiktive Sitzungsprotokolle zu einem belegten Beschlussregister mit aktuellen Terminen und offenen Zuständigkeiten zusammen.",
+    "audience": "Projektassistenz, Teamkoordination und Büroorganisation mit wiederkehrenden Sitzungen",
+    "goals": [
+      "Beschlüsse, offene Vorschläge und Maßnahmen mit stabilen Kennungen und Absatzbelegen erfassen",
+      "Nach einer Teilaufhebung den gültigen Stand und weiter gültige Angaben am Original prüfen",
+      "Aus dem Register eine Übergabe mit bestätigten Terminen und offenen Zuständigkeiten erstellen"
+    ],
+    "updated": "2026-12-04",
+    "listedOn": "2026-12-04"
+  },
+  {
     "id": 7477091,
     "slug": "mit-chatgpt-fachbegriffe-konsistent-verwenden",
     "title": "Mit ChatGPT Fachbegriffe konsistent verwenden",

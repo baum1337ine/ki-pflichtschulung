@@ -37,6 +37,8 @@
 ### Kurse und Praxisbeispiele
 
 - [EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde](https://ki-pflichtschulung.online/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/): Sicherer KI-Einsatz am Arbeitsplatz mit Abschlusstest und Vorlagen für den Schulungsnachweis.
+- [KI-Dokumente pseudonymisieren und Restdaten prüfen](https://ki-pflichtschulung.online/kurse/ki-dokumente-pseudonymisieren-und-restdaten-prufen/): Prüfe Word-Dateien lokal auf Restdaten und erstelle eine fiktive Arbeitskopie für eine nachvollziehbare ChatGPT-Übung.
+- [Mit ChatGPT Beschlüsse über mehrere Meetings nachhalten](https://ki-pflichtschulung.online/kurse/mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten/): Führe drei fiktive Sitzungsprotokolle zu einem belegten Beschlussregister mit aktuellen Terminen und offenen Zuständigkeiten zusammen.
 - [Mit ChatGPT Fachbegriffe konsistent verwenden](https://ki-pflichtschulung.online/kurse/mit-chatgpt-fachbegriffe-konsistent-verwenden/): Baue mit ChatGPT ein deutsch-englisches Fachglossar und prüfe zwölf Stellen in drei Fassungen fiktiver Werkstattunterlagen.
 - [Mit ChatGPT Lieferantenangebote vergleichbar machen](https://ki-pflichtschulung.online/kurse/mit-chatgpt-lieferantenangebote-vergleichbar-machen/): Vergleiche drei Lieferantenangebote mit ChatGPT, prüfe Nettopreise und Lieferfristen und erstelle eine belegte Einkaufsentscheidung.
 - [Lokale KI mit Ollama: Modelle fair vergleichen](https://ki-pflichtschulung.online/kurse/lokale-ki-mit-ollama-modelle-fair-vergleichen/): Vergleiche zwei lokale KI-Modelle mit Ollama anhand gleicher Aufgaben, fachlicher Sollwerte und gemessener Kalt- und Warmstarts.
