@@ -54,7 +54,7 @@
       </section>
       <section id="pruefweg"><h2>So prüfst du dein Ergebnis</h2><ol class="steps"><li><h3>Vorher bekannten Zustand protokollieren</h3><p>Halte fest, wie viele Zeilen die Übungsdatei enthält und wie sie nach dem Import aussehen sollen. Nutze dafür die vier unabhängigen Sollwerte.</p></li><li><h3>CSV-Regeln beachten</h3><p>Ein Parser muss Trennzeichen in einem umschlossenen Feld richtig verarbeiten. Lies zur Kontrolle die Rohfelder mit Python csv.DictReader ein und vergleiche den strukturierten Datensatz.</p></li><li><h3>Fachliche Bedeutung früh festlegen</h3><p>Führe die Prüfung für B2 und C3 getrennt aus. Die Zahl null ist eine beobachtete Menge, die leere Zelle bleibt ein fehlender Wert.</p></li><li><h3>Test vor und nach der Änderung ausführen</h3><p>Lass dieselbe Eingabedatei mit identischen Prüfungen gegen den bisherigen und den neuen Stand laufen. Protokolliere, welcher konkrete Erwartungswert sich ändert.</p></li></ol>
         <p class="guide-byline">Testdaten und Soll-Ergebnis geprüft von der <a href="/redaktion/">Redaktion von KI-Pflichtschulung</a>
-          am <time datetime="2026-12-03"><time datetime="2026-12-03">3. Dezember 2026</time></time>.
+          am <time datetime="2026-12-03">3. Dezember 2026</time>.
           <a href="/praxis/ki-generierten-python-csv-import-pruefen/#pruefweg">Diesen Prüfweg verlinken</a></p>
       </section>
       <section id="gegenprobe"><h2>Häufiger Fehler und Gegenprobe</h2><p>Eine Aufteilung an jedem Komma erzeugt für A1 zu viele Felder. Ein Test, der nur drei gelesene Zeilen zählt, kann diesen Fehler übersehen. Prüfe deshalb zusätzlich den vollständigen Inhalt von A1.</p>

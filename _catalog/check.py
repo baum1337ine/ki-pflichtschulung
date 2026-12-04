@@ -36,6 +36,8 @@ class Page(HTMLParser):
         self.title = ""
         self.description = ""
         self.in_title = False
+        self.in_time = False
+        self.images = {}
         self.headlines = 0
         self.booking_positions = {}
         self.structured_data = []
@@ -64,6 +66,8 @@ class Page(HTMLParser):
             self.links.append((attributes["src"], ""))
         if name == "video" and "poster" in attributes:
             self.links.append((attributes["poster"], ""))
+        if name == "img" and "src" in attributes:
+            self.images[attributes["src"]] = attributes.get("alt") or ""
         if name == "img" and "srcset" in attributes:
             self.links.extend((candidate.strip().split()[0], "") for candidate in attributes["srcset"].split(","))
         if name == "link" and attributes.get("rel") in ("stylesheet", "alternate"):
@@ -78,12 +82,17 @@ class Page(HTMLParser):
             self.headlines += 1
         if name == "title":
             self.in_title = True
+        if name == "time":
+            assert not self.in_time, "Verschachtelte Zeitangabe"
+            self.in_time = True
 
     def handle_endtag(self, name):
         if name == "main":
             self.in_main = False
         if name == "title":
             self.in_title = False
+        if name == "time":
+            self.in_time = False
         if name == "script" and self.json_ld is not None:
             record = json.loads("".join(self.json_ld))
             assert record["@context"] == "https://schema.org", record.get("@context")
@@ -168,8 +177,18 @@ def main():
         compressed_kib = len(gzip.compress((ROOT / filename).read_bytes(), mtime=0)) / 1024
         assert compressed_kib <= limit, f"{filename}: {compressed_kib:.1f} KiB überschreiten das {limit}-KiB-Ladebudget"
     sitemap = ET.fromstring(expected["sitemap.xml"])
-    locations = [element.text for element in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    sitemap_namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                         "image": "http://www.google.com/schemas/sitemap-image/1.1"}
+    entries = sitemap.findall("s:url", sitemap_namespace)
+    locations = [entry.findtext("s:loc", namespaces=sitemap_namespace) for entry in entries]
     assert len(locations) == len(set(locations)), "Sitemap enthält doppelte URLs"
+    lastmod_by_url = {url: entry.findtext("s:lastmod", namespaces=sitemap_namespace)
+                      for url, entry in zip(locations, entries)}
+    images_by_url = {
+        url: [image.text for image in entry.findall("image:image/image:loc", sitemap_namespace)]
+        for url, entry in zip(locations, entries)
+        if entry.find("image:image", sitemap_namespace) is not None
+    }
 
     video_namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
                        "v": "http://www.google.com/schemas/sitemap-video/1.1"}
@@ -236,6 +255,8 @@ def main():
                            for i, crumb in enumerate(crumbs, 1)), route
             if item["@type"] == "Article":
                 assert item["headline"].strip() and item["datePublished"] <= item["dateModified"], route
+                if page.canonical:
+                    assert lastmod_by_url[page.canonical] == item["dateModified"][:10], f"Stand weicht von Sitemap ab: {route}"
         assert not re.search(r'<script[^>]+src="https://[^"]*(?:googletagmanager|google-analytics)', contents), filename
         pages[route] = page
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
@@ -258,6 +279,17 @@ def main():
     assert {PRACTICE, GLOSSARY, EDITORIAL} <= pages.keys()
     robots_parser = RobotFileParser()
     robots_parser.parse(robots.splitlines())
+    expected_images = {
+        ORIGIN + course_path(course): [f'{ORIGIN}/assets/{course["media"]["file"]}']
+        for course in courses if course["media"]
+    }
+    assert images_by_url == expected_images, "Bildeinträge passen nicht zu den Kursabbildungen"
+    for url, (image_url,) in images_by_url.items():
+        image_path = urlsplit(image_url).path
+        page = pages[urlsplit(url).path]
+        assert page.images.get(image_path, "").strip(), f"Abbildung oder Alternativtext fehlt: {image_url}"
+        assert (ROOT / image_path.lstrip("/")).is_file(), image_url
+        assert robots_parser.can_fetch("Googlebot-Image", image_url), image_url
     bots = ("Googlebot", "Googlebot-Video", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot")
     for route in ["/", "/kurse/", "/sitemap.xml", VIDEO_SITEMAP_PATH]:
         for bot in bots:
