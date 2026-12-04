@@ -918,7 +918,7 @@ def render_area(slug, area, by_slug):
     </div></section>
     <article class="wrap section prose learning-prose" id="artikel">
       <p class="guide-byline">Arbeitsprobe der <a href="{EDITORIAL}">Redaktion von {BRAND}</a>
-        · Datenprüfung am <time datetime="{PRACTICE_PUBLISHED}">{visible_date(PRACTICE_PUBLISHED, include_year=True)}</time>.</p>
+        · Datenprüfung am {visible_date(PRACTICE_PUBLISHED, include_year=True)}.</p>
       <p>{escape(area["intro"])}</p>
       <section id="aufgabe"><h2>{escape(area["taskTitle"])}</h2><p>{escape(area["task"])}</p>
         <p><a href="{data_file}" class="action-link" download>Fiktive Quelldaten als CSV herunterladen</a></p>
@@ -1738,7 +1738,7 @@ def render_practice_case(case, course, start=None):
       </section>
       <section id="pruefweg"><h2>So prüfst du dein Ergebnis</h2>{steps}
         <p class="guide-byline">Testdaten und Soll-Ergebnis geprüft von der <a href="{EDITORIAL}">Redaktion von {BRAND}</a>
-          am <time datetime="{PRACTICE_PUBLISHED}">{visible_date(PRACTICE_PUBLISHED, include_year=True)}</time>.
+          am {visible_date(PRACTICE_PUBLISHED, include_year=True)}.
           <a href="{path}#pruefweg">Diesen Prüfweg verlinken</a></p>
       </section>
       <section id="gegenprobe"><h2>Häufiger Fehler und Gegenprobe</h2><p>{escape(case["mistake"])}</p>
@@ -2710,10 +2710,12 @@ def generate(courses, topics, portrait):
     for case in cases:
         modified = case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
         urls.append(f"  <url><loc>{ORIGIN}{practice_path(case)}</loc><lastmod>{modified}</lastmod></url>")
-    urls.extend(
-        f"  <url><loc>{ORIGIN}{course_path(c)}</loc><lastmod>{c['updated']}</lastmod></url>"
-        for c in courses
-    )
+    for course in courses:
+        entry = f"  <url><loc>{ORIGIN}{course_path(course)}</loc><lastmod>{course['updated']}</lastmod>"
+        if course["media"]:
+            image_url = escape(f'{ORIGIN}/assets/{course["media"]["file"]}')
+            entry += f"<image:image><image:loc>{image_url}</image:loc></image:image>"
+        urls.append(entry + "</url>")
     urls.extend(
         f"  <url><loc>{ORIGIN}/artikel/{guide['slug']}/</loc><lastmod>{guide['updated']}</lastmod></url>"
         for guide in guides
