@@ -491,9 +491,17 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .quiz-option input { margin-inline: .25rem; flex-shrink: 0; }
 .exercise-quiz [role="status"]:empty, .learning-feedback [role="status"]:empty { margin: 0; }
 .learning-feedback { padding: .85rem 1rem; margin-block: 1rem; border: 1px solid var(--line); border-radius: .65rem; }
+@media (max-width: 650px) {
+  .feedback-controls {
+    overflow: clip;
+    overflow-clip-margin: 8px;
+  }
+}
 .feedback-controls select {
   min-width: 0;
   max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   min-height: 2.9rem;
   padding: .45rem;
   border: 1px solid var(--control-border);

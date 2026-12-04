@@ -22,6 +22,8 @@ async function initializeCatalog() {
   const suggestedResources = suggestions.querySelector('[data-suggested-resources]');
   const intents = JSON.parse(document.querySelector('#suchvorschlag-daten').textContent);
   const pages = document.querySelector('#katalog-seiten');
+  const indexStatus = document.querySelector('#suche-teilbestand');
+  const hasIndex = Boolean(pages.querySelector('a[rel="next"]'));
   const more = document.querySelector('#katalog-mehr button');
   const pageSize = Number(list.dataset.pageSize);
   const panel = document.querySelector('#kursfilter');
@@ -102,27 +104,25 @@ async function initializeCatalog() {
     card.querySelector('[data-outcome]').textContent = row.outcome;
     return card;
   }
-  let partial = false;
-  if (pages.querySelector('a[rel="next"]')) {
+  async function loadMoreCards() {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 4000);
     const response = await fetch(list.dataset.index, {signal: controller.signal}).catch(() => null);
     const additional = response?.ok ? await response.json().catch(() => null) : null;
     clearTimeout(timer);
-    if (Array.isArray(additional) && additional.every(row => row && typeof row.course === 'string')) {
-      cardElements.push(...additional.map(makeCard));
-    } else {
-      partial = true;
-      document.querySelector('#suche-teilbestand').hidden = false;
-    }
+    return Array.isArray(additional) && additional.every(row => row && typeof row.course === 'string')
+      ? additional.map(makeCard) : null;
   }
-  const cards = cardElements.map(element => {
+  const pendingIndex = hasIndex ? loadMoreCards() : null;
+  let loading = Boolean(pendingIndex);
+  const prepareCard = element => {
     const searchText = searchable(element.textContent + ' ' + element.dataset.search);
     const title = searchable(element.querySelector('h2').textContent);
     const intent = searchable(element.dataset.intent);
     const tools = searchable(element.dataset.tools);
     return { element, searchText, title, intent, tools, words: new Set(searchText.split(' ')) };
-  });
+  };
+  const cards = cardElements.map(prepareCard);
 
   function oneEdit(a, b) {
     if (Math.abs(a.length - b.length) > 1) return false;
@@ -135,17 +135,28 @@ async function initializeCatalog() {
         && a.slice(index + 2) === b.slice(index + 2));
   }
 
-  function matchingCards(tokens, ignore = null) {
-    const eligible = cards.filter(({element}) => filters.every(filter =>
+  function eligibleCards(ignore = null) {
+    return cards.filter(({element}) => filters.every(filter =>
       filter === ignore || !filter.select.value || filter.matches(element.dataset, filter.select.value)
     ));
-    const exact = eligible.filter(({searchText}) => tokens.every(token => searchText.includes(token)));
-    if (exact.length || !tokens.some(token => token.length >= 5)) return { matches: exact, approximate: false };
+  }
 
-    const matches = eligible.filter(({searchText, words}) => tokens.every(token =>
-      searchText.includes(token) || (token.length >= 5 && [...words].some(word => oneEdit(token, word)))
-    ));
-    return { matches, approximate: matches.length > 0 };
+  function matchQuery(tokens) {
+    const strict = new Set(cards.filter(({searchText}) => tokens.every(token => searchText.includes(token))));
+    const canApproximate = tokens.some(token => token.length >= 5);
+    const approximateByCard = new Map();
+    return eligible => {
+      const exact = eligible.filter(card => strict.has(card));
+      if (exact.length || !canApproximate) return { matches: exact, approximate: false };
+      const matches = eligible.filter(card => {
+        if (!approximateByCard.has(card)) {
+          approximateByCard.set(card, tokens.every(token => card.searchText.includes(token)
+            || (token.length >= 5 && [...card.words].some(word => oneEdit(token, word)))));
+        }
+        return approximateByCard.get(card);
+      });
+      return { matches, approximate: matches.length > 0 };
+    };
   }
 
   function hitLabel(total, approximate = false) {
@@ -158,6 +169,7 @@ async function initializeCatalog() {
   let recommendation;
   let reportTimer;
   let lastReport = '';
+  let delayedReport;
   let urlTimer;
   let spokenTimer;
   let visibleLimit = pageSize;
@@ -183,14 +195,12 @@ async function initializeCatalog() {
     chips.hidden = !chips.childElementCount;
   }
 
-  function updateFilterCounts(tokens) {
-    const eligible = cards.filter(({searchText}) => tokens.every(token => searchText.includes(token)));
+  function updateFilterCounts(matchesFor) {
     for (const filter of filters) {
       const options = [...filter.select.options].filter(option => option.value);
-      const pool = eligible.filter(({element}) => filters.every(other => other === filter
-        || !other.select.value || other.matches(element.dataset, other.select.value)));
+      const pool = eligibleCards(filter);
       for (const option of options) {
-        const total = pool.filter(({element}) => filter.matches(element.dataset, option.value)).length;
+        const total = matchesFor(pool.filter(({element}) => filter.matches(element.dataset, option.value))).matches.length;
         const label = optionLabels.get(option) + ' (' + total + ')';
         if (option.textContent !== label) option.textContent = label;
       }
@@ -205,7 +215,7 @@ async function initializeCatalog() {
     suggestedCourses.replaceChildren();
     suggestedResources.replaceChildren();
     if (intent) {
-      const eligible = new Map(matchingCards([]).matches.map(card => [card.element.dataset.course, card]));
+      const eligible = new Map(eligibleCards().map(card => [card.element.dataset.course, card]));
       for (const slug of intent.courses) {
         const card = eligible.get(slug);
         if (!card || suggestedCourses.childElementCount >= (intent.resources.length ? 2 : 3)) continue;
@@ -259,7 +269,8 @@ async function initializeCatalog() {
     const materialQuery = synonyms(normalize(query.value, true));
     const practiceOnly = /\bohne anmeldung\b/.test(materialQuery);
     excelTasks.hidden = tokens.length !== 1 || tokens[0] !== 'excel';
-    const {matches, approximate} = practiceOnly ? {matches: [], approximate: false} : matchingCards(tokens);
+    const matchesFor = practiceOnly ? () => ({matches: [], approximate: false}) : matchQuery(tokens);
+    const {matches, approximate} = matchesFor(eligibleCards());
     const weight = card => tokens.reduce((score, token) => score
       + (card.title.includes(token) ? 5 : 0)
       + (card.intent.includes(token) ? 4 : 0)
@@ -277,7 +288,7 @@ async function initializeCatalog() {
     const shown = matches.slice(0, visibleLimit);
     list.replaceChildren(...shown.map(card => card.element));
     const remaining = lastResult - shown.length;
-    const nearby = practiceOnly ? 0 : showSuggestions();
+    const nearby = practiceOnly || loading ? 0 : showSuggestions();
     const resources = showMaterials(materialQuery, practiceOnly);
     count.textContent = (practiceOnly ? 'Ohne Anmeldung ausprobieren' : hitLabel(lastResult, approximate))
       + (remaining > 0 ? ' · ' + shown.length + ' angezeigt' : '')
@@ -287,8 +298,8 @@ async function initializeCatalog() {
     spokenTimer = setTimeout(() => { spokenCount.textContent = count.textContent; }, 250);
     more.parentElement.hidden = remaining === 0;
     more.textContent = 'Weitere ' + Math.min(pageSize, remaining) + ' Kurse anzeigen';
-    empty.hidden = lastResult !== 0 || (practiceOnly && resources > 0);
-    updateFilterCounts(tokens);
+    empty.hidden = loading || lastResult !== 0 || (practiceOnly && resources > 0);
+    updateFilterCounts(matchesFor);
     renderFilters();
     share.hidden = !navigator.clipboard?.writeText || ![query, sorting, ...filters.map(({select}) => select)]
       .some(control => control.value.trim());
@@ -296,10 +307,10 @@ async function initializeCatalog() {
     recommendation = null;
     let best = 0;
     let suggestedApproximate = false;
-    if (!lastResult && !practiceOnly) {
+    if (!loading && !lastResult && !practiceOnly) {
       for (const filter of filters) {
         if (!filter.select.value) continue;
-        const alternative = matchingCards(tokens, filter);
+        const alternative = matchesFor(eligibleCards(filter));
         if (alternative.matches.length <= best) continue;
         best = alternative.matches.length;
         suggestedApproximate = alternative.approximate;
@@ -316,6 +327,10 @@ async function initializeCatalog() {
 
   function reportSearch(action) {
     if (!query.value.trim() && filters.every(({select}) => !select.value)) return;
+    if (loading) {
+      delayedReport = action;
+      return;
+    }
     const detail = {
       action,
       tool: form.elements.werkzeug.value || 'alle',
@@ -431,7 +446,7 @@ async function initializeCatalog() {
   const params = new URLSearchParams(location.search);
   const saved = history.state?.catalog;
   if (Number.isSafeInteger(saved?.visibleLimit) && saved.visibleLimit >= pageSize) {
-    visibleLimit = Math.min(saved.visibleLimit, cards.length);
+    visibleLimit = hasIndex ? saved.visibleLimit : Math.min(saved.visibleLimit, cards.length);
   }
   query.value = (params.get('q') ?? saved?.q ?? '').slice(0, 160);
   for (const {select} of filters) {
@@ -511,9 +526,30 @@ async function initializeCatalog() {
     }, {once: true});
   }
   form.hidden = false;
-  pages.hidden = !partial;
+  pages.hidden = !hasIndex;
+  if (loading) {
+    indexStatus.hidden = false;
+    indexStatus.textContent = 'Der übrige Katalog lädt. Du kannst bereits auf der ersten Seite suchen.';
+  }
   filterCourses();
   const canonicalSelection = writeFilterParameters(new URL(location.href));
   if (canonicalSelection.href !== location.href) history.replaceState(history.state, '', canonicalSelection);
+  if (pendingIndex) {
+    const extra = await pendingIndex;
+    loading = false;
+    if (extra) {
+      cardElements.push(...extra);
+      cards.push(...extra.map(prepareCard));
+      pages.hidden = true;
+      indexStatus.hidden = true;
+    } else {
+      indexStatus.textContent = 'Die Suche zeigt die erste Katalogseite. Weitere Kurse findest du über die Seitennavigation.';
+    }
+    visibleLimit = Math.min(visibleLimit, cards.length);
+    const focused = document.activeElement;
+    filterCourses();
+    if (focused && list.contains(focused)) focused.focus({preventScroll: true});
+    if (delayedReport) reportSearch(delayedReport);
+  }
   return cardElements;
 }

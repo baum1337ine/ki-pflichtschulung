@@ -72,6 +72,14 @@
   .site-header .header-inner, .site-footer .footer-inner { width: calc(100% - 2rem); }
   .site-header .header-inner { gap: .35rem; }
   .site-header nav { width: 100%; justify-content: space-between; }
+  .site-header .brand, .site-footer .brand {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .site-header .brand img, .site-footer .brand img { flex: 0 0 auto; }
+  main { overflow-wrap: anywhere; }
 }
 .legal-note { padding-block: 0 1.5rem; }
 .legal-note .fineprint { color: #4a5269; }
