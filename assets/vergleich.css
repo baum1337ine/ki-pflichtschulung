@@ -25,6 +25,11 @@
     text-overflow: ellipsis;
   }
 
+  .compare-fields > div {
+    overflow: hidden;
+    contain: inline-size;
+  }
+
   .table-wrap {
     position: relative;
     max-width: 100%;
