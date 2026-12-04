@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:03.715
+Vergleiche bei demselben XOR-Datensatz zwei
+Lernraten.
+
+00:00:03.795 --> 00:00:07.649
+Nutze denselben Startwert, dasselbe Netz und
+denselben Messpunkt.
+
+00:00:08.220 --> 00:00:11.401
+Notiere für beide Läufe die Testtreffer und
+den Verlust.
+
+00:00:11.481 --> 00:00:15.278
+Beschreibe, welcher Unterschied unter diesen
+Einstellungen sichtbar war.
+
+00:00:15.803 --> 00:00:18.706
+Wiederhole den ersten Versuch mit denselben
+Werten.
+
+00:00:18.786 --> 00:00:22.942
+Wenn der Lauf abweicht, kannst du den
+Unterschied noch keiner Lernrate zuordnen.

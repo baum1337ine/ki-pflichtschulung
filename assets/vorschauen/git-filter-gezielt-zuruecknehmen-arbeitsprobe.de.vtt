@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.585
+Die Sortierung war korrekt. Ein späterer
+Filter blendet einen Nullbestand aus.
+
+00:00:04.665 --> 00:00:08.137
+Prüfe im Diff, welche Änderung die fehlende
+Zeile erklärt.
+
+00:00:08.720 --> 00:00:11.681
+Nimm im Übungsrepository gezielt den Filter
+zurück.
+
+00:00:11.761 --> 00:00:16.370
+Prüfe, dass alle drei Artikel erscheinen und
+die gewünschte Sortierung erhalten bleibt.
+
+00:00:16.970 --> 00:00:20.453
+Ergänze einen Fall mit zwei Artikeln
+derselben Sortiergruppe.
+
+00:00:20.533 --> 00:00:24.469
+Prüfe die Sortierung und bestätige, dass der
+Nullbestand sichtbar bleibt.

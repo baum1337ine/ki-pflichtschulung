@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.005
+Die API liefert für das Fach die
+Zeichenfolge A null sieben.
+
+00:00:04.085 --> 00:00:08.346
+Der Vertrag beschreibt stattdessen eine
+Ganzzahl und nennt das Beispiel sieben.
+
+00:00:08.887 --> 00:00:13.925
+Dokumentiere das Feld als Zeichenfolge und
+nutze das echte Fachkürzel als Beispiel.
+
+00:00:14.005 --> 00:00:17.326
+Die Anzeige soll A null sieben unverändert
+übernehmen.
+
+00:00:17.887 --> 00:00:20.952
+Setz den Typ in einer Testkopie wieder auf
+Ganzzahl.
+
+00:00:21.032 --> 00:00:25.467
+Die Prüfung muss am Fachkürzel fehlschlagen
+und genau dieses Feld nennen.

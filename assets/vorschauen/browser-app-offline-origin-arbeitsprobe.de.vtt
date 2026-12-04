@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:03.587
+Aufgabe A ist schon erledigt. Stoppe den
+lokalen Server.
+
+00:00:03.667 --> 00:00:08.926
+Kontrolliere zuerst, dass eine Serveranfrage
+fehlschlägt. Setze dann den Haken bei B.
+
+00:00:09.470 --> 00:00:11.804
+Öffne die vorbereitete Adresse erneut.
+
+00:00:11.884 --> 00:00:16.400
+Die Liste soll beide Haken geladen haben und
+zwei erledigte Aufgaben zählen.
+
+00:00:16.970 --> 00:00:20.221
+Teste dieselbe Liste auf einem bisher
+unvorbereiteten Port.
+
+00:00:20.301 --> 00:00:24.434
+Der bisherige Offline-Nachweis gilt für die
+zuerst verwendete Adresse.

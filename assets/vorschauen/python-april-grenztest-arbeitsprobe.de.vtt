@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.655
+Der Bericht beginnt am ersten April. Zwei
+gültige April-Buchungen fehlen.
+
+00:00:04.735 --> 00:00:08.392
+Suche in der CSV ihre Kennungen und Mengen
+als Sollwerte.
+
+00:00:08.970 --> 00:00:13.498
+Schreibe einen Test für den ersten gültigen
+Tag. Zeige den Fehler im ersten Lauf.
+
+00:00:13.578 --> 00:00:18.013
+Wiederhole den Test nach der Korrektur
+zusammen mit der bisherigen Testsammlung.
+
+00:00:18.553 --> 00:00:21.734
+Ergänze eine gültige Buchung vom
+einunddreißigsten März.
+
+00:00:21.814 --> 00:00:26.052
+Sie bleibt außerhalb des Berichts. Die
+April-Buchungen müssen erscheinen.

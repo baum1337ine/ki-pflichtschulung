@@ -2006,10 +2006,14 @@ def render_instructor(portrait, courses, topics):
     ancestors = [("Startseite", "/")]
     description = "Dominik Schuller entwickelt deutschsprachige Udemy-Praxiskurse zu KI, ChatGPT, NotebookLM und OpenAI Codex."
     demos = [course for course in courses if course["video"]]
-    samples = as_list(
-        [f'<a href="{watch_path(course)}">{escape(course["video"]["title"])}</a>' for course in demos],
-        css="text-links",
-    )
+    sample_groups = []
+    for key, topic in topics.items():
+        links = [f'<a href="{watch_path(course)}">{escape(course["video"]["title"])}</a>'
+                 for course in demos if course["topic"] == key]
+        if links:
+            sample_groups.append(f'<details><summary>{escape(topic["label"])} ({len(links)})</summary>'
+                                 f'{as_list(links, css="text-links")}</details>')
+    samples = "".join(sample_groups)
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Dozent")}<h1>{INSTRUCTOR}</h1><p>{description}</p>
     </div></section>

@@ -35,6 +35,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-fachbegriffe-konsistent-verwenden/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/glossar-freigabestatus-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Zwei Freigabebegriffe am Original prüfen</video:title>
+      <video:description>Zwei fiktive Zeilen unterscheiden prüfbereit und freigegeben. Ein Glossar ordnet beide Zustände und ihre Belege zu.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/glossar-freigabestatus-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-lieferantenangebote-vergleichbar-machen/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/lieferangebot-frist-arbeitsprobe.jpg</video:thumbnail_loc>
@@ -42,6 +53,61 @@
       <video:description>Für fiktive 100 Stück liegen die Angebote bei 172 und 170 Euro. Die Arbeitsprobe prüft die Lieferzusage und rechnet den günstigeren Fall nach.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/lieferangebot-frist-arbeitsprobe.mp4</video:content_loc>
       <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/lokale-ki-mit-ollama-modelle-fair-vergleichen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/ollama-mengenvergleich-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Zwei lokale Modelle gegen dieselben Sollwerte testen</video:title>
+      <video:description>Zwei Antworten haben gültiges Format. Die Werte für Menge und Rückgabe entscheiden, welche Antwort zur fiktiven Werkstattnotiz passt.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/ollama-mengenvergleich-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/mcp-rueckgabe-vertrag-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Zeit und Feldname in einer Werkzeugantwort prüfen</video:title>
+      <video:description>Ein fiktiver Leihvorgang braucht einen festen Feldnamen und einheitliche Uhrzeiten. Die Gegenprobe ergänzt ein optionales Feld.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/mcp-rueckgabe-vertrag-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-codex-eine-web-app-mehrsprachig-machen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/web-app-berliner-zeit-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Berliner Ortszeit in zwei Sprachfassungen prüfen</video:title>
+      <video:description>Eine fiktive Buchungsseite zeigt im Januar und im Juli dieselbe Berliner Ortszeit. Ein Sprachwechsel muss Datum, Währung und Platzanzahl erhalten.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/web-app-berliner-zeit-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-codex-eine-api-dokumentation-bauen-und-testen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/openapi-fachkuerzel-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Ein Fachkürzel im API-Vertrag abgleichen</video:title>
+      <video:description>Die fiktive API liefert A-07 als Zeichenfolge. Typregel und Beispielwert im Vertrag werden gezielt korrigiert und gegengetestet.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/openapi-fachkuerzel-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-codex-eine-browser-app-offline-bereitstellen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/browser-app-offline-origin-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine Aufgabenliste bei gestopptem Server prüfen</video:title>
+      <video:description>Eine vorbereitete Browser-App speichert zwei Haken auch ohne Server. Ein anderer Port kontrolliert die Grenze des Offline-Tests.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/browser-app-offline-origin-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
       <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>
@@ -57,6 +123,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/gemini-notebook-forschungsstand-mit-quellen-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/notebooklm-prozentpunkte-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Prozentpunkte und Messzeitpunkt in einer Studie prüfen</video:title>
+      <video:description>Die Übungsstudie steigt von 60 auf 72 Prozent während der Assistenz. Ein späterer Wert ohne Assistenz wird getrennt ausgewiesen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/notebooklm-prozentpunkte-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/lieferantentext-arbeitsprobe.jpg</video:thumbnail_loc>
@@ -64,6 +141,61 @@
       <video:description>Ein fiktiver Entwurf nennt Mittwoch und enthält eine interne Einstufung. Die Arbeitsprobe korrigiert beides anhand der gültigen Belegfassung.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/lieferantentext-arbeitsprobe.mp4</video:content_loc>
       <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/schicht-fachzeit-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen Rückstand mit bestätigter Fachzeit planen</video:title>
+      <video:description>Im fiktiven Fall H-8 stehen 15 von 25 nötigen Fachminuten zur Verfügung. Erst eine bestätigte Vertretung schließt die Lücke.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/schicht-fachzeit-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/personalplanung-mit-ki-skills-und-lernbudget-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/personalplanung-gruppen-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Gruppentermine und Trainerstunden nachrechnen</video:title>
+      <video:description>Acht Lernplätze werden in gemeinsame oder getrennte Gruppen verteilt. Die Gegenprobe ergänzt zwei Plätze für Rolle B.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/personalplanung-gruppen-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-im-finanzteam-plan-ist-forecast-und-anomalien/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/controlling-offene-meldung-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Gebuchte Kosten und offene Meldungen trennen</video:title>
+      <video:description>Im fiktiven Monatsstand liegen 106.000 Euro Ist gegen 100.000 Euro Plan vor. Eine Meldung über 2.000 Euro wartet auf Prüfung.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/controlling-offene-meldung-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-im-personalwesen-kompetenzen-und-feedback-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/personal-rollenbeleg-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine Rollenbeschreibung am freigegebenen Original prüfen</video:title>
+      <video:description>Zwei zusätzliche Anforderungen erscheinen im KI-Entwurf. Die Arbeitsprobe prüft sie gegen die freigegebene Rollenbeschreibung.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/personal-rollenbeleg-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-fur-customer-success-abwanderung-fruh-erkennen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/kundenkonto-nutzungsrueckgang-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen Nutzungsrückgang vor Vertragsverlängerung prüfen</video:title>
+      <video:description>Ein fiktives Kundenkonto fällt von 40 auf 26 aktive Planende. Die Rechnung und zwei Supportkontakte werden an den festgelegten Schwellen geprüft.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/kundenkonto-nutzungsrueckgang-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>28</video:duration>
       <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>
@@ -90,6 +222,28 @@
     </video:video>
   </url>
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/chatgpt-fur-weiterbildung-lernpfade-und-assessments/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/weiterbildung-lerncheck-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Bei gleicher Punktzahl passende Lernziele bestimmen</video:title>
+      <video:description>Zwei fiktive Übergaben zum Prüfgerät K-305 erhalten dieselbe Punktzahl. Die konkrete Lücke entscheidet über die nächste Übung.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/weiterbildung-lerncheck-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/datenquote-auswertbare-auftraege-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Den richtigen Nenner für eine Bearbeitungsquote finden</video:title>
+      <video:description>Zehn Rohzeilen werden auf eindeutige Aufträge und gültige Zeitmessungen geprüft. Eine nachgereichte Dauer verändert nur den Nenner.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/datenquote-auswertbare-auftraege-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-python-vorschau.jpg</video:thumbnail_loc>
@@ -98,6 +252,39 @@
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-python-vorschau.mp4</video:content_loc>
       <video:duration>23</video:duration>
       <video:publication_date>2026-12-02</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/prozesskarte-fehlendes-netzteil-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine Rückgabe mit fehlendem Netzteil prüfen</video:title>
+      <video:description>Die Rückgabeliste meldet ein Netzteil, die Sichtprüfung findet keins. Die Prozesskarte zeigt Rückfrage, Zuständigkeit und Abschlussbedingung.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/prozesskarte-fehlendes-netzteil-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/neuronale-netze-verstehen-und-im-browser-trainieren/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/xor-lernrate-kontrolliert-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Zwei Lernraten im XOR-Browserlabor vergleichen</video:title>
+      <video:description>Die Übung ändert beim XOR-Datensatz genau eine Einstellung. Ein Wiederholungslauf zeigt, wie stabil der beobachtete Unterschied ist.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/xor-lernrate-kontrolliert-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/buchhaltung-anzahlung-pruefen-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine Anzahlung von der Schlussrechnung trennen</video:title>
+      <video:description>Zwei Rechnungskopien, eine Anzahlung über 48 Euro und eine Schlussrechnung landen getrennt in einer fiktiven Übergabeliste.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/buchhaltung-anzahlung-pruefen-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -123,6 +310,50 @@
     </video:video>
   </url>
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/produktfeedback-mit-chatgpt-priorisieren-und-belegen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/produktfeedback-meldungen-zaehlen-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Meldungen, betroffene Teams und Schaden unterscheiden</video:title>
+      <video:description>Vier Teams melden einen zusätzlichen Klick. Zwei verlieren beim Speichern einen Entwurf. Die Arbeitsprobe hält Häufigkeit und Auswirkung getrennt.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/produktfeedback-meldungen-zaehlen-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/sqlite-bestand-fehlende-id-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Doppelte und fehlende Artikel trotz passender Zeilenzahl finden</video:title>
+      <video:description>Der fiktive Bestandsbericht enthält sechs Zeilen. A10 erscheint doppelt, während C30 fehlt. Eine Solltabelle prüft die Artikel und ihre Summen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/sqlite-bestand-fehlende-id-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/einen-lokalen-mcp-server-mit-openai-codex-verbinden/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/mcp-ersatzteil-status-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Treffer, leeres Ergebnis und Eingabefehler unterscheiden</video:title>
+      <video:description>Drei Ersatzteilanfragen prüfen die Verbindung zu einem lokalen Werkzeug. Ein neuer Eintrag ändert genau einen Rückgabestatus.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/mcp-ersatzteil-status-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-agenten-im-buro-mit-freigabepunkten-steuern/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/agent-geaenderte-fassung-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine geänderte Auftragsfassung vor der Freigabe prüfen</video:title>
+      <video:description>Eine Materialanfrage war in Fassung 2 freigegeben. Fassung 3 ändert den Abholort und braucht eine eigene Prüfung.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/agent-geaenderte-fassung-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/fundstelle-aushang-arbeitsprobe.jpg</video:thumbnail_loc>
@@ -130,6 +361,50 @@
       <video:description>Die Freigabe B2 bestätigt Freitag um 15:30 Uhr in Raum A. Eine neuere Anfrage für Raum C bleibt als offen dokumentiert.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/fundstelle-aushang-arbeitsprobe.mp4</video:content_loc>
       <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-einen-30-tage-onboardingplan-erstellen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/onboarding-systemzugang-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen Einarbeitungsplan an einen verspäteten Zugang anpassen</video:title>
+      <video:description>Der Systemzugang kommt frühestens an Tag 8, eine Aufgabe steht an Tag 5. Der Plan hält Abhängigkeiten und eine ausführbare Vorbereitung fest.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/onboarding-systemzugang-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ein-bestehendes-python-projekt-mit-codex-ubernehmen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/python-april-grenztest-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen fehlenden April-Tag im Bericht mit einem Test belegen</video:title>
+      <video:description>Zwei gültige April-Buchungen fehlen trotz grüner Tests. Eine Buchung vom 31. März prüft die andere Seite der Datumsgrenze.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/python-april-grenztest-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/json-ausgaben-mit-chatgpt-erzeugen-und-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/json-menge-typpruefung-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine Menge als JSON-Zahl statt als Zeichenfolge prüfen</video:title>
+      <video:description>Die Datei ist syntaktisch gültig. Die Feldregel für die fiktive Materialanfrage erwartet jedoch eine Zahl und prüft das Pflichtfeld separat.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/json-menge-typpruefung-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/einen-ki-pilotversuch-im-team-auswerten/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/ki-pilot-zeit-und-qualitaet-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Zeitgewinn und Qualitätsbefunde im Pilotversuch abwägen</video:title>
+      <video:description>Im fiktiven Versuch sinkt die Gesamtzeit um 30 Minuten. Zwei kritische Qualitätsbefunde werden separat in der Entscheidung bewertet.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/ki-pilot-zeit-und-qualitaet-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>28</video:duration>
       <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>
@@ -145,6 +420,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-agents-dateien-verlassliche-codex-auftrage-bauen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-agents-bereichsregeln-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Gemeinsame und lokale Codex-Regeln getrennt testen</video:title>
+      <video:description>Derselbe Übungsauftrag läuft im Projektstamm, im Service und im Lager. Die Gegenprobe ändert ausschließlich das Ausgabeformat im Lager.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-agents-bereichsregeln-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/chatgpt-antworten-testen-und-prompts-messbar-verbessern/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-teilsumme-arbeitsprobe.jpg</video:thumbnail_loc>
@@ -153,6 +439,61 @@
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-teilsumme-arbeitsprobe.mp4</video:content_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-openai-codex-ein-gepruftes-webformular-bauen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/webformular-alter-export-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen veralteten Export nach ungültiger Eingabe sperren</video:title>
+      <video:description>Das fiktive Webformular exportiert eine gültige Menge 3. Ein Grenztest prüft, ob die alte Datei nach Eingabe von 0 weiter verfügbar wäre.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/webformular-alter-export-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/git-filter-gezielt-zuruecknehmen-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen fehlerhaften Filter zurücknehmen und die Sortierung erhalten</video:title>
+      <video:description>Ein späterer Commit blendet einen Nullbestand aus einem fiktiven Bericht aus. Die Rücknahme entfernt den Filter und prüft die gewünschte Sortierung erneut.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/git-filter-gezielt-zuruecknehmen-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-im-team-einfuhren-kommunikation-mit-chatgpt/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/teamkommunikation-terminstatus-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen offenen Termin über drei Teamtexte hinweg korrekt kennzeichnen</video:title>
+      <video:description>Der fiktive Büroservice erwägt einen zusätzlichen Termin. Ankündigung, FAQ und Agenda müssen den gleichen belegten Stand zeigen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/teamkommunikation-terminstatus-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/auftragsmappe-freigabe-pruefen-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Zwei Auftragsmappen anhand ihrer Freigaben prüfen</video:title>
+      <video:description>AB-730 enthält Bestätigung und freigegebenes Angebot. Bei AB-731 fehlt trotz vorhandenem Abnahmebogen ein notwendiger Beleg.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/auftragsmappe-freigabe-pruefen-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/interne-schulungen-mit-chatgpt-erstellen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/lerncheck-ausnahme-belegen-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen Lerncheck mit einer offenen Ausnahme schreiben</video:title>
+      <video:description>Eine fiktive Serviceanleitung enthält eine belegte Regel und eine offene Ausnahme. Musterantwort und Bewertung folgen den vorhandenen Fundstellen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/lerncheck-ausnahme-belegen-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -196,6 +537,17 @@
       <video:description>Eine fiktive Terminänderung wird in zwei Sätzen angekündigt. Die Gegenprobe zeigt, wie du eine erfundene Antwortfrist erkennst.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-termin-arbeitsprobe.mp4</video:content_loc>
       <video:duration>24</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/digitaler-selbstschutz-konten-geld-identitat-sichern/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/selbstschutz-rueckruf-regel-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine dringende Zahlungsbitte per Rückruf prüfen</video:title>
+      <video:description>In der fiktiven Übung bittet eine angeblich vertraute Person vom neuen Anschluss um eine Überweisung. Die Rückrufregel nutzt einen unabhängig bekannten Kontaktweg.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/selbstschutz-rueckruf-regel-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
       <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>

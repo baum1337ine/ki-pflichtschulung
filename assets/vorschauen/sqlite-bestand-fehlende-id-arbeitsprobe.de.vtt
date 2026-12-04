@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.783
+Der Bericht liefert sechs Zeilen. Der
+Artikel A zehn steht zweimal darin.
+
+00:00:04.863 --> 00:00:08.833
+C dreißig fehlt, obwohl alle sechs Artikel
+im Bericht vorkommen sollen.
+
+00:00:09.387 --> 00:00:12.498
+Vergleiche die erwarteten Artikel mit den
+Ursprungsdaten.
+
+00:00:12.578 --> 00:00:16.340
+Prüfe nach der Korrektur jede ID und die
+Summen an der Solltabelle.
+
+00:00:16.887 --> 00:00:21.589
+Ergänze einen Artikel ohne Bewegung. Er soll
+genau einmal im Bericht erscheinen.
+
+00:00:21.669 --> 00:00:24.502
+Die Summe der Bewegungen der übrigen Artikel
+bleibt gleich.

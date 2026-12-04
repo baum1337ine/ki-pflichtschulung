@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.237
+Erzeuge eine gültige Vorschau mit Menge drei
+und prüfe die Datei.
+
+00:00:04.317 --> 00:00:08.322
+Setze danach die Menge auf null und versuche
+erneut zu exportieren.
+
+00:00:08.887 --> 00:00:12.288
+Bei null darf der frühere Export nicht mehr
+verfügbar sein.
+
+00:00:12.368 --> 00:00:16.153
+Gib danach vier ein und vergleiche die neue
+Datei mit der Vorschau.
+
+00:00:16.720 --> 00:00:19.541
+Lösche den Mengenwert nach einer gültigen
+Vorschau ganz.
+
+00:00:19.621 --> 00:00:23.394
+Der alte Export bleibt gesperrt, bis wieder
+eine gültige Menge vorliegt.
