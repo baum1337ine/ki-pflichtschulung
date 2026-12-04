@@ -751,8 +751,13 @@ def render_catalog(courses, topics, tasks, suggestions):
         </div>
       </form>
       <section id="suchmaterial" class="resource-card search-material" aria-labelledby="suchmaterial-titel" hidden>
-        <h2 id="suchmaterial-titel">Passende Anleitungen, Vorlagen und Werkzeuge</h2><ul class="text-links"></ul>
+        <h2 id="suchmaterial-titel">Kostenlose Materialien auf dieser Website</h2><ul class="text-links"></ul>
       </section>
+      <nav id="excel-suchaufgaben" class="course-jump" aria-label="Excel-Aufgaben" hidden>
+        <a class="action-link" href="/kurse/?q=Excel-Listen+abgleichen">Listen abgleichen</a>
+        <a class="action-link" href="/kurse/?q=Power+Query+f%C3%BChrende+Nullen">Führende Nullen erhalten</a>
+        <a class="action-link" href="/kurse/?q=Dubletten+erkennen">Dubletten erkennen</a>
+      </nav>
       <p id="suche-teilbestand" role="status" hidden>Die Suche lädt gerade nur die erste Katalogseite. Weitere Kurse kannst du über die Seitennavigation öffnen.</p>
       <div id="kurswahl">
         <noscript><p>Durchsuche den Katalog über die Seitennavigation oder öffne <a href="/themen/">die Themenübersicht</a>.</p></noscript>
@@ -779,6 +784,7 @@ def render_catalog(courses, topics, tasks, suggestions):
         <button type="button" class="reset-button" id="suche-teilen" hidden>Suchlink kopieren</button>
         <p id="suche-teilen-status" class="sr-only" role="status"></p>
       </div>
+      <ul class="filter-chips" id="aktive-filter" aria-label="Aktive Filter" hidden></ul>
       <section id="vergleich-auswahl" class="compare-picker compare-selection" aria-labelledby="vergleich-auswahl-titel" hidden>
         <h2 id="vergleich-auswahl-titel">Für den Vergleich ausgewählt</h2>
         <ul id="vergleich-auswahl-liste" class="filter-chips"></ul>
@@ -795,7 +801,6 @@ def render_catalog(courses, topics, tasks, suggestions):
         <button type="button" class="reset-button" id="merkliste-leeren">Merkliste leeren</button>
       </details>
       <a class="button button-dark compare-dock" id="vergleich-direkt" data-journey="compare_open" href="{COMPARISON}" hidden></a>
-      <ul class="filter-chips" id="aktive-filter" aria-label="Aktive Filter" hidden></ul>
       <div class="empty" id="keine-kurse" hidden>
         <p>Kein Kurs passt zu allen Suchbegriffen und Filtern. Ändere die Suche oder öffne ein verwandtes Thema.</p>
         <button type="button" class="reset-button" id="filter-lockern" hidden></button>
@@ -805,6 +810,7 @@ def render_catalog(courses, topics, tasks, suggestions):
           <ul class="text-links" data-suggested-resources hidden></ul>
         </section>
         <ul class="text-links">
+          <li><a href="/praxis/">Kostenlose Praxisaufgaben mit Musterlösungen</a></li>
           <li><a href="/themen/chatgpt-und-notebooklm/">ChatGPT und Gemini Notebook</a></li>
           <li><a href="/themen/codex-und-python/">Codex und Python</a></li>
           <li><a href="/themen/datenanalyse-mit-ki/">Datenanalyse mit KI</a></li>
@@ -1018,8 +1024,9 @@ def course_booking_positions(course):
 
 
 def booking_link(course, position, css="button buy", label="Kurs und Preis auf Udemy ansehen"):
+    accessible_name = f' aria-label="{escape(label + " · " + course["title"])}"' if position == "comparison" else ""
     return (f'<a class="{css}" href="{escape(referral_url(course))}" rel="sponsored" '
-            f'data-udemy-course="{course["slug"]}" data-cta-position="{position}">'
+            f'data-udemy-course="{course["slug"]}" data-cta-position="{position}"{accessible_name}>'
             f'{escape(label)}</a>')
 
 
@@ -2115,6 +2122,10 @@ def render_comparison(by_slug, evidence):
         detail = course["detail"]
         row = compare_data[course["slug"]]
         conditions = plain_list(row["requires"], css="compare-requirements") or "Siehe Kursseite"
+        if row["requires"]:
+            conditions += (f'<a class="action-link" href="{row["path"]}#voraussetzungen" '
+                           f'aria-label="Voraussetzungen auf der Kursseite · {escape(row["title"])}">'
+                           'Voraussetzungen auf der Kursseite</a>')
         sample_link = f'<a class="action-link" href="{escape(row["sample"])}">Arbeitsprobe</a>'
         video_link = f' · <a class="action-link" href="{row["watch"]}">Video</a>' if row["watch"] else ""
         rows.append(f"""<tr role="row">

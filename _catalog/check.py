@@ -8,9 +8,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from itertools import combinations
-from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
-from urllib.robotparser import RobotFileParser
 
 sys.dont_write_bytecode = True
 
@@ -22,9 +20,10 @@ from build import (
     site_header, versioned_generated_asset, watch_path,
 )
 from practice_checks import check_area_material, check_practice_material
+from crawl_checks import CRAWLERS, CrawlPage, check_robots
 
 
-class Page(HTMLParser):
+class Page(CrawlPage):
     def __init__(self):
         super().__init__()
         self.links = []
@@ -32,7 +31,6 @@ class Page(HTMLParser):
         self.crawl_links = []
         self.in_main = False
         self.ids = set()
-        self.canonical = None
         self.title = ""
         self.description = ""
         self.in_title = False
@@ -44,6 +42,7 @@ class Page(HTMLParser):
         self.json_ld = None
 
     def handle_starttag(self, name, attributes):
+        super().handle_starttag(name, attributes)
         attributes = dict(attributes)
         if name == "main":
             self.in_main = True
@@ -72,8 +71,6 @@ class Page(HTMLParser):
             self.links.extend((candidate.strip().split()[0], "") for candidate in attributes["srcset"].split(","))
         if name == "link" and attributes.get("rel") in ("stylesheet", "alternate"):
             self.links.append((attributes["href"], ""))
-        if name == "link" and attributes.get("rel") == "canonical":
-            self.canonical = attributes["href"]
         if name == "meta" and attributes.get("property") == "og:image":
             self.links.append((attributes["content"], ""))
         if name == "meta" and attributes.get("name") == "description":
@@ -87,6 +84,7 @@ class Page(HTMLParser):
             self.in_time = True
 
     def handle_endtag(self, name):
+        super().handle_endtag(name)
         if name == "main":
             self.in_main = False
         if name == "title":
@@ -230,7 +228,7 @@ def main():
     expected_video_urls.extend(ORIGIN + demo_path(video) for video in demos)
     assert sorted(video_urls) == sorted(expected_video_urls)
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    assert f"Sitemap: {ORIGIN}{VIDEO_SITEMAP_PATH}" in robots.splitlines()
+    bots = tuple(CRAWLERS)
 
     pages = {}
     for filename, contents in expected.items():
@@ -240,10 +238,12 @@ def main():
         page = Page()
         page.feed(contents)
         route = LEGACY_ROUTES.get(filename, "/" + filename.removesuffix("index.html"))
-        if page.canonical is not None:
-            assert page.canonical == ORIGIN + route and page.canonical in locations, filename
+        if page.canonicals:
+            page.check_indexable(ORIGIN + route)
+            assert page.canonical in locations, filename
         else:
-            assert filename in LEGACY_ROUTES and re.search(r'name="robots" content="noindex', contents), filename
+            assert filename in LEGACY_ROUTES and page.blocks_indexing(page.robots), filename
+            assert ORIGIN + route not in locations, filename
         assert contents.count('aria-label="Hauptnavigation"') == 1 and site_header(route) in contents, filename
         assert contents.count('aria-label="Fußnavigation"') == 1, filename
         assert page.headlines == 1 and page.title.strip(), filename
@@ -277,8 +277,10 @@ def main():
     ]
     assert len(set(practice_routes)) == len(cases)
     assert {PRACTICE, GLOSSARY, EDITORIAL} <= pages.keys()
-    robots_parser = RobotFileParser()
-    robots_parser.parse(robots.splitlines())
+    robots_parser = check_robots(robots, ORIGIN,
+                                 [*(urlsplit(url).path for url in locations), "/sitemap.xml", VIDEO_SITEMAP_PATH,
+                                  "/assets/navigation.css", "/kurse/suche.js"],
+                                 [ORIGIN + "/sitemap.xml", ORIGIN + VIDEO_SITEMAP_PATH])
     expected_images = {
         ORIGIN + course_path(course): [f'{ORIGIN}/assets/{course["media"]["file"]}']
         for course in courses if course["media"]
@@ -290,10 +292,6 @@ def main():
         assert page.images.get(image_path, "").strip(), f"Abbildung oder Alternativtext fehlt: {image_url}"
         assert (ROOT / image_path.lstrip("/")).is_file(), image_url
         assert robots_parser.can_fetch("Googlebot-Image", image_url), image_url
-    bots = ("Googlebot", "Googlebot-Video", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot")
-    for route in ["/", "/kurse/", "/sitemap.xml", VIDEO_SITEMAP_PATH]:
-        for bot in bots:
-            assert robots_parser.can_fetch(bot, ORIGIN + route), (bot, route)
     for route in [PRACTICE, *practice_routes]:
         for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot"):
             assert robots_parser.can_fetch(bot, ORIGIN + route), (bot, route)

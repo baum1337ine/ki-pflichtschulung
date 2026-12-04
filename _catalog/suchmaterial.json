@@ -1,9 +1,11 @@
 [
-  ["Werkzeug", "CSV-Dateien im Browser vergleichen", "/werkzeuge/csv-abgleich/", "CSV vergleichen CSV abgleichen Excel Tabellen Unterschied Dubletten lokal Dateien Mengen"],
+  ["Werkzeug", "CSV-Dateien im Browser vergleichen", "/werkzeuge/csv-abgleich/", "CSV vergleichen CSV abgleichen Excel Tabellen Unterschied Dubletten erkennen lokal Dateien Mengen"],
   ["Arbeitsprobe", "Excel-Listen abgleichen mit XVERWEIS und Power Query", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden", "XVERWEIS Power Query führende Nullen Artikelnummer Schlüssel Excel CSV Vorlage Mengen vergleichen Dubletten"],
   ["Word-Vorlage", "KI-Schulungsnachweis mit ausgefülltem Beispiel", "/artikel/ki-schulungsnachweis/#vorlage", "KI Schulungsnachweis Vorlage Word KI Schulung Nachweis Dokumentation Artikel 4 herunterladen"],
   ["Word-Vorlage", "KI-Kompetenzplan mit Muster", "/artikel/ki-kompetenzplan/#vorlage", "KI Kompetenzplan Vorlage Word Schulung Lernziel dokumentieren"],
   ["Arbeitsprobe", "NotebookLM-Quellen prüfen", "/artikel/notebooklm-quellen-pruefen/#ausgangsdaten", "NotebookLM Quellen prüfen ohne Anmeldung Dokumente Freigabe fiktive Quellen Arbeitsblatt"],
+  ["Praxisanleitung", "Quellenprüfung mit ChatGPT und NotebookLM vergleichen", "/artikel/chatgpt-notebooklm-quellen-vergleich/#ausgangsdaten", "ChatGPT NotebookLM Quellen prüfen Vergleich Fundstelle Dokumente"],
+  ["Praxisanleitung", "Widersprüchliche Dokumente am Original prüfen", "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/#ausgangsdaten", "ChatGPT Ollama Quellen prüfen Original Fundstelle freigegebene Dokumentversion"],
   ["Arbeitsprobe", "Zwei Lieferantenangebote vergleichbar machen", "/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#aufgabe", "Einkauf Lieferantenangebote Skonto Fracht Preis Liefertermin vergleichen Excel"],
   ["Arbeitsprobe", "PDF-Monatsbericht anhand der CSV prüfen", "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe", "PDF Excel CSV Monatsbericht prüfen Gutschrift Dublette Abnahme"],
   ["Arbeitsprobe", "Einen Monatsbericht aus sechs Belegen nachrechnen", "/praxis/csv-monatsbericht-nachrechnen/#aufgabe", "KI Buchhaltung Belege CSV prüfen Monatsbericht Beträge Soll Summe"],

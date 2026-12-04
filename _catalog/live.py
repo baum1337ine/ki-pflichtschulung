@@ -10,7 +10,6 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
-from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
@@ -20,34 +19,45 @@ from build import (
     VIDEO_SITEMAP_PATH, course_booking_positions, course_path, demo_path, read_catalog, read_json,
     referral_url, versioned_asset, video_poster, watch_path,
 )
+from crawl_checks import CRAWLERS, CrawlPage, check_robots
 
 
-class LivePage(HTMLParser):
+class LivePage(CrawlPage):
     def __init__(self):
         super().__init__()
-        self.canonical = None
         self.links = {}
 
     def handle_starttag(self, name, attrs):
+        super().handle_starttag(name, attrs)
         values = dict(attrs)
-        if name == "link" and values.get("rel") == "canonical":
-            self.canonical = values["href"]
         if name == "a" and "data-cta-position" in values:
             self.links[values["data-cta-position"]] = values["href"]
 
 
-def get(url):
+def response_for(url, opener=urllib.request):
     request = urllib.request.Request(url, headers={"User-Agent": "KI-Pflichtschulung-Websitecheck/1.0", "Cache-Control": "no-cache"})
-    with urllib.request.urlopen(request, timeout=16) as response:
+    open_url = opener.urlopen if opener is urllib.request else opener.open
+    return open_url(request, timeout=16)
+
+
+def get(url, *, indexable_as=None):
+    with response_for(url) as response:
         if response.geturl() != url:
             raise ValueError(f"{url} leitet weiter auf {response.geturl()}")
-        return response.read()
+        payload = response.read()
+        if indexable_as:
+            page = CrawlPage()
+            page.feed(payload.decode("utf-8"))
+            page.check_indexable(indexable_as, response.headers.get_all("X-Robots-Tag", []))
+            print(f"{response.status} · {url} · Canonical={page.canonical} · "
+                  f"Meta-Robots={page.robots or 'keine'} · X-Robots-Tag={response.headers.get_all('X-Robots-Tag', []) or 'keiner'}")
+        return payload
 
 
 def check_course(course):
     url = ORIGIN + course_path(course)
     page = LivePage()
-    page.feed(get(url).decode("utf-8"))
+    page.feed(get(url, indexable_as=url).decode("utf-8"))
     expected = referral_url(course)
     if page.canonical != url:
         raise ValueError(f"Live-Canonical {page.canonical!r}, erwartet {url}")
@@ -81,10 +91,8 @@ def smoke(courses):
         ("/themen/ki-im-personal/", ('id="aufgabe"', "Bedarf insgesamt")),
         ("/themen/ki-im-controlling/", ('id="aufgabe"', "Gebuchter Gesamtstand")),
     ):
-        response = get(ORIGIN + path).decode("utf-8")
-        page = LivePage()
-        page.feed(response)
-        if page.canonical != ORIGIN + path.split("?")[0] or not all(mark in response for mark in markers):
+        response = get(ORIGIN + path, indexable_as=ORIGIN + path.split("?")[0]).decode("utf-8")
+        if not all(mark in response for mark in markers):
             raise ValueError(f"Wesentlicher Website-Weg fehlerhaft: {path}")
     check_course(next(course for course in courses if course["slug"] == FEATURED[0]))
 
@@ -117,9 +125,52 @@ def check_public_media(courses, *, all_assets=False):
         raise ValueError("Das öffentliche Excel-Paket ist ungültig.")
     print(f"{len(items)} veröffentlichte Video-Assets und ein Übungsdownload geprüft.")
 
+class RedirectAudit(urllib.request.HTTPRedirectHandler):
+    def __init__(self):
+        self.chain = []
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        expected_host = urlsplit(ORIGIN).hostname
+        if urlsplit(newurl).hostname not in (expected_host, "www." + expected_host):
+            raise ValueError(f"Unerwartetes Weiterleitungsziel: {newurl}")
+        self.chain.append((code, newurl))
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def check_crawler_access():
+    host = urlsplit(ORIGIN).hostname
+    paths = ("/", "/kurse/", "/artikel/", "/praxis/", "/assets/navigation.css",
+             "/sitemap.xml", VIDEO_SITEMAP_PATH)
+    for origin in (ORIGIN, f"https://www.{host}"):
+        audit = RedirectAudit()
+        with response_for(origin + "/robots.txt", urllib.request.build_opener(audit)) as response:
+            if response.status != 200 or response.headers.get_content_type() != "text/plain":
+                raise ValueError(f"{origin}/robots.txt: HTTP {response.status}, {response.headers.get('Content-Type')}")
+            check_robots(response.read().decode("utf-8-sig"), origin, paths,
+                         (ORIGIN + "/sitemap.xml", ORIGIN + VIDEO_SITEMAP_PATH))
+            print(f"{origin}/robots.txt · {audit.chain} · HTTP {response.status} · {response.geturl()}")
+    print("Crawl-Matrix bestanden: " + ", ".join(f"{bot} ({purpose})" for bot, purpose in CRAWLERS.items()))
+    for origin in (f"http://{host}", f"https://www.{host}"):
+        audit = RedirectAudit()
+        with response_for(origin + "/kurse/", urllib.request.build_opener(audit)) as response:
+            if response.geturl() != ORIGIN + "/kurse/" or response.status != 200:
+                raise ValueError(f"Unerwarteter letzter Hop ab {origin}/kurse/: {response.geturl()}")
+            print(f"{origin}/kurse/ · {audit.chain} · HTTP {response.status}")
+    for path in ("/_catalog/", "/kurse/website-check-unbekannt.css"):
+        try:
+            get(ORIGIN + path)
+        except HTTPError as error:
+            if error.code == 404:
+                print(f"{path} · HTTP 404")
+                continue
+            raise
+        raise ValueError(f"{path}: HTTP 404 erwartet.")
+
+
 def check_index_variants():
     for path, target in (
         ("/kurse/?q=excel&werkzeug=chatgpt&sort=kurz", "/kurse/"),
+        ("/kurse/?q=&werkzeug=unbekannt&utm_source=website-check", "/kurse/"),
         ("/kurse/vergleichen/?kurse=" + ",".join(FEATURED[:2]), COMPARISON),
         ("/kurse/index.html", "/kurse/"),
         ("/kurse/seite/2", "/kurse/seite/2/"),
@@ -128,8 +179,7 @@ def check_index_variants():
         with urllib.request.urlopen(request, timeout=16) as response:
             page = LivePage()
             page.feed(response.read().decode("utf-8"))
-            if page.canonical != ORIGIN + target:
-                raise ValueError(f"Unerwartete kanonische Zieladresse für {path}")
+            page.check_indexable(ORIGIN + target, response.headers.get_all("X-Robots-Tag", []))
     try:
         get(ORIGIN + "/kurse/website-check-fehlerseite/")
     except HTTPError as error:
@@ -191,10 +241,13 @@ def main():
         return
     courses, _, _ = read_catalog()
     if args.smoke:
+        check_crawler_access()
+        check_index_variants()
         smoke(courses)
         check_public_media(courses)
         print("Öffentliche Wege: Kurssuche, Vergleich, Lernübungen, CSV-Werkzeug, KI-Kompetenzplan und Udemy-Empfehlungsziel geprüft.")
         return
+    check_crawler_access()
     check_index_variants()
     if args.media:
         check_public_media(courses, all_assets=True)
@@ -209,10 +262,7 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         checked = list(pool.map(check_course, courses))
     for url in sorted(live_sitemap - set(checked)):
-        page = LivePage()
-        page.feed(get(url).decode("utf-8"))
-        if page.canonical != url:
-            raise ValueError(f"Kanonische URL fehlt oder weicht ab: {url}")
+        get(url, indexable_as=url)
     print(f"{len(checked)} Empfehlungsziele und {len(live_sitemap)} kanonische Live-URLs geprüft.")
 
 

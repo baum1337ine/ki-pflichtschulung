@@ -15,6 +15,7 @@ async function initializeCatalog() {
   const share = document.querySelector('#suche-teilen');
   const shareStatus = document.querySelector('#suche-teilen-status');
   const material = document.querySelector('#suchmaterial');
+  const excelTasks = document.querySelector('#excel-suchaufgaben');
   const materialList = material.querySelector('ul');
   const resourceData = JSON.parse(document.querySelector('#suchmaterial-daten').textContent);
   const suggestedCourses = suggestions.querySelector('[data-suggested-courses]');
@@ -31,6 +32,7 @@ async function initializeCatalog() {
     'ich', 'habe', 'will', 'mochte', 'wie', 'kann', 'und', 'mit', 'in', 'eine', 'einen',
     'die', 'der', 'das', 'was', 'muss', 'bei', 'im', 'am', 'gegen', 'fur', 'zu', 'kurs', 'bitte',
   ]);
+  const practiceTypes = new Set(['Arbeitsprobe', 'Werkzeug', 'Selbsttest', 'Praxisanleitung']);
 
   const filters = [
     { select: form.elements.thema, label: 'Themenfilter', matches: (data, value) => data.topic === value },
@@ -69,6 +71,7 @@ async function initializeCatalog() {
       .replace(/\bpdf bericht\b/g, 'pdfbericht')
       .replace(/\bartikeldubletten\b|\bdoppelte artikelnummern\b/g, 'doppelte artikel')
       .replace(/\bs verweis\b/g, 'sverweis')
+      .replace(/\bpower ?query\b/g, 'powerquery')
       .replace(/\bdatei version\b|\bdokument version\b/g, 'dokumentversion')
       .replace(/\bplan ist\b/g, 'planist');
   }
@@ -225,15 +228,16 @@ async function initializeCatalog() {
     return suggestedCourses.childElementCount + suggestedResources.childElementCount;
   }
 
-  function showMaterials() {
-    const ignored = new Set(['ki', 'mit', 'und', 'fuer', 'kurs', 'ohne', 'anmeldung']);
-    const tokens = [...new Set(synonyms(normalize(query.value, true)).split(' ')
+  function showMaterials(raw, practiceOnly) {
+    const ignored = new Set(['ki', 'mit', 'und', 'fuer', 'kurs', 'ohne', 'anmeldung', 'ausprobieren', 'kostenlos']);
+    const tokens = [...new Set(raw.split(' ')
       .filter(word => word.length >= 3 && !ignored.has(word) && !fillerWords.has(word)))];
     const found = [];
     for (const [type, title, href, words] of resourceData) {
       const label = synonyms(normalize(title, true));
       const haystack = synonyms(normalize(words, true)) + ' ' + label;
-      if (!tokens.length || !tokens.every(word => haystack.includes(word))) continue;
+      if ((!tokens.length && !practiceOnly) || !tokens.every(word => haystack.includes(word))) continue;
+      if (practiceOnly && !practiceTypes.has(type)) continue;
       const weight = tokens.filter(word => label.includes(word)).length;
       found.push({type, title, href, weight});
     }
@@ -252,7 +256,10 @@ async function initializeCatalog() {
 
   function filterCourses() {
     const tokens = synonyms(normalize(query.value)).split(' ').filter(token => token && !fillerWords.has(token));
-    const {matches, approximate} = matchingCards(tokens);
+    const materialQuery = synonyms(normalize(query.value, true));
+    const practiceOnly = /\bohne anmeldung\b/.test(materialQuery);
+    excelTasks.hidden = tokens.length !== 1 || tokens[0] !== 'excel';
+    const {matches, approximate} = practiceOnly ? {matches: [], approximate: false} : matchingCards(tokens);
     const weight = card => tokens.reduce((score, token) => score
       + (card.title.includes(token) ? 5 : 0)
       + (card.intent.includes(token) ? 4 : 0)
@@ -270,16 +277,17 @@ async function initializeCatalog() {
     const shown = matches.slice(0, visibleLimit);
     list.replaceChildren(...shown.map(card => card.element));
     const remaining = lastResult - shown.length;
-    const nearby = showSuggestions();
-    const resources = showMaterials();
-    count.textContent = hitLabel(lastResult, approximate) + (remaining > 0 ? ' · ' + shown.length + ' angezeigt' : '')
+    const nearby = practiceOnly ? 0 : showSuggestions();
+    const resources = showMaterials(materialQuery, practiceOnly);
+    count.textContent = (practiceOnly ? 'Ohne Anmeldung ausprobieren' : hitLabel(lastResult, approximate))
+      + (remaining > 0 ? ' · ' + shown.length + ' angezeigt' : '')
       + (nearby ? ' · ' + nearby + (nearby === 1 ? ' Vorschlag' : ' Vorschläge') + ' zur Aufgabe' : '')
       + (resources ? ' · ' + resources + ' Materialtreffer' : '');
     clearTimeout(spokenTimer);
     spokenTimer = setTimeout(() => { spokenCount.textContent = count.textContent; }, 250);
     more.parentElement.hidden = remaining === 0;
     more.textContent = 'Weitere ' + Math.min(pageSize, remaining) + ' Kurse anzeigen';
-    empty.hidden = lastResult !== 0;
+    empty.hidden = lastResult !== 0 || (practiceOnly && resources > 0);
     updateFilterCounts(tokens);
     renderFilters();
     share.hidden = !navigator.clipboard?.writeText || ![query, sorting, ...filters.map(({select}) => select)]
@@ -288,7 +296,7 @@ async function initializeCatalog() {
     recommendation = null;
     let best = 0;
     let suggestedApproximate = false;
-    if (!lastResult) {
+    if (!lastResult && !practiceOnly) {
       for (const filter of filters) {
         if (!filter.select.value) continue;
         const alternative = matchingCards(tokens, filter);
@@ -324,10 +332,11 @@ async function initializeCatalog() {
   }
 
   function writeFilterParameters(url) {
-    for (const control of [query, sorting, ...filters.map(({select}) => select)]) {
+    const controls = [query, sorting, ...filters.map(({select}) => select)];
+    for (const {name} of controls) url.searchParams.delete(name);
+    for (const control of controls) {
       const value = control.value.trim();
-      if (value) url.searchParams.set(control.name, value);
-      else url.searchParams.delete(control.name);
+      if (value) url.searchParams.append(control.name, value);
     }
     return url;
   }
@@ -504,5 +513,7 @@ async function initializeCatalog() {
   form.hidden = false;
   pages.hidden = !partial;
   filterCourses();
+  const canonicalSelection = writeFilterParameters(new URL(location.href));
+  if (canonicalSelection.href !== location.href) history.replaceState(history.state, '', canonicalSelection);
   return cardElements;
 }
