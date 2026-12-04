@@ -123,7 +123,22 @@
       "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": "Du zeichnest einen Ablauf mit getrennten Aufgaben für Menschen und KI.",
       "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": "Du prüfst Rückstände und Übergaben mit einem fiktiven Schichtplan.",
       "ki-agenten-im-buro-mit-freigabepunkten-steuern": "Du legst fest, an welchen Stellen ein Agent auf Freigabe wartet.",
-      "einen-ki-pilotversuch-im-team-auswerten": "Du wertest einen fiktiven Pilotversuch aus und leitest eine Entscheidung aus den Werten ab."
+      "einen-ki-pilotversuch-im-team-auswerten": "Du wertest einen fiktiven Pilotversuch aus und leitest eine Entscheidung aus den Werten ab.",
+      "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": "Du führst mehrere Protokolle zu einem belegten Beschlussregister für die Übergabe zusammen."
+    }
+  },
+  "unterlagen-vorbereiten": {
+    "label": "Word-Dokumente für einen KI-Auftrag vorbereiten",
+    "search": "Word DOCX Datenschutz Pseudonymisierung Restdaten Metadaten Kommentare Kopfzeilen Arbeitskopie",
+    "courses": {
+      "ki-dokumente-pseudonymisieren-und-restdaten-prufen": "Du prüfst fünf Dateibereiche und erstellst eine fiktive Arbeitskopie für eine KI-Übung."
+    }
+  },
+  "beschluesse-nachhalten": {
+    "label": "Beschlüsse und Maßnahmen aus Meetings verfolgen",
+    "search": "Beschlussprotokoll Meeting Sitzungsprotokolle Maßnahmenliste Aufgaben Zuständigkeit Beschlussregister",
+    "courses": {
+      "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": "Du belegst geänderte Termine, bestätigte Zusagen und offene Zuständigkeiten im Original."
     }
   },
   "personalplanung-pruefen": {

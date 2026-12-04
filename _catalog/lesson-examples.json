@@ -152,5 +152,40 @@
     "heroResult": "Drei Fälle ergeben drei unterschiedliche nächste Schritte.",
     "counterexample": "Ergänze bei C eine Freigabe für den alten Preis. Der neue Preis braucht weiterhin eine eigene Prüfung.",
     "guidePath": "/praxis/ki-einsatz-freigabe-pruefen/"
+  },
+  "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {
+    "title": "Eine Arbeitskopie in fünf Dateibereichen prüfen",
+    "intro": "Du sollst aus einer fiktiven Rohnotiz einen öffentlichen Aushang zur Öffnung des Südeingangs schreiben. Die fünf Zeilen bilden Felder eines Übungsdokuments nach.",
+    "input": "Dateiname: aushang-PR-071.docx\nDokumenttext: PR-071 meldet, dass der Südeingang am Dienstag um 9 Uhr öffnet.\nKopfzeile: Interne Kopie für Haus Elster\nKommentar: Rückfrage an PR-071\nDateieigenschaft Autor: PR-071",
+    "steps": [
+      "Markiere jede Fundstelle von PR-071 und notiere den betroffenen Dateibereich.",
+      "Entferne für die separate Arbeitskopie die Kennung und die interne Kopfzeile. Bewahre Südeingang, Dienstag und 9 Uhr.",
+      "Prüfe den neuen Dateinamen, den Text und die übrigen Felder erneut. Formuliere den Aushang aus den drei verbliebenen Angaben."
+    ],
+    "result": "PR-071 steht in vier Bereichen. Die interne Kopfzeile enthält zusätzlichen Kontext. Die Arbeitskopie enthält für diese Prüfung keine der vier Kennungen mehr. Als Aushang genügt «Der Südeingang öffnet am Dienstag um 9 Uhr.»",
+    "heroResult": "Vier Fundstellen für PR-071, ein unnötiger Kontext und ein verwendbarer Aushang.",
+    "counterexample": "Füge PR-071 nur im Kommentar wieder ein. Eine erneute Prüfung aller fünf Bereiche muss genau eine Fundstelle im Kommentar melden. Der zulässige Inhalt des Aushangs bleibt gleich.",
+    "guidePath": "/artikel/kundendaten-in-chatgpt/",
+    "chapter": {
+      "title": "Die Fundstellen am Dokument prüfen",
+      "copy": "Im Kurs setzt du die Prüfung von Dateinamen, sichtbarem Inhalt und Eigenschaften mit lokalen Übungsdateien um."
+    }
+  },
+  "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {
+    "title": "Einen geänderten Beschluss in drei Protokollen belegen",
+    "intro": "In drei fiktiven Sitzungen wird dieselbe Werkzeugausgabe besprochen. Rekonstruiere den Stand für die Übergabe am Ende der dritten Sitzung.",
+    "input": "[S1, § 2] B-07: Ausgabe am Samstag um 10 Uhr am Südschalter beschlossen.\n[S2, § 4] B-07: Die Uhrzeit 10 Uhr wird durch 11:30 Uhr ersetzt. Der Südschalter bleibt.\n[S2, § 5] M-12: Ersatzschlüssel bis Freitag benötigt. Eine Zuständigkeit ist offen.\n[S3, § 1] Der Südschalter wurde geprüft. Die Werkstatt könnte die Schlüsselübergabe organisieren.",
+    "steps": [
+      "Führe B-07 und M-12 getrennt und notiere pro Feld den Absatz, der den aktuellen Stand trägt.",
+      "Markiere bei B-07 die aufgehobene Uhrzeit, die neue Uhrzeit und den weiter gültigen Ort.",
+      "Prüfe, ob S3 eine Zuständigkeit oder Abnahme für M-12 belegt. Schreibe einen kurzen Übergabesatz mit der offenen Frage."
+    ],
+    "result": "B-07 gilt am Samstag um 11:30 Uhr am Südschalter (S2, § 4). M-12 bleibt ohne zugesagte Zuständigkeit (S2, § 5; S3, § 1). Die Prüfung des Schalters belegt keine Schlüsselübergabe.",
+    "heroResult": "11:30 Uhr am Südschalter ist belegt. Die Zuständigkeit für den Ersatzschlüssel bleibt offen.",
+    "counterexample": "Ersetze in S3 die Möglichkeit durch eine verbindliche Zusage des Lagerteams bis Freitag um 15 Uhr. M-12 hat jetzt Zuständigkeit und Termin. Für eine Abnahme brauchst du weiterhin einen eigenen Beleg.",
+    "chapter": {
+      "title": "Eine Terminänderung am Original prüfen",
+      "copy": "Im Kurs prüfst du, wie sich ein Ersatzbeschluss auf die unveränderten Angaben im Register auswirkt."
+    }
   }
 }

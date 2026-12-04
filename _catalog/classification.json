@@ -22,6 +22,8 @@
   "personalplanung-mit-ki-skills-und-lernbudget-prufen": {"level": "einstieg", "tools": ["chatgpt"]},
   "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {"level": "einstieg", "tools": ["chatgpt"]},
   "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {"level": "einstieg", "tools": ["chatgpt"]},
+  "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {"setup": "dateien", "tools": ["chatgpt"]},
+  "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {"setup": "browser"},
   "mit-chatgpt-fachbegriffe-konsistent-verwenden": {"setup": "browser"},
   "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {"setup": "browser"},
   "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {"setup": "dateien"},
