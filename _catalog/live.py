@@ -7,19 +7,18 @@ import re
 import subprocess
 import sys
 import urllib.request
-import xml.etree.ElementTree as ET
 from urllib.error import HTTPError
-from urllib.robotparser import RobotFileParser
 from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
 
 from build import (
-    COMPARISON, COMPETENCE_DOCUMENT, COMPETENCE_PLAN, CSV_TOOL, FEATURED, LEARNING, ORIGIN, PRACTICE, ROOT,
+    COMPARISON, COMPETENCE_DOCUMENT, COMPETENCE_PLAN, COURSE_FEED, CSV_TOOL, FEATURED, LEARNING, ORIGIN, PRACTICE,
+    PRACTICE_FEED, ROOT,
     VIDEO_SITEMAP_PATH, course_booking_positions, course_path, demo_path, read_catalog, read_json,
     referral_url, versioned_asset, video_poster, watch_path,
 )
-from crawl_checks import CRAWLERS, CrawlPage, check_robots
+from crawl_checks import CRAWLERS, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
 
 
 class LivePage(CrawlPage):
@@ -68,11 +67,6 @@ def check_course(course):
     return url
 
 
-def sitemap_urls(payload):
-    root = ET.fromstring(payload)
-    return {element.text for element in root.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
-
-
 def smoke(courses):
     for path, markers in (
         ("/", ('id="startsuche"', f'href="{LEARNING}"')),
@@ -97,9 +91,22 @@ def smoke(courses):
     check_course(next(course for course in courses if course["slug"] == FEATURED[0]))
 
 
+def check_public_discovery(live_sitemap):
+    videos = sitemap_entries(get(ORIGIN + VIDEO_SITEMAP_PATH))
+    if not videos or not videos.keys() <= live_sitemap:
+        raise ValueError("Video-Sitemap enthält keine Videos oder verweist auf URLs außerhalb der HTML-Sitemap.")
+    counts = []
+    for path in (PRACTICE_FEED, COURSE_FEED):
+        url = ORIGIN + path
+        items = check_atom(get(url), url, sitemap=live_sitemap)
+        if not items:
+            raise ValueError(f"Öffentlicher Feed ohne Einträge: {url}")
+        counts.append(f"{path} {len(items)}")
+    print(f"XML geprüft · HTML-Sitemap {len(live_sitemap)} · Video-Sitemap {len(videos)} · " + " · ".join(counts))
+
+
 def check_public_media(courses, *, all_assets=False):
-    parser = RobotFileParser()
-    parser.parse(get(ORIGIN + "/robots.txt").decode("utf-8").splitlines())
+    parser = RobotsRules(get(ORIGIN + "/robots.txt").decode("utf-8"))
     items = [(watch_path(course), course["video"]) for course in courses if course["video"]]
     items.extend((demo_path(video), video) for video in read_json("demo-videos.json"))
     if not all_assets:
@@ -230,7 +237,7 @@ def main():
     parser.add_argument("--smoke", action="store_true", help="Wesentliche öffentliche Wege und Varianten prüfen")
     parser.add_argument("--media", action="store_true", help="Auch alle veröffentlichten Videodateien, Poster und Untertitel prüfen")
     args = parser.parse_args()
-    live_sitemap = sitemap_urls(get(ORIGIN + "/sitemap.xml"))
+    live_sitemap = set(sitemap_entries(get(ORIGIN + "/sitemap.xml")))
     if args.indexnow:
         write_indexnow(args.indexnow, live_sitemap)
         return
@@ -243,15 +250,17 @@ def main():
     if args.smoke:
         check_crawler_access()
         check_index_variants()
+        check_public_discovery(live_sitemap)
         smoke(courses)
         check_public_media(courses)
         print("Öffentliche Wege: Kurssuche, Vergleich, Lernübungen, CSV-Werkzeug, KI-Kompetenzplan und Udemy-Empfehlungsziel geprüft.")
         return
     check_crawler_access()
     check_index_variants()
+    check_public_discovery(live_sitemap)
     if args.media:
         check_public_media(courses, all_assets=True)
-    local_sitemap = sitemap_urls((ROOT / "sitemap.xml").read_bytes())
+    local_sitemap = set(sitemap_entries((ROOT / "sitemap.xml").read_bytes()))
     live_videos = get(ORIGIN + VIDEO_SITEMAP_PATH)
     expected_videos = (ROOT / VIDEO_SITEMAP_PATH.lstrip("/")).read_bytes()
     if live_videos != expected_videos:

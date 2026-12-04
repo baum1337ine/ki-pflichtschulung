@@ -883,7 +883,8 @@ def area_path(slug):
 
 def render_area_links(areas):
     links = as_list([
-        f'<a class="action-link" href="{area_path(slug)}">{escape(area["label"])}</a>'
+        f'<a class="action-link" href="{area_path(slug)}#aufgabe">{escape(area["label"])}: '
+        f'{escape(area["taskTitle"].rstrip("."))}</a>'
         for slug, area in areas.items()
     ], css="text-links")
     return f'<section class="wrap section" id="arbeitsbereiche"><h2>KI nach Arbeitsbereich</h2>{links}</section>'
@@ -1690,7 +1691,7 @@ def render_practice_case(case, course, start=None):
         '<div class="compare-actions">'
         f'<a class="action-link" data-journey="practice_to_course" data-journey-course="{course["slug"]}" '
         f'href="{course_path(course)}">Kursinhalt und Voraussetzungen</a>'
-        f'{booking_link(course, "practice_end", "button button-dark", "Auf Udemy ansehen")}'
+        f'{booking_link(course, "practice_end", "button button-dark")}'
         f'</div>{DISCLOSURE}'
     )
     next_step = ""
@@ -1815,7 +1816,8 @@ def render_practice_feed(cases):
     def timestamp(value):
         return f"{value}T00:00:00Z"
 
-    updated = max(case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED)) for case in cases)
+    updated = max((case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED)) for case in cases),
+                  default=PRACTICE_PUBLISHED)
     entries = []
     for case in cases:
         url = ORIGIN + practice_path(case)
@@ -2228,7 +2230,8 @@ def render_watch(course, evidence=None, demo=None):
             stop = entries[i + 1]["second"] if i + 1 < len(entries) else seconds
             href = f'{path}?t={start}#video'
             clips.append({"@type": "Clip", "name": entry["label"], "startOffset": start, "endOffset": stop, "url": ORIGIN + href})
-            links.append(f'<a href="{href}" data-video-start="{start}">{start // 60}:{start % 60:02d} · {escape(entry["label"])}</a>')
+            links.append(f'<a href="{href}" data-video-start="{start}">{start // 60}:{start % 60:02d} · {escape(entry["label"])}</a>'
+                         f' · <a href="#transkript-{i + 1}" aria-label="Kapitel lesen · {escape(entry["label"])}">Kapitel lesen</a>')
         schema["hasPart"] = clips
         chapters = f'<nav aria-label="Videokapitel">{as_list(links, css="text-links")}</nav>'
     followup = (
@@ -2388,14 +2391,16 @@ def render_knowledge(guides):
       <h1>{title}</h1><p>{description}</p>
       <nav class="hero-links" aria-label="Wissenseinstiege">
         <a class="action-link" href="/vorschauen/">Aufgaben als Video anschauen</a>
-        <a class="action-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/">Wie prüfe ich eine KI-Antwort?</a>
+        <a class="action-link" href="/artikel/ist-ki-schulung-pflicht/">Wann gilt die Pflicht zur KI-Kompetenz?</a>
         <a class="action-link" href="/artikel/kundendaten-in-chatgpt/">Welche Daten darf ich verwenden?</a>
         <a class="action-link" href="/kurse/#kurswahl">Wie finde ich einen passenden Kurs?</a>
         <a class="action-link" href="/selbsttest/">KI-Einsatz einordnen</a>
         <a class="action-link" href="{PRACTICE}">Praxisfälle mit Musterlösungen</a>
         <a class="action-link" href="{GLOSSARY}">Prüfbegriffe erklärt</a>
         <a class="action-link" data-journey="learning_open" href="{LEARNING}">Kostenlose Aufgaben und Lernwege</a>
-        <a class="action-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe">KI-Antworten an Quellen prüfen</a>
+        <a class="action-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe">KI-Antworten mit Fundstellen abgleichen</a>
+        <a class="action-link" href="/artikel/notebooklm-quellen-pruefen/#ausgangsdaten">Quellenprüfung mit NotebookLM üben</a>
+        <a class="action-link" href="/artikel/ki-schulungsnachweis/#vorlage">KI-Schulungen mit einer Word-Vorlage dokumentieren</a>
         <a class="action-link" href="{CSV_TOOL}">Eigene CSV-Dateien abgleichen</a>
         <a class="action-link" href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">Zwei Excel-Listen abgleichen</a>
       </nav>
@@ -2529,6 +2534,11 @@ def render_video_index(courses, topics, demos):
     path = "/vorschauen/"
     title = "KI-Videovorschauen und Praxis-Demos"
     description = "Sieh dir konkrete Arbeitsaufgaben zu Quellen, Daten und Programmierung an. Mit deutschen Untertiteln, Transkripten und Testdaten."
+
+    def length(video):
+        minutes, seconds = divmod(round(video["durationSeconds"]), 60)
+        return f"{minutes}:{seconds:02d} Min."
+
     groups = []
     for key, topic in topics.items():
         items = []
@@ -2537,10 +2547,11 @@ def render_video_index(courses, topics, demos):
                 continue
             tools = " ".join(TOOLS[tool] for tool in course["tools"])
             items.append(f'<a href="{watch_path(course)}" data-video-terms="{escape(course["title"] + " " + tools)}">'
-                         f'{escape(course["video"]["title"])}</a>')
+                         f'{escape(course["video"]["title"])}</a> · {length(course["video"])}')
         if items:
             groups.append(f'<section><h2>{escape(topic["label"])}</h2>{as_list(items, css="text-links")}</section>')
-    more = as_list([f'<a href="{demo_path(video)}">{escape(video["title"])}</a>' for video in demos], css="text-links")
+    more = as_list([f'<a href="{demo_path(video)}">{escape(video["title"])}</a> · {length(video)}'
+                    for video in demos], css="text-links")
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Videos")}
       <h1>{title}</h1><p>{description}</p></div></section>
       <section class="wrap section prose"><h2>Ausführliche Demos</h2>{more}
