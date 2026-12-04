@@ -2368,7 +2368,7 @@ def replace_generated(text, start, end, content):
 def legacy_page(filename, route):
     source = (ROOT / filename).read_text(encoding="utf-8")
     source = replace_generated(source, HEADER_START, HEADER_END, site_header(route))
-    assets = ("/assets/uebung.js", "/assets/navigation.css")
+    assets = ("/assets/uebung.js",)
     if route not in ("/datenschutz.html", "/impressum.html"):
         assets += ("/assets/analytics.js", "/assets/analytics.css")
     for asset in assets:
