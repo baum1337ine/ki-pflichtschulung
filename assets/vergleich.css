@@ -1,35 +1,35 @@
+.compare-page,
+.compare-page .compare-picker,
+.compare-page .compare-fields {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.compare-page :is(a, button, input, select):focus-visible {
+  outline-offset: -3px;
+}
+
+.compare-picker fieldset,
+.compare-fields > div,
+.compare-fields select,
+.compare-picker input[type="search"] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.compare-fields select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compare-fields > div {
+  overflow: hidden;
+  contain: inline-size;
+}
+
 @media (max-width: 820px) {
-  .compare-page,
-  .compare-page .compare-picker,
-  .compare-page .compare-fields {
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-  }
-
-  .compare-page :is(a, button, input, select):focus-visible {
-    outline-offset: -3px;
-  }
-
-  .compare-picker fieldset,
-  .compare-fields > div,
-  .compare-fields select,
-  .compare-picker input[type="search"] {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .compare-fields select {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .compare-fields > div {
-    overflow: hidden;
-    contain: inline-size;
-  }
-
   .table-wrap {
     position: relative;
     max-width: 100%;

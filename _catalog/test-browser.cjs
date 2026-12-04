@@ -339,6 +339,13 @@ async function checkBrowser() {
       await narrow.locator('#vergleich-1').selectOption('mit-chatgpt-zwei-datenlisten-abgleichen');
       await narrow.getByRole('button', {name: 'Auswahl vergleichen'}).click();
       assert.match(await narrow.locator('#vergleich-liste tr').first().textContent(), /Datenlisten/);
+      for (const width of [390, 1280]) {
+        await narrow.setViewportSize({width, height: 800});
+        await narrow.goto(origin + '/kurse/vergleichen/');
+        await narrow.locator('#kursvergleich-auswahl').waitFor();
+        assert.ok(await narrow.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          'Vergleichsseite bei ' + width + ' Pixeln');
+      }
     } finally {
       await narrow.close();
     }
