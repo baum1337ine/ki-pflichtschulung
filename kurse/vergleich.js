@@ -81,6 +81,14 @@
         } else {
           cell.append(Array.isArray(value) ? 'Siehe Kursseite' : value);
         }
+        if (key === 'requires' && value.length) {
+          const details = document.createElement('a');
+          details.href = course.path + '#voraussetzungen';
+          details.className = 'action-link';
+          details.textContent = 'Voraussetzungen auf der Kursseite';
+          details.setAttribute('aria-label', details.textContent + ' · ' + course.title);
+          cell.append(details);
+        }
       }
       const sampleCell = row.insertCell();
       sampleCell.setAttribute('role', 'cell');
@@ -105,6 +113,7 @@
       buy.dataset.udemyCourse = slug;
       buy.dataset.ctaPosition = 'comparison';
       buy.textContent = 'Kurs und Preis auf Udemy ansehen';
+      buy.setAttribute('aria-label', buy.textContent + ' · ' + course.title);
       cell.append(buy);
       return row;
     });

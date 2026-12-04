@@ -59,18 +59,36 @@ async function checkSearchCoverage(page) {
   for (const [query, path] of [
     ['XVERWEIS', '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden'],
     ['Power Query führende Nullen', '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden'],
+    ['  Powerquery führende Nullen  ', '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden'],
+    ['Dubletten erkennen', '/werkzeuge/csv-abgleich/'],
+    ['Ohne Anmeldung ausprobieren', '/werkzeuge/csv-abgleich/'],
     ['CSV vergleichen', '/werkzeuge/csv-abgleich/'],
     ['Schulungsnachweis Vorlage Word', '/artikel/ki-schulungsnachweis/#vorlage'],
   ]) {
     await search.fill(query);
     assert.equal(await page.locator('#suchmaterial a').first().getAttribute('href'), path, query);
   }
+  await search.fill('Ohne Anmeldung ausprobieren');
+  assert.equal(await page.locator('#kursliste .course-card').count(), 0);
+  assert.ok(await page.locator('#suchmaterial a').count() > 0);
+  await search.fill('Excel');
+  assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isVisible());
+  await page.getByRole('link', {name: 'Führende Nullen erhalten'}).click();
+  await page.locator('.filters').waitFor();
+  assert.equal(await search.inputValue(), 'Power Query führende Nullen');
+  assert.equal(await page.locator('#suchmaterial a').first().getAttribute('href'),
+    '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden');
+  assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isHidden());
   await search.fill('Kartoffelpuffer Flugzeugtüren');
   assert.equal(await page.locator('#suchvorschlaege').isVisible(), false);
+  assert.ok(await page.getByRole('link', {name: 'Kostenlose Praxisaufgaben mit Musterlösungen'}).isVisible());
   await search.fill('');
 }
 
 async function checkPublicFallbacks(context, page) {
+  await page.goto(origin + '/kurse/?niveau=einstieg&werkzeug=unbekannt&q=Excel&q=zweites');
+  await page.locator('.filters').waitFor();
+  assert.deepEqual([...new URL(page.url()).searchParams], [['q', 'Excel'], ['niveau', 'einstieg']]);
   const index = '**/kurse/suchindex.json*';
   await context.route(index, route => route.abort());
   try {
@@ -414,6 +432,13 @@ async function checkBrowser() {
     assert.equal(await page.locator('#vergleich-liste tr').count(), 2);
     assert.match(await page.locator('.compare-requirements').nth(1).innerText(), /unabhängigen Kontrollrechnung/);
     assert.ok((await page.locator('#vergleich-liste a[data-udemy-course]').first().getAttribute('href')).includes('?referralCode='));
+    for (const row of await page.locator('#vergleich-liste tr').all()) {
+      const course = await row.locator('th').innerText();
+      const buy = row.getByRole('link', {name: 'Kurs und Preis auf Udemy ansehen · ' + course, exact: true});
+      assert.ok(await buy.isVisible());
+      const detail = row.getByRole('link', {name: 'Voraussetzungen auf der Kursseite · ' + course, exact: true});
+      assert.equal(await detail.getAttribute('href'), await row.locator('th a').getAttribute('href') + '#voraussetzungen');
+    }
     const differences = page.getByRole('checkbox', {name: 'Nur Unterschiede anzeigen'});
     await differences.check();
     assert.equal(await page.locator('#vergleich-liste [data-compare-field="level"]').first().isVisible(), false);
