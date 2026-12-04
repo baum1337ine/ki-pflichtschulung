@@ -250,8 +250,12 @@ def main():
             assert {"mitmachbeispiel", "mitmach-ergebnis"} <= course_page.ids, path
         if course["video"]:
             preview = watch_path(course)
-            assert preview in {link for link, _ in course_page.links} and "vorschau" in course_page.ids, path
+            preview_links = {link for link, _ in course_page.links}
+            captions = "/assets/vorschauen/" + course["video"]["captions"]
+            assert {preview, "#vorschau", captions} <= preview_links and "vorschau" in course_page.ids, path
             media, = [item for item in pages[preview].structured_data if item["@type"] == "VideoObject"]
+            assert course_record["subjectOf"] == {"@id": media["@id"]}, preview
+            assert {"video", "transkript"} <= pages[preview].ids, preview
             payload = video_payloads[ORIGIN + preview]
             assert media["name"] == payload.findtext("v:title", namespaces=video_namespace), preview
             assert media["contentUrl"] == payload.findtext("v:content_loc", namespaces=video_namespace), preview

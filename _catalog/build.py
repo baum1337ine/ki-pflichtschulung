@@ -925,15 +925,17 @@ def video_poster(video):
     return f'/assets/vorschauen/{video["file"].removesuffix(".mp4")}.jpg'
 
 
-def video_player(course, *, preload="none"):
+def video_player(course, *, preload="none", video_id=""):
     video = course["video"]
     poster = video_poster(video)
     if not (ROOT / poster.lstrip("/")).is_file():
         raise ValueError(f"Vorschaubild fehlt: {poster}")
     src = "/assets/vorschauen/"
     portrait = ' class="portrait-video"' if video["height"] > video["width"] else ""
+    anchor = f' id="{video_id}"' if video_id else ""
     player = (
-        f'<video{portrait} controls playsinline preload="{preload}" width="{video["width"]}" height="{video["height"]}" poster="{poster}">'
+        f'<video{anchor}{portrait} controls playsinline preload="{preload}" width="{video["width"]}" height="{video["height"]}" '
+        f'poster="{poster}" aria-label="{escape(video["title"])}">'
         f'<source src="{src + video["file"]}" type="video/mp4">'
         f'<track src="{src + video["captions"]}" kind="captions" srclang="de" label="Deutsch" default></video>'
     )
@@ -1748,9 +1750,10 @@ def render_course(course, courses, topics, guides, ways, cases, start=None, evid
         video = course["video"]
         length = f'{round(video["durationSeconds"])} Sek.'
         heading = "Video zur kostenlosen Arbeitsprobe" if video.get("kind") == "work_sample" else "Schau dir den Kurseinstieg an"
+        credit = '<p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p>' if video.get("syntheticVoice") else ""
         preview = (
             f'<section id="vorschau" class="course-video"><h2>{heading}</h2>'
-            f'{video_player(course)}<p><a href="{watch_path(course)}">Vorschau mit Transkript · {length}</a></p></section>'
+            f'{video_player(course)}{credit}<p><a href="{watch_path(course)}">Vorschau mit Transkript · {length}</a></p></section>'
         )
         preview_link = f'<a class="hero-text-link" href="#vorschau">Videovorschau · {length}</a>'
     lesson_example = render_lesson_example(course)
@@ -1784,7 +1787,7 @@ def render_course(course, courses, topics, guides, ways, cases, start=None, evid
           {DISCLOSURE}{completion}
         </div>
         {short_prerequisite}
-        <div class="course-jump"><a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>{preview_link}</div>
+        <div class="course-jump">{preview_link}<a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a></div>
       </div>
     </section>
     <div class="wrap detail">
@@ -1851,6 +1854,8 @@ def render_course(course, courses, topics, guides, ways, cases, start=None, evid
     }
     if photo_url:
         data["image"] = ORIGIN + photo_url
+    if course["video"]:
+        data["subjectOf"] = {"@id": ORIGIN + watch_path(course) + "#video"}
     return page(detail["seoTitle"], course["description"], path, body,
                 [data, crumb_data([*ancestors, (course["title"], path)])],
                 image=photo_url or TOPIC_PREVIEWS.get(course["topic"], ""),
@@ -1924,7 +1929,7 @@ def render_comparison(by_slug):
     return rendered, compare_json
 
 
-def render_watch(course):
+def render_watch(course, evidence=None):
     video = course["video"]
     path = watch_path(course)
     title = video["title"]
@@ -1934,9 +1939,16 @@ def render_watch(course):
     seconds = round(video["durationSeconds"])
     sample_link = ""
     if video.get("kind") == "work_sample":
-        example = course["lesson_example"]
-        sample_link = f'<p><a class="action-link" href="{escape(example["guidePath"])}#ausgangsdaten">Vollständige Arbeitsprobe mit Testdaten öffnen</a></p>'
-    schema = {"@type": "VideoObject", "name": title, "description": description,
+        sample_url = (evidence or default_course_evidence(course))["url"]
+        if sample_url.startswith("#"):
+            sample_url = course_path(course) + sample_url
+        sample_link = f'<p><a class="action-link" href="{escape(sample_url)}">Vollständige Arbeitsprobe öffnen</a></p>'
+    transcript = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in video["transcript"].split("\n\n"))
+    credit = '<p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p>' if video.get("syntheticVoice") else ""
+    if source := video.get("voiceSource"):
+        credit = (f'<p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme. '
+                  f'<a href="{escape(source)}">Quelle der Stimme</a></p>')
+    schema = {"@type": "VideoObject", "@id": ORIGIN + path + "#video", "name": title, "description": description,
               "duration": f"PT{seconds}S", "thumbnailUrl": ORIGIN + poster,
               "uploadDate": video["uploadedOn"], "contentUrl": ORIGIN + "/assets/vorschauen/" + video["file"],
               "transcript": video["transcript"], "inLanguage": "de"}
@@ -1944,11 +1956,12 @@ def render_watch(course):
       <h1>{escape(title)}</h1>
     </div></section>
     <article class="wrap section prose course-video watch-page">
-      {video_player(course, preload="metadata")}
+      {video_player(course, preload="metadata", video_id="video")}
       <p>{escape(description)}</p>
+      {credit}
       {sample_link}
       <p><a href="/assets/vorschauen/{escape(video["file"])}">Video als MP4 öffnen</a></p>
-      <section><h2>Transkript</h2><p>{escape(video["transcript"])}</p></section>
+      <section id="transkript"><h2>Transkript</h2>{transcript}</section>
       <section><h2>Zum vollständigen Kurs</h2><p><a href="{course_path(course)}">{escape(course["title"])}</a></p>
       {booking_link(course, "watch", "button button-dark")}{DISCLOSURE}</section>
     </article>"""
@@ -2311,7 +2324,7 @@ def generate(courses, topics, portrait):
         for case in cases
     })
     videos = [course for course in courses if course["video"]]
-    outputs.update({watch_path(course).lstrip("/") + "index.html": render_watch(course) for course in videos})
+    outputs.update({watch_path(course).lstrip("/") + "index.html": render_watch(course, evidence.get(course["slug"])) for course in videos})
     outputs.update({article_video_path(video).lstrip("/") + "index.html": render_article_video(video, by_slug[FEATURED[-1]])
                     for video in article_videos})
     outputs.update({
@@ -2349,7 +2362,7 @@ def generate(courses, topics, portrait):
         for guide in guides
     )
     urls.extend(
-        f'  <url><loc>{ORIGIN}{watch_path(course)}</loc><lastmod>{max(course["video"]["uploadedOn"], WATCH_UPDATED)}</lastmod></url>'
+        f'  <url><loc>{ORIGIN}{watch_path(course)}</loc><lastmod>{max(course["video"].get("updatedOn", course["video"]["uploadedOn"]), WATCH_UPDATED)}</lastmod></url>'
         for course in videos
     )
     urls.extend(f'  <url><loc>{ORIGIN}{article_video_path(video)}</loc><lastmod>{video.get("updated", SITE_STRUCTURE_UPDATED)}</lastmod></url>'

@@ -1,22 +1,24 @@
 WEBVTT
 
-00:00:00.240 --> 00:00:03.734
-Zwei Plätze. Eine aktive und eine stornierte Buchung. Der
+00:00:00.220 --> 00:00:05.189
+Ein Kursraum hat zwei Plätze. Eine Buchung
+ist aktiv, die andere wurde storniert.
 
-00:00:03.734 --> 00:00:07.228
-aktuelle Code meldet null freie Plätze. Schreib zuerst den
+00:00:05.269 --> 00:00:08.346
+Der aktuelle Code meldet trotzdem keinen
+freien Platz.
 
-00:00:07.228 --> 00:00:10.722
-Test mit dem Sollwert eins und lass ihn einmal
+00:00:08.887 --> 00:00:12.892
+Erwarte einen freien Platz. Der erste Test
+muss damit fehlschlagen.
 
-00:00:10.722 --> 00:00:11.110
-fehlschlagen.
+00:00:12.972 --> 00:00:15.317
+Ändere danach gezielt die Storno-Logik.
 
-00:00:11.577 --> 00:00:14.796
-Erst dann lässt du Codex nur die Funktion ändern.
+00:00:15.887 --> 00:00:19.799
+Lass den Test mit demselben Sollwert nach
+der Korrektur erneut laufen.
 
-00:00:14.796 --> 00:00:18.015
-Die Tests behalten ihre Sollwerte. Im verknüpften Video siehst
-
-00:00:18.015 --> 00:00:19.446
-du alle drei Fälle.
+00:00:19.879 --> 00:00:23.107
+Ein Zusatztest prüft die Freigabe von zwei
+Plätzen.
