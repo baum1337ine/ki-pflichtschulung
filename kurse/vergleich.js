@@ -5,7 +5,10 @@
   const loadStatus = document.querySelector('#vergleich-ladestatus');
   const differences = document.querySelector('#vergleich-unterschiede');
   const differenceStatus = document.querySelector('#vergleich-unterschiede-status');
-  const columns = [['Ergebnis', 'goal'], ['Für wen', 'level'], ['Voraussetzungen', 'requires'], ['Videolänge', 'duration']];
+  const search = document.querySelector('#vergleich-suche');
+  const retry = document.querySelector('#vergleich-neuladen');
+  const columns = [['Ergebnis', 'goal'], ['Für wen', 'level'], ['Voraussetzungen', 'requires'],
+    ['Videolänge', 'duration'], ['Arbeitsprobe', 'trial']];
   const tableWrapper = table.closest('.table-wrap');
   const requested = new URLSearchParams(location.search).get('kurse')?.split(',').filter(Boolean) || [];
   const requestedSelection = requested.length > 0;
@@ -18,7 +21,10 @@
   const data = response?.ok ? await response.json().catch(() => null) : null;
   if (!data) {
     tableWrapper.hidden = false;
-    if (requestedSelection) loadStatus.textContent = 'Deine Auswahl konnte nicht geladen werden. Die Tabelle zeigt drei Beispielkurse.';
+    loadStatus.textContent = 'Die Kursdaten konnten nicht geladen werden. Die Tabelle zeigt drei Beispielkurse.';
+    loadStatus.hidden = false;
+    retry.href = location.href;
+    retry.hidden = false;
     return;
   }
   const courses = new Map(Object.entries(data));
@@ -77,6 +83,20 @@
           cell.append(Array.isArray(value) ? 'Siehe Kursseite' : value);
         }
       }
+      const sampleCell = row.insertCell();
+      sampleCell.setAttribute('role', 'cell');
+      const sampleLink = document.createElement('a');
+      sampleLink.href = course.sample;
+      sampleLink.className = 'action-link';
+      sampleLink.textContent = 'Arbeitsprobe';
+      sampleCell.append(sampleLink);
+      if (course.watch) {
+        const watch = document.createElement('a');
+        watch.href = course.watch;
+        watch.className = 'action-link';
+        watch.textContent = 'Video';
+        sampleCell.append(' · ', watch);
+      }
       const cell = row.insertCell();
       cell.setAttribute('role', 'cell');
       const buy = document.createElement('a');
@@ -99,9 +119,27 @@
   const revised = requestedSelection && available.length !== requested.length;
   let current = available.length ? available : defaults;
   differences.addEventListener('change', () => showDifferences(current));
-  selectors.forEach((select, index) => {
-    for (const [slug, course] of courses) select.add(new Option(course.title, slug));
-    select.value = current[index] || '';
+  const normalized = value => value.toLocaleLowerCase('de-DE').normalize('NFD').replace(/\p{M}/gu, '');
+  const labels = new Map([...courses].map(([slug, course]) => [slug, normalized(course.title + ' ' + course.tools)]));
+  function updateOptions(selected) {
+    const words = normalized(search.value.trim()).split(/\s+/).filter(Boolean);
+    for (const [index, select] of selectors.entries()) {
+      const value = selected[index] || '';
+      const options = [new Option('Kurs auswählen', '')];
+      for (const [slug, course] of courses) {
+        if (slug !== value && !words.every(word => labels.get(slug).includes(word))) continue;
+        const option = new Option(course.title, slug);
+        option.disabled = slug !== value && selected.includes(slug);
+        options.push(option);
+      }
+      select.replaceChildren(...options);
+      select.value = value;
+    }
+  }
+  updateOptions(current);
+  search.addEventListener('input', () => updateOptions(selectors.map(select => select.value)));
+  form.addEventListener('change', event => {
+    if (selectors.includes(event.target)) updateOptions(selectors.map(select => select.value));
   });
   if (available.length) render(current);
   tableWrapper.hidden = false;

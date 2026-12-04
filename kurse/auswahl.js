@@ -7,16 +7,26 @@ catalogReady.then(cardElements => {
   const dock = document.querySelector('#vergleich-direkt');
   const share = document.querySelector('#vergleich-teilen');
   const remember = document.querySelector('#vergleich-merken');
+  const bookmarks = document.querySelector('#merkliste');
+  const bookmarkList = document.querySelector('#merkliste-kurse');
+  const clearBookmarks = document.querySelector('#merkliste-leeren');
+  const bookmarkKey = 'kip-course-bookmarks';
   const storageKey = 'kip-course-selection';
   const courses = new Map(cardElements.map(card => [
-    card.dataset.course, {title: card.querySelector('h2 a').textContent, button: card.querySelector('[data-compare-toggle]')}
+    card.dataset.course, {title: card.querySelector('h2 a').textContent,
+      button: card.querySelector('[data-compare-toggle]'), bookmark: card.querySelector('[data-bookmark]')}
   ]));
   const sanitize = values => Array.isArray(values) ? [...new Set(values.filter(slug => courses.has(slug)))].slice(0, 3) : [];
   let saved = null;
   let selected = [];
+  let marked = new Set();
   let storageAvailable = true;
   try { saved = localStorage.getItem(storageKey); } catch { storageAvailable = false; }
   try { selected = sanitize(JSON.parse(saved)); } catch { /* Start with an empty selection. */ }
+  try {
+    const stored = JSON.parse(localStorage.getItem(bookmarkKey));
+    if (Array.isArray(stored)) marked = new Set(stored.filter(slug => typeof slug === 'string'));
+  } catch { /* The in-memory list still works. */ }
   const navigatorCanCopy = Boolean(navigator.clipboard?.writeText);
 
   function render() {
@@ -47,6 +57,45 @@ catalogReady.then(cardElements => {
     remember.textContent = saved === null ? 'Auf diesem Gerät merken' : 'Auf diesem Gerät löschen';
     remember.hidden = !storageAvailable || (!selected.length && saved === null);
     if (!selected.length && saved !== null) selection.hidden = false;
+    renderBookmarks();
+  }
+
+  function renderBookmarks() {
+    const rows = [];
+    for (const [slug, {title, bookmark}] of courses) {
+      const active = marked.has(slug);
+      bookmark.hidden = false;
+      bookmark.setAttribute('aria-pressed', String(active));
+      bookmark.setAttribute('aria-label', (active ? 'Aus Merkliste entfernen: ' : 'Kurs merken: ') + title);
+      bookmark.textContent = active ? 'Gemerkt' : 'Merken';
+      if (!active) continue;
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '/kurse/' + slug + '/';
+      link.textContent = title;
+      const compare = document.createElement('button');
+      compare.type = 'button';
+      compare.className = 'reset-button';
+      compare.setAttribute('aria-pressed', String(selected.includes(slug)));
+      compare.textContent = selected.includes(slug) ? 'Im Vergleich' : 'Vergleichen';
+      compare.addEventListener('click', () => {
+        toggle(slug);
+        bookmarkList.children[rows.indexOf(row)]?.querySelector('button').focus();
+      });
+      row.append(link, ' ', compare);
+      rows.push(row);
+    }
+    bookmarkList.replaceChildren(...rows);
+    bookmarks.hidden = !rows.length;
+    bookmarks.querySelector('summary').textContent = 'Merkliste (' + rows.length + ')';
+  }
+
+  function persistBookmarks() {
+    try {
+      if (marked.size) localStorage.setItem(bookmarkKey, JSON.stringify([...marked]));
+      else localStorage.removeItem(bookmarkKey);
+    } catch { status.textContent += ' Die Merkliste gilt für diese Seite.'; }
+    renderBookmarks();
   }
 
   function persist() {
@@ -95,7 +144,23 @@ catalogReady.then(cardElements => {
       status.textContent = 'Der Auswahllink wurde kopiert.';
     } catch { status.textContent = 'Du kannst die Auswahl öffnen und den Link aus der Adresszeile kopieren.'; }
   });
-  for (const [slug, {button}] of courses) button.addEventListener('click', () => toggle(slug));
+  for (const [slug, {button, bookmark}] of courses) {
+    button.addEventListener('click', () => toggle(slug));
+    bookmark.addEventListener('click', () => {
+      if (marked.delete(slug)) status.textContent = 'Kurs aus der Merkliste entfernt.';
+      else {
+        marked.add(slug);
+        status.textContent = 'Kurs vorgemerkt.';
+      }
+      persistBookmarks();
+    });
+  }
+  clearBookmarks.addEventListener('click', () => {
+    marked.clear();
+    status.textContent = 'Merkliste geleert.';
+    persistBookmarks();
+    document.querySelector('#kurssuche').focus();
+  });
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(() => {
       document.documentElement.style.setProperty('--compare-dock-space', dock.offsetHeight + 24 + 'px');

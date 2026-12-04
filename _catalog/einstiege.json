@@ -1,5 +1,7 @@
 [
   {
+    "order": 2,
+    "entry": "Ich habe eine konkrete Aufgabe",
     "label": "Excel-Listen abgleichen",
     "outcome": "Erstelle aus zwei Listen ein Prüfblatt mit gleichen Mengen, Abweichungen und offenen Fällen.",
     "proof": "Zwei fiktive Excel-Listen mit fünf nachrechenbaren Prüffällen.",
@@ -8,6 +10,8 @@
     "next": "/lernwege/daten-pruefen/"
   },
   {
+    "order": 1,
+    "entry": "Ich steige in KI ein",
     "label": "KI sicher im Beruf einsetzen",
     "outcome": "Prüfe, welche Angaben in einen KI-Auftrag gehören, und halte die nächste Freigabeentscheidung fest.",
     "proof": "Drei fiktive Freigabefälle mit Soll-Ergebnis und Kontrollfragen.",
@@ -16,6 +20,8 @@
     "next": "/selbsttest/"
   },
   {
+    "order": 3,
+    "entry": "Ich entwickle mit KI",
     "label": "Python mit Codex testen",
     "outcome": "Baue einen Wareneingangsprüfer und nimm den Release anhand eigener Tests ab.",
     "proof": "CSV-Testdaten mit einer echten Null, einem leeren Feld und einer Referenzausgabe.",

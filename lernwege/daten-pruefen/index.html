@@ -18,12 +18,12 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Lernwege","item":"https://ki-pflichtschulung.online/lernwege/"},{"@type":"ListItem","position":3,"name":"Tabellen prüfen","item":"https://ki-pflichtschulung.online/lernwege/daten-pruefen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
   <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
+  <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -40,14 +40,21 @@
   <section class="exercise" id="aufgabe" aria-labelledby="aufgabe-titel">
     <h2 id="aufgabe-titel">Probier es selbst aus</h2><p>Eine CSV enthält ID 101 mit Menge 4 zweimal, ID 102 mit leerer Menge und ID 103 mit Menge 6. Für jede ID zählt höchstens eine Zeile. Wie lautet die Summe der eindeutig erfassten Mengen?</p>
     <details><summary>Hinweis anzeigen</summary><p>Zähle 101 einmal. Eine leere Menge bleibt unbekannt und sollte getrennt im Prüfvermerk stehen.</p></details>
-    <form class="exercise-quiz" data-correct="b" hidden>
-      <fieldset><legend>Wähle die passende Antwort</legend><label class="quiz-option"><input type="radio" name="answer" value="a" required> 14, inklusive beider Zeilen für ID 101</label><label class="quiz-option"><input type="radio" name="answer" value="b" required> 10 und ein offener Wert für ID 102</label><label class="quiz-option"><input type="radio" name="answer" value="c" required> 10 und eine bestätigte Menge von null bei ID 102</label></fieldset>
+    <form class="exercise-quiz" data-correct="b" data-solution="Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen." hidden>
+      <fieldset><legend>Wähle die passende Antwort</legend><label class="quiz-option"><input type="radio" required name="answer" value="a"> 14, inklusive beider Zeilen für ID 101</label><label class="quiz-option"><input type="radio" required name="answer" value="b"> 10 und ein offener Wert für ID 102</label><label class="quiz-option"><input type="radio" required name="answer" value="c"> 10 und eine bestätigte Menge von null bei ID 102</label></fieldset>
       <button type="submit" class="button button-dark">Antwort prüfen</button>
       <p data-quiz-result role="status"></p>
       <button type="button" class="reset-button" data-quiz-retry hidden>Erneut versuchen</button>
     </form>
     <script type="application/json" id="antworten">{"a": "Hier ist die Dublette von 101 noch enthalten. Zähle pro ID höchstens eine Zeile.", "b": "Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen.", "c": "Die Summe stimmt. Aus einer leeren Zelle folgt aber keine bestätigte Null."}</script>
     <details id="loesung"><summary>Musterlösung ansehen</summary><p>Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen.</p></details>
+
+    <div class="compare-actions" data-learning-progress hidden>
+      <button type="button" class="reset-button" data-remember-learning>Auf diesem Gerät merken</button>
+      <button type="button" class="reset-button" data-reset-learning hidden>Fortschritt löschen</button>
+      <button type="button" class="reset-button" data-export-learning hidden>Prüfergebnis als Text speichern</button>
+      <span role="status" data-learning-status></span>
+    </div>
     <div class="quiz-next" data-quiz-next hidden>
       <p><strong>Dein nächster Schritt.</strong> Widersprüchliche IDs, Dubletten und ähnliche Namen erkennen</p>
       <a class="button button-dark" data-journey="learning_course" href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Zum passenden Kurs</a>
@@ -62,7 +69,9 @@
   </section>
   <section id="material"><h2>Arbeitsmaterial für die nächste Aufgabe</h2>
     <p><a data-journey="resource_open" href="/assets/uebungen/inventur-und-stammdaten.csv" download>Übungsdaten zum Listenabgleich (CSV)</a>
+    · 308 Bytes
     · <a href="/artikel/datenlisten-mit-chatgpt-abgleichen/">Ausführliche Praxisanleitung</a></p>
+
     <p><a href="/hilfe/#material">Hilfe bei einer fehlenden oder beschädigten Datei</a></p>
   </section>
   <section id="transfer"><h2>Übertrage die Methode auf deinen Alltag</h2><p>Prüfe eine freigegebene Beispieltabelle. Halte Regel, betroffene Zeile und Einfluss auf die Kennzahl in einem kurzen Prüfprotokoll fest.</p>
@@ -76,9 +85,11 @@
   <section class="teaching-sheet" id="unterricht"><h2>Arbeitsblatt für Weiterbildung und Unterricht</h2>
     <p><strong>Zeit:</strong> etwa 30 Minuten. 5 Minuten zum Einstieg, 15 Minuten für die Aufgabe, 10 Minuten zum Besprechen.</p>
     <p>Lass die Gruppe erst unabhängig rechnen und anschließend zwei Ergebnisse vergleichen. Bewertet werden die richtige Summe, der Hinweis auf die Dublette und der offene Wert.</p><p><strong>Aufgabe:</strong> Eine CSV enthält ID 101 mit Menge 4 zweimal, ID 102 mit leerer Menge und ID 103 mit Menge 6. Für jede ID zählt höchstens eine Zeile. Wie lautet die Summe der eindeutig erfassten Mengen?</p>
-    <p><strong>Musterlösung:</strong> Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen.</p>
+    <p class="print-solution"><strong>Musterlösung:</strong> Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen.</p>
+    <p>Original und aktuelle Fassung unter https://ki-pflichtschulung.online/lernwege/daten-pruefen/</p>
     <p>Dieses Arbeitsblatt darf mit Quellenangabe in der Weiterbildung verwendet werden.</p>
-    <button type="button" class="reset-button" data-print-worksheet hidden>Arbeitsblatt drucken</button>
+    <button type="button" class="reset-button" data-print-worksheet="exercise" hidden>Aufgabe drucken</button>
+    <button type="button" class="reset-button" data-print-worksheet="solution" hidden>Musterlösung drucken</button>
   </section>
 </article>
   </main>
@@ -87,7 +98,7 @@
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

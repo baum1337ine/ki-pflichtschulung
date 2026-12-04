@@ -6,10 +6,14 @@ async function initializeCatalog() {
   const sorting = form.elements.sort;
   const list = document.querySelector('#kursliste');
   const count = document.querySelector('#kursanzahl');
+  const spokenCount = document.querySelector('#kursanzahl-live');
   const empty = document.querySelector('#keine-kurse');
   const chips = document.querySelector('#aktive-filter');
   const relax = document.querySelector('#filter-lockern');
   const suggestions = document.querySelector('#suchvorschlaege');
+  const searchOptions = document.querySelector('#suchaufgaben');
+  const share = document.querySelector('#suche-teilen');
+  const shareStatus = document.querySelector('#suche-teilen-status');
   const material = document.querySelector('#suchmaterial');
   const materialList = material.querySelector('ul');
   const resourceData = JSON.parse(document.querySelector('#suchmaterial-daten').textContent);
@@ -34,12 +38,18 @@ async function initializeCatalog() {
     { select: form.elements.werkzeug, label: 'Werkzeugfilter', matches: (data, value) => data.tools.split(' ').includes(value) },
     { select: form.elements.niveau, label: 'Niveau', matches: (data, value) => data.level === value },
     { select: form.elements.einrichtung, label: 'Einrichtung', matches: (data, value) => data.setup === value },
+    { select: form.elements.zugang, label: 'Zugang', matches: (data, value) => data.access.split(' ').includes(value) },
     {
       select: form.elements.dauer, label: 'Videolänge',
       matches: (data, value) => Number(data.minutes) > 0
         && (value === 'kurz' ? Number(data.minutes) <= 60 : Number(data.minutes) > 60)
     }
   ];
+  const optionLabels = new Map(filters.flatMap(({select}) => [...select.options].map(option => [
+    option, option.textContent.replace(/ \(\d+\)$/, ''),
+  ])));
+  const exampleQueries = [...new Set(intents.flatMap(intent => intent.queries || []))];
+  searchOptions.replaceChildren(...exampleQueries.map(phrase => new Option(phrase, phrase)));
 
   function normalize(text, spellOutUmlauts = false) {
     const decomposed = text.toLowerCase().normalize('NFD');
@@ -57,6 +67,9 @@ async function initializeCatalog() {
       .replace(/\btabellendatei\b|\bexcel datei\b|\btabellenkalkulation\b/g, 'csv')
       .replace(/\bregression test\b/g, 'regressionstest')
       .replace(/\bpdf bericht\b/g, 'pdfbericht')
+      .replace(/\bartikeldubletten\b|\bdoppelte artikelnummern\b/g, 'doppelte artikel')
+      .replace(/\bs verweis\b/g, 'sverweis')
+      .replace(/\bdatei version\b|\bdokument version\b/g, 'dokumentversion')
       .replace(/\bplan ist\b/g, 'planist');
   }
 
@@ -65,6 +78,27 @@ async function initializeCatalog() {
   }
 
   const cardElements = [...list.querySelectorAll('.course-card')];
+  const cardTemplate = document.querySelector('#suchkarte');
+  function makeCard(row) {
+    const card = cardTemplate.content.firstElementChild.cloneNode(true);
+    for (const key of ['topic', 'tools', 'level', 'search', 'intent', 'access', 'minutes', 'listed', 'setup', 'course', 'tasks']) {
+      card.dataset[key] = row[key];
+    }
+    const topic = card.querySelector('.topic-label');
+    topic.href = row.topicHref;
+    topic.textContent = row.topicLabel;
+    topic.classList.add(row.topic);
+    const title = card.querySelector('h2 a');
+    title.href = row.path;
+    title.textContent = row.title;
+    const duration = card.querySelector('[data-duration]');
+    duration.textContent = row.duration;
+    duration.hidden = !row.duration;
+    card.querySelector('[data-level]').textContent = row.levelLabel;
+    card.querySelector('[data-description]').textContent = row.description;
+    card.querySelector('[data-outcome]').textContent = row.outcome;
+    return card;
+  }
   let partial = false;
   if (pages.querySelector('a[rel="next"]')) {
     const controller = new AbortController();
@@ -72,10 +106,8 @@ async function initializeCatalog() {
     const response = await fetch(list.dataset.index, {signal: controller.signal}).catch(() => null);
     const additional = response?.ok ? await response.json().catch(() => null) : null;
     clearTimeout(timer);
-    if (Array.isArray(additional)) {
-      const template = document.createElement('template');
-      template.innerHTML = additional.join('');
-      cardElements.push(...template.content.querySelectorAll('.course-card'));
+    if (Array.isArray(additional) && additional.every(row => row && typeof row.course === 'string')) {
+      cardElements.push(...additional.map(makeCard));
     } else {
       partial = true;
       document.querySelector('#suche-teilbestand').hidden = false;
@@ -84,7 +116,9 @@ async function initializeCatalog() {
   const cards = cardElements.map(element => {
     const searchText = searchable(element.textContent + ' ' + element.dataset.search);
     const title = searchable(element.querySelector('h2').textContent);
-    return { element, searchText, title, words: new Set(searchText.split(' ')) };
+    const intent = searchable(element.dataset.intent);
+    const tools = searchable(element.dataset.tools);
+    return { element, searchText, title, intent, tools, words: new Set(searchText.split(' ')) };
   });
 
   function oneEdit(a, b) {
@@ -122,6 +156,7 @@ async function initializeCatalog() {
   let reportTimer;
   let lastReport = '';
   let urlTimer;
+  let spokenTimer;
   let visibleLimit = pageSize;
 
   function renderFilters() {
@@ -129,7 +164,7 @@ async function initializeCatalog() {
     filters.filter(({select}) => select.value).forEach(({select, label}, index) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
-      const value = select.selectedOptions[0].textContent.replace(/ \(\d+\)$/, '');
+      const value = optionLabels.get(select.selectedOptions[0]);
       button.type = 'button';
       button.textContent = value + ' ×';
       button.setAttribute('aria-label', label + ' entfernen · ' + value);
@@ -145,6 +180,20 @@ async function initializeCatalog() {
     chips.hidden = !chips.childElementCount;
   }
 
+  function updateFilterCounts(tokens) {
+    const eligible = cards.filter(({searchText}) => tokens.every(token => searchText.includes(token)));
+    for (const filter of filters) {
+      const options = [...filter.select.options].filter(option => option.value);
+      const pool = eligible.filter(({element}) => filters.every(other => other === filter
+        || !other.select.value || other.matches(element.dataset, other.select.value)));
+      for (const option of options) {
+        const total = pool.filter(({element}) => filter.matches(element.dataset, option.value)).length;
+        const label = optionLabels.get(option) + ' (' + total + ')';
+        if (option.textContent !== label) option.textContent = label;
+      }
+    }
+  }
+
   function showSuggestions() {
     const words = new Set(synonyms(normalize(query.value, true)).split(' '));
     const intent = lastResult ? null : intents.find(({terms, exclude = []}) =>
@@ -156,7 +205,7 @@ async function initializeCatalog() {
       const eligible = new Map(matchingCards([]).matches.map(card => [card.element.dataset.course, card]));
       for (const slug of intent.courses) {
         const card = eligible.get(slug);
-        if (!card || suggestedCourses.childElementCount >= 3) continue;
+        if (!card || suggestedCourses.childElementCount >= (intent.resources.length ? 2 : 3)) continue;
         const item = document.createElement('li');
         item.append(card.element.querySelector('h2 a').cloneNode(true));
         suggestedCourses.append(item);
@@ -204,15 +253,19 @@ async function initializeCatalog() {
   function filterCourses() {
     const tokens = synonyms(normalize(query.value)).split(' ').filter(token => token && !fillerWords.has(token));
     const {matches, approximate} = matchingCards(tokens);
-    const weight = card => tokens.filter(token => card.title.includes(token)).length;
+    const weight = card => tokens.reduce((score, token) => score
+      + (card.title.includes(token) ? 5 : 0)
+      + (card.intent.includes(token) ? 4 : 0)
+      + (card.tools.includes(token) ? 2 : 0), 0);
     const compare = {
       neu: (a, b) => b.element.dataset.listed.localeCompare(a.element.dataset.listed),
       kurz: (a, b) => (Number(a.element.dataset.minutes) || Infinity) - (Number(b.element.dataset.minutes) || Infinity),
     };
     const taskOrder = Object.keys(tasks.get(form.elements.aufgabe.value)?.courses || {});
-    matches.sort(compare[sorting.value] || ((a, b) =>
-      weight(b) - weight(a) || taskOrder.indexOf(a.element.dataset.course) - taskOrder.indexOf(b.element.dataset.course)
-    ));
+    const preferred = new Map(taskOrder.map((slug, index) => [slug, index]));
+    matches.sort(compare[sorting.value] || ((a, b) => weight(b) - weight(a)
+      || (preferred.get(a.element.dataset.course) ?? cards.length)
+      - (preferred.get(b.element.dataset.course) ?? cards.length)));
     lastResult = matches.length;
     const shown = matches.slice(0, visibleLimit);
     list.replaceChildren(...shown.map(card => card.element));
@@ -222,10 +275,15 @@ async function initializeCatalog() {
     count.textContent = hitLabel(lastResult, approximate) + (remaining > 0 ? ' · ' + shown.length + ' angezeigt' : '')
       + (nearby ? ' · ' + nearby + (nearby === 1 ? ' Vorschlag' : ' Vorschläge') + ' zur Aufgabe' : '')
       + (resources ? ' · ' + resources + ' Materialtreffer' : '');
+    clearTimeout(spokenTimer);
+    spokenTimer = setTimeout(() => { spokenCount.textContent = count.textContent; }, 250);
     more.parentElement.hidden = remaining === 0;
     more.textContent = 'Weitere ' + Math.min(pageSize, remaining) + ' Kurse anzeigen';
     empty.hidden = lastResult !== 0;
+    updateFilterCounts(tokens);
     renderFilters();
+    share.hidden = !navigator.clipboard?.writeText || ![query, sorting, ...filters.map(({select}) => select)]
+      .some(control => control.value.trim());
 
     recommendation = null;
     let best = 0;
@@ -242,7 +300,7 @@ async function initializeCatalog() {
     }
     relax.hidden = !recommendation;
     relax.textContent = recommendation
-      ? 'Ohne „' + recommendation.select.selectedOptions[0].textContent.replace(/ \(\d+\)$/, '')
+      ? 'Ohne „' + optionLabels.get(recommendation.select.selectedOptions[0])
         + '“ suchen · ' + hitLabel(best, suggestedApproximate)
       : '';
     return matches;
@@ -265,14 +323,18 @@ async function initializeCatalog() {
     document.dispatchEvent(new CustomEvent('catalog_search', {detail}));
   }
 
-  function saveState() {
-    clearTimeout(urlTimer);
-    const url = new URL(location.href);
+  function writeFilterParameters(url) {
     for (const control of [query, sorting, ...filters.map(({select}) => select)]) {
       const value = control.value.trim();
       if (value) url.searchParams.set(control.name, value);
       else url.searchParams.delete(control.name);
     }
+    return url;
+  }
+
+  function saveState() {
+    clearTimeout(urlTimer);
+    const url = writeFilterParameters(new URL(location.href));
     history.replaceState({...history.state, catalog: {expanded, scroll: window.scrollY, visibleLimit}}, '', url);
   }
 
@@ -377,11 +439,29 @@ async function initializeCatalog() {
     showFilterPanel();
     saveState();
   });
+  panel.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !mobile.matches || !expanded) return;
+    event.preventDefault();
+    expanded = false;
+    showFilterPanel();
+    toggle.focus();
+    saveState();
+  });
   relax.addEventListener('click', () => {
     if (!recommendation) return;
     recommendation.select.value = '';
     update();
     count.focus();
+  });
+  share.addEventListener('click', async () => {
+    const url = writeFilterParameters(new URL(location.pathname, location.origin));
+    try {
+      await navigator.clipboard.writeText(url.href);
+      shareStatus.textContent = 'Suchlink kopiert.';
+    } catch {
+      saveState();
+      shareStatus.textContent = 'Kopiere den Suchlink aus der Adresszeile.';
+    }
   });
   form.addEventListener('input', event => {
     if (event.target === query) update(true, 'query');

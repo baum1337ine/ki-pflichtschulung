@@ -13,18 +13,19 @@
   <meta property="og:title" content="Web-App mit Codex lokalisieren und zweisprachig testen">
   <meta property="og:description" content="Lokalisiere eine Web-App mit Codex auf Deutsch und Englisch und teste UTC-Termine, Eurobeträge, Platzanzahl und mobile Darstellung.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/mit-codex-eine-web-app-mehrsprachig-machen/">
-  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/vorschauen/web-app-berliner-zeit-arbeitsprobe.jpg">
   <meta property="og:image:alt" content="Web-App mit Codex lokalisieren und zweisprachig testen">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-web-app-mehrsprachig-machen/#kurs","name":"Mit Codex eine Web-App mehrsprachig machen","description":"Lokalisiere eine Web-App mit Codex auf Deutsch und Englisch und teste UTC-Termine, Eurobeträge, Platzanzahl und mobile Darstellung.","url":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-web-app-mehrsprachig-machen/","inLanguage":"de","sameAs":"https://www.udemy.com/course/mit-codex-eine-web-app-mehrsprachig-machen/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Übersetzbare Beschriftungen von festen Buchungsdaten und Zeitzonen trennen","Zahlen, Termine und die Pluralformen für null, einen und mehrere Plätze prüfen","Sprachwechsel per Tastatur, Ersatztexte und schmale Ansichten im Browser abnehmen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT49M"},"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/mit-codex-eine-web-app-mehrsprachig-machen/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Mit Codex eine Web-App mehrsprachig machen","item":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-web-app-mehrsprachig-machen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
   <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/kurse/buchung.js?v=028a972b44" defer></script>
-  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
+  <script src="/kurse/buchung.js?v=aaa9db921e" defer></script>
+  <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/uebung.js?v=0fbd8a5594" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -43,8 +44,8 @@
         <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>49 Min. Video</li><li>30 Lektionen</li></ul>
         <p class="hero-outcome">Übersetzbare Beschriftungen von festen Buchungsdaten und Zeitzonen trennen</p>
         <div class="hero-booking" data-inline-booking>
-          <a class="button button-outline" data-practice-course="mit-codex-eine-web-app-mehrsprachig-machen" data-practice-position="hero" href="#praxisbeispiel">Arbeitsprobe starten</a>
-          <a class="button buy" href="https://www.udemy.com/course/mit-codex-eine-web-app-mehrsprachig-machen/?referralCode=27ED45682E07DA4B532A" rel="sponsored" data-udemy-course="mit-codex-eine-web-app-mehrsprachig-machen" data-cta-position="hero">Kurs auf Udemy ansehen</a>
+          <a class="button button-outline" data-practice-course="mit-codex-eine-web-app-mehrsprachig-machen" data-practice-position="hero" href="#mitmachbeispiel">Arbeitsprobe starten</a>
+          <a class="button buy" href="https://www.udemy.com/course/mit-codex-eine-web-app-mehrsprachig-machen/?referralCode=27ED45682E07DA4B532A" rel="sponsored" data-udemy-course="mit-codex-eine-web-app-mehrsprachig-machen" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a>
           <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
         </div>
         <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Aktueller Browser <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
@@ -55,38 +56,40 @@
       <div class="prose">
         <section class="exercise" id="arbeitsprobe">
           <h2>Was du vor der Buchung ausprobieren kannst</h2>
-          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Beide Termine erscheinen um 18:30 Uhr Berliner Zeit, auf Englisch gegebenenfalls als 6:30 PM. Die Währung bleibt EUR. Der einzelne Platz erhält in beiden Sprachen die Einzahl.</p>
+          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Beide Termine ergeben 18:30 Uhr Berliner Zeit, im 12-Stunden-Format 6:30 PM. EUR und Singular bleiben korrekt.</p>
           <p><strong>Werkzeuge.</strong> Aktueller Browser</p>
-          <p><strong>Zeitaufwand.</strong> 49 Min. Video auf Udemy. Für die erste Arbeitsprobe kannst du etwa 10 bis 15 Minuten einplanen, zusätzlich zur Einrichtung.</p>
-          <p><a class="action-link" href="#praxisbeispiel" data-journey="resource_open"
-             data-journey-course="mit-codex-eine-web-app-mehrsprachig-machen">Aufgabe und Gegenprobe öffnen</a></p>
+          <p><strong>Zeitaufwand.</strong> 49 Min. Video auf Udemy. Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.</p>
+          <p><a class="action-link" href="#mitmachbeispiel" data-journey="resource_open"
+             data-journey-course="mit-codex-eine-web-app-mehrsprachig-machen">Daten und Prüfauftrag öffnen</a></p>
         </section><section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/web-app-berliner-zeit-arbeitsprobe.jpg" aria-label="Berliner Ortszeit in zwei Sprachfassungen prüfen"><source src="/assets/vorschauen/web-app-berliner-zeit-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/web-app-berliner-zeit-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/mit-codex-eine-web-app-mehrsprachig-machen/">Vorschau mit Transkript · 28 Sek.</a></p></section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
+        <section class="exercise" id="mitmachbeispiel">
+          <span id="praxisbeispiel"></span>
           <h2>Zwei UTC-Termine beim Sprachwechsel richtig anzeigen</h2><p>Eine fiktive Buchungsseite speichert am 20. Januar 17:30 UTC und am 20. Juli 16:30 UTC. Der Veranstaltungsort verwendet Europe/Berlin. Die Gebühr beträgt jeweils 24 Euro.</p>
-
-
-          <ol class="goals"><li>Stelle Deutsch und Englisch ein und prüfe Datum, Uhrzeit und Eurobetrag bei beiden Terminen.</li><li>Wechsle die Sprache per Tastatur und prüfe den sichtbaren Fokus.</li><li>Stelle die Juli-Zeile auf einen freien Platz und kontrolliere die Einzahl in beiden Sprachen.</li></ol>
+          <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">20.01. · 17:30 UTC · 24 EUR · 1 Platz
+20.07. · 16:30 UTC · 24 EUR · 1 Platz
+Veranstaltungsort: Europe/Berlin</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
+          <h3>Aufgabe</h3><ol class="goals"><li>Stelle Deutsch und Englisch ein und prüfe Datum, Uhrzeit und Eurobetrag bei beiden Terminen.</li><li>Wechsle die Sprache per Tastatur und prüfe den sichtbaren Fokus.</li><li>Stelle die Juli-Zeile auf einen freien Platz und kontrolliere die Einzahl in beiden Sprachen.</li></ol>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
-            <p>Beide Termine erscheinen um 18:30 Uhr Berliner Zeit, auf Englisch gegebenenfalls als 6:30 PM. Die Währung bleibt EUR. Der einzelne Platz erhält in beiden Sprachen die Einzahl.</p>
+            <p>Beide Termine ergeben 18:30 Uhr Berliner Zeit, im 12-Stunden-Format 6:30 PM. EUR und Singular bleiben korrekt.</p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Ändere die Platzanzahl von eins auf drei und prüfe die Zeile bei 340 Pixeln.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Die Beschriftung wechselt in beiden Sprachen in die Mehrzahl. Datum und Eurogebühr bleiben der richtigen Buchung zugeordnet.</p></details>
           </section>
-
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Zahlen, Termine und die Pluralformen für null, einen und mehrere Plätze prüfen</p>
-
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-termine-und-plaetze-formatieren">Datum, Gebühren und freie Plätze prüfen</a></p><p>Stelle beide Sprachen ein. Vergleiche die sichtbaren Angaben für Winter- und Sommertermine sowie für null, einen und mehrere freie Plätze.</p></div>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-eine-web-app-mehrsprachig-machen/?referralCode=27ED45682E07DA4B532A" rel="sponsored" data-udemy-course="mit-codex-eine-web-app-mehrsprachig-machen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Die Buchungsseite des fiktiven Kulturhauses Nordquai soll auf Deutsch und Englisch funktionieren. Die Anzeigetexte ändern sich beim Sprachwechsel. Veranstaltungstermine und Gebühren bleiben fachlich gleich.</p>
 <p>Die Übung zeigt einen Januar- und einen Julitermin mit derselben Berliner Ortszeit, aber unterschiedlichen UTC-Zeitpunkten. Du prüfst zwei sprachabhängige Formate, fehlende Übersetzungen, Tastaturbedienung und lange Hinweise in einer 340 Pixel breiten Ansicht.</p><ul class="goals"><li>Übersetzbare Beschriftungen von festen Buchungsdaten und Zeitzonen trennen</li><li>Zahlen, Termine und die Pluralformen für null, einen und mehrere Plätze prüfen</li><li>Sprachwechsel per Tastatur, Ersatztexte und schmale Ansichten im Browser abnehmen</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>Entwickelnde und QA-Einsteigende, die eine zweisprachige Weboberfläche bauen oder prüfen.</p></section>
-        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Aktueller Browser</li><li>Python 3 für die mitgelieferte lokale Übung</li><li>Zugang zu OpenAI Codex für eigene Codex-Schritte</li></ul></section>
+        <section><h2>Für wen sich der Kurs eignet</h2><p>Entwickelnde und QA-Einsteigende, die eine zweisprachige Weboberfläche bauen oder prüfen.</p>
+          <p><strong>Der Kurs passt zu dir, wenn du diese Aufgabe selbst lösen willst.</strong> Übersetzbare Beschriftungen von festen Buchungsdaten und Zeitzonen trennen</p></section>
+        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Aktueller Browser</li><li>Zugang zu OpenAI Codex für eigene Codex-Schritte</li><li>Python 3 für die mitgelieferte lokale Übung</li></ul></section>
         <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-daten-von-texten-trennen"><a class="chapter-link" href="#kursabschnitt-daten-von-texten-trennen">Buchungsdaten und Übersetzungen trennen</a></h3><p>Kennzeichne im Auftrag, welche Texte aus der Übersetzung kommen und welche Werte die Buchung fachlich festlegen.</p></li><li><h3 id="kursabschnitt-termine-und-plaetze-formatieren"><a class="chapter-link" href="#kursabschnitt-termine-und-plaetze-formatieren">Datum, Gebühren und freie Plätze prüfen</a></h3><p>Stelle beide Sprachen ein. Vergleiche die sichtbaren Angaben für Winter- und Sommertermine sowie für null, einen und mehrere freie Plätze.</p></li><li><h3 id="kursabschnitt-sprachen-mobil-abnehmen"><a class="chapter-link" href="#kursabschnitt-sprachen-mobil-abnehmen">Sprachwechsel und schmale Ansicht abnehmen</a></h3><p>Prüfe Fokus und Seitensprache beim Umschalten. Kontrolliere an einem langen Hinweis, ob alle Angaben lesbar und eindeutig zugeordnet bleiben.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Was überprüfe ich beim Wechsel ins Englische?</summary><p>Neben den Beschriftungen prüfst du das Zahlen- und Datumsformat, die Seitensprache und den Tastaturfokus. Die Geschäftsregeln für Währung und Veranstaltungszeitzone gelten weiterhin.</p></details>
 <details><summary>Warum enthält die Übung Termine aus Januar und Juli?</summary><p>Für Berlin gilt in diesen Monaten ein unterschiedlicher UTC-Offset. Beide Termine zeigen, ob die App die Veranstaltungszeitzone korrekt verwendet.</p></details></section>
 
-        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Einstieg · 36 Min. Video</div><h3><a href="/kurse/mit-codex-eine-webseite-auf-barrieren-prufen/">Mit Codex eine Webseite auf Barrieren prüfen</a></h3><p>Tastaturbedienung, Fokus und Überschriften testen</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 3 Min. Video</div><h3><a href="/kurse/mit-codex-eine-browser-app-offline-bereitstellen/">Mit Codex eine Browser-App offline bereitstellen</a></h3><p>Einen echten Offline-Neuaufruf nach dem Stopp des lokalen Servers nachweisen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-codex-eine-web-app-mehrsprachig-machen,mit-codex-eine-webseite-auf-barrieren-prufen,mit-codex-eine-browser-app-offline-bereitstellen">Diese Kurse im Detail vergleichen</a></p></section>
+        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Einstieg · 36 Min. Video</div><h3><a href="/kurse/mit-codex-eine-webseite-auf-barrieren-prufen/">Mit Codex eine Webseite auf Barrieren prüfen</a></h3><p>Einstieg mit geringeren Vorkenntnissen. Tastaturbedienung, Fokus und Überschriften testen</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 3 Min. Video</div><h3><a href="/kurse/mit-codex-eine-browser-app-offline-bereitstellen/">Mit Codex eine Browser-App offline bereitstellen</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. Einen echten Offline-Neuaufruf nach dem Stopp des lokalen Servers nachweisen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-codex-eine-web-app-mehrsprachig-machen,mit-codex-eine-webseite-auf-barrieren-prufen,mit-codex-eine-browser-app-offline-bereitstellen">Diese Kurse im Detail vergleichen</a></p></section>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>
@@ -107,11 +110,12 @@
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">Dominik Schuller</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" data-practice-course="mit-codex-eine-web-app-mehrsprachig-machen" data-practice-position="aside" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" data-practice-course="mit-codex-eine-web-app-mehrsprachig-machen" data-practice-position="aside" href="#mitmachbeispiel">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>
     <aside class="mobile-booking" aria-label="Udemy-Buchung" hidden>
+      <p class="mobile-course-title">Mit Codex eine Web-App mehrsprachig machen</p>
       <a class="button button-dark" href="https://www.udemy.com/course/mit-codex-eine-web-app-mehrsprachig-machen/?referralCode=27ED45682E07DA4B532A" rel="sponsored" data-udemy-course="mit-codex-eine-web-app-mehrsprachig-machen" data-cta-position="mobile">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
     </aside>
   </main>
@@ -120,7 +124,7 @@
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

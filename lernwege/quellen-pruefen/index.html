@@ -18,12 +18,12 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Lernwege","item":"https://ki-pflichtschulung.online/lernwege/"},{"@type":"ListItem","position":3,"name":"Quellen belegen","item":"https://ki-pflichtschulung.online/lernwege/quellen-pruefen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
   <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
+  <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -40,14 +40,21 @@
   <section class="exercise" id="aufgabe" aria-labelledby="aufgabe-titel">
     <h2 id="aufgabe-titel">Probier es selbst aus</h2><p>Eine Einladung vom 5. Mai nennt 15 Uhr. Das unterschriebene Update vom 7. Mai verlegt den Start auf 16 Uhr. Ein älterer Chat wiederholt 15 Uhr. Welche Angabe gehört in dein Briefing?</p>
     <details><summary>Hinweis anzeigen</summary><p>Prüfe zuerst die Gültigkeit. Ein später datiertes Dokument reicht nur dann aus, wenn es die ältere Angabe tatsächlich ersetzt.</p></details>
-    <form class="exercise-quiz" data-correct="b" hidden>
-      <fieldset><legend>Wähle die passende Antwort</legend><label class="quiz-option"><input type="radio" name="answer" value="a" required> 15 Uhr aus der Einladung</label><label class="quiz-option"><input type="radio" name="answer" value="b" required> 16 Uhr aus dem unterschriebenen Update</label><label class="quiz-option"><input type="radio" name="answer" value="c" required> 15 Uhr aus dem Chat</label></fieldset>
+    <form class="exercise-quiz" data-correct="b" data-solution="Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt." hidden>
+      <fieldset><legend>Wähle die passende Antwort</legend><label class="quiz-option"><input type="radio" required name="answer" value="a"> 15 Uhr aus der Einladung</label><label class="quiz-option"><input type="radio" required name="answer" value="b"> 16 Uhr aus dem unterschriebenen Update</label><label class="quiz-option"><input type="radio" required name="answer" value="c"> 15 Uhr aus dem Chat</label></fieldset>
       <button type="submit" class="button button-dark">Antwort prüfen</button>
       <p data-quiz-result role="status"></p>
       <button type="button" class="reset-button" data-quiz-retry hidden>Erneut versuchen</button>
     </form>
     <script type="application/json" id="antworten">{"a": "Die Einladung enthält die alte Planung. Prüfe, welche Quelle diese ausdrücklich ändert.", "b": "Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt.", "c": "Eine Wiederholung macht die alte Angabe nicht verbindlich. Suche die dokumentierte Änderung."}</script>
     <details id="loesung"><summary>Musterlösung ansehen</summary><p>Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt.</p></details>
+
+    <div class="compare-actions" data-learning-progress hidden>
+      <button type="button" class="reset-button" data-remember-learning>Auf diesem Gerät merken</button>
+      <button type="button" class="reset-button" data-reset-learning hidden>Fortschritt löschen</button>
+      <button type="button" class="reset-button" data-export-learning hidden>Prüfergebnis als Text speichern</button>
+      <span role="status" data-learning-status></span>
+    </div>
     <div class="quiz-next" data-quiz-next hidden>
       <p><strong>Dein nächster Schritt.</strong> Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen</p>
       <a class="button button-dark" data-journey="learning_course" href="/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">Zum passenden Kurs</a>
@@ -62,7 +69,9 @@
   </section>
   <section id="material"><h2>Arbeitsmaterial für die nächste Aufgabe</h2>
     <p><a data-journey="resource_open" href="/assets/uebungen/notebooklm-lehruebung.txt" download>Übungsquellen und Bewertungsraster (TXT)</a>
+    · 2151 Bytes
     · <a href="/artikel/notebooklm-quellen-pruefen/">Ausführliche Praxisanleitung</a></p>
+
     <p><a href="/hilfe/#material">Hilfe bei einer fehlenden oder beschädigten Datei</a></p>
   </section>
   <section id="transfer"><h2>Übertrage die Methode auf deinen Alltag</h2><p>Wähle zwei freigegebene Quellen zu einer Änderung. Notiere Aussage, Datum, gültige Fundstelle und den Grund, warum du die andere Quelle verwirfst.</p>
@@ -76,9 +85,11 @@
   <section class="teaching-sheet" id="unterricht"><h2>Arbeitsblatt für Weiterbildung und Unterricht</h2>
     <p><strong>Zeit:</strong> etwa 30 Minuten. 5 Minuten zum Einstieg, 15 Minuten für die Aufgabe, 10 Minuten zum Besprechen.</p>
     <p>Gib der Gruppe zuerst nur die ältere Einladung und ergänze dann den Änderungsvermerk. Lass jeweils Datum, Aussage und Fundstelle in eine Tabelle eintragen. Prüfe am Ende gemeinsam, ob der Beleg die zitierte Aussage wirklich trägt.</p><p><strong>Aufgabe:</strong> Eine Einladung vom 5. Mai nennt 15 Uhr. Das unterschriebene Update vom 7. Mai verlegt den Start auf 16 Uhr. Ein älterer Chat wiederholt 15 Uhr. Welche Angabe gehört in dein Briefing?</p>
-    <p><strong>Musterlösung:</strong> Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt.</p>
+    <p class="print-solution"><strong>Musterlösung:</strong> Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt.</p>
+    <p>Original und aktuelle Fassung unter https://ki-pflichtschulung.online/lernwege/quellen-pruefen/</p>
     <p>Dieses Arbeitsblatt darf mit Quellenangabe in der Weiterbildung verwendet werden.</p>
-    <button type="button" class="reset-button" data-print-worksheet hidden>Arbeitsblatt drucken</button>
+    <button type="button" class="reset-button" data-print-worksheet="exercise" hidden>Aufgabe drucken</button>
+    <button type="button" class="reset-button" data-print-worksheet="solution" hidden>Musterlösung drucken</button>
   </section>
 </article>
   </main>
@@ -87,7 +98,7 @@
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

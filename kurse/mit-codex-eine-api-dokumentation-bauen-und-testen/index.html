@@ -13,18 +13,19 @@
   <meta property="og:title" content="OpenAPI-Dokumentation mit Codex schreiben und testen">
   <meta property="og:description" content="Dokumentiere eine lokale API mit OpenAPI und prüfe mit Codex, ob Beispiele, Feldtypen und bestehende Clients zu echten Antworten passen.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/mit-codex-eine-api-dokumentation-bauen-und-testen/">
-  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/vorschauen/openapi-fachkuerzel-arbeitsprobe.jpg">
   <meta property="og:image:alt" content="OpenAPI-Dokumentation mit Codex schreiben und testen">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-api-dokumentation-bauen-und-testen/#kurs","name":"Mit Codex eine API-Dokumentation bauen und testen","description":"Dokumentiere eine lokale API mit OpenAPI und prüfe mit Codex, ob Beispiele, Feldtypen und bestehende Clients zu echten Antworten passen.","url":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-api-dokumentation-bauen-und-testen/","inLanguage":"de","sameAs":"https://www.udemy.com/course/mit-codex-eine-api-dokumentation-bauen-und-testen/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["HTTP-Anfrage, Antwort und OpenAPI-Vertrag für denselben Vorgang zuordnen","Normale Treffer, leere Trefferlisten und ungültige Anfragen als Fälle prüfen","Schema und Beispiele korrigieren und die Kompatibilität zum bestehenden Verbraucher testen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT46M"},"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/mit-codex-eine-api-dokumentation-bauen-und-testen/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Mit Codex eine API-Dokumentation bauen und testen","item":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-api-dokumentation-bauen-und-testen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
   <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/kurse/buchung.js?v=028a972b44" defer></script>
-  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
+  <script src="/kurse/buchung.js?v=aaa9db921e" defer></script>
+  <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/uebung.js?v=0fbd8a5594" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -43,8 +44,8 @@
         <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>46 Min. Video</li><li>28 Lektionen</li></ul>
         <p class="hero-outcome">HTTP-Anfrage, Antwort und OpenAPI-Vertrag für denselben Vorgang zuordnen</p>
         <div class="hero-booking" data-inline-booking>
-          <a class="button button-outline" data-practice-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-practice-position="hero" href="#praxisbeispiel">Arbeitsprobe starten</a>
-          <a class="button buy" href="https://www.udemy.com/course/mit-codex-eine-api-dokumentation-bauen-und-testen/?referralCode=A96B7B265279460FEE1F" rel="sponsored" data-udemy-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-cta-position="hero">Kurs auf Udemy ansehen</a>
+          <a class="button button-outline" data-practice-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-practice-position="hero" href="#mitmachbeispiel">Arbeitsprobe starten</a>
+          <a class="button buy" href="https://www.udemy.com/course/mit-codex-eine-api-dokumentation-bauen-und-testen/?referralCode=A96B7B265279460FEE1F" rel="sponsored" data-udemy-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a>
           <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
         </div>
         <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Python 3 und moderner Browser für den Übungsserver <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
@@ -55,38 +56,40 @@
       <div class="prose">
         <section class="exercise" id="arbeitsprobe">
           <h2>Was du vor der Buchung ausprobieren kannst</h2>
-          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Im Vertrag steht string und das Beispiel enthält A-07. Die echte Antwort und die Anzeige des Verbrauchers verwenden weiterhin A-07.</p>
+          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Das lokale Schema erwartet string und zeigt A-07 als Beispiel. Die Antwort und der Verbraucher behalten A-07 bei.</p>
           <p><strong>Werkzeuge.</strong> Python 3 und moderner Browser für den Übungsserver</p>
-          <p><strong>Zeitaufwand.</strong> 46 Min. Video auf Udemy. Für die erste Arbeitsprobe kannst du etwa 10 bis 15 Minuten einplanen, zusätzlich zur Einrichtung.</p>
-          <p><a class="action-link" href="#praxisbeispiel" data-journey="resource_open"
-             data-journey-course="mit-codex-eine-api-dokumentation-bauen-und-testen">Aufgabe und Gegenprobe öffnen</a></p>
+          <p><strong>Zeitaufwand.</strong> 46 Min. Video auf Udemy. Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.</p>
+          <p><a class="action-link" href="#mitmachbeispiel" data-journey="resource_open"
+             data-journey-course="mit-codex-eine-api-dokumentation-bauen-und-testen">Daten und Prüfauftrag öffnen</a></p>
         </section><section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/openapi-fachkuerzel-arbeitsprobe.jpg" aria-label="Ein Fachkürzel im API-Vertrag abgleichen"><source src="/assets/vorschauen/openapi-fachkuerzel-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/openapi-fachkuerzel-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/mit-codex-eine-api-dokumentation-bauen-und-testen/">Vorschau mit Transkript · 26 Sek.</a></p></section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
+        <section class="exercise" id="mitmachbeispiel">
+          <span id="praxisbeispiel"></span>
           <h2>Den Typ eines Fachkürzels im API-Vertrag abgleichen</h2><p>Eine fiktive Antwort enthält das Feld fach mit dem Wert A-07. Im OpenAPI-Dokument steht integer und das Beispiel lautet 7. Der bisherige Verbraucher zeigt die Zeichenfolge als Fachkürzel an.</p>
-
-
-          <ol class="goals"><li>Vergleiche den tatsächlichen Wert mit Typregel und Beispielwert.</li><li>Passe in der Dokumentationskopie Typ und Beispiel an die beobachtete Antwort an.</li><li>Prüfe anhand einer Wiederholung, ob derselbe Verbraucher das Fach unverändert anzeigen kann.</li></ol>
+          <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">Reale Beispielantwort: {&quot;fach&quot;:&quot;A-07&quot;}
+OpenAPI-Entwurf: type=integer, example=7
+Verbraucher zeigt: A-07</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
+          <h3>Aufgabe</h3><ol class="goals"><li>Vergleiche den tatsächlichen Wert mit Typregel und Beispielwert.</li><li>Passe in der Dokumentationskopie Typ und Beispiel an die beobachtete Antwort an.</li><li>Prüfe anhand einer Wiederholung, ob derselbe Verbraucher das Fach unverändert anzeigen kann.</li></ol>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
-            <p>Im Vertrag steht string und das Beispiel enthält A-07. Die echte Antwort und die Anzeige des Verbrauchers verwenden weiterhin A-07.</p>
+            <p>Das lokale Schema erwartet string und zeigt A-07 als Beispiel. Die Antwort und der Verbraucher behalten A-07 bei.</p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Setze in einer Testkopie den Typ wieder auf integer, während die API unverändert antwortet.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Die Vertragsprüfung schlägt beim Fachkürzel fehl. Der dokumentierte Fehler lässt sich dem Feld eindeutig zuordnen.</p></details>
           </section>
-
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Normale Treffer, leere Trefferlisten und ungültige Anfragen als Fälle prüfen</p>
-
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-schema-und-beispiel-abgleichen">Schema, Regeln und Beispiele korrigieren</a></p><p>Vergleiche Typen und Pflichtfelder sowie die dokumentierte Obergrenze mit den beobachteten Antwortfällen.</p></div>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-eine-api-dokumentation-bauen-und-testen/?referralCode=A96B7B265279460FEE1F" rel="sponsored" data-udemy-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Die fiktive Abholstation Riedbogen ordnet Arbeitsaufträgen ein Fach zu. Der Dokumentationsentwurf nennt dafür eine Zahl, während die API ein Kürzel für Gang und Fach zurückgibt. Du vergleichst die Dokumentation mit der laufenden Implementierung.</p>
 <p>An einem Treffer, einer leeren Liste und einer ungültigen Eingabe lernst du, Parameterregeln, Antwortschema und Beispiele getrennt zu überprüfen. Nach der Korrektur mit Codex führst du dieselben Anfragen und einen Test für den bisherigen Verbraucher erneut aus.</p><ul class="goals"><li>HTTP-Anfrage, Antwort und OpenAPI-Vertrag für denselben Vorgang zuordnen</li><li>Normale Treffer, leere Trefferlisten und ungültige Anfragen als Fälle prüfen</li><li>Schema und Beispiele korrigieren und die Kompatibilität zum bestehenden Verbraucher testen</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>Entwickelnde und technische Redaktionen mit ersten Erfahrungen in JSON und der Kommandozeile.</p></section>
-        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Python 3 und moderner Browser für den Übungsserver</li><li>Grundkenntnisse in JSON und einfachen Terminalbefehlen</li><li>Zugang zu OpenAI Codex für eigene Codex-Schritte</li></ul></section>
+        <section><h2>Für wen sich der Kurs eignet</h2><p>Entwickelnde und technische Redaktionen mit ersten Erfahrungen in JSON und der Kommandozeile.</p>
+          <p><strong>Der Kurs passt zu dir, wenn du diese Aufgabe selbst lösen willst.</strong> HTTP-Anfrage, Antwort und OpenAPI-Vertrag für denselben Vorgang zuordnen</p></section>
+        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Python 3 und moderner Browser für den Übungsserver</li><li>Zugang zu OpenAI Codex für eigene Codex-Schritte</li><li>Grundkenntnisse in JSON und einfachen Terminalbefehlen</li></ul></section>
         <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-antwortfaelle-beobachten"><a class="chapter-link" href="#kursabschnitt-antwortfaelle-beobachten">HTTP-Antworten am lokalen Server prüfen</a></h3><p>Rufe einen Treffer, eine leere Trefferliste und einen überhöhten Grenzwert ab. Halte die reale Antwort für jeden Fall fest.</p></li><li><h3 id="kursabschnitt-schema-und-beispiel-abgleichen"><a class="chapter-link" href="#kursabschnitt-schema-und-beispiel-abgleichen">Schema, Regeln und Beispiele korrigieren</a></h3><p>Vergleiche Typen und Pflichtfelder sowie die dokumentierte Obergrenze mit den beobachteten Antwortfällen.</p></li><li><h3 id="kursabschnitt-verbraucher-weiter-pruefen"><a class="chapter-link" href="#kursabschnitt-verbraucher-weiter-pruefen">Bestehenden Verbraucher und Gegenprobe testen</a></h3><p>Wiederhole die Proben nach der Änderung und teste, ob der Verbraucher das Fach weiterhin lesen kann. Teste gezielt auch eine falsche Typregel.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Was ist der Unterschied zwischen Schema und Beispiel?</summary><p>Das Schema legt Regeln wie den Feldtyp fest. Das Beispiel zeigt einen konkreten Antwortwert, der diese Regeln erfüllen muss.</p></details>
 <details><summary>Wie prüfe ich die API nach der Dokumentationsänderung?</summary><p>Wiederhole die dokumentierten Anfragen am laufenden Übungsserver und prüfe den bestehenden Verbraucher. Ein absichtlich falscher Feldtyp zeigt, ob die Vertragsprüfung den Unterschied erkennt.</p></details></section>
 
-        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 4 Min. Video</div><h3><a href="/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">Einen lokalen MCP-Server mit OpenAI Codex verbinden</a></h3><p>Einen Python-Dienst über STDIO mit Codex verbinden</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 45 Min. Video</div><h3><a href="/kurse/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/">MCP-Werkzeuge mit Codex und Vertragstests prüfen</a></h3><p>Angekündigte Werkzeuge, Eingabeschema und tatsächliche Antworten vergleichen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-codex-eine-api-dokumentation-bauen-und-testen,einen-lokalen-mcp-server-mit-openai-codex-verbinden,mcp-werkzeuge-mit-codex-und-vertragstests-prufen">Diese Kurse im Detail vergleichen</a></p></section>
+        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 4 Min. Video</div><h3><a href="/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">Einen lokalen MCP-Server mit OpenAI Codex verbinden</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. Einen Python-Dienst über STDIO mit Codex verbinden</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 45 Min. Video</div><h3><a href="/kurse/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/">MCP-Werkzeuge mit Codex und Vertragstests prüfen</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. Angekündigte Werkzeuge, Eingabeschema und tatsächliche Antworten vergleichen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-codex-eine-api-dokumentation-bauen-und-testen,einen-lokalen-mcp-server-mit-openai-codex-verbinden,mcp-werkzeuge-mit-codex-und-vertragstests-prufen">Diese Kurse im Detail vergleichen</a></p></section>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>
@@ -107,11 +110,12 @@
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">Dominik Schuller</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" data-practice-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-practice-position="aside" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" data-practice-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-practice-position="aside" href="#mitmachbeispiel">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>
     <aside class="mobile-booking" aria-label="Udemy-Buchung" hidden>
+      <p class="mobile-course-title">Mit Codex eine API-Dokumentation bauen und testen</p>
       <a class="button button-dark" href="https://www.udemy.com/course/mit-codex-eine-api-dokumentation-bauen-und-testen/?referralCode=A96B7B265279460FEE1F" rel="sponsored" data-udemy-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-cta-position="mobile">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
     </aside>
   </main>
@@ -120,7 +124,7 @@
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

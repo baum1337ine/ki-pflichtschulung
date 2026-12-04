@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/","headline":"Ein Python-Projekt mit Codex und Tests beginnen","description":"Baue mit Codex einen Python-Prüfer für Wareneingangs-CSV. Aus sechs Belegen ermittelst du zwei gültige Buchungen, 13 Stück und vier Fehler.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Ein Python-Projekt mit Codex und Tests beginnen","item":"https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
@@ -41,8 +41,9 @@
     </div></section>
     <div class="wrap section topic-body">
       <article class="prose">
-        <p class="guide-byline">Von <a href="/dozent/">Dominik Schuller</a> · Stand <time datetime="2026-12-02">2. Dezember 2026</time></p>
-
+        <p class="guide-byline">Von <a href="/dozent/">Dominik Schuller</a> · Stand <time datetime="2026-12-02">2. Dezember 2026</time>
+          · <a href="/redaktion/">So prüfen wir die Beispiele</a></p>
+        <p class="guide-byline">Produkt- und Verfahrensgrundlage. <a href="https://docs.python.org/3/library/unittest.html">Python-Dokumentation zu unittest</a>.</p>
         <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
         <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>Ein kleiner Wareneingangsprüfer macht den ersten Projektauftrag überschaubar. Er liest eine CSV ein, meldet fehlerhafte Mengen mit Belegkennung und zählt gültige Mengen zusammen. Die Übung enthält sechs fiktive Zeilen und eine Soll-Liste. Damit kannst du eine vorgeschlagene Änderung von Codex direkt am Verhalten prüfen.</p><p><a href="/assets/uebungen/wareneingang-prueffaelle.csv" download>Fiktive Wareneingangs-CSV mit sechs Prüffällen herunterladen · CSV · 0,1 kB</a></p><p><a class="action-link" href="/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/">Passende Videovorschau mit Transkript</a></p><pre id="anleitung-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">beleg,artikel,menge
 WE-01,Schraube,12
@@ -54,10 +55,13 @@ WE-06,Adapter,</pre><button type="button" class="reset-button copy-data" data-co
         <section id="durchfuehrung"><h2>So gehst du vor</h2><ol class="steps"><li><h3>Die Regeln und das Berichtsformat festlegen</h3><p>Eine Menge besteht hier aus Dezimalziffern und hat einen Wert ab eins. Jede fehlerhafte Zeile erscheint mit Belegkennung und Fehlergrund im Bericht. Die Verarbeitung läuft mit der nächsten Zeile weiter. Der Abschluss nennt die Anzahl gültiger Zeilen und die Summe ihrer Mengen.</p></li><li><h3>Testfälle vor der Implementierung aufschreiben</h3><p>Lege für WE-01 und den unteren Grenzfall WE-04 je einen zulässigen Eintrag fest. Plane eigene Prüfungen für Null, Text, Dezimalzahl und leeres Feld. Verwende für den Gesamtbericht alle sechs Zeilen. Der Test soll auch zeigen, dass WE-04 nach den fehlerhaften Zeilen weiterhin verarbeitet wird.</p></li><li><h3>Einen begrenzten Auftrag für Codex formulieren</h3><p>Arbeite in einem separaten Übungsordner. Gib Codex die CSV, die Mengenregel und die Soll-Ergebnisse als Aufgabentext. Bitte um einen Parser und getrennte Tests für Eingabe und Bericht. Gehe die vorgeschlagenen Änderungen durch und führe die Tests selbst aus.</p></li><li><h3>Den Bericht außerhalb der Tests ansehen</h3><p>Führe das Werkzeug mit der Beispieldatei aus und lies die Ausgabe. Die Fehlerzeilen gehören den Belegen WE-02, WE-03, WE-05 und WE-06 zugeordnet. Vergleiche die Berichtssumme mit 12 plus 1 und prüfe, ob die Belegkennungen lesbar erscheinen.</p></li><li><h3>Einen zusätzlichen Grenzfall ergänzen</h3><p>Füge in einer Kopie die Zeile WE-07,Adapter,2 hinzu und prüfe, dass der Bericht nun drei gültige Buchungen, eine Gesamtmenge von 15 und weiterhin vier Fehler meldet. Der Zusatzfall prüft, ob die Summe wirklich aus dem Inhalt berechnet wird.</p></li></ol>
           <p><a href="/artikel/codex-python-mit-tests/#durchfuehrung">Diesen Prüfweg verlinken</a></p></section>
         <section id="soll-ergebnis"><h2>So prüfst du dein Ergebnis</h2><p>Die Grunddatei enthält zwei gültige Buchungen mit Menge 13. WE-02 ist null, WE-03 enthält Text, WE-05 ist eine Dezimalzahl und bei WE-06 fehlt die Menge. Alle vier Fälle erscheinen getrennt im Bericht. Mit der siebten Zeile steigen die Buchungen auf drei und die Summe auf 15.</p><p><strong>Häufiger Fehler.</strong> Die Umwandlung einer Dezimalzahl in eine Ganzzahl kann 2.5 still zu 2 machen. Prüfe die Eingabe gegen die festgelegte Regel, bevor du sie zur Summe addierst. Halte WE-05 als eigenen Testfall fest.</p><p><strong>Passender Kursabschnitt.</strong> <a href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/#kursabschnitt-parser-und-kommandozeile-entwickeln">Parser und Kommandozeile entwickeln</a></p>
-          <p><a href="/artikel/codex-python-mit-tests/#soll-ergebnis">Dieses Soll-Ergebnis verlinken</a></p>
+          <p><a href="/artikel/codex-python-mit-tests/#soll-ergebnis">Direkt zum Soll-Ergebnis</a>
+          <span id="soll-ergebnis-url" hidden>https://ki-pflichtschulung.online/artikel/codex-python-mit-tests/#soll-ergebnis</span>
+          <button type="button" class="reset-button" data-copy="soll-ergebnis-url" hidden>Link zum Soll-Ergebnis kopieren</button>
+          <span id="soll-ergebnis-url-status" class="data-status" role="status"></span></p>
           <a class="button button-dark" href="https://www.udemy.com/course/openai-codex-python-praxisprojekt-von-null-bis-release/?referralCode=58559D12B97BD5141EF7" rel="sponsored" data-udemy-course="openai-codex-python-praxisprojekt-von-null-bis-release" data-cta-position="guide_result">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></section>
 
-        <section><h2>Offizielle Quellen</h2><ul class="text-links"><li><a href="https://docs.python.org/3/library/unittest.html">Python-Dokumentation zu unittest</a></li></ul></section>
+        <section id="quellen"><h2>Offizielle Quellen</h2><ul class="text-links"><li><a href="https://docs.python.org/3/library/unittest.html">Python-Dokumentation zu unittest</a></li></ul></section>
 
       </article>
       <aside class="guide"><h2>Hier kannst du weiterüben</h2>
@@ -72,7 +76,7 @@ WE-06,Adapter,</pre><button type="button" class="reset-button copy-data" data-co
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

@@ -5,13 +5,19 @@
   const visible = new Set();
   const mobile = matchMedia('(max-width: 700px)');
   let observer;
+  function updateScrollSpace() {
+    const height = bar.hidden ? 0 : bar.getBoundingClientRect().height + 12;
+    document.documentElement.style.setProperty('--booking-dock-space', height + 'px');
+  }
 
   function refresh() {
     if (!mobile.matches) {
       bar.hidden = true;
+      updateScrollSpace();
       return;
     }
     if (!bar.contains(document.activeElement)) bar.hidden = visible.size > 0;
+    updateScrollSpace();
   }
 
   function observeButtons() {
@@ -34,6 +40,15 @@
   }
 
   bar.addEventListener('focusout', () => requestAnimationFrame(refresh));
+  document.addEventListener('focusin', event => {
+    if (!mobile.matches || bar.hidden || bar.contains(event.target) || !event.target.matches(':focus-visible')) return;
+    requestAnimationFrame(() => {
+      if (bar.hidden) return;
+      const overlap = event.target.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
+      if (overlap >= 0) window.scrollBy({top: overlap + 14, behavior: 'instant'});
+    });
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(updateScrollSpace).observe(bar);
   mobile.addEventListener('change', observeButtons);
   observeButtons();
 })();

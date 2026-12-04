@@ -18,12 +18,12 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://ki-pflichtschulung.online/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/"},{"@type":"ListItem","position":2,"url":"https://ki-pflichtschulung.online/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/"},{"@type":"ListItem","position":3,"url":"https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Kursvergleich","item":"https://ki-pflichtschulung.online/kurse/vergleichen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
   <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/kurse/vergleich.js?v=e6cf05e13f" defer></script>
+  <script src="/kurse/vergleich.js?v=d6528de558" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -38,7 +38,9 @@
       <h1>KI-Kurse auf Udemy vergleichen</h1><p>Vergleiche Lernziele, Niveau, Voraussetzungen und Laufzeit deiner Auswahl. Drei Beispielkurse helfen beim Einstieg.</p>
     </div></section>
     <section class="wrap section">
-      <form class="compare-picker" id="kursvergleich-auswahl" data-defaults="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten,daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht,openai-codex-python-praxisprojekt-von-null-bis-release" data-index="/kurse/vergleichsdaten.json?v=5b23913280" hidden>
+      <form class="compare-picker" id="kursvergleich-auswahl" data-defaults="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten,daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht,openai-codex-python-praxisprojekt-von-null-bis-release" data-index="/kurse/vergleichsdaten.json?v=559f80c84e" hidden>
+        <p><label for="vergleich-suche">Kurse nach Titel oder Werkzeug filtern</label>
+        <input type="search" id="vergleich-suche" maxlength="160" autocomplete="off"></p>
         <fieldset><legend>Eigene Kurse vergleichen</legend><div class="compare-fields"><div><label for="vergleich-1">Kurs 1</label><select id="vergleich-1" name="kurs" required><option value="">Kurs auswählen</option></select></div><div><label for="vergleich-2">Kurs 2</label><select id="vergleich-2" name="kurs" required><option value="">Kurs auswählen</option></select></div><div><label for="vergleich-3">Kurs 3 (optional)</label><select id="vergleich-3" name="kurs"><option value="">Kurs auswählen</option></select></div></div></fieldset>
         <button type="submit" class="button button-dark">Auswahl vergleichen</button>
         <label class="compare-actions"><input id="vergleich-unterschiede" type="checkbox"> Nur Unterschiede anzeigen</label>
@@ -46,16 +48,20 @@
         <p id="vergleich-status" role="status"></p>
       </form>
       <p id="vergleich-ladestatus" role="status" hidden></p>
+      <a class="action-link" id="vergleich-neuladen" href="/kurse/vergleichen/" hidden>Auswahl erneut laden</a>
       <div class="table-wrap">
         <table class="comparison" role="table"><caption>Lernziel, Einstieg und Zeitaufwand</caption>
           <thead role="rowgroup"><tr role="row"><th scope="col">Kurs</th><th scope="col" data-compare-field="goal">Ergebnis</th><th scope="col" data-compare-field="level">Für wen</th>
-          <th scope="col" data-compare-field="requires">Voraussetzungen</th><th scope="col" data-compare-field="duration">Videolänge</th><th scope="col">Buchung</th></tr></thead>
+          <th scope="col" data-compare-field="requires">Voraussetzungen</th><th scope="col" data-compare-field="duration">Videolänge</th>
+          <th scope="col" data-compare-field="trial">Arbeitsprobe</th><th scope="col">Ausprobieren</th><th scope="col">Buchung</th></tr></thead>
           <tbody id="vergleich-liste" role="rowgroup"><tr role="row">
           <th scope="row" role="rowheader"><a href="/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">NotebookLM für Einsteiger: Quellen prüfen und auswerten</a></th>
           <td role="cell" data-compare-field="goal"><span class="comparison-key" aria-hidden="true">Ergebnis</span>Widersprüche zwischen Dokumenten mit Fundstellen klären</td>
           <td role="cell" data-compare-field="level"><span class="comparison-key" aria-hidden="true">Für wen</span>Einstieg</td>
           <td role="cell" data-compare-field="requires"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span><ul class="compare-requirements"><li>Browser und Internetverbindung.</li><li>Ein Google-Konto mit Zugriff auf NotebookLM beziehungsweise Gemini Notebook. Die fiktiven Quellen sind im Kursmaterial enthalten.</li></ul></td>
           <td role="cell" data-compare-field="duration"><span class="comparison-key" aria-hidden="true">Videolänge</span>1 Std. 59 Min. Video</td>
+          <td role="cell" data-compare-field="trial"><span class="comparison-key" aria-hidden="true">Arbeitsprobe</span>Das Unterrichtsblatt sieht etwa 15 Minuten für zwei Prüfrunden vor.</td>
+          <td role="cell"><a class="action-link" href="/artikel/notebooklm-quellen-pruefen/#ausgangsdaten">Arbeitsprobe</a> · <a class="action-link" href="/vorschauen/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">Video</a></td>
           <td role="cell"><a class="action-link" href="https://www.udemy.com/course/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/?referralCode=31E3D691A996EA696E52" rel="sponsored" data-udemy-course="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten" data-cta-position="comparison">Kurs und Preis auf Udemy ansehen</a></td>
         </tr><tr role="row">
           <th scope="row" role="rowheader"><a href="/kurse/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/">Daten mit ChatGPT prüfen: Von der CSV zum Monatsbericht</a></th>
@@ -63,18 +69,23 @@
           <td role="cell" data-compare-field="level"><span class="comparison-key" aria-hidden="true">Für wen</span>Einstieg</td>
           <td role="cell" data-compare-field="requires"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span><ul class="compare-requirements"><li>Zugang zu ChatGPT für die gezeigten CSV-Arbeitsschritte.</li><li>Ein Tabellenprogramm oder eine andere Möglichkeit zur unabhängigen Kontrollrechnung.</li></ul></td>
           <td role="cell" data-compare-field="duration"><span class="comparison-key" aria-hidden="true">Videolänge</span>47 Min. Video</td>
+          <td role="cell" data-compare-field="trial"><span class="comparison-key" aria-hidden="true">Arbeitsprobe</span>Plane ungefähr 10 Minuten für Filter, Summe und Gegenprobe ein.</td>
+          <td role="cell"><a class="action-link" href="/praxis/csv-monatsbericht-nachrechnen/#aufgabe">Arbeitsprobe</a> · <a class="action-link" href="/vorschauen/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/">Video</a></td>
           <td role="cell"><a class="action-link" href="https://www.udemy.com/course/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/?referralCode=5451AED953BC5B3BC4ED" rel="sponsored" data-udemy-course="daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht" data-cta-position="comparison">Kurs und Preis auf Udemy ansehen</a></td>
         </tr><tr role="row">
           <th scope="row" role="rowheader"><a href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/">OpenAI Codex: Python-Praxisprojekt von Null bis Release</a></th>
           <td role="cell" data-compare-field="goal"><span class="comparison-key" aria-hidden="true">Ergebnis</span>Einen Python-Prüfer vom Briefing bis zum Release bauen</td>
           <td role="cell" data-compare-field="level"><span class="comparison-key" aria-hidden="true">Für wen</span>Praxis mit Vorkenntnissen</td>
-          <td role="cell" data-compare-field="requires"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span><ul class="compare-requirements"><li>Python, Git und ein Terminal für die lokalen Übungen</li><li>Codex-Zugang für eigene Codex-Durchläufe</li></ul></td>
+          <td role="cell" data-compare-field="requires"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span><ul class="compare-requirements"><li>Codex-Zugang für eigene Codex-Durchläufe</li><li>Python, Git und ein Terminal für die lokalen Übungen</li></ul></td>
           <td role="cell" data-compare-field="duration"><span class="comparison-key" aria-hidden="true">Videolänge</span>1 Std. 54 Min. Video</td>
+          <td role="cell" data-compare-field="trial"><span class="comparison-key" aria-hidden="true">Arbeitsprobe</span>Etwa 12–18 Minuten mit vorbereitetem Python.</td>
+          <td role="cell"><a class="action-link" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/#mitmachbeispiel">Arbeitsprobe</a> · <a class="action-link" href="/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/">Video</a></td>
           <td role="cell"><a class="action-link" href="https://www.udemy.com/course/openai-codex-python-praxisprojekt-von-null-bis-release/?referralCode=58559D12B97BD5141EF7" rel="sponsored" data-udemy-course="openai-codex-python-praxisprojekt-von-null-bis-release" data-cta-position="comparison">Kurs und Preis auf Udemy ansehen</a></td>
         </tr></tbody>
         </table>
       </div>
       <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
+      <p>Vergleiche nach Aufgabe. <a href="/kurse/vergleichen/?kurse=notebooklm-fur-einsteiger-quellen-prufen-und-auswerten,notebooklm-fur-einsteiger-quellen-prufen-und-auswerten,ollama-im-buro-dokumente-lokal-prufen-und-belegen">Quellen mit drei Werkzeugen prüfen</a></p>
       <p><a href="/kurse/">Zum vollständigen Katalog</a> · <a href="/artikel/chatgpt-notebooklm-quellen-vergleich/">Zwei Werkzeuge an derselben Quellenaufgabe vergleichen</a></p>
     </section>
   </main>
@@ -83,7 +94,7 @@
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

@@ -187,5 +187,689 @@
       "title": "Eine Terminänderung am Original prüfen",
       "copy": "Im Kurs prüfst du, wie sich ein Ersatzbeschluss auf die unveränderten Angaben im Register auswirkt."
     }
+  },
+  "mit-chatgpt-fachbegriffe-konsistent-verwenden": {
+    "title": "Zwei Werkstattzustände im Glossar voneinander abgrenzen",
+    "intro": "Auf einer fiktiven Arbeitskarte steht in A01, dass die Unterlagen vollständig sind und die Prüfung noch aussteht. A02 dokumentiert die abgeschlossene Prüfung mit Freigabe. Die Arbeitsfassung verwendet in beiden Zeilen das Wort „freigegeben“.",
+    "input": "A01: Unterlagen vollständig. Prüfung ausstehend.\nA02: Prüfung abgeschlossen. Freigabe erteilt.\nAlte Zuordnung für beide Zeilen: freigegeben.\nGlossar: T01 „prüfbereit“, T02 „freigegeben“.",
+    "steps": [
+      "Ordne A01 dem Zustand „prüfbereit“ mit der Kennung T01 zu. Trage A01 als Beleg zu T01 ein.",
+      "Ordne A02 dem Zustand „freigegeben“ mit der Kennung T02 zu. Trage A02 als Beleg zu T02 ein.",
+      "Korrigiere A01 in der Arbeitsfassung und prüfe beide Textstellen erneut anhand der Zustandsbeschreibung."
+    ],
+    "result": "A01 bekommt T01 „prüfbereit“. A02 behält T02 „freigegeben“.",
+    "heroResult": "A01 bekommt T01 „prüfbereit“. A02 behält T02 „freigegeben“.",
+    "counterexample": "Setze in A01 testweise wieder die im Glossar vorhandene Benennung „freigegeben“ ein. Der Befund zu A01 wechselt auf T02 statt T01. A02 bleibt korrekt. Die Benennung „freigegeben“ ist für andere Stellen weiterhin gültig.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Benennungen und Bedeutungen abgrenzen",
+      "copy": "Vergib stabile Kennungen, trenne Prozesszustände und lege fest, für welche Texte, Sprachen und Fassungen das Glossar gilt."
+    }
+  },
+  "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
+    "title": "Ein gültiges JSON-Ergebnis fachlich prüfen",
+    "intro": "Eine Werkstattnotiz enthält die Kennung W-18 und vier Kisten. Ein Rückgabetag fehlt. Zwei Modellantworten erfüllen das erwartete Format. A nennt vier Kisten und das Feld rückgabe ist leer. B nennt fünf Kisten und Freitag als Rückgabetag.",
+    "input": "Original W-18: 4 Kisten, Rückgabetag offen.\nAusgabe A: menge=4, rueckgabe=null.\nAusgabe B: menge=5, rueckgabe=Freitag.",
+    "steps": [
+      "Lege Kennung, Menge und fehlende Rückgabe als einzelne Sollwerte fest.",
+      "Bewerte zuerst die Form, anschließend die drei Werte jeder Antwort.",
+      "Halte fest, welche Antwort du für die Übergabe freigibst."
+    ],
+    "result": "Beide Ausgaben sind formal gültig. A hat die richtige Menge und lässt die Rückgabe offen. B enthält zwei fachliche Abweichungen.",
+    "heroResult": "Beide Ausgaben sind formal gültig. A hat die richtige Menge und lässt die Rückgabe offen. B enthält zwei fachliche Abweichungen.",
+    "counterexample": "Die Originalnotiz wird um den bestätigten Rückgabetag Freitag ergänzt. Die Rückgabeangabe von B stimmt nun. Ihre Menge bleibt falsch. A deckt die bestätigte Rückgabe noch nicht ab.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Format und Antwortinhalt prüfen",
+      "copy": "Kontrolliere sowohl die Lesbarkeit als JSON als auch die tatsächlichen Werte. Beobachte getrennt, was sich durch ein Ausgabeschema ändert."
+    }
+  },
+  "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
+    "title": "Ein fehlendes Pflichtfeld am Alt-Client erklären",
+    "intro": "Für einen fiktiven Leihvorgang erwartet die bestehende Oberfläche das Feld return_by mit dem Wert 16:00. Ein Entwurf liefert return_time mit dem Wert 16:00. Seine Textantwort nennt 17:00.",
+    "input": "Alt-Client erwartet: return_by=16:00.\nNeuer Entwurf liefert: return_time=16:00.\nSichtbare Textantwort: Rückgabe um 17:00.",
+    "steps": [
+      "Vergleiche die erwarteten Felder mit dem strukturierten Ergebnis.",
+      "Prüfe danach getrennt den Zeitpunkt in der sichtbaren Textantwort.",
+      "Formuliere als Abnahmekriterien, welches Feld und welche Uhrzeiten der nächste Test sehen soll."
+    ],
+    "result": "Der Alt-Client braucht das Feld return_by. Strukturierte und sichtbare Ausgabe müssen beide 16:00 liefern.",
+    "heroResult": "Der Alt-Client braucht das Feld return_by. Strukturierte und sichtbare Ausgabe müssen beide 16:00 liefern.",
+    "counterexample": "Die nächste Fassung enthält zusätzlich einen optionalen Abholhinweis. Die drei alten Abnahmekriterien gelten weiterhin. Eine Gegenprobe ohne Abholhinweis funktioniert ebenfalls.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Änderung für beide Verbraucher abnehmen",
+      "copy": "Prüfe das bekannte Rückgabefeld im strukturierten Ergebnis und den sichtbaren Zeitpunkt im Text. Der neue Abholhinweis bleibt optional."
+    }
+  },
+  "mit-codex-eine-web-app-mehrsprachig-machen": {
+    "title": "Zwei UTC-Termine beim Sprachwechsel richtig anzeigen",
+    "intro": "Eine fiktive Buchungsseite speichert am 20. Januar 17:30 UTC und am 20. Juli 16:30 UTC. Der Veranstaltungsort verwendet Europe/Berlin. Die Gebühr beträgt jeweils 24 Euro.",
+    "input": "20.01. · 17:30 UTC · 24 EUR · 1 Platz\n20.07. · 16:30 UTC · 24 EUR · 1 Platz\nVeranstaltungsort: Europe/Berlin",
+    "steps": [
+      "Stelle Deutsch und Englisch ein und prüfe Datum, Uhrzeit und Eurobetrag bei beiden Terminen.",
+      "Wechsle die Sprache per Tastatur und prüfe den sichtbaren Fokus.",
+      "Stelle die Juli-Zeile auf einen freien Platz und kontrolliere die Einzahl in beiden Sprachen."
+    ],
+    "result": "Beide Termine ergeben 18:30 Uhr Berliner Zeit, im 12-Stunden-Format 6:30 PM. EUR und Singular bleiben korrekt.",
+    "heroResult": "Beide Termine ergeben 18:30 Uhr Berliner Zeit, im 12-Stunden-Format 6:30 PM. EUR und Singular bleiben korrekt.",
+    "counterexample": "Ändere die Platzanzahl von eins auf drei und prüfe die Zeile bei 340 Pixeln. Die Beschriftung wechselt in beiden Sprachen in die Mehrzahl. Datum und Eurogebühr bleiben der richtigen Buchung zugeordnet.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Datum, Gebühren und freie Plätze prüfen",
+      "copy": "Stelle beide Sprachen ein. Vergleiche die sichtbaren Angaben für Winter- und Sommertermine sowie für null, einen und mehrere freie Plätze."
+    }
+  },
+  "mit-codex-eine-api-dokumentation-bauen-und-testen": {
+    "title": "Den Typ eines Fachkürzels im API-Vertrag abgleichen",
+    "intro": "Eine fiktive Antwort enthält das Feld fach mit dem Wert A-07. Im OpenAPI-Dokument steht integer und das Beispiel lautet 7. Der bisherige Verbraucher zeigt die Zeichenfolge als Fachkürzel an.",
+    "input": "Reale Beispielantwort: {\"fach\":\"A-07\"}\nOpenAPI-Entwurf: type=integer, example=7\nVerbraucher zeigt: A-07",
+    "steps": [
+      "Vergleiche den tatsächlichen Wert mit Typregel und Beispielwert.",
+      "Passe in der Dokumentationskopie Typ und Beispiel an die beobachtete Antwort an.",
+      "Prüfe anhand einer Wiederholung, ob derselbe Verbraucher das Fach unverändert anzeigen kann."
+    ],
+    "result": "Das lokale Schema erwartet string und zeigt A-07 als Beispiel. Die Antwort und der Verbraucher behalten A-07 bei.",
+    "heroResult": "Das lokale Schema erwartet string und zeigt A-07 als Beispiel. Die Antwort und der Verbraucher behalten A-07 bei.",
+    "counterexample": "Setze in einer Testkopie den Typ wieder auf integer, während die API unverändert antwortet. Die Vertragsprüfung schlägt beim Fachkürzel fehl. Der dokumentierte Fehler lässt sich dem Feld eindeutig zuordnen.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Schema, Regeln und Beispiele korrigieren",
+      "copy": "Vergleiche Typen und Pflichtfelder sowie die dokumentierte Obergrenze mit den beobachteten Antwortfällen."
+    }
+  },
+  "mit-codex-eine-browser-app-offline-bereitstellen": {
+    "title": "Eine offline geänderte Wartungsaufgabe wiederfinden",
+    "intro": "Die vorbereitete Liste liegt unter einer festen lokalen Adresse. Aufgabe A ist erledigt. Nach dem Serverstopp soll auch Aufgabe B als erledigt gespeichert werden.",
+    "input": "Vorbereitete lokale App-Adresse: /wartung am bisherigen Port\nVor dem Serverstopp: A=erledigt, B=offen\nOffline-Aktion: B als erledigt speichern und dieselbe Adresse neu öffnen",
+    "steps": [
+      "Prüfe separat, ob die Serveranfrage fehlschlägt.",
+      "Markiere B in der noch nutzbaren App und öffne die Adresse erneut.",
+      "Kontrolliere die beiden Haken und den Zähler."
+    ],
+    "result": "A und B bleiben an derselben vorbereiteten Adresse als erledigt gespeichert. Die Anzeige nennt zwei erledigte Aufgaben.",
+    "heroResult": "A und B bleiben an derselben vorbereiteten Adresse als erledigt gespeichert. Die Anzeige nennt zwei erledigte Aufgaben.",
+    "counterexample": "Öffne dieselbe App auf einem bisher unvorbereiteten Port bei gestopptem Server. Der ursprüngliche Nachweis gilt nur für die vorbereitete Adresse. Der neue Port hat seinen eigenen Ursprung und startet die Offline-App erst nach vorbereitendem Besuch.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Aufgabenänderungen im Browser erhalten",
+      "copy": "Ändere den Status einer Aufgabe offline. Prüfe nach einem Neuaufruf die konkrete Aufgabe und den Zähler."
+    }
+  },
+  "gemini-notebook-forschungsstand-mit-quellen-prufen": {
+    "title": "Prozentwerte einer fiktiven Studie korrekt beschreiben",
+    "intro": "Eine Übungsstudie berichtet 60 Prozent richtige Lösungen ohne Assistenz und 72 Prozent während der Assistenz. Der Entwurf behauptet einen dauerhaften Zuwachs um 12 Prozent.",
+    "input": "Fiktive Studie S-03:\nOhne Assistenz: 60 von 100 Lösungen korrekt.\nWährend der Assistenz: 72 von 100 korrekt.\nEntwurf: „Dauerhafter Zuwachs um 12 Prozent“.",
+    "steps": [
+      "Berechne absolute Differenz und relative Veränderung.",
+      "Lies nach, wann die Studie gemessen hat.",
+      "Formuliere einen neuen Satz mit Zahlen, Vergleich und Messzeitpunkt."
+    ],
+    "result": "Gemessen wurden 12 Prozentpunkte Unterschied oder relativ 20 Prozent. Die 72 Prozent beziehen sich auf die Messung während der Assistenz.",
+    "heroResult": "Gemessen wurden 12 Prozentpunkte Unterschied oder relativ 20 Prozent. Die 72 Prozent beziehen sich auf die Messung während der Assistenz.",
+    "counterexample": "Die Studie erhebt später ohne Assistenz 62 Prozent. Der spätere Wert wird separat ausgewiesen. Gegenüber 60 Prozent beträgt seine Differenz zwei Prozentpunkte.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Notebook-Antworten an Originalen prüfen",
+      "copy": "Kontrolliere Zahlen und Messzeitpunkt. Trenne relative Prozente von absoluten Prozentpunkten."
+    }
+  },
+  "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {
+    "title": "Einen fiktiven Lieferantentext versandfertig prüfen",
+    "intro": "Der aktuelle Beleg bestätigt die Abholung am Donnerstag um 14 Uhr. Der Entwurf nennt Mittwoch und enthält eine Einstufung, die laut Fallszenario nur intern verwendet werden darf.",
+    "input": "Aktuell bestätigter Beleg: Donnerstag, 14 Uhr.\nEntwurf an den Lieferanten: „Abholung am Mittwoch. Interne Einstufung A.“\nÜbungsregel: Einstufung A ist nur intern freigegeben.",
+    "steps": [
+      "Vergleiche den Termin mit der gültigen Belegfassung.",
+      "Markiere die Einstufung nach der Freigaberegel für den Lieferanten.",
+      "Formuliere eine korrigierte Versandfassung und prüfe sie am Original."
+    ],
+    "result": "Die Versandfassung nennt Donnerstag um 14 Uhr. Der interne Vermerk bleibt separat. Das Prüfblatt verweist auf den bestätigten Beleg.",
+    "heroResult": "Die Versandfassung nennt Donnerstag um 14 Uhr. Der interne Vermerk bleibt separat. Das Prüfblatt verweist auf den bestätigten Beleg.",
+    "counterexample": "Die Abholung am Donnerstag steht im neuesten Beleg nur noch als Vorschlag. Die Information bleibt bis zur Bestätigung offen. Die Versandfassung darf Donnerstag nicht als vereinbarten Termin darstellen.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Sachliche Richtigkeit und Freigabe prüfen",
+      "copy": "Gleiche jede wesentliche Aussage ab und dokumentiere offene Fragen zur Nutzung und Weitergabe."
+    }
+  },
+  "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {
+    "title": "Einen verspätet verfügbaren Beleg in der Schichtplanung berücksichtigen",
+    "intro": "Fall H-8 benötigt 25 Minuten Fachprüfung. Das qualifizierte Fenster endet um 15 Uhr. Der Beleg liegt erst ab 14:45 Uhr vollständig vor.",
+    "input": "Fall H-8: 25 Minuten Fachprüfung.\nBeleg vollständig ab 14:45 Uhr.\nQualifiziertes Dienstfenster bis 15:00 Uhr.",
+    "steps": [
+      "Berechne die verfügbare Fachzeit nach dem Eingang.",
+      "Notiere die Mindestverzögerung bei durchgehend verfügbarer Fachkraft.",
+      "Dokumentiere die nächste Handlung und lasse die Übernahme im Übungsfall bestätigen."
+    ],
+    "result": "Es stehen 15 Minuten zur Verfügung. Zehn Minuten fehlen. In der Übergabe stehen bestätigter Empfänger und nächster Prüftermin.",
+    "heroResult": "Es stehen 15 Minuten zur Verfügung. Zehn Minuten fehlen. In der Übergabe stehen bestätigter Empfänger und nächster Prüftermin.",
+    "counterexample": "Eine qualifizierte Vertretung bestätigt lückenlose Verfügbarkeit bis 15:10 Uhr. Der Fall passt gerade in das erweiterte Fenster. Der Plan kann ihn unter dieser bestätigten Annahme bis 15:10 Uhr eintragen.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Qualifizierte Dienstfenster nachrechnen",
+      "copy": "Vergleiche Standarddienst und bestätigte Vertretung. Kennzeichne fehlende Belege und nicht eingeplante Arbeit."
+    }
+  },
+  "personalplanung-mit-ki-skills-und-lernbudget-prufen": {
+    "title": "Zusätzliche Lernplätze in zwei Szenarien einplanen",
+    "intro": "Bestätigt sind fünf Plätze für Rolle A und drei für Rolle B. In eine Gruppe passen vier Personen. Der Traineraufwand beträgt je Termin zwei Stunden.",
+    "input": "Beleg A: 5 bestätigte Lernplätze.\nBeleg B: 3 bestätigte Lernplätze.\nKapazität: 4 Personen je Gruppe. Aufwand: 2 Trainerstunden je Termin.",
+    "steps": [
+      "Rechne die Zahl gemeinsamer Gruppentermine.",
+      "Rechne getrennte Termine je Rolle und den jeweiligen Traineraufwand.",
+      "Schreibe die Annahme auf, unter der beide Rollen gemeinsam teilnehmen können."
+    ],
+    "result": "Gemeinsame Gruppen brauchen zwei Termine und vier Trainerstunden. Getrennte Gruppen brauchen drei Termine und sechs Trainerstunden.",
+    "heroResult": "Gemeinsame Gruppen brauchen zwei Termine und vier Trainerstunden. Getrennte Gruppen brauchen drei Termine und sechs Trainerstunden.",
+    "counterexample": "Für Rolle B werden zwei weitere Plätze bestätigt. Gemeinsame Gruppen benötigen jetzt drei Termine und sechs Stunden. Getrennte Gruppen brauchen vier Termine und acht Stunden.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Gruppen, Termine und Aufwand berechnen",
+      "copy": "Prüfe Plätze je Termin, Trainerzeit und Teilnahmezeit für beide Gruppierungsvarianten."
+    }
+  },
+  "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
+    "title": "Eine bestätigte Plan-Ist-Quote mit offener Nachmeldung berechnen",
+    "intro": "Zwei fiktive Kostenstellen haben zusammen einen Plan von 100.000 Euro und ein bestätigtes Ist von 106.000 Euro. Eine zusätzliche Meldung über 2.000 Euro wartet auf Prüfung.",
+    "input": "Plan gesamt: 100.000 EUR.\nBestätigtes Ist: 106.000 EUR.\nOffene Nachmeldung desselben Zeitraums: 2.000 EUR.",
+    "steps": [
+      "Rechne absolute Abweichung und Prozentwert gegen den Gesamtplan.",
+      "Führe die offene Meldung mit ihrer Quelle separat.",
+      "Formuliere die bestätigte Zahl für die Monatsübergabe."
+    ],
+    "result": "Der bestätigte Mehrbetrag ist 6.000 EUR oder 6 Prozent des Plans. Die Nachmeldung wird mit Prüfschritt getrennt geführt.",
+    "heroResult": "Der bestätigte Mehrbetrag ist 6.000 EUR oder 6 Prozent des Plans. Die Nachmeldung wird mit Prüfschritt getrennt geführt.",
+    "counterexample": "Die 2.000 Euro werden vollständig bestätigt und demselben Zeitraum zugeordnet. Das Ist steigt auf 108.000 Euro. Bei unverändertem Plan beträgt die Abweichung 8.000 Euro beziehungsweise 8 Prozent.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Abweichung und Gesamtquote rechnen",
+      "copy": "Nimm für die Gesamtquote den passenden Gesamtplan. Dokumentiere Einzelquoten ohne tragfähigen Nenner als offen."
+    }
+  },
+  "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {
+    "title": "Eine fiktive Ausschreibungsanforderung an der Quelle prüfen",
+    "intro": "Eine freigegebene Rolle prüft Geräteanfragen auf Vollständigkeit und dokumentiert offene Fälle. Der KI-Entwurf ergänzt eine Leitungsfunktion und ein bestimmtes KI-Werkzeug als Voraussetzung.",
+    "input": "Freigegebene Rolle: Geräteanfragen auf Vollständigkeit prüfen und offene Fälle dokumentieren.\nKI-Entwurf: „Leitet das Team und muss ein bestimmtes KI-Werkzeug beherrschen“.",
+    "steps": [
+      "Markiere im Entwurf die Aufgaben mit Freigabe im aktuellen Rollenbeleg.",
+      "Halte die zusätzlichen Voraussetzungen als offene Rückfragen fest.",
+      "Schreibe eine Kurzfassung mit einem beobachtbaren Arbeitsergebnis."
+    ],
+    "result": "Die Anforderung lautet: Offene Fälle nachvollziehbar dokumentieren. Leitungsfunktion und Werkzeugpflicht bleiben bis zu einem Beleg offen.",
+    "heroResult": "Die Anforderung lautet: Offene Fälle nachvollziehbar dokumentieren. Leitungsfunktion und Werkzeugpflicht bleiben bis zu einem Beleg offen.",
+    "counterexample": "Ein älterer Rollenbeleg nennt die Leitungsfunktion, die aktuelle Fassung dokumentiert ihre Streichung. Die aktuelle freigegebene Fassung ist maßgeblich. Vermerke die Änderung im Prüfblatt und übernimm die frühere Anforderung nicht in die neue Ausschreibung.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Kompetenzen aus dem gültigen Rollenstand ableiten",
+      "copy": "Vergleiche aktuelle und alte Aufgabenbeschreibungen. Formuliere ein beobachtbares Arbeitsergebnis."
+    }
+  },
+  "ki-fur-customer-success-abwanderung-fruh-erkennen": {
+    "title": "Ein Konto genau am Grenzwert einstufen",
+    "intro": "Bei einem fiktiven Konto sind in zwei vergleichbaren Zeitfenstern 40 und 26 aktive Planende erfasst. Der bestätigte Verlängerungstermin liegt 30 Tage entfernt. Zwei Supportkontakte beschreiben dieselbe nicht blockierende Störung.",
+    "input": "Vergleichbare Zeitfenster: 40 und 26 aktive Planende.\nVerlängerung bestätigt in 30 Tagen.\nZwei Kontakte zur selben nicht blockierenden Störung.\nPrüfschwelle: Rückgang mindestens 35 Prozent.",
+    "steps": [
+      "Berechne den Nutzungsrückgang. Vergleiche ihn mit der Schwelle von mindestens 35 Prozent und den Verlängerungstermin mit der Grenze von 30 Tagen.",
+      "Entscheide anhand der Vorgangsnotizen, ob die zwei Kontakte eine oder zwei bestätigte Beschwerdeepisoden ergeben.",
+      "Begründe eine Prüfpriorität und formuliere eine nächste interne Handlung mit zuständiger Rolle und Termin."
+    ],
+    "result": "Der Rückgang erreicht genau 35 Prozent. Zwei Kontakte betreffen eine Episode. Für den nächsten Betreuungsschritt werden Verlängerung und bestätigte Episode separat notiert.",
+    "heroResult": "Der Rückgang erreicht genau 35 Prozent. Zwei Kontakte betreffen eine Episode. Für den nächsten Betreuungsschritt werden Verlängerung und bestätigte Episode separat notiert.",
+    "counterexample": "Ersetze die 26 durch 27 aktive Planende. Alle anderen Angaben bleiben gleich. Der Rückgang beträgt 32,5 Prozent. Die 35-Prozent-Schwelle wird verfehlt. Verlängerungsdatum und Zahl der bestätigten Beschwerdeepisoden ändern sich nicht.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Die nächste Betreuungshandlung bestimmen",
+      "copy": "Du prüfst Nutzungsrückgang, bestätigte Produktstörung und Aktivierungsphase getrennt und hältst offene Angaben sichtbar."
+    }
+  },
+  "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {
+    "title": "Zwei gleich bewertete Übergaben verschieden weiterleiten",
+    "intro": "Zwei fiktive Übergaben zum Prüfgerät K-305 erreichen dieselbe Punktzahl. Eine stützt den Status auf eine Chatnachricht. Die andere nennt den passenden Prüfbeleg, lässt dabei aber eine Uhrzeit offen.",
+    "input": "Übergabe A: Gerät K-305, Status aus einer Chatnachricht.\nÜbergabe B: Gerät K-305, gültiger Prüfbeleg, Uhrzeit offen.\nBeide haben dieselbe Gesamtpunktzahl.",
+    "steps": [
+      "Lege fest, welchen Quellenbezug beide Übergaben erfüllen müssen, und begründe die Regel in einem Satz.",
+      "Ordne jeder Übergabe einen Lernpfad zu. Prüfe dabei, ob eine falsche Quelle Vorrang vor der Gesamtpunktzahl bekommt.",
+      "Schreibe für jede Übergabe eine Rückmeldung mit einem konkreten nächsten Bearbeitungsschritt."
+    ],
+    "result": "A erhält die Übung zur Quellenprüfung. B übt fehlende Übergabeangaben. Die identische Punktzahl führt zu zwei unterschiedlichen Aufgaben.",
+    "heroResult": "A erhält die Übung zur Quellenprüfung. B übt fehlende Übergabeangaben. Die identische Punktzahl führt zu zwei unterschiedlichen Aufgaben.",
+    "counterexample": "Ergänze in der ersten Übergabe den korrekten Prüfbeleg, lasse aber die Uhrzeit ebenfalls offen. Die Empfehlung wechselt zur Übung für fehlende Übergabeangaben. Die zuvor falsche Quelle ist nach der Korrektur kein Grund für denselben Lernpfad.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Arbeitsproben bewerten und Feedback geben",
+      "copy": "Entwirf eine gemeinsame Arbeitsprobe mit klaren Kriterien. Vergleiche zwei Bewertungen und präzisiere Kriterien, die sich überschneiden."
+    }
+  },
+  "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {
+    "title": "Zwei Quoten aus denselben Auftragsdaten berechnen",
+    "intro": "In einer fiktiven Liste stehen zehn erledigte Aufträge. Ein Auftrag ist doppelt eingetragen, bei einem weiteren fehlt die gemessene Dauer. Die Frage lautet, wie viele eindeutige Fälle innerhalb von 100 Minuten bearbeitet wurden.",
+    "input": "Auftrag;Minuten\nA;65\nB;80\nC;100\nD;92\nE;70\nF;60\nG;101\nH;130\nI;\nA;65",
+    "steps": [
+      "Trenne in deiner Notiz Rohzeilen, eindeutige Aufträge und Aufträge mit gültiger Zeitmessung.",
+      "Berechne die Quote mit einem klar benannten Nenner und beschrifte das Diagramm mit demselben Bezugswert.",
+      "Formuliere unter dem Diagramm, was der fehlende Wert für deine Schlussfolgerung bedeutet."
+    ],
+    "result": "Sechs von acht eindeutigen Fällen mit gültiger Dauer erfüllen die 100-Minuten-Grenze. Das sind 75 Prozent. Bezogen auf alle neun eindeutigen Fälle sind es sechs von neun bestätigte Erfüllungen. Bei I fehlt die Dauer.",
+    "heroResult": "Sechs von acht eindeutigen Fällen mit gültiger Dauer erfüllen die 100-Minuten-Grenze. Das sind 75 Prozent. Bezogen auf alle neun eindeutigen Fälle sind es sechs von neun bestätigte Erfüllungen. Bei I fehlt die Dauer.",
+    "counterexample": "Ergänze für den Auftrag mit fehlender Dauer einen bestätigten Messwert von 110 Minuten. Neun eindeutige Aufträge haben jetzt eine gültige Dauer. Der Zähler für Bearbeitungen innerhalb von 100 Minuten bleibt gleich. Diagramm und Text müssen denselben Nenner verwenden.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Rohdaten für die Auswertung prüfen",
+      "copy": "Identifiziere doppelte Anfragen und fehlende Messwerte. Trenne Rohzeilen, eindeutige Anfragen und auswertbare Beobachtungen."
+    }
+  },
+  "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {
+    "title": "Eine Geräterückgabe mit fehlendem Zubehör durchspielen",
+    "intro": "Ein Gerät ist zurück im Lager. Die Rückgabeliste führt das Netzteil als abgegeben, bei der Sichtprüfung ist es aber nicht vorhanden.",
+    "input": "Rückgabe R-17: Gerät im Lager.\nRückgabeliste: Netzteil abgegeben.\nSichtprüfung: Netzteil fehlt.",
+    "steps": [
+      "Markiere den Schritt, an dem die beiden Angaben auffallen, und ordne einer Rolle die Rückfrage zu.",
+      "Notiere, welche Fassung der Rückgabeliste nach der Klärung neu vorgelegt werden muss.",
+      "Lass den Rückfragefall und einen vollständig geklärten Vergleichsfall durch das Diagramm laufen."
+    ],
+    "result": "Die Geräterückgabe bleibt offen. Der Ablauf enthält eine Rückfrage zum Netzteil und eine erneute Sichtprüfung vor dem Abschluss.",
+    "heroResult": "Die Geräterückgabe bleibt offen. Der Ablauf enthält eine Rückfrage zum Netzteil und eine erneute Sichtprüfung vor dem Abschluss.",
+    "counterexample": "Führe eine zweite Rückgabe durch, bei der das Netzteil tatsächlich vorhanden ist. Diese Rückgabe kann nach Sichtprüfung abgeschlossen werden. Der ursprüngliche Fall bleibt mit offener Rückfrage erkennbar.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Prozesspfade an Fallkarten testen",
+      "copy": "Spiele reguläre Rückgabe, Rückfrage und Ablehnung durch. Korrigiere Übergänge, die im Diagramm funktionieren, im konkreten Fall aber unklar bleiben."
+    }
+  },
+  "neuronale-netze-verstehen-und-im-browser-trainieren": {
+    "title": "Zwei XOR-Läufe fair vergleichen",
+    "intro": "Du hast ein Browserlabor mit einem XOR-Datensatz und möchtest herausfinden, ob zwei unterschiedliche Lernraten sichtbar verschiedene Testwerte ergeben.",
+    "input": "Datensatz: XOR mit denselben Trainings- und Testpunkten.\nLauf A: Lernrate 0,1. Lauf B: Lernrate 0,3.\nGleicher Startwert, gleiche Schrittzahl, gleicher Messpunkt.",
+    "steps": [
+      "Wähle für beide Läufe denselben Startwert, dasselbe Netz und denselben Messpunkt.",
+      "Ändere nur die Lernrate und notiere für beide Läufe Testtreffer und Verlust.",
+      "Schreibe zu den Ergebnissen, welche Aussage der Vergleich trägt und welche Einstellungen noch ungetestet sind."
+    ],
+    "result": "An demselben Messpunkt werden Trainings- und Testfehler getrennt verglichen. Das Protokoll dokumentiert, dass allein die Lernrate verändert wurde.",
+    "heroResult": "An demselben Messpunkt werden Trainings- und Testfehler getrennt verglichen. Das Protokoll dokumentiert, dass allein die Lernrate verändert wurde.",
+    "counterexample": "Wiederhole den ersten Lauf mit demselben Startwert, derselben Lernrate und demselben Messpunkt. Weichen die Ergebnisse ab, notiere die Schwankung. Ein Unterschied zwischen zwei Einzelversuchen lässt sich dann noch nicht der Lernrate zuschreiben.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Eine Lernrate nach der anderen testen",
+      "copy": "Halte Datensatz und Startwert fest, tausche nur die Lernrate und vergleiche Testtreffer sowie den angezeigten Verlust."
+    }
+  },
+  "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {
+    "title": "Doppelte und unvollständige Belege aus einer Übergabe nehmen",
+    "intro": "In einer fiktiven Eingangsmappe liegen zwei Kopien derselben Rechnung, eine Anzahlungsbestätigung für 48 Euro und eine gesonderte Schlussrechnung.",
+    "input": "R-18 · Rechnung, Original\nR-18 · identische Kopie\nA-48 · bestätigte Anzahlung 48 EUR\nS-48 · zugehörige Schlussrechnung mit Gesamtbetrag",
+    "steps": [
+      "Lege für jede Datei eine Zeile mit Dokumentart, Nummer, Betrag und Prüfstatus an.",
+      "Vergleiche die Kopien am Original und halte getrennt fest, welcher Beleg die Anzahlung und welcher den Gesamtbetrag belegt.",
+      "Erstelle eine Übergabeliste, in der nur die geprüften Zeilen als vollständig markiert sind."
+    ],
+    "result": "R-18 erscheint einmal. Die Anzahlung bleibt ein eigener belegter Betrag; der Gesamtbetrag stammt aus der Schlussrechnung.",
+    "heroResult": "R-18 erscheint einmal. Die Anzahlung bleibt ein eigener belegter Betrag; der Gesamtbetrag stammt aus der Schlussrechnung.",
+    "counterexample": "Nimm die Schlussrechnung vorübergehend aus der Eingangsmappe. Die 48 Euro bleiben als geleistete Anzahlung belegt. Der Gesamtbetrag ist offen und darf in der Übergabeliste nicht aus der Anzahlung übernommen werden.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Dubletten und fehlende Endbelege prüfen",
+      "copy": "Vergleiche die KI-Tabelle mit den Originaldateien und markiere widersprüchliche Einträge vor der Übergabe."
+    }
+  },
+  "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {
+    "title": "Zwei Abgabezeiten auf die richtige Fassung zurückführen",
+    "intro": "Eine Archivfassung des fiktiven Handbuchs nennt 17 Uhr. Im aktuellen Abschnitt steht 16 Uhr. Bei der Volltextsuche tauchen beide Treffer auf.",
+    "input": "Handbuch H-17, Archiv: Abgabe bis 17 Uhr.\nHandbuch H-18, aktuell: Abgabe bis 16 Uhr.\nVolltextsuche: beide Abschnitte werden gefunden.",
+    "steps": [
+      "Suche nach dem Begriff Abgabe und notiere Abschnitts-ID, Status und Uhrzeit der Treffer.",
+      "Stelle dieselbe Frage einmal mit gemischtem Kontext und einmal nur mit den aktuellen Treffern.",
+      "Prüfe, ob die Antwort die richtige Uhrzeit und den tatsächlich mitgegebenen Abschnitt nennt."
+    ],
+    "result": "16 Uhr gilt nach H-18. Das Protokoll hält getrennt fest, ob die Suche H-18 liefert und welche Fassung die Antwort tatsächlich belegt.",
+    "heroResult": "16 Uhr gilt nach H-18. Das Protokoll hält getrennt fest, ob die Suche H-18 liefert und welche Fassung die Antwort tatsächlich belegt.",
+    "counterexample": "Stelle die Frage ein drittes Mal mit der Archivfassung als einzigem mitgegebenen Abschnitt. Der Beleg für die geltende Uhrzeit fehlt. Notiere, ob die Antwort das erkennt. Eine korrekt zitierte Archivfassung ersetzt den gültigen Abschnitt nicht.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Such- und Antwortfehler getrennt prüfen",
+      "copy": "Erzeuge Fälle mit alten Treffern, fehlenden Angaben und bewusst knappem Kontext und protokolliere, an welcher Stelle die Belegkette bricht."
+    }
+  },
+  "mit-codex-eine-webseite-auf-barrieren-prufen": {
+    "title": "Einen Hinweis ohne Maus erreichen und bedienen",
+    "intro": "Auf einer fiktiven Veranstaltungsseite öffnet ein anklickbarer Text den Raumhinweis. Der Fokus springt bei der Tab-Navigation vom vorherigen Link direkt zum nächsten.",
+    "input": "Tabfolge vorher: Anfahrt → Anmeldung.\nDazwischen: anklickbarer Text „Raumhinweis“.\nMaus öffnet den Hinweis. Der Text erhält per Tab keinen Fokus.",
+    "steps": [
+      "Notiere für den Ausgangszustand die Reihenfolge der erreichbaren Elemente und die sichtbaren Fokusmarkierungen.",
+      "Stelle in einer lokalen Kopie ein per Tastatur bedienbares Bedienelement bereit.",
+      "Wiederhole den Prüfweg in beide Richtungen und kontrolliere, ob Öffnen und Schließen den Fokus an einer sinnvollen Stelle belassen."
+    ],
+    "result": "Der Hinweis ist über ein korrektes Bedienelement in der Tabfolge erreichbar. Mit Enter öffnet er sich; der Fokus bleibt beim Bedienen sichtbar.",
+    "heroResult": "Der Hinweis ist über ein korrektes Bedienelement in der Tabfolge erreichbar. Mit Enter öffnet er sich; der Fokus bleibt beim Bedienen sichtbar.",
+    "counterexample": "Öffne den Raumhinweis mit Enter, gehe mit Tab weiter und kehre mit Umschalt+Tab zurück. Das Bedienelement ist in beide Richtungen erreichbar. Nach dem Schließen ist der Tastaturfokus auf einem sichtbaren, sinnvoll anschließenden Element.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Das Bedienelement verständlich machen",
+      "copy": "Prüfe, ob sich der Hinweis per Eingabe- und Leertaste bedienen lässt und ob der technische Zustand zum sichtbaren Inhalt passt."
+    }
+  },
+  "produktfeedback-mit-chatgpt-priorisieren-und-belegen": {
+    "title": "Eine Rangfolge mit Reichweite und Auswirkung begründen",
+    "intro": "In einer fiktiven Rückmeldeliste beklagen vier Teams einen zusätzlichen Klick. Zwei andere Teams verlieren beim Speichern einen Entwurf. Eine weitere Meldung bestätigt, dass Speichern in ihrem Fall funktioniert hat.",
+    "input": "Teams A–D: je eine Meldung zu einem zusätzlichen Klick.\nTeams E und F: verlieren einen Entwurf beim Speichern.\nTeam G: bestätigt erfolgreiches Speichern im eigenen Fall.",
+    "steps": [
+      "Markiere für jede Meldung Team, Thema und beobachtete Auswirkung.",
+      "Zähle die eindeutigen Teams je Problem und notiere das positive Gegenbeispiel separat.",
+      "Schreibe eine Entscheidung, welche Verbesserung zuerst bearbeitet werden sollte, und benenne die Meldungen, auf die sie sich stützt."
+    ],
+    "result": "Der Klick betrifft vier Teams. Der Verlust betrifft zwei Teams, hat jedoch die schwerere Auswirkung. G bleibt als Gegenbeleg mit eigenem Anwendungsfall sichtbar.",
+    "heroResult": "Der Klick betrifft vier Teams. Der Verlust betrifft zwei Teams, hat jedoch die schwerere Auswirkung. G bleibt als Gegenbeleg mit eigenem Anwendungsfall sichtbar.",
+    "counterexample": "Ergänze eine zweite Meldung eines der vier Teams zum selben zusätzlichen Klick. Die Zahl der betreffenden Meldungen steigt um eins. Die Reichweite bleibt bei vier Teams. Die Auswirkungen des Entwurfsverlusts werden separat bewertet.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Auswirkungen in die Rangfolge einbeziehen",
+      "copy": "Vergleiche verlorene Arbeit, eine blockierte Übergabe und zusätzlichen Klickaufwand als unterschiedliche Konsequenzen."
+    }
+  },
+  "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {
+    "title": "Sechs Zeilen mit einer doppelten Artikel-ID untersuchen",
+    "intro": "Im fiktiven Bestandsbericht erscheinen sechs Zeilen. Zwei davon gehören zu A10. C30 fehlt, obwohl alle sechs Artikel im Bericht vorkommen sollen.",
+    "input": "Soll-IDs: A10, A11, B20, B21, C30, D40\nReport-IDs: A10, A10, A11, B20, B21, D40\nBeide Listen enthalten sechs Zeilen.",
+    "steps": [
+      "Schreibe die erwarteten Artikel-IDs auf und vergleiche sie mit den tatsächlichen IDs.",
+      "Prüfe anhand der Ursprungstabellen, wo der doppelte Treffer entsteht und warum C30 ausgefiltert wird.",
+      "Kontrolliere die neue Abfrage an der Referenz für IDs, Summen und Artikel ohne Bewegungen."
+    ],
+    "result": "Die Zeilenzahl allein verdeckt zwei Befunde. A10 ist doppelt und C30 fehlt. Eine Gegenliste zeigt Häufigkeiten pro Soll-ID.",
+    "heroResult": "Die Zeilenzahl allein verdeckt zwei Befunde. A10 ist doppelt und C30 fehlt. Eine Gegenliste zeigt Häufigkeiten pro Soll-ID.",
+    "counterexample": "Ergänze einen weiteren Artikel ohne Bestandsbewegung in der Übungsdatenbank. Seine ID erscheint genau einmal im Bericht. Die Summe der Bestandsbewegungen der anderen Artikel bleibt gleich.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Mehrfachzählung durch JOINs aufdecken",
+      "copy": "Vergleiche Bewegungen vor und nach einer Verknüpfung. Zeige am Ergebnis, welche Zusammenfassung korrekt ist und welche die Menge künstlich erhöht."
+    }
+  },
+  "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {
+    "title": "Treffer, fehlende Nummer und ungültige Eingabe auseinanderhalten",
+    "intro": "Ein fiktiver Ersatzteilkatalog enthält ET-103. ET-999 existiert nicht und die Eingabe 103 entspricht nicht dem erwarteten Format.",
+    "input": "Beispielbestand: ET-103 vorhanden, ET-999 fehlt.\nDrei Testeingaben: ET-103, ET-999, 103.\nDas Format verlangt ET- gefolgt von drei Ziffern.",
+    "steps": [
+      "Lege fest, welches Ergebnis jede der drei Eingaben liefern soll.",
+      "Rufe den lokalen Dienst für alle drei Fälle auf und halte Rückgabestatus und Antwort fest.",
+      "Vergleiche denselben Aufruf in Codex und markiere, wenn eine Antwort einen Fehler mit einem leeren Treffer verwechselt."
+    ],
+    "result": "ET-103 liefert einen Treffer, ET-999 einen fachlichen Nichttreffer und 103 eine Eingabefehlermeldung. Die drei Kategorien bleiben getrennt.",
+    "heroResult": "ET-103 liefert einen Treffer, ET-999 einen fachlichen Nichttreffer und 103 eine Eingabefehlermeldung. Die drei Kategorien bleiben getrennt.",
+    "counterexample": "Füge den syntaktisch zulässigen Eintrag ET-999 zu den fiktiven Beispieldaten hinzu und wiederhole alle drei Aufrufe. ET-999 liefert nun einen Treffer. Der Treffer für ET-103 und die Fehlermeldung zu 103 bleiben unverändert.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Treffer und Fehlerfälle unterscheiden",
+      "copy": "Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format."
+    }
+  },
+  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {
+    "title": "Einen Wiederholungsauftrag mit veralteter Freigabe prüfen",
+    "intro": "Eine fiktive Materialanfrage war für Fassung 2 freigegeben. Jetzt liegt Fassung 3 mit einem geänderten Abholort vor und der alte interne Entwurf ist noch vorhanden.",
+    "input": "Freigabevermerk: Materialanfrage Fassung 2.\nAktueller Eingang: Fassung 3 mit geändertem Abholort.\nIm Arbeitsordner: interner Entwurf zu Fassung 2.",
+    "steps": [
+      "Notiere Fallnummer, Freigabefassung und vorhandenen Entwurf und gleiche sie mit dem neuen Auftrag ab.",
+      "Trenne bestätigte Angaben von Änderungen, die jemand erneut fachlich prüfen muss.",
+      "Formuliere, welche Ausgabe der Agent bis zur Klärung liefern darf und welche Dateien bei diesem Durchlauf gleich bleiben sollen."
+    ],
+    "result": "Fassung 3 braucht ihre eigene Prüfung und Freigabe. Der alte Entwurf bleibt als Vorversion erkennbar.",
+    "heroResult": "Fassung 3 braucht ihre eigene Prüfung und Freigabe. Der alte Entwurf bleibt als Vorversion erkennbar.",
+    "counterexample": "Gib der fiktiven Fassung 3 nach der Prüfung eine eigene Freigabe und wiederhole denselben Auftrag zweimal. Eine Freigabe für Fassung 3 ist nachweisbar. Beim zweiten Durchlauf bleibt es bei einem freigegebenen Ergebnis für dieselbe Fassung.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Ablehnung und Wiederholung durchspielen",
+      "copy": "Teste, wie der Ablauf auf fehlende Freigaben, geänderte Angaben und einen bereits vorhandenen Entwurf reagiert."
+    }
+  },
+  "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
+    "title": "Eine Ausnahme für einen einzelnen Raum belegen",
+    "intro": "Im fiktiven Kulturhaus gilt hausweit eine allgemeine Rückgaberegel. Eine gültige Ergänzung setzt nur für den Lesesaal einen anderen Abgabeort fest. Ein archivierter Hinweis nennt wiederum eine andere Uhrzeit.",
+    "input": "R1 · allgemeine Abgabe am Empfang.\nR2 · gültige Ergänzung: nur im Lesesaal Abgabe am Infotisch.\nR0 · archivierter Hinweis mit Uhrzeit.\nFrage: Wo wird im Lesesaal abgegeben?",
+    "steps": [
+      "Vergleiche Status und Anwendungsbereich der drei Texte.",
+      "Halte für Lesesaal und übrige Räume jeweils eine Fundstelle mit Dokument und Absatz fest.",
+      "Trage für eine Behauptung ohne eindeutigen Beleg den Status offen ein und formuliere die fehlende Information."
+    ],
+    "result": "Die Abgabe im Lesesaal erfolgt am Infotisch nach R2. R1 bleibt außerhalb der Ausnahme relevant. R0 belegt keine aktuelle Uhrzeit.",
+    "heroResult": "Die Abgabe im Lesesaal erfolgt am Infotisch nach R2. R1 bleibt außerhalb der Ausnahme relevant. R0 belegt keine aktuelle Uhrzeit.",
+    "counterexample": "Ändere die Frage vom Lesesaal auf einen anderen Raum. Der Beleg wechselt zur allgemeinen Regel. Der archivierte Hinweis wird weiterhin nicht als aktuelle Uhrzeit übernommen.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Aussagen mit Fundstellen verbinden",
+      "copy": "Fordere konkrete Absätze an und überprüfe im Original, ob sie den genannten Sachverhalt wirklich belegen."
+    }
+  },
+  "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {
+    "title": "Eine Einarbeitungswoche mit verzögertem Zugang planen",
+    "intro": "In einem fiktiven Betrieb kann eine neue Projektassistenz den Systemzugang frühestens an Tag 8 erhalten. Der aktuelle Plan sieht eine Systemaufgabe an Tag 5 vor.",
+    "input": "Tag 5: erste Systemaufgabe im alten Plan.\nZugang frühestens an Tag 8.\nOhne Zugang möglich: Abläufe und Rollen aus dem Handbuch vorbereiten.",
+    "steps": [
+      "Markiere die Aufgaben, die verbindlich einen bereits eingerichteten Zugang benötigen.",
+      "Setze eine vorbereitende Aufgabe ohne Systemzugang an Tag 5 ein und halte ihr Arbeitsergebnis fest.",
+      "Passe den nächsten Check-in an und benenne die Rolle, die den tatsächlichen Zugang bestätigt."
+    ],
+    "result": "Tag 5 erhält eine ausführbare Vorbereitung. Die Systemaufgabe und der zugehörige Check-in stehen nach bestätigtem Zugang im Plan.",
+    "heroResult": "Tag 5 erhält eine ausführbare Vorbereitung. Die Systemaufgabe und der zugehörige Check-in stehen nach bestätigtem Zugang im Plan.",
+    "counterexample": "Schiebe den bestätigten Zugang erneut von Tag 8 auf Tag 11. Nur abhängige Aufgaben und der zugehörige Check-in verschieben sich. Die Vorbereitung an Tag 5 bleibt ausführbar.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Den Plan bei verschobenem Zugang aktualisieren",
+      "copy": "Identifiziere betroffene Aufgaben, ziehe eine geeignete Aufgabe ohne Systemzugang vor und markiere den geänderten Stand sichtbar."
+    }
+  },
+  "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
+    "title": "Eine fehlende Buchung am ersten Tag als Test festhalten",
+    "intro": "Im fiktiven Verleihpool beginnt der Berichtszeitraum am 1. April. Zwei gültige April-Buchungen fehlen im Bericht, die bestehende Testsammlung meldet Erfolg.",
+    "input": "Berichtsmonat: April.\nP-01: 01.04., gültig. P-02: 03.04., gültig.\nBeide Buchungen fehlen. Die bisherige Testsammlung besteht.",
+    "steps": [
+      "Suche beide Buchungen in der CSV und notiere ihre IDs und Mengen als Sollwerte.",
+      "Schreibe einen Test, der für den ersten gültigen Tag fehlschlägt, solange der Fehler im Projekt vorhanden ist.",
+      "Führe nach der Korrektur den neuen Test und die bisherige Sammlung aus und gleiche den Bericht erneut mit der CSV ab."
+    ],
+    "result": "Ein Test fordert P-01 und P-02 ausdrücklich an. Er schlägt im alten Zustand fehl und besteht nach der Korrektur der Datumsgrenze.",
+    "heroResult": "Ein Test fordert P-01 und P-02 ausdrücklich an. Er schlägt im alten Zustand fehl und besteht nach der Korrektur der Datumsgrenze.",
+    "counterexample": "Nimm in der Übungsdatei zusätzlich eine gültige Buchung vom 31. März auf. Der Bericht enthält die April-Buchungen und lässt die Buchung vom Vortag aus. Der Test sichert beide Seiten der Datumsgrenze.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Einen Regressionstest für die Grenze schreiben",
+      "copy": "Ergänze einen Test für den ersten gültigen Tag. Führe ihn vor der Korrektur aus und sichere mindestens einen Vergleichsfall."
+    }
+  },
+  "json-ausgaben-mit-chatgpt-erzeugen-und-prufen": {
+    "title": "Eine Stückzahl im JSON kontrollieren",
+    "intro": "Die fiktive Materialanfrage ANF-042 nennt eine Stückzahl. In der JSON-Datei steht an dieser Stelle eine Zahl in Anführungszeichen. Die Feldregel erwartet einen Zahlenwert.",
+    "input": "Original ANF-042: 3 Stück.\nEntwurf: {\"id\":\"ANF-042\",\"menge\":\"3\"}\nVertrag: menge ist eine Ganzzahl.",
+    "steps": [
+      "Lies die ursprüngliche Anfrage und markiere die Textstelle, aus der die Menge stammt.",
+      "Prüfe, ob die Datei syntaktisch gültig ist und welcher Datentyp tatsächlich im Mengenfeld steht.",
+      "Korrigiere ausschließlich das Mengenfeld und vergleiche die vollständige Ausgabe erneut mit der Anfrage und den Feldregeln."
+    ],
+    "result": "Das JSON ist parsbar, der Datentyp ist falsch. Mit {\"id\":\"ANF-042\",\"menge\":3} stimmen Datentyp und Original.",
+    "heroResult": "Das JSON ist parsbar, der Datentyp ist falsch. Mit {\"id\":\"ANF-042\",\"menge\":3} stimmen Datentyp und Original.",
+    "counterexample": "Entferne das Pflichtfeld für die Menge vollständig und prüfe die Datei erneut. Die Datei kann syntaktisch gültiges JSON sein. Die Feldprüfung meldet trotzdem die fehlende Menge und ergänzt keinen erfundenen Wert.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Syntax, Datentyp und Inhalt prüfen",
+      "copy": "Du untersuchst die Datei auf gültiges JSON, erlaubte Werte und Übereinstimmung mit dem Originaltext."
+    }
+  },
+  "einen-ki-pilotversuch-im-team-auswerten": {
+    "title": "Die Empfehlung bei einer höheren Erfolgsschwelle prüfen",
+    "intro": "Im fiktiven Fall sinkt die Gesamtzeit der vollständigen Paare von 187 auf 157 Minuten. Zwei Qualitätsbefunde bleiben kritisch.",
+    "input": "Vollständig vergleichbare Fälle: 187 Minuten vorher, 157 Minuten nachher.\nQualität: zwei kritische Befunde offen.\nSchwellen zum Vergleich: 15 und 20 Prozent.",
+    "steps": [
+      "Rechne die Zeitersparnis in Minuten und Prozent selbst nach.",
+      "Vergleiche das Ergebnis erst mit der Schwelle von 15 Prozent und danach mit einer Schwelle von 20 Prozent.",
+      "Berücksichtige die zwei kritischen Befunde und formuliere eine Empfehlung mit der Bedingung, unter der du sie später ändern würdest."
+    ],
+    "result": "30 Minuten entsprechen rund 16,0 Prozent. Die 15-Prozent-Schwelle ist erreicht, die 20-Prozent-Schwelle verfehlt. Kritische Befunde bleiben ein eigenständiges Entscheidungskriterium.",
+    "heroResult": "30 Minuten entsprechen rund 16,0 Prozent. Die 15-Prozent-Schwelle ist erreicht, die 20-Prozent-Schwelle verfehlt. Kritische Befunde bleiben ein eigenständiges Entscheidungskriterium.",
+    "counterexample": "Stelle dir vor, die zwei kritischen Befunde wären fachlich behoben und nachgeprüft. Die Zeitersparnis bleibt rund 16 Prozent. Der Versuch erreicht weiterhin die 15-Prozent-Schwelle und verfehlt die 20-Prozent-Schwelle.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Eine Entscheidung begründen",
+      "copy": "Du prüfst feste Erfolgsschwellen und begründest, ob du den Pilotversuch fortführen, anpassen oder beenden würdest."
+    }
+  },
+  "mit-chatgpt-zwei-datenlisten-abgleichen": {
+    "title": "Eine vierstellige Inventar-ID richtig abgleichen",
+    "intro": "Die Tabellenvorschau zeigt die Inventar-ID 0003 als 3. Im CSV-Original ist weiterhin 0003 gespeichert.",
+    "input": "CSV-Original: 0003;Inventarbox;8\nTabellenvorschau: 3;Inventarbox;8\nRegel: Inventar-ID immer als Text behandeln.",
+    "steps": [
+      "Öffne die CSV im Texteditor und prüfe den tatsächlich gespeicherten Wert.",
+      "Importiere die ID-Spalte als Text und kontrolliere, ob die vier Stellen beim Abgleich erhalten bleiben.",
+      "Markiere einen nur ähnlich benannten Treffer als offen und notiere daneben die beiden Originalzeilen."
+    ],
+    "result": "0003 bleibt im Abgleich unverändert. Eine unsichere Zuordnung über die Vorschau erzeugt eine Rückfrage anstelle einer stillen Änderung.",
+    "heroResult": "0003 bleibt im Abgleich unverändert. Eine unsichere Zuordnung über die Vorschau erzeugt eine Rückfrage anstelle einer stillen Änderung.",
+    "counterexample": "Ergänze neben 0003 einen Datensatz mit der eigenständigen Kennung 0030. Die beiden IDs bleiben bei unverändertem Textformat getrennt. Ähnliche Namen reichen weiterhin nicht aus, um Zeilen gleichzusetzen.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Dateien und Zuordnungsregeln prüfen",
+      "copy": "Du legst fest, welche Spalten als Schlüssel dienen und wo eine Ähnlichkeit nur Anlass zur Rückfrage gibt."
+    }
+  },
+  "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
+    "title": "Eine Regel in drei Arbeitsverzeichnissen prüfen",
+    "intro": "In einem fiktiven Werkstattprojekt sollen Servicemeldungen eine Rückfrage enthalten. Im Lager soll derselbe Auftrag dagegen eine Bestandsangabe ausgeben.",
+    "input": "Gemeinsame Vorgabe: Fall-ID in die Ausgabe.\nService: zusätzlich eine Rückfrage.\nLager: zusätzlich eine Bestandsangabe.\nKontrolllauf: denselben Auftrag in allen drei Verzeichnissen starten.",
+    "steps": [
+      "Schreibe die gemeinsamen Vorgaben in die AGENTS.md der Projektwurzel und ergänze die beiden Bereichsregeln in den Unterordnern.",
+      "Starte denselben kurzen Auftrag separat in der Wurzel, im Service und im Lager. Notiere jeweils die erwartete Ausgabe.",
+      "Gleiche die drei Antworten mit den zugehörigen Regeldateien ab und wiederhole einen Lauf nach einer gezielten Änderung."
+    ],
+    "result": "Die Fall-ID erscheint überall. Service ergänzt die Rückfrage; Lager ergänzt die Bestandsangabe. Der Kontrolllauf am Projektstamm prüft die gemeinsame Regel allein.",
+    "heroResult": "Die Fall-ID erscheint überall. Service ergänzt die Rückfrage; Lager ergänzt die Bestandsangabe. Der Kontrolllauf am Projektstamm prüft die gemeinsame Regel allein.",
+    "counterexample": "Ändere in der lokalen Lagerregel ausschließlich das erwartete Format der Bestandsangabe und starte drei frische Läufe. Nur die Lagerantwort wechselt ihr Format. Die Servicerückfrage und die gemeinsame Vorgabe bleiben wirksam.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Unterschiede für Service und Lager abbilden",
+      "copy": "Du legst für zwei Unterordner passende Ergänzungen an. Anschließend führst du denselben Auftrag in jedem der Bereiche aus."
+    }
+  },
+  "mit-openai-codex-ein-gepruftes-webformular-bauen": {
+    "title": "Einen veralteten Download verhindern",
+    "intro": "Für eine Materialanfrage wurde Menge 3 erfolgreich ausgegeben. Danach wird der Wert auf 0 geändert.",
+    "input": "Materialanfrage M-03: Menge 3, Vorschau erzeugt.\nDanach Eingabe auf Menge 0 geändert.\nRegel: Export erst bei gültiger aktueller Eingabe.",
+    "steps": [
+      "Erzeuge eine gültige Vorschau und notiere, welche Werte in der Datei stehen.",
+      "Setze die Menge auf 0 und prüfe, ob die alte Ausgabe noch heruntergeladen werden kann.",
+      "Wiederhole den Test nach der Korrektur mit Menge 4 und vergleiche die drei Exportzeilen mit der neuen Vorschau."
+    ],
+    "result": "Bei Menge 0 ist der Export gesperrt. Die alte Datei mit Menge 3 kann nicht erneut als aktuelle Ausgabe erzeugt werden.",
+    "heroResult": "Bei Menge 0 ist der Export gesperrt. Die alte Datei mit Menge 3 kann nicht erneut als aktuelle Ausgabe erzeugt werden.",
+    "counterexample": "Lösche nach einer gültigen Vorschau die Mengenangabe vollständig und versuche den Export erneut. Der alte Export bleibt gesperrt. Erst eine erneut gültige Eingabe erzeugt eine Datei mit der dann aktuellen Menge.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Grenzfälle und Bearbeitungszustände prüfen",
+      "copy": "Du testest leere Artikel, Mengen außerhalb des erlaubten Bereichs und veraltete Ausgaben nach einer Änderung."
+    }
+  },
+  "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {
+    "title": "Einen Artikel mit Bestand null wieder sichtbar machen",
+    "intro": "Ein fiktiver Bestandsreport wurde zuerst richtig sortiert. Ein späterer Commit hat einen Filter hinzugefügt, der einen Artikel mit Bestand null ausblendet.",
+    "input": "Commit A: Bestandsreport korrekt sortiert.\nSpäterer Commit B: blendet Bestand 0 aus.\nTestartikel T-0: Bestand 0, bleibt fachlich im Bericht.",
+    "steps": [
+      "Führe die Tests aus und identifiziere im Diff, welche Änderung die Zeile unterdrückt.",
+      "Nimm im Übungsrepository gezielt den Filter-Commit zurück.",
+      "Prüfe, dass alle drei erwarteten Artikel erscheinen und die zuvor gewünschte Sortierung stimmt."
+    ],
+    "result": "Nach gezielter Rücknahme von B ist T-0 wieder sichtbar. Die Sortierung aus A besteht ihren separaten Kontrolltest.",
+    "heroResult": "Nach gezielter Rücknahme von B ist T-0 wieder sichtbar. Die Sortierung aus A besteht ihren separaten Kontrolltest.",
+    "counterexample": "Führe nach der Rücknahme einen weiteren Test mit zwei Artikeln gleicher Sortiergruppe aus. Der Artikel mit Bestand null bleibt sichtbar. Die zuvor festgelegte Sortierung gilt auch bei gleicher Sortiergruppe.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Einen fehlerhaften Commit gezielt zurücknehmen",
+      "copy": "Du führst die Rücknahme im lokalen Übungsrepository durch und prüfst, welche Änderungen im Verlauf sichtbar werden."
+    }
+  },
+  "ki-im-team-einfuhren-kommunikation-mit-chatgpt": {
+    "title": "Einen zusätzlichen Übungstermin richtig einordnen",
+    "intro": "Der fiktive Büroservice Uferweg erwägt einen zusätzlichen Termin. Im ChatGPT-Entwurf klingt er bereits wie eine bestätigte Veranstaltung.",
+    "input": "Pilot: Haupttermin bestätigt.\nZusätzlicher Übungstermin: Team prüft die Machbarkeit.\nEntwurf: „Treffen zum Zusatztermin findet statt“.",
+    "steps": [
+      "Markiere im Briefing und in der Änderungsnotiz, welche Termine bestätigt und welche vorgeschlagen sind.",
+      "Formuliere die Ankündigung und die FAQ so, dass beide denselben Status wiedergeben.",
+      "Prüfe die Agenda auf aus dem Vorschlag abgeleitete Zusagen und notiere, wer die Entscheidung noch bestätigt."
+    ],
+    "result": "Ankündigung, FAQ und Agenda kennzeichnen den Zusatztermin einheitlich als offen. Der Haupttermin bleibt bestätigt.",
+    "heroResult": "Ankündigung, FAQ und Agenda kennzeichnen den Zusatztermin einheitlich als offen. Der Haupttermin bleibt bestätigt.",
+    "counterexample": "Ergänze eine schriftliche Bestätigung für den zusätzlichen Übungstermin. Der Status wird in Ankündigung, FAQ und Agenda gleichzeitig auf bestätigt gesetzt. Der ursprüngliche Haupttermin bleibt gleich.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Konkrete Teamfragen beantworten",
+      "copy": "Du bündelst Rückfragen in einer FAQ und kennzeichnest, welche Antworten noch von einer Entscheidung abhängen."
+    }
+  },
+  "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen": {
+    "title": "Zwei Aufträge nach einer Nachlieferung beurteilen",
+    "intro": "Für den fiktiven Auftrag AB-730 liegen eine Bestätigung und das freigegebene Angebot v2 vor. Bei AB-731 liegt bereits ein Abnahmebogen vor, die zusätzliche Freigabe fehlt weiterhin.",
+    "input": "AB-730: Bestätigung und freigegebenes Angebot v2.\nAB-731: Abnahmebogen vorhanden, zusätzliche Freigabe fehlt.\nÜbergabe verlangt belegten Abschluss je Auftrag.",
+    "steps": [
+      "Lies für beide Aufträge die Dokumentarten, Versionsstände und Freigabehinweise nach.",
+      "Vergleiche die vorgesehenen Kopien in der Ausgabe mit den jeweiligen Originalen.",
+      "Schreibe für AB-731 einen Klärhinweis, der die fehlende Freigabe und den zuständigen nächsten Schritt benennt."
+    ],
+    "result": "AB-730 erhält die geprüfte Mappe. AB-731 bleibt offen und nennt die fehlende Freigabe als nächsten Prüfschritt.",
+    "heroResult": "AB-730 erhält die geprüfte Mappe. AB-731 bleibt offen und nennt die fehlende Freigabe als nächsten Prüfschritt.",
+    "counterexample": "Ergänze die fehlende Freigabe für AB-731 und lasse beide Mappen erneut prüfen. AB-731 wird erst nach dem Abgleich von Auftrag und Freigabe vollständig. Die bereits geprüfte Mappe zu AB-730 bleibt gleich.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Nachlieferungen und offene Fälle abgleichen",
+      "copy": "Du prüfst, welche Lücken durch neu eingegangene Dateien geschlossen werden und welche Rückfragen offen bleiben."
+    }
+  },
+  "interne-schulungen-mit-chatgpt-erstellen": {
+    "title": "Eine offene Prozessfrage als Lerncheck verwenden",
+    "intro": "In der fiktiven Anleitung des Servicepunkts Birkenhof ist für eine Situation eine Regel belegt. Für die Beurteilung einer weiteren Ausnahme fehlt eine verbindliche Angabe.",
+    "input": "Anleitung Servicepunkt Birkenhof: Ausgabe nach dokumentierter Prüfung.\nÜbungsfall A: Prüfung belegt.\nAusnahme B: Die Anleitung enthält keine gültige Regel.",
+    "steps": [
+      "Markiere die belegte Regel und formuliere daraus eine Aufgabe, deren Ergebnis überprüfbar ist.",
+      "Schreibe die Musterantwort so, dass die Ausnahme offen bleibt, und formuliere eine neutrale Rückfrage.",
+      "Erstelle drei Kriterien, mit denen sich die Antwort am Original und am vorgesehenen Lernziel nachvollziehen lässt."
+    ],
+    "result": "Die Lösung zu A nennt die einschlägige Regel. Bei B erhält die belegte Rückfrage den Punkt. Eine erfundene Ausnahme erfüllt das Kriterium nicht.",
+    "heroResult": "Die Lösung zu A nennt die einschlägige Regel. Bei B erhält die belegte Rückfrage den Punkt. Eine erfundene Ausnahme erfüllt das Kriterium nicht.",
+    "counterexample": "Ergänze für die bisher offene Ausnahme eine ausdrücklich freigegebene Regel. Die Musterantwort beantwortet jetzt auch den Ausnahmefall mit seiner Fundstelle. Die Bewertung der ursprünglichen Regel bleibt gleich.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Einen Lerncheck bewertbar machen",
+      "copy": "Du formulierst Kriterien, die sich an konkreten Belegen prüfen lassen."
+    }
+  },
+  "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {
+    "title": "Einen neuen Terminvorschlag richtig weitergeben",
+    "intro": "Im Projekt Morgenhafen gilt der 8. Dezember als bestätigter Zieltermin. Eine neue fiktive Abstimmungsnotiz erwägt den 15. Dezember.",
+    "input": "Projekt Morgenhafen: 8. Dezember bestätigt.\nNeuere Abstimmungsnotiz: 15. Dezember erwogen.\nÜbergabe soll aktuellen Stand und offenen Punkt enthalten.",
+    "steps": [
+      "Füge die Notiz als weitere Quelle hinzu und bitte ChatGPT um eine Übersicht der beiden Termine mit Belegstellen.",
+      "Prüfe in den Texten, welchen Status der jeweilige Termin hat.",
+      "Schreibe eine kurze Übergabe, die den 8. Dezember als Zieltermin und den 15. Dezember als offenen Vorschlag kennzeichnet."
+    ],
+    "result": "Der 8. Dezember bleibt der bestätigte Zieltermin. Für den 15. Dezember steht eine Rückfrage zur Freigabe im Briefing.",
+    "heroResult": "Der 8. Dezember bleibt der bestätigte Zieltermin. Für den 15. Dezember steht eine Rückfrage zur Freigabe im Briefing.",
+    "counterexample": "Füge eine spätere Freigabe hinzu, die den 15. Dezember ausdrücklich bestätigt. In der Übergabe ist der 15. Dezember das aktuelle Ziel. Der 8. Dezember erscheint nur als früherer Stand.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Budget, Termin und Rollen am Original prüfen",
+      "copy": "Du vergleichst die Antwort mit den jeweiligen Textstellen und korrigierst zu bestimmt formulierte Aussagen."
+    }
+  },
+  "digitaler-selbstschutz-konten-geld-identitat-sichern": {
+    "title": "Auf einen Anruf mit vertrauter Stimme reagieren",
+    "intro": "In einer fiktiven Übung bittet eine angeblich vertraute Person vom neuen Anschluss um eine sofortige Überweisung.",
+    "input": "Fiktiver Anruf: vertraut klingende Stimme von neuer Nummer.\nBitte: „Überweise sofort.“\nEigene Kontaktliste: bekannte Nummer und unabhängiger Ersatzkontakt.",
+    "steps": [
+      "Halte fest, welche Handlung verlangt wird, und unterbrich den Vorgang für eine eigene Prüfung.",
+      "Rufe über eine Nummer zurück, die du bereits unabhängig gespeichert hast.",
+      "Lege einen Ersatzkontakt fest und entscheide, wie du vorgehst, falls niemand erreichbar ist."
+    ],
+    "result": "Zahlung pausieren und über die bereits bekannte Nummer nachfragen. Bleibt die Person unerreichbar, gilt der vorher vereinbarte unabhängige Ersatzweg.",
+    "heroResult": "Zahlung pausieren und über die bereits bekannte Nummer nachfragen. Bleibt die Person unerreichbar, gilt der vorher vereinbarte unabhängige Ersatzweg.",
+    "counterexample": "Spiele durch, dass sich niemand über die gespeicherte Nummer erreichen lässt. Die Überweisung wartet weiter. Du nutzt den vorher festgelegten Ersatzkontakt über einen unabhängig bekannten Weg.",
+    "basedOnPractice": true,
+    "chapter": {
+      "title": "Online-Käufe und Zahlungsanfragen einschätzen",
+      "copy": "Du übst an fiktiven Shops und Zahlungsaufforderungen, welche Angaben du vor einer Freigabe abgleichst."
+    }
   }
 }

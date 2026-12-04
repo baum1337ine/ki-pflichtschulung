@@ -5,26 +5,36 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: '35 3 * * *'
 
 permissions:
   contents: read
 
 concurrency:
-  group: website-checks-${{ github.ref }}
+  group: website-checks-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   website:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Katalog, Sitemap und Empfehlungslinks
+        env:
+          KIP_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           python3 _catalog/build.py --check
-          python3 _catalog/check.py
+          if [ -n "$KIP_BASE_SHA" ]; then
+            python3 _catalog/check.py --base "$KIP_BASE_SHA"
+          else
+            python3 _catalog/check.py
+          fi
       - name: Direktbuchung, Vergleich und Statistik
         run: |
           node --check kurse/suche.js
@@ -52,3 +62,13 @@ jobs:
             if [ "$attempt" -lt 5 ]; then sleep 30; fi
           done
           exit 1
+  daily-live:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Startseite, Kurskatalog, Vergleich, Medien und Downloads
+        run: python3 _catalog/live.py --smoke

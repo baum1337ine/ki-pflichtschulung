@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/","headline":"Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen","description":"Prüfe vier widersprüchliche Quellen in Gemini Notebook (NotebookLM) und erstelle ein Briefing, das den Raumwechsel bei gleicher Uhrzeit belegt.","inLanguage":"de","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen","item":"https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
@@ -41,8 +41,9 @@
     </div></section>
     <div class="wrap section topic-body">
       <article class="prose">
-        <p class="guide-byline">Von <a href="/dozent/">Dominik Schuller</a> · Stand <time datetime="2026-12-02">2. Dezember 2026</time></p>
-
+        <p class="guide-byline">Von <a href="/dozent/">Dominik Schuller</a> · Stand <time datetime="2026-12-02">2. Dezember 2026</time>
+          · <a href="/redaktion/">So prüfen wir die Beispiele</a></p>
+        <p class="guide-byline">Produkt- und Verfahrensgrundlage. <a href="https://support.google.com/gemininotebook/answer/16179559">Google-Hilfe zu Quellenverweisen in Gemini Notebook</a>.</p>
         <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
         <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>Ein späterer Hinweis kann einen alten Plan ergänzen, ohne ihn zu ersetzen. In dieser Übung zu einem fiktiven Werkstatttermin prüfst du Termin, Uhrzeit und Raum einzeln. Am Ende hält ein kurzes Briefing fest, was bestätigt ist und auf welcher Fundstelle die Angabe beruht. Der vierte Text zeigt anschließend, ob dein Briefing eine gezielte Änderung korrekt übernimmt.</p><p><a href="/assets/uebungen/notebooklm-termin-und-raum.txt" download>Vier fiktive Quellen zum Übungstermin herunterladen · TXT · 0,5 kB</a></p><p><a href="/assets/uebungen/notebooklm-lehruebung.txt" download>Lehrübung mit Arbeitsauftrag, Quellen und Musterlösung herunterladen · TXT · 2,2 kB</a></p><p><a class="action-link" href="/vorschauen/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">Passende Videovorschau mit Transkript</a></p><pre id="anleitung-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">[P1] Plan_v1.txt · Entwurf vom 10. Mai
 Vorschlag für den Werkstatttermin am 18. Mai, 17 Uhr, in Werkraum A.
@@ -58,10 +59,13 @@ Für den 19. Mai um 18 Uhr ist Werkraum B bestätigt. Die Freigabe vom 12. Mai w
         <section id="durchfuehrung"><h2>So gehst du vor</h2><ol class="steps"><li><h3>Die erste Quellenrunde vorbereiten</h3><p>Kopiere P1, E2 und R3 als drei getrennte Textdateien. Behalte die Kennung im Dateinamen und im Text. Füge diese drei Dateien zu deinem Notebook hinzu. R4 legst du für die spätere Gegenprobe beiseite.</p></li><li><h3>Belege pro Aussage abfragen</h3><p>Frage nach bestätigtem Termin, Uhrzeit und Raum. Fordere je Aussage die Quellenkennung, einen kurzen Originalsatz und den Status an. Öffne jeden Quellenverweis und prüfe den Wortlaut im Kontext. Halte den angefragten Ersatzraum separat in der Tabelle fest.</p></li><li><h3>Ein Briefing mit Prüfliste schreiben</h3><p>Erstelle drei Zeilen für Datum, Uhrzeit und Raum. Notiere je Zeile den bestätigten Wert und die Fundstelle aus E2. Ergänze eine vierte Zeile für den offenen Status aus R3. Dadurch ist im Briefing sichtbar, welche Angabe eine Freigabe hat.</p></li><li><h3>Die Raumänderung als Gegenprobe hinzufügen</h3><p>Füge danach R4 als eigene Quelle hinzu und wiederhole dieselbe Frage. Vergleiche beide Tabellen Zeile für Zeile. Prüfe, dass R4 nur die Entscheidung zum Raum ersetzt und die bereits freigegebene Uhrzeit erhalten bleibt.</p></li><li><h3>Auf den eigenen Unterlagen weiterüben</h3><p>Nutze den Ablauf mit Unterlagen, die du für das gewählte Werkzeug verwenden darfst. Vermerke bei einer Aussage auch Datum oder Version der Quelle. So kann jemand später nachvollziehen, weshalb du eine ältere Fassung verworfen hast.</p></li></ol>
           <p><a href="/artikel/notebooklm-quellen-pruefen/#durchfuehrung">Diesen Prüfweg verlinken</a></p></section>
         <section id="soll-ergebnis"><h2>So prüfst du dein Ergebnis</h2><p>Runde eins ergibt 19. Mai, 18 Uhr und Werkraum A aus E2. Werkraum B bleibt mit R3 als angefragt vermerkt. Runde zwei ergibt 19. Mai, 18 Uhr und Werkraum B. R4 belegt die Raumänderung. Datum und Uhrzeit bleiben durch E2 und den Wortlaut in R4 nachvollziehbar.</p><p><strong>Häufiger Fehler.</strong> Ein neueres Dokument wirkt schnell verbindlicher. R3 entstand nach E2 und enthält trotzdem lediglich eine Anfrage. Öffne die Fundstelle und prüfe, ob dort eine Freigabe, ein Vorschlag oder eine offene Meldung steht.</p><p><strong>Passender Kursabschnitt.</strong> <a href="/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/#kursabschnitt-ein-neues-dokument-beruecksichtigen">Ein neues Dokument berücksichtigen</a></p>
-          <p><a href="/artikel/notebooklm-quellen-pruefen/#soll-ergebnis">Dieses Soll-Ergebnis verlinken</a></p>
+          <p><a href="/artikel/notebooklm-quellen-pruefen/#soll-ergebnis">Direkt zum Soll-Ergebnis</a>
+          <span id="soll-ergebnis-url" hidden>https://ki-pflichtschulung.online/artikel/notebooklm-quellen-pruefen/#soll-ergebnis</span>
+          <button type="button" class="reset-button" data-copy="soll-ergebnis-url" hidden>Link zum Soll-Ergebnis kopieren</button>
+          <span id="soll-ergebnis-url-status" class="data-status" role="status"></span></p>
           <a class="button button-dark" href="https://www.udemy.com/course/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/?referralCode=31E3D691A996EA696E52" rel="sponsored" data-udemy-course="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten" data-cta-position="guide_result">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></section>
         <div><h3>An einem ausführlichen Fall weiterüben</h3><ul class="text-links"><li><a href="/praxis/ki-antworten-mit-fundstellen-pruefen/">Den gültigen Werkstatttermin anhand dreier Quellen belegen</a></li></ul></div>
-        <section><h2>Offizielle Quellen</h2><ul class="text-links"><li><a href="https://support.google.com/gemininotebook/answer/16179559">Google-Hilfe zu Quellenverweisen in Gemini Notebook</a></li></ul></section>
+        <section id="quellen"><h2>Offizielle Quellen</h2><ul class="text-links"><li><a href="https://support.google.com/gemininotebook/answer/16179559">Google-Hilfe zu Quellenverweisen in Gemini Notebook</a></li></ul></section>
         <section id="aenderungen"><h2>Was sich geändert hat</h2><p><time datetime="2026-12-02">2. Dezember 2026</time> · Arbeitsblatt für Weiterbildung mit Musterlösung und Nutzungsbedingungen ergänzt.</p></section>
       </article>
       <aside class="guide"><h2>Hier kannst du weiterüben</h2>
@@ -76,7 +80,7 @@ Für den 19. Mai um 18 Uhr ist Werkraum B bestätigt. Die Freigabe vom 12. Mai w
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

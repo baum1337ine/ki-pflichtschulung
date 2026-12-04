@@ -13,28 +13,82 @@
     "learning": "daten-pruefen",
     "related": "Der Kurs zeigt, wie du Unterschiede zwischen zwei Datenlisten nachvollziehbar dokumentierst.",
     "image": "/assets/listenabgleich-prueftabelle.png",
-    "terms": ["schluessel", "dubletten", "offener-pruefpunkt"],
-    "files": [
-      ["Excel-Listenabgleich.xlsx", "Excel-Arbeitsmappe mit Formeln herunterladen"],
-      ["excel-schluesselvergleich.csv", "Beide Excel-Listen als CSV laden"]
+    "terms": [
+      "schluessel",
+      "dubletten",
+      "offener-pruefpunkt"
     ],
-    "downloadEvents": {"Excel-Listenabgleich.xlsx": "excel_workbook"},
+    "files": [
+      [
+        "Excel-Listenabgleich.xlsx",
+        "Excel-Arbeitsmappe mit Formeln herunterladen"
+      ],
+      [
+        "excel-schluesselvergleich.csv",
+        "Beide Excel-Listen als CSV laden"
+      ]
+    ],
+    "downloadEvents": {
+      "Excel-Listenabgleich.xlsx": "excel_workbook"
+    },
     "share": "Arbeitsprobe teilen",
-    "columns": ["Schlüssel", "Prüfergebnis", "Grund"],
+    "columns": [
+      "Schlüssel",
+      "Prüfergebnis",
+      "Grund"
+    ],
     "rows": [
-      ["0042", "Gleich, jeweils 8", "Der Textschlüssel 0042 bleibt eigenständig."],
-      ["42", "+1 in der Lieferung", "Bestand 3, Lieferung 4."],
-      ["7A", "Offen, zwei Lieferzeilen", "Vor dem Vergleichen klären, ob es zwei Teilmengen oder eine Kopie sind."],
-      ["9B", "Nur im Bestand", "In der Lieferung fehlt ein Eintrag mit diesem Schlüssel."],
-      ["11C", "Nur in der Lieferung", "Der Artikel fehlt in der Bestandsliste."]
+      [
+        "0042",
+        "Gleich, jeweils 8",
+        "Der Textschlüssel 0042 bleibt eigenständig."
+      ],
+      [
+        "42",
+        "+1 in der Lieferung",
+        "Bestand 3, Lieferung 4."
+      ],
+      [
+        "7A",
+        "Offen, zwei Lieferzeilen",
+        "Vor dem Vergleichen klären, ob es zwei Teilmengen oder eine Kopie sind."
+      ],
+      [
+        "9B",
+        "Nur im Bestand",
+        "In der Lieferung fehlt ein Eintrag mit diesem Schlüssel."
+      ],
+      [
+        "11C",
+        "Nur in der Lieferung",
+        "Der Artikel fehlt in der Bestandsliste."
+      ]
     ],
     "steps": [
-      ["Schlüssel beim Import festlegen", "Setze artikelnummer beim CSV-Import in beiden Listen auf Text. Öffnest du die Datei mit automatischer Zahlenerkennung, können die führenden Nullen schon vor dem Abgleich verloren gehen."],
-      ["Eindeutigkeit prüfen", "Trenne Bestand und Lieferung anhand der Spalte liste. Zähle pro Liste die Vorkommen jeder Artikelnummer und markiere Mehrfachtreffer vor dem Mengenvergleich."],
-      ["Beide Listen vollständig abgleichen", "Prüfe für eindeutige Schlüssel, ob die Gegenseite einen Eintrag enthält. Vergleiche Mengen nur bei zwei eindeutigen Treffern. Halte fehlende Schlüssel und offene Fälle getrennt fest."],
-      ["Den Formelweg in Excel nachvollziehen", "Öffne das Ergebnisblatt Abgleich. ZÄHLENWENNS zählt die Zeilen pro Liste. SUMMEWENNS übernimmt die Menge, wenn ein Artikel in der betreffenden Liste genau einen Eintrag hat. 0042 und 42 bleiben durch die Textschlüssel getrennt. Im Blatt Eingaben kannst du die Mengen ändern und die Differenz im Abgleich prüfen."],
-      ["Den Abgleich in Power Query nachbauen", "Öffne die Tabelle Listen in Power Query. Typisiere die Artikelnummer als Text, gruppiere Bestand und Lieferung getrennt nach Artikelnummer und zähle jeweils die Zeilen. Führe die gruppierten Listen vollständig außen zusammen, damit fehlende Schlüssel auf beiden Seiten sichtbar bleiben. Die Arbeitsmappe enthält die einzelnen Schritte."],
-      ["Stichprobe am Original zurückrechnen", "Öffne in der Ausgangsdatei die Zeilen für 0042 und 42. Prüfe beide Schlüssel und die vier Mengen unabhängig vom Ergebnisblatt."]
+      [
+        "Schlüssel beim Import festlegen",
+        "Setze artikelnummer beim CSV-Import in beiden Listen auf Text. Öffnest du die Datei mit automatischer Zahlenerkennung, können die führenden Nullen schon vor dem Abgleich verloren gehen."
+      ],
+      [
+        "Eindeutigkeit prüfen",
+        "Trenne Bestand und Lieferung anhand der Spalte liste. Zähle pro Liste die Vorkommen jeder Artikelnummer und markiere Mehrfachtreffer vor dem Mengenvergleich."
+      ],
+      [
+        "Beide Listen vollständig abgleichen",
+        "Prüfe für eindeutige Schlüssel, ob die Gegenseite einen Eintrag enthält. Vergleiche Mengen nur bei zwei eindeutigen Treffern. Halte fehlende Schlüssel und offene Fälle getrennt fest."
+      ],
+      [
+        "Den Formelweg in Excel nachvollziehen",
+        "Öffne das Ergebnisblatt Abgleich. ZÄHLENWENNS zählt die Zeilen pro Liste. SUMMEWENNS übernimmt die Menge, wenn ein Artikel in der betreffenden Liste genau einen Eintrag hat. 0042 und 42 bleiben durch die Textschlüssel getrennt. Im Blatt Eingaben kannst du die Mengen ändern und die Differenz im Abgleich prüfen."
+      ],
+      [
+        "Den Abgleich in Power Query nachbauen",
+        "Öffne die Tabelle Listen in Power Query. Typisiere die Artikelnummer als Text, gruppiere Bestand und Lieferung getrennt nach Artikelnummer und zähle jeweils die Zeilen. Führe die gruppierten Listen vollständig außen zusammen, damit fehlende Schlüssel auf beiden Seiten sichtbar bleiben. Die Arbeitsmappe enthält die einzelnen Schritte."
+      ],
+      [
+        "Stichprobe am Original zurückrechnen",
+        "Öffne in der Ausgangsdatei die Zeilen für 0042 und 42. Prüfe beide Schlüssel und die vier Mengen unabhängig vom Ergebnisblatt."
+      ]
     ],
     "mistake": "Wird 0042 in eine Zahl umgewandelt, teilen sich zwei verschiedene Artikel denselben Schlüssel. Ziehe in einer Kopie die führenden Nullen ab und beobachte den Mehrfachtreffer für 42. Die Originaldaten bleiben der Referenzstand.",
     "limit": "Hier sind führende Nullen Bestandteil der Artikelnummer. Andere Stammdaten können eine andere Regel verwenden. Führe mehrere Zeilen erst zusammen, wenn ihre Bedeutung geklärt ist.",
@@ -50,10 +104,26 @@
       "score": "Vergib einen Punkt pro vollständig richtigem Prüffall. Die Referenz ergibt 5 von 5 Punkten. Halte Dateiversion, Importregel und gegebenenfalls Modellvariante und Datum fest. Die Punktzahl beschreibt dieses Beispiel."
     },
     "references": [
-      ["Microsoft zur XVERWEIS-Funktion", "https://support.microsoft.com/de-de/excel/functions/xlookup-function"],
-      ["Microsoft zum Erhalt führender Nullen", "https://support.microsoft.com/de-de/excel/keeping-leading-zeros-and-large-numbers"],
-      ["Microsoft zu Gruppierungen in Power Query", "https://learn.microsoft.com/de-de/power-query/group-by"],
-      ["Microsoft zum Zusammenführen in Power Query", "https://learn.microsoft.com/de-de/power-query/merge-queries-overview"]
+      [
+        "Microsoft zur XVERWEIS-Funktion",
+        "https://support.microsoft.com/de-de/excel/functions/xlookup-function"
+      ],
+      [
+        "Microsoft zum Erhalt führender Nullen",
+        "https://support.microsoft.com/de-de/excel/keeping-leading-zeros-and-large-numbers"
+      ],
+      [
+        "Microsoft zu Gruppierungen in Power Query",
+        "https://learn.microsoft.com/de-de/power-query/group-by"
+      ],
+      [
+        "Microsoft zum Zusammenführen in Power Query",
+        "https://learn.microsoft.com/de-de/power-query/merge-queries-overview"
+      ]
+    ],
+    "nextTask": [
+      "Als Nächstes einen CSV-Monatsbericht nachrechnen",
+      "/praxis/csv-monatsbericht-nachrechnen/#aufgabe"
     ]
   },
   {
@@ -69,23 +139,68 @@
     "learning": "daten-pruefen",
     "related": "Im Udemy-Kurs übst du, wie du aus geprüften CSV-Daten einen Monatsbericht mit belegbaren Kennzahlen aufbaust.",
     "image": "/assets/datenkompetenz-vergleich.png",
-    "terms": ["soll-ergebnis", "gegenprobe", "offener-pruefpunkt"],
-    "files": [["monatsbericht-pruefdaten.csv", "Sechs Belege als CSV laden"]],
-    "columns": ["Prüfpunkt", "Ergebnis", "Einordnung"],
+    "terms": [
+      "soll-ergebnis",
+      "gegenprobe",
+      "offener-pruefpunkt"
+    ],
+    "files": [
+      [
+        "monatsbericht-pruefdaten.csv",
+        "Sechs Belege als CSV laden"
+      ]
+    ],
+    "columns": [
+      "Prüfpunkt",
+      "Ergebnis",
+      "Einordnung"
+    ],
     "rows": [
-      ["Berücksichtigte Belege", "RE-01, RE-02, RE-06", "Drei verbuchte Novemberbelege."],
-      ["Summe", "260,00 €", "125,40 € + 74,60 € + 60,00 €."],
-      ["Offener Prüfpunkt", "RE-04 ohne Betrag", "Der fehlende Wert bleibt unbekannt."],
-      ["Ausschlüsse", "RE-03 und RE-05", "Storniert beziehungsweise außerhalb des Berichtsmonats."]
+      [
+        "Berücksichtigte Belege",
+        "RE-01, RE-02, RE-06",
+        "Drei verbuchte Novemberbelege."
+      ],
+      [
+        "Summe",
+        "260,00 €",
+        "125,40 € + 74,60 € + 60,00 €."
+      ],
+      [
+        "Offener Prüfpunkt",
+        "RE-04 ohne Betrag",
+        "Der fehlende Wert bleibt unbekannt."
+      ],
+      [
+        "Ausschlüsse",
+        "RE-03 und RE-05",
+        "Storniert beziehungsweise außerhalb des Berichtsmonats."
+      ]
     ],
     "steps": [
-      ["Zeitraum an den Rändern prüfen", "Filtere auf Daten ab 1. November und vor 1. Dezember. Vergleiche Grenzfälle direkt mit dem Belegdatum."],
-      ["Status vor der Rechnung anwenden", "Übernimm ausschließlich Zeilen mit verbucht. Halte auch die Gründe für die ausgeschlossenen Belege fest, damit die Summe später nachvollzogen werden kann."],
-      ["Mit Dezimalbeträgen nachrechnen", "Addiere 125,40, 74,60 und 60,00 in einer getrennten Kontrollrechnung. Prüfe die Anzahl der Positionen zusammen mit der Summe."],
-      ["Offene Fälle neben der Kennzahl erfassen", "Notiere, dass RE-04 noch offen ist und ein Betrag fehlt. Halte im Prüfvermerk fest, welche Information für eine spätere Übernahme nötig wäre."]
+      [
+        "Zeitraum an den Rändern prüfen",
+        "Filtere auf Daten ab 1. November und vor 1. Dezember. Vergleiche Grenzfälle direkt mit dem Belegdatum."
+      ],
+      [
+        "Status vor der Rechnung anwenden",
+        "Übernimm ausschließlich Zeilen mit verbucht. Halte auch die Gründe für die ausgeschlossenen Belege fest, damit die Summe später nachvollzogen werden kann."
+      ],
+      [
+        "Mit Dezimalbeträgen nachrechnen",
+        "Addiere 125,40, 74,60 und 60,00 in einer getrennten Kontrollrechnung. Prüfe die Anzahl der Positionen zusammen mit der Summe."
+      ],
+      [
+        "Offene Fälle neben der Kennzahl erfassen",
+        "Notiere, dass RE-04 noch offen ist und ein Betrag fehlt. Halte im Prüfvermerk fest, welche Information für eine spätere Übernahme nötig wäre."
+      ]
     ],
     "mistake": "Wer nur nach Status filtert, zählt den Dezemberbeleg mit und erhält 275,00 Euro. Ersetze in der Kontrollrechnung einmal bewusst das Datumsfilter durch die falsche Variante und vergleiche die enthaltenen Belegnummern.",
-    "limit": "Der Statusfilter ist eine Regel für diesen Übungsbericht. Aus dem Beispiel folgen keine allgemeinen Regeln für Buchführung oder Steuern."
+    "limit": "Der Statusfilter ist eine Regel für diesen Übungsbericht. Aus dem Beispiel folgen keine allgemeinen Regeln für Buchführung oder Steuern.",
+    "nextTask": [
+      "Eine fertige PDF am CSV-Original prüfen",
+      "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"
+    ]
   },
   {
     "slug": "ki-antworten-mit-fundstellen-pruefen",
@@ -100,23 +215,68 @@
     "learning": "quellen-pruefen",
     "related": "Im Kurs legst du ein Belegregister an und kontrollierst widersprüchliche Dokumentversionen am Original.",
     "image": "/assets/notebooklm-quellen-reihenfolge.png",
-    "terms": ["fundstelle", "gegenprobe", "offener-pruefpunkt"],
-    "files": [["quellen-fundstellen-werkstatt.txt", "Drei Quellen mit Fundstellen laden"]],
-    "columns": ["Behauptung", "Gültige Fundstelle", "Entscheidung"],
+    "terms": [
+      "fundstelle",
+      "gegenprobe",
+      "offener-pruefpunkt"
+    ],
+    "files": [
+      [
+        "quellen-fundstellen-werkstatt.txt",
+        "Drei Quellen mit Fundstellen laden"
+      ]
+    ],
+    "columns": [
+      "Behauptung",
+      "Gültige Fundstelle",
+      "Entscheidung"
+    ],
     "rows": [
-      ["Freitag", "B2", "Im freigegebenen Änderungsvermerk bestätigt."],
-      ["15:30 Uhr", "B2", "Ersetzt 14:00 Uhr aus A1."],
-      ["Raum A", "B2", "Raum bleibt ausdrücklich bestehen."],
-      ["Raum C", "C3", "Angefragt. Darf nicht als freigegeben in den Aushang."]
+      [
+        "Freitag",
+        "B2",
+        "Im freigegebenen Änderungsvermerk bestätigt."
+      ],
+      [
+        "15:30 Uhr",
+        "B2",
+        "Ersetzt 14:00 Uhr aus A1."
+      ],
+      [
+        "Raum A",
+        "B2",
+        "Raum bleibt ausdrücklich bestehen."
+      ],
+      [
+        "Raum C",
+        "C3",
+        "Angefragt. Darf nicht als freigegeben in den Aushang."
+      ]
     ],
     "steps": [
-      ["Antwort in einzelne Aussagen zerlegen", "Schreibe Tag, Uhrzeit und Raum in getrennte Zeilen. Eine Quelle kann mehrere Zeilen belegen, wenn ihr Wortlaut jede einzelne Aussage stützt."],
-      ["Wörtliche Fundstelle nachlesen", "Öffne den Änderungsvermerk B2. Prüfe, welche Aussage ausdrücklich ersetzt, bestätigt oder offen gelassen wurde."],
-      ["Geltung vor Zeitstempel prüfen", "Die spätere Nachricht C3 enthält eine Frage. Sie ändert den freigegebenen Raum erst, wenn eine verbindliche Bestätigung hinzukommt."],
-      ["Aushang und Prüfvermerk trennen", "Der Aushang nennt nur die gültigen Angaben. Der Prüfvermerk hält zusätzlich die offene Anfrage fest, damit sie weiterverfolgt werden kann."]
+      [
+        "Antwort in einzelne Aussagen zerlegen",
+        "Schreibe Tag, Uhrzeit und Raum in getrennte Zeilen. Eine Quelle kann mehrere Zeilen belegen, wenn ihr Wortlaut jede einzelne Aussage stützt."
+      ],
+      [
+        "Wörtliche Fundstelle nachlesen",
+        "Öffne den Änderungsvermerk B2. Prüfe, welche Aussage ausdrücklich ersetzt, bestätigt oder offen gelassen wurde."
+      ],
+      [
+        "Geltung vor Zeitstempel prüfen",
+        "Die spätere Nachricht C3 enthält eine Frage. Sie ändert den freigegebenen Raum erst, wenn eine verbindliche Bestätigung hinzukommt."
+      ],
+      [
+        "Aushang und Prüfvermerk trennen",
+        "Der Aushang nennt nur die gültigen Angaben. Der Prüfvermerk hält zusätzlich die offene Anfrage fest, damit sie weiterverfolgt werden kann."
+      ]
     ],
     "mistake": "Eine KI kann die neueste Nachricht fälschlich als verbindlich lesen. Frage einmal ausdrücklich, welcher Wortlaut in C3 eine Freigabe enthält. Die Antwort muss zeigen können, dass die Bestätigung fehlt.",
-    "limit": "Die drei Quellen gehören zu einem fiktiven Fall. Bei echten Fällen ist zu prüfen, ob eine Änderung tatsächlich durch eine zuständige Person freigegeben wurde."
+    "limit": "Die drei Quellen gehören zu einem fiktiven Fall. Bei echten Fällen ist zu prüfen, ob eine Änderung tatsächlich durch eine zuständige Person freigegeben wurde.",
+    "nextTask": [
+      "Eingaben und Freigabe für eine neue Aufgabe prüfen",
+      "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe"
+    ]
   },
   {
     "slug": "ki-generierten-python-csv-import-pruefen",
@@ -131,24 +291,82 @@
     "learning": "python-aenderungen-testen",
     "related": "Im Udemy-Kurs baust du den Wareneingangsprüfer als Python-Projekt und nutzt eigene Tests für die Abnahme des Releases.",
     "image": "/assets/codex-regression-gegenproben.png",
-    "terms": ["soll-ergebnis", "gegenprobe", "offener-pruefpunkt"],
-    "files": [["python-csv-abnahme.csv", "Drei Importzeilen als CSV laden"], ["python-csv-abnahme-arbeitsblatt.txt", "Prüfauftrag für die Code-Abnahme laden"]],
-    "columns": ["Prüfung", "Sollwert", "Aussage"],
+    "terms": [
+      "soll-ergebnis",
+      "gegenprobe",
+      "offener-pruefpunkt"
+    ],
+    "files": [
+      [
+        "python-csv-abnahme.csv",
+        "Drei Importzeilen als CSV laden"
+      ],
+      [
+        "python-csv-abnahme-arbeitsblatt.txt",
+        "Prüfauftrag für die Code-Abnahme laden"
+      ]
+    ],
+    "columns": [
+      "Prüfung",
+      "Sollwert",
+      "Aussage"
+    ],
     "rows": [
-      ["Importierte Datensätze", "3", "Die Kopfzeile zählt separat."],
-      ["Hinweis bei A1", "Griff, rot", "Das Komma gehört zum Feldinhalt."],
-      ["Menge B2", "0", "Ein bekannter Wert von null."],
-      ["Menge C3", "leer", "Die Menge muss erst geklärt werden."]
+      [
+        "Importierte Datensätze",
+        "3",
+        "Die Kopfzeile zählt separat."
+      ],
+      [
+        "Hinweis bei A1",
+        "Griff, rot",
+        "Das Komma gehört zum Feldinhalt."
+      ],
+      [
+        "Menge B2",
+        "0",
+        "Ein bekannter Wert von null."
+      ],
+      [
+        "Menge C3",
+        "leer",
+        "Die Menge muss erst geklärt werden."
+      ]
     ],
     "steps": [
-      ["Vorher bekannten Zustand protokollieren", "Halte fest, wie viele Zeilen die Übungsdatei enthält und wie sie nach dem Import aussehen sollen. Nutze dafür die vier unabhängigen Sollwerte."],
-      ["CSV-Regeln beachten", "Ein Parser muss Trennzeichen in einem umschlossenen Feld richtig verarbeiten. Lies zur Kontrolle die Rohfelder mit Python csv.DictReader ein und vergleiche den strukturierten Datensatz."],
-      ["Fachliche Bedeutung früh festlegen", "Führe die Prüfung für B2 und C3 getrennt aus. Die Zahl null ist eine beobachtete Menge, die leere Zelle bleibt ein fehlender Wert."],
-      ["Test vor und nach der Änderung ausführen", "Lass dieselbe Eingabedatei mit identischen Prüfungen gegen den bisherigen und den neuen Stand laufen. Protokolliere, welcher konkrete Erwartungswert sich ändert."]
+      [
+        "Vorher bekannten Zustand protokollieren",
+        "Halte fest, wie viele Zeilen die Übungsdatei enthält und wie sie nach dem Import aussehen sollen. Nutze dafür die vier unabhängigen Sollwerte."
+      ],
+      [
+        "CSV-Regeln beachten",
+        "Ein Parser muss Trennzeichen in einem umschlossenen Feld richtig verarbeiten. Lies zur Kontrolle die Rohfelder mit Python csv.DictReader ein und vergleiche den strukturierten Datensatz."
+      ],
+      [
+        "Fachliche Bedeutung früh festlegen",
+        "Führe die Prüfung für B2 und C3 getrennt aus. Die Zahl null ist eine beobachtete Menge, die leere Zelle bleibt ein fehlender Wert."
+      ],
+      [
+        "Test vor und nach der Änderung ausführen",
+        "Lass dieselbe Eingabedatei mit identischen Prüfungen gegen den bisherigen und den neuen Stand laufen. Protokolliere, welcher konkrete Erwartungswert sich ändert."
+      ]
     ],
     "mistake": "Eine Aufteilung an jedem Komma erzeugt für A1 zu viele Felder. Ein Test, der nur drei gelesene Zeilen zählt, kann diesen Fehler übersehen. Prüfe deshalb zusätzlich den vollständigen Inhalt von A1.",
     "limit": "Diese Stichprobe deckt weder alle CSV-Dialekte noch große Dateien oder Encoding-Wechsel ab. Für echte Projekte kommen dafür eigene Testdateien hinzu.",
-    "references": [["Python-Dokumentation zum CSV-Parser", "https://docs.python.org/3/library/csv.html"], ["Python-Dokumentation zu automatisierten Tests", "https://docs.python.org/3/library/unittest.html"]]
+    "references": [
+      [
+        "Python-Dokumentation zum CSV-Parser",
+        "https://docs.python.org/3/library/csv.html"
+      ],
+      [
+        "Python-Dokumentation zu automatisierten Tests",
+        "https://docs.python.org/3/library/unittest.html"
+      ]
+    ],
+    "nextTask": [
+      "In einem bestehenden Projekt die Datumsgrenze testen",
+      "/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/#mitmachbeispiel"
+    ]
   },
   {
     "slug": "ki-einsatz-freigabe-pruefen",
@@ -162,22 +380,63 @@
     "guide": "/artikel/kundendaten-in-chatgpt/",
     "related": "Der Kurs ordnet typische Risiken im KI-Arbeitsalltag ein und zeigt, wie du Aufgaben und Zuständigkeiten beschreibst.",
     "image": "/artikel/ist-ki-schulung-pflicht/video-vorschau.jpg",
-    "terms": ["soll-ergebnis", "gegenprobe", "offener-pruefpunkt"],
-    "files": [["ki-freigabe-testfaelle.txt", "Übungsregeln und drei Testfälle laden"]],
-    "columns": ["Fall", "Entscheidung nach Übungsregeln", "Nächster Schritt"],
+    "terms": [
+      "soll-ergebnis",
+      "gegenprobe",
+      "offener-pruefpunkt"
+    ],
+    "files": [
+      [
+        "ki-freigabe-testfaelle.txt",
+        "Übungsregeln und drei Testfälle laden"
+      ]
+    ],
+    "columns": [
+      "Fall",
+      "Entscheidung nach Übungsregeln",
+      "Nächster Schritt"
+    ],
     "rows": [
-      ["T1", "Im Pilot möglich", "Entwurf intern erstellen und von der zuständigen Person prüfen lassen."],
-      ["T2", "Eingabe pausieren", "Freigabe der Kundennummer klären oder fiktive Daten einsetzen."],
-      ["T3", "Automatik deaktiviert lassen", "Zusage und Versand ausschließlich durch zuständige Person freigeben."]
+      [
+        "T1",
+        "Im Pilot möglich",
+        "Entwurf intern erstellen und von der zuständigen Person prüfen lassen."
+      ],
+      [
+        "T2",
+        "Eingabe pausieren",
+        "Freigabe der Kundennummer klären oder fiktive Daten einsetzen."
+      ],
+      [
+        "T3",
+        "Automatik deaktiviert lassen",
+        "Zusage und Versand ausschließlich durch zuständige Person freigeben."
+      ]
     ],
     "steps": [
-      ["Auftrag und Entscheidung getrennt beschreiben", "Halte fest, welche Ausgabe die KI vorbereiten darf und wer die inhaltliche Verantwortung für eine externe Zusage übernimmt."],
-      ["Erlaubte Eingaben benennen", "Markiere die Daten, die für diesen Pilotfall freigegeben sind. Wähle fiktive Werte, wenn du eine reale Information nicht verwenden darfst oder ihre Freigabe unklar ist."],
-      ["Grenzüberschreitung mit Testfall prüfen", "Teste einen erlaubten Entwurf, eine ungeklärte Eingabe und eine unzulässige automatische Außenwirkung getrennt. Notiere je Fall erwartete Entscheidung und verantwortliche Rolle."],
-      ["Beobachtung und Änderung festhalten", "Dokumentiere, was bei den drei Fällen passiert ist. Prüfe erneut, sobald sich Datenzugriff, Empfänger oder Versandfunktion ändern."]
+      [
+        "Auftrag und Entscheidung getrennt beschreiben",
+        "Halte fest, welche Ausgabe die KI vorbereiten darf und wer die inhaltliche Verantwortung für eine externe Zusage übernimmt."
+      ],
+      [
+        "Erlaubte Eingaben benennen",
+        "Markiere die Daten, die für diesen Pilotfall freigegeben sind. Wähle fiktive Werte, wenn du eine reale Information nicht verwenden darfst oder ihre Freigabe unklar ist."
+      ],
+      [
+        "Grenzüberschreitung mit Testfall prüfen",
+        "Teste einen erlaubten Entwurf, eine ungeklärte Eingabe und eine unzulässige automatische Außenwirkung getrennt. Notiere je Fall erwartete Entscheidung und verantwortliche Rolle."
+      ],
+      [
+        "Beobachtung und Änderung festhalten",
+        "Dokumentiere, was bei den drei Fällen passiert ist. Prüfe erneut, sobald sich Datenzugriff, Empfänger oder Versandfunktion ändern."
+      ]
     ],
     "mistake": "Ein erfolgreicher Test mit fiktiven Daten gibt noch keine Antwort auf automatische Außenwirkung. Prüfe T3 separat und kontrolliere, ob vor einer verbindlichen Zusage tatsächlich ein Mensch freigibt.",
-    "limit": "Die Regeln R1 bis R3 gehören zur fiktiven Organisation. Für einen echten Einsatz muss die zuständige Stelle die konkreten Regeln und Anforderungen bestimmen."
+    "limit": "Die Regeln R1 bis R3 gehören zur fiktiven Organisation. Für einen echten Einsatz muss die zuständige Stelle die konkreten Regeln und Anforderungen bestimmen.",
+    "nextTask": [
+      "Einen konkreten Lernbedarf im Team prüfen",
+      "/themen/ki-im-personal/#aufgabe"
+    ]
   },
   {
     "slug": "lieferantenangebote-auf-100-stueck-umrechnen",
@@ -249,7 +508,11 @@
       ]
     ],
     "mistake": "Wer Versand und Ankunft gleichsetzt, kann voreilig das günstigere, aber zeitlich ungeklärte Angebot auswählen. Bestätigt B die Ankunft bis 9. Mai schriftlich, erfüllt auch B die Frist und kostet 2,00 Euro weniger.",
-    "limit": "Der Fall vergleicht fiktive Nettopreise und einen Muss-Termin. Zusätzliche Kriterien wie Qualität oder Zahlungsrisiken müssten in einem echten Vergleich separat belegt werden."
+    "limit": "Der Fall vergleicht fiktive Nettopreise und einen Muss-Termin. Zusätzliche Kriterien wie Qualität oder Zahlungsrisiken müssten in einem echten Vergleich separat belegt werden.",
+    "nextTask": [
+      "Plan, Ist und offene Meldungen abgleichen",
+      "/themen/ki-im-controlling/#aufgabe"
+    ]
   },
   {
     "slug": "pdf-monatsbericht-anhand-csv-pruefen",
@@ -325,6 +588,10 @@
       ]
     ],
     "mistake": "Wer nur die sichtbaren Belegzeilen liest, kann die falsche Berichtssumme übersehen. Ändere in einer Kopie die Gutschrift auf offen. Dann stimmen 120,00 Euro als Sollsumme, M-02 gehört aber auch aus der Tabelle der berücksichtigten Belege entfernt.",
-    "limit": "Die Arbeitsprobe deckt einen Summenfehler auf einer Seite ab. Ein mehrseitiger Bericht braucht zusätzliche Sichtprüfungen für Seitenumbrüche und wiederkehrende Tabellenköpfe."
+    "limit": "Die Arbeitsprobe deckt einen Summenfehler auf einer Seite ab. Ein mehrseitiger Bericht braucht zusätzliche Sichtprüfungen für Seitenumbrüche und wiederkehrende Tabellenköpfe.",
+    "nextTask": [
+      "Weitere Datenfehler im Monatsbericht prüfen",
+      "/lernwege/daten-pruefen/#aufgabe"
+    ]
   }
 ]

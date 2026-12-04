@@ -13,18 +13,19 @@
   <meta property="og:title" content="AGENTS.md mit OpenAI Codex einsetzen und prüfen">
   <meta property="og:description" content="Lege in einem Übungsprojekt Regeln für Codex fest und prüfe ihre Wirkung in frischen Durchläufen.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/mit-agents-dateien-verlassliche-codex-auftrage-bauen/">
-  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/vorschauen/codex-agents-bereichsregeln-arbeitsprobe.jpg">
   <meta property="og:image:alt" content="AGENTS.md mit OpenAI Codex einsetzen und prüfen">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/mit-agents-dateien-verlassliche-codex-auftrage-bauen/#kurs","name":"Mit AGENTS-Dateien verlässliche Codex-Aufträge bauen","description":"Lege in einem Übungsprojekt Regeln für Codex fest und prüfe ihre Wirkung in frischen Durchläufen.","url":"https://ki-pflichtschulung.online/kurse/mit-agents-dateien-verlassliche-codex-auftrage-bauen/","inLanguage":"de","sameAs":"https://www.udemy.com/course/mit-agents-dateien-verlassliche-codex-auftrage-bauen/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Regeln für das Projekt und zwei Unterordner formulieren","Geltungsbereiche und Überschreibungen testen","Beobachtete Ergebnisse den auslösenden Dateien zuordnen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT46M"},"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/mit-agents-dateien-verlassliche-codex-auftrage-bauen/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Mit AGENTS-Dateien verlässliche Codex-Aufträge bauen","item":"https://ki-pflichtschulung.online/kurse/mit-agents-dateien-verlassliche-codex-auftrage-bauen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
   <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/kurse/buchung.js?v=028a972b44" defer></script>
-  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
+  <script src="/kurse/buchung.js?v=aaa9db921e" defer></script>
+  <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/uebung.js?v=0fbd8a5594" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -43,8 +44,8 @@
         <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>46 Min. Video</li><li>20 Lektionen</li></ul>
         <p class="hero-outcome">Regeln für das Projekt und zwei Unterordner formulieren</p>
         <div class="hero-booking" data-inline-booking>
-          <a class="button button-outline" data-practice-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen" data-practice-position="hero" href="#praxisbeispiel">Arbeitsprobe starten</a>
-          <a class="button buy" href="https://www.udemy.com/course/mit-agents-dateien-verlassliche-codex-auftrage-bauen/?referralCode=C78569699F32CDBE42A7" rel="sponsored" data-udemy-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen" data-cta-position="hero">Kurs auf Udemy ansehen</a>
+          <a class="button button-outline" data-practice-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen" data-practice-position="hero" href="#mitmachbeispiel">Arbeitsprobe starten</a>
+          <a class="button buy" href="https://www.udemy.com/course/mit-agents-dateien-verlassliche-codex-auftrage-bauen/?referralCode=C78569699F32CDBE42A7" rel="sponsored" data-udemy-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a>
           <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
         </div>
         <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Zugang zur lokalen Codex CLI und ein Terminal. <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
@@ -55,38 +56,41 @@
       <div class="prose">
         <section class="exercise" id="arbeitsprobe">
           <h2>Was du vor der Buchung ausprobieren kannst</h2>
-          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Du kannst anhand der Ausgaben zeigen, welche Regel in welchem Ordner wirkt.</p>
+          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Die Fall-ID erscheint überall. Service ergänzt die Rückfrage; Lager ergänzt die Bestandsangabe. Der Kontrolllauf am Projektstamm prüft die gemeinsame Regel allein.</p>
           <p><strong>Werkzeuge.</strong> Zugang zur lokalen Codex CLI und ein Terminal.</p>
-          <p><strong>Zeitaufwand.</strong> 46 Min. Video auf Udemy. Für die erste Arbeitsprobe kannst du etwa 10 bis 15 Minuten einplanen, zusätzlich zur Einrichtung.</p>
-          <p><a class="action-link" href="#praxisbeispiel" data-journey="resource_open"
-             data-journey-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen">Aufgabe und Gegenprobe öffnen</a></p>
+          <p><strong>Zeitaufwand.</strong> 46 Min. Video auf Udemy. Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.</p>
+          <p><a class="action-link" href="#mitmachbeispiel" data-journey="resource_open"
+             data-journey-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen">Daten und Prüfauftrag öffnen</a></p>
         </section><section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/codex-agents-bereichsregeln-arbeitsprobe.jpg" aria-label="Gemeinsame und lokale Codex-Regeln getrennt testen"><source src="/assets/vorschauen/codex-agents-bereichsregeln-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/codex-agents-bereichsregeln-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/mit-agents-dateien-verlassliche-codex-auftrage-bauen/">Vorschau mit Transkript · 27 Sek.</a></p></section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
+        <section class="exercise" id="mitmachbeispiel">
+          <span id="praxisbeispiel"></span>
           <h2>Eine Regel in drei Arbeitsverzeichnissen prüfen</h2><p>In einem fiktiven Werkstattprojekt sollen Servicemeldungen eine Rückfrage enthalten. Im Lager soll derselbe Auftrag dagegen eine Bestandsangabe ausgeben.</p>
-
-
-          <ol class="goals"><li>Schreibe die gemeinsamen Vorgaben in die AGENTS.md der Projektwurzel und ergänze die beiden Bereichsregeln in den Unterordnern.</li><li>Starte denselben kurzen Auftrag separat in der Wurzel, im Service und im Lager. Notiere jeweils die erwartete Ausgabe.</li><li>Gleiche die drei Antworten mit den zugehörigen Regeldateien ab und wiederhole einen Lauf nach einer gezielten Änderung.</li></ol>
+          <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">Gemeinsame Vorgabe: Fall-ID in die Ausgabe.
+Service: zusätzlich eine Rückfrage.
+Lager: zusätzlich eine Bestandsangabe.
+Kontrolllauf: denselben Auftrag in allen drei Verzeichnissen starten.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
+          <h3>Aufgabe</h3><ol class="goals"><li>Schreibe die gemeinsamen Vorgaben in die AGENTS.md der Projektwurzel und ergänze die beiden Bereichsregeln in den Unterordnern.</li><li>Starte denselben kurzen Auftrag separat in der Wurzel, im Service und im Lager. Notiere jeweils die erwartete Ausgabe.</li><li>Gleiche die drei Antworten mit den zugehörigen Regeldateien ab und wiederhole einen Lauf nach einer gezielten Änderung.</li></ol>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
-            <p>Du kannst anhand der Ausgaben zeigen, welche Regel in welchem Ordner wirkt.</p>
+            <p>Die Fall-ID erscheint überall. Service ergänzt die Rückfrage; Lager ergänzt die Bestandsangabe. Der Kontrolllauf am Projektstamm prüft die gemeinsame Regel allein.</p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Ändere in der lokalen Lagerregel ausschließlich das erwartete Format der Bestandsangabe und starte drei frische Läufe.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Nur die Lagerantwort wechselt ihr Format. Die Servicerückfrage und die gemeinsame Vorgabe bleiben wirksam.</p></details>
           </section>
-          <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-unterschiede-fuer-service-und-lager-abbilden">Unterschiede für Service und Lager abbilden</a></p>
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Geltungsbereiche und Überschreibungen testen</p>
-
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-unterschiede-fuer-service-und-lager-abbilden">Unterschiede für Service und Lager abbilden</a></p><p>Du legst für zwei Unterordner passende Ergänzungen an. Anschließend führst du denselben Auftrag in jedem der Bereiche aus.</p></div>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-agents-dateien-verlassliche-codex-auftrage-bauen/?referralCode=C78569699F32CDBE42A7" rel="sponsored" data-udemy-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Wenn du in Codex dieselben Projektregeln bei jedem Auftrag neu formulierst, können sie zwischen Aufgaben verloren gehen. Im Kurs legst du die Regeln in AGENTS.md-Dateien ab und probierst an einem lokalen Werkstattprojekt aus, welche Vorgaben in der Zentrale, im Service und im Lager greifen.</p>
 <p>Du gibst dieselbe Aufgabe in frischen Durchläufen aus verschiedenen Ordnern. An der Ausgabe prüfst du, ob Codex die erwartete Regel übernommen hat. Danach setzt du eine bewusst abweichende Vorgabe im Unterordner und hältst fest, woran du ihre Wirkung erkennst.</p><ul class="goals"><li>Regeln für das Projekt und zwei Unterordner formulieren</li><li>Geltungsbereiche und Überschreibungen testen</li><li>Beobachtete Ergebnisse den auslösenden Dateien zuordnen</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>Personen mit wiederkehrenden Aufgaben in einem Codex-Projekt.</p></section>
+        <section><h2>Für wen sich der Kurs eignet</h2><p>Personen mit wiederkehrenden Aufgaben in einem Codex-Projekt.</p>
+          <p><strong>Der Kurs passt zu dir, wenn du diese Aufgabe selbst lösen willst.</strong> Regeln für das Projekt und zwei Unterordner formulieren</p></section>
         <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Zugang zur lokalen Codex CLI und ein Terminal.</li><li>Für die gezeigten Kontrollläufe verwendest du das lokale Übungsprojekt mit Git.</li></ul></section>
         <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-gemeinsame-projektregeln-formulieren"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-gemeinsame-projektregeln-formulieren">Gemeinsame Projektregeln formulieren</a></h3><p>Du beschreibst Ausgabeformat, Prüfaufträge und zulässige Arbeitsbereiche so, dass sich ihre Einhaltung anhand eines Ergebnisses prüfen lässt.</p></li><li><h3 id="kursabschnitt-unterschiede-fuer-service-und-lager-abbilden"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-unterschiede-fuer-service-und-lager-abbilden">Unterschiede für Service und Lager abbilden</a></h3><p>Du legst für zwei Unterordner passende Ergänzungen an. Anschließend führst du denselben Auftrag in jedem der Bereiche aus.</p></li><li><h3 id="kursabschnitt-abweichende-vorgaben-untersuchen"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-abweichende-vorgaben-untersuchen">Abweichende Vorgaben untersuchen</a></h3><p>Du trennst eine gezielte Abweichung im Unterordner von einer ungewollten Kollision und prüfst die Wirkung in einem frischen Lauf.</p></li><li><h3 id="kursabschnitt-regelaenderungen-mit-kontrollfaellen-absichern"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-regelaenderungen-mit-kontrollfaellen-absichern">Regeländerungen mit Kontrollfällen absichern</a></h3><p>Du machst die erwartete Ausgabe vorab fest und vergleichst das tatsächliche Ergebnis nach einer kleinen Regeländerung.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Wieso steht AGENTS.md anders im Kurstitel als in den Übungen?</summary><p>Im Kurstitel steht „AGENTS-Dateien“. In den Übungen verwendest du den tatsächlichen Dateinamen AGENTS.md.</p></details>
 <details><summary>Warum starte ich die Tests in frischen Läufen?</summary><p>So kannst du die jeweils geladenen Projektregeln und den gewählten Arbeitsordner als Ausgangspunkt vergleichen, ohne dass frühere Aufgaben den Vergleich verzerren.</p></details></section>
 
-        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 52 Min. Video</div><h3><a href="/kurse/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/">Mit Codex und Git KI-Änderungen prüfen und zurücknehmen</a></h3><p>Einen Git-Diff lesen und passende Tests ausführen</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 17 Min. Video</div><h3><a href="/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/">Ein bestehendes Python-Projekt mit Codex übernehmen</a></h3><p>Datenfluss in einem unübersichtlichen Projekt nachvollziehen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-agents-dateien-verlassliche-codex-auftrage-bauen,mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen,ein-bestehendes-python-projekt-mit-codex-ubernehmen">Diese Kurse im Detail vergleichen</a></p></section>
+        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 52 Min. Video</div><h3><a href="/kurse/mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen/">Mit Codex und Git KI-Änderungen prüfen und zurücknehmen</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. Einen Git-Diff lesen und passende Tests ausführen</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 17 Min. Video</div><h3><a href="/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/">Ein bestehendes Python-Projekt mit Codex übernehmen</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. Datenfluss in einem unübersichtlichen Projekt nachvollziehen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-agents-dateien-verlassliche-codex-auftrage-bauen,mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen,ein-bestehendes-python-projekt-mit-codex-ubernehmen">Diese Kurse im Detail vergleichen</a></p></section>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>
@@ -107,11 +111,12 @@
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">Dominik Schuller</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" data-practice-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen" data-practice-position="aside" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" data-practice-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen" data-practice-position="aside" href="#mitmachbeispiel">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>
     <aside class="mobile-booking" aria-label="Udemy-Buchung" hidden>
+      <p class="mobile-course-title">Mit AGENTS-Dateien verlässliche Codex-Aufträge bauen</p>
       <a class="button button-dark" href="https://www.udemy.com/course/mit-agents-dateien-verlassliche-codex-auftrage-bauen/?referralCode=C78569699F32CDBE42A7" rel="sponsored" data-udemy-course="mit-agents-dateien-verlassliche-codex-auftrage-bauen" data-cta-position="mobile">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
     </aside>
   </main>
@@ -120,7 +125,7 @@
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

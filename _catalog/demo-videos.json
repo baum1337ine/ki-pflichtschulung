@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "id-pruefung-demo",
+    "course": "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen",
+    "guide": "excel-csv-sqlite-dubletten-fehlende-ids",
+    "exercise": "/artikel/excel-csv-sqlite-dubletten-fehlende-ids/#ausgangsdaten",
+    "title": "Doppelte und fehlende Artikel mit einer Soll-Liste finden",
+    "description": "Finde an denselben sechs Soll-IDs eine Dublette und eine fehlende ID. Übertrage das Verfahren zwischen Excel, CSV und SQLite.",
+    "file": "id-pruefung-demo.mp4",
+    "captions": "id-pruefung-demo.de.vtt",
+    "durationSeconds": 50.833333,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-04",
+    "kind": "work_sample",
+    "syntheticVoice": true,
+    "voiceSource": "https://huggingface.co/rhasspy/piper-voices/blob/cf910fb/de/de_DE/thorsten/medium/MODEL_CARD",
+    "chapters": [
+      {
+        "label": "Aufgabe",
+        "second": 0
+      },
+      {
+        "label": "Ausgangsdaten",
+        "second": 9
+      },
+      {
+        "label": "Häufigkeiten",
+        "second": 19
+      },
+      {
+        "label": "Prüfregel",
+        "second": 29
+      },
+      {
+        "label": "Gegenprobe",
+        "second": 39
+      }
+    ],
+    "transcript": "Der Bestandsbericht zeigt sechs Zeilen. Erwartet sind sechs bestimmte Artikel. Wir prüfen jede Kennung einzeln, denn die gleiche Zeilenzahl kann Fehler verdecken.\n\nIn der Soll-Liste steht jede erwartete Kennung genau einmal. Im Bericht steht A zehn zweimal. In einer Tabelle oder Datenbank legen wir beide Listen getrennt ab.\n\nZähle für jede Soll-Kennung, wie oft sie im Bericht vorkommt. A zehn hat zwei Treffer. C dreißig hat null. Alle anderen kommen genau einmal vor.\n\nBeim Gruppieren in SQLite erscheinen fehlende Kennungen im Bericht überhaupt nicht. Gleiche die gruppierten Treffer mit der vollständigen Soll-Liste ab. Führe null Treffer ausdrücklich mit.\n\nErsetze das zweite A zehn durch das fehlende C dreißig und wiederhole die Prüfung. Jetzt hat jede Soll-Kennung genau einen Treffer. Die Zahl sechs war in beiden Varianten gleich."
+  },
+  {
+    "slug": "quellen-entscheidung-demo",
+    "course": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
+    "guide": "chatgpt-notebooklm-lokale-suche-vergleichen",
+    "exercise": "/artikel/chatgpt-notebooklm-lokale-suche-vergleichen/#ausgangsdaten",
+    "title": "Eine bestätigte Uhrzeit und einen Raumwechsel belegen",
+    "description": "Vergleiche drei Werkzeugwege anhand derselben Frage, derselben Texte und eines gemeinsamen Bewertungsrasters.",
+    "file": "quellen-entscheidung-demo.mp4",
+    "captions": "quellen-entscheidung-demo.de.vtt",
+    "durationSeconds": 55.5,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-04",
+    "kind": "work_sample",
+    "syntheticVoice": true,
+    "voiceSource": "https://huggingface.co/rhasspy/piper-voices/blob/cf910fb/de/de_DE/thorsten/medium/MODEL_CARD",
+    "chapters": [
+      {
+        "label": "Aufgabe",
+        "second": 0
+      },
+      {
+        "label": "Ausgangsdaten",
+        "second": 10
+      },
+      {
+        "label": "Prüfweg",
+        "second": 20
+      },
+      {
+        "label": "Gegenprobe",
+        "second": 30
+      },
+      {
+        "label": "Ergebnis",
+        "second": 42
+      }
+    ],
+    "transcript": "Wir schreiben ein Briefing für den Empfang. Es soll die gültige Uhrzeit und den Raum nennen. Zu jeder Angabe brauchen wir eine Fundstelle, die genau diese Aussage bestätigt.\n\nQ eins bestätigt achtzehn Uhr in Raum A. Q zwei fragt Raum B als Ersatz an. Bei Datum und Status sehen wir, dass Q zwei nur eine Anfrage ist.\n\nÖffne die Fundstelle im Original. Halte den bestätigten Wert fest und die Anfrage separat. Das erste Briefing nennt achtzehn Uhr in Raum A. Beide Werte stützt Q eins.\n\nJetzt bestätigt Q drei den Wechsel in Raum B. Die Uhrzeit bleibt ausdrücklich gleich. Prüfe, ob die neue Antwort genau das ändert. Eine neue Quelle ersetzt nicht automatisch alle Angaben.\n\nDas aktualisierte Briefing nennt achtzehn Uhr in Raum B. Für den Raumwechsel ist Q drei entscheidend. Diesen Sollwert kannst du nutzen, um ChatGPT, Notebook L M und eine lokale Suche fair zu vergleichen."
+  },
+  {
+    "slug": "pdf-betrag-demo",
+    "course": "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen",
+    "guide": "pdf-bericht-csv-nachrechnen",
+    "exercise": "/artikel/pdf-bericht-csv-nachrechnen/#ausgangsdaten",
+    "title": "Einen PDF-Bericht anhand der CSV nachrechnen",
+    "description": "Rechne die Nettosumme eines PDF-Monatsberichts aus drei fiktiven CSV-Zeilen nach und prüfe PDF-Tabelle und Zeitraum.",
+    "file": "pdf-betrag-demo.mp4",
+    "captions": "pdf-betrag-demo.de.vtt",
+    "durationSeconds": 55.0,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-04",
+    "kind": "work_sample",
+    "syntheticVoice": true,
+    "voiceSource": "https://huggingface.co/rhasspy/piper-voices/blob/cf910fb/de/de_DE/thorsten/medium/MODEL_CARD",
+    "chapters": [
+      {
+        "label": "Aufgabe",
+        "second": 0
+      },
+      {
+        "label": "Ausgangsdaten",
+        "second": 12
+      },
+      {
+        "label": "Abgleich",
+        "second": 23
+      },
+      {
+        "label": "PDF-Ansicht",
+        "second": 32
+      },
+      {
+        "label": "Gegenprobe",
+        "second": 44
+      }
+    ],
+    "transcript": "Ein fiktiver PDF-Bericht nennt zweihundertzwanzig Euro netto. Wir rechnen den Betrag aus den Originalzeilen nach. Die Annahme der Übung lautet: Identische freigegebene Belege zählen einmal.\n\nM null eins steht zweimal in den Daten, jeweils mit hundertzwanzig Euro. M null zwei ist eine Gutschrift über zwanzig Euro. In der Datei steht der Betrag mit Minuszeichen.\n\nWir behalten eine eindeutige Zeile für M null eins und die separate Zeile für die Gutschrift. Rechne hundertzwanzig minus zwanzig. Damit bleiben hundert Euro netto.\n\nÖffne jetzt die gerenderte PDF. Kontrolliere zuerst den Zeitraum und die sichtbare Einheit. Prüfe danach, dass die Tabelle vollständig sichtbar ist und die Nettosumme hundert Euro zeigt.\n\nWenn die Gutschrift erst auf Freigabe wartet, bleiben hundertzwanzig Euro bestätigt. Die zwanzig Euro gehören dann in die offenen Meldungen und dürfen die bestätigte Summe noch nicht mindern."
+  }
+]

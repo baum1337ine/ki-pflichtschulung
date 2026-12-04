@@ -261,9 +261,9 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
 .course-video video.portrait-video { width: min(100%, 22.5rem); max-height: 72vh; aspect-ratio: 9 / 16; }
 .watch-page { max-width: 60rem; }
 .watch-page .button, .guide .button { margin-block: .5rem; }
-.page-hero.watch-heading { padding-block: clamp(1.05rem, 3vw, 2.1rem); }
+.page-hero.watch-heading { padding-block: clamp(.85rem, 2.35vw, 1.65rem); }
 .watch-heading .wrap { padding-block: 0; }
-.watch-heading .wrap h1 { font-size: clamp(1.9rem, 5vw, 3.25rem); }
+.watch-heading .wrap h1 { font-size: clamp(1.7rem, 5vw, 2.75rem); }
 .watch-heading + .watch-page { padding-block-start: 1rem; }
 .course-end .booking-note, .watch-page .booking-note, .guide .booking-note, .table-wrap + .booking-note { color: var(--muted); }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .65rem; }
@@ -271,6 +271,22 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
 .comparison caption { padding: .7rem; font-weight: 670; text-align: left; }
 .comparison th, .comparison td { text-align: left; vertical-align: top; border-top: 1px solid var(--line); padding: .8rem; }
 .comparison tbody th a { display: block; }
+.result-count { min-block-size: 1.5em; }
+.watch-exercise { margin-block: .9rem; }
+#video-filter input { display: block; margin-top: .45rem; width: min(100%, 28rem); padding: .5rem .7rem; }
+html { scroll-padding-block-end: max(var(--booking-dock-space, 0px), var(--compare-dock-space, 0px)); }
+.filter-chips button, .filter-toggle { min-block-size: 44px; }
+.course-card h2, .comparison tbody th { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight; }
+  [aria-pressed="true"], [aria-current="page"] { outline: 1px solid Highlight; }
+}
+.comparison tbody td:nth-last-child(-n+2) .action-link { text-underline-offset: .15em; }
+.compare-picker input[type="search"] { display: block; width: min(100%, 28rem); margin-block: .35rem; padding: .6rem; }
+#merkliste-kurse li { margin-block: .4rem; }
 .comparison thead { background: var(--soft); }
 .mobile-booking { display: none; }
 @media (max-width: 700px) {
@@ -286,6 +302,8 @@ figcaption { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
     text-align: center;
   }
   .mobile-booking .button { width: min(100%, 28rem); }
+  .mobile-booking .mobile-course-title { max-width: 28rem; margin: 0 auto .25rem; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap; font-size: .82rem; font-weight: 650; }
   .mobile-booking .booking-note { color: var(--muted); margin: .25rem auto 0; font-size: .76rem; }
 }
 
@@ -487,6 +505,7 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .learning-feedback small { display: block; margin-top: .4rem; color: var(--muted); }
 
 @media print {
+  body[data-print-view="exercise"] .print-solution { display: none; }
   body:has(.teaching-sheet) .site-header,
   body:has(.teaching-sheet) .site-footer,
   body:has(.teaching-sheet) .analytics-settings,

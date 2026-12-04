@@ -68,5 +68,285 @@
     "time": "Plane ungefähr 10 Minuten ein, wenn du die drei Fundstellen am Text prüfst.",
     "url": "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/#ausgangsdaten",
     "label": "Quellen und Geltungsbereich der Frist prüfen"
+  },
+  "mit-chatgpt-fachbegriffe-konsistent-verwenden": {
+    "result": "A01 bekommt T01 „prüfbereit“. A02 behält T02 „freigegeben“.",
+    "tools": "Computer mit Browser und eigenem ChatGPT-Zugang für die KI-Demo.",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
+    "result": "Beide Ausgaben sind formal gültig. A hat die richtige Menge und lässt die Rückgabe offen. B enthält zwei fachliche Abweichungen.",
+    "tools": "Python ab 3.10 und aktueller Browser",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
+    "result": "Der Alt-Client braucht das Feld return_by. Strukturierte und sichtbare Ausgabe müssen beide 16:00 liefern.",
+    "tools": "Erste Erfahrung mit JSON und lokalen Python-Aufrufen",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-codex-eine-web-app-mehrsprachig-machen": {
+    "result": "Beide Termine ergeben 18:30 Uhr Berliner Zeit, im 12-Stunden-Format 6:30 PM. EUR und Singular bleiben korrekt.",
+    "tools": "Aktueller Browser",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-codex-eine-api-dokumentation-bauen-und-testen": {
+    "result": "Das lokale Schema erwartet string und zeigt A-07 als Beispiel. Die Antwort und der Verbraucher behalten A-07 bei.",
+    "tools": "Python 3 und moderner Browser für den Übungsserver",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-codex-eine-browser-app-offline-bereitstellen": {
+    "result": "A und B bleiben an derselben vorbereiteten Adresse als erledigt gespeichert. Die Anzeige nennt zwei erledigte Aufgaben.",
+    "tools": "Moderner Browser mit Service Worker und IndexedDB",
+    "time": "Etwa 12–18 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "gemini-notebook-forschungsstand-mit-quellen-prufen": {
+    "result": "Gemessen wurden 12 Prozentpunkte Unterschied oder relativ 20 Prozent. Die 72 Prozent beziehen sich auf die Messung während der Assistenz.",
+    "tools": "Browser",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {
+    "result": "Die Versandfassung nennt Donnerstag um 14 Uhr. Der interne Vermerk bleibt separat. Das Prüfblatt verweist auf den bestätigten Beleg.",
+    "tools": "Browser für die Übungsdateien",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {
+    "result": "Es stehen 15 Minuten zur Verfügung. Zehn Minuten fehlen. In der Übergabe stehen bestätigter Empfänger und nächster Prüftermin.",
+    "tools": "Browser und einfache Uhrzeitrechnungen",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "personalplanung-mit-ki-skills-und-lernbudget-prufen": {
+    "result": "Gemeinsame Gruppen brauchen zwei Termine und vier Trainerstunden. Getrennte Gruppen brauchen drei Termine und sechs Trainerstunden.",
+    "tools": "Browser und Grundrechenarten",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
+    "result": "Der bestätigte Mehrbetrag ist 6.000 EUR oder 6 Prozent des Plans. Die Nachmeldung wird mit Prüfschritt getrennt geführt.",
+    "tools": "Tabellen- und Prozentrechnungskenntnisse",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {
+    "result": "Die Anforderung lautet: Offene Fälle nachvollziehbar dokumentieren. Leitungsfunktion und Werkzeugpflicht bleiben bis zu einem Beleg offen.",
+    "tools": "Browser und fiktive Kursdateien",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-fur-customer-success-abwanderung-fruh-erkennen": {
+    "result": "Der Rückgang erreicht genau 35 Prozent. Zwei Kontakte betreffen eine Episode. Für den nächsten Betreuungsschritt werden Verlängerung und bestätigte Episode separat notiert.",
+    "tools": "Zugang zu ChatGPT und ein Browser für die Übungen. Die Kontodaten und Nachrichten im Kurs sind fiktiv.",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {
+    "result": "A erhält die Übung zur Quellenprüfung. B übt fehlende Übergabeangaben. Die identische Punktzahl führt zu zwei unterschiedlichen Aufgaben.",
+    "tools": "Grundkenntnisse in ChatGPT und Erfahrung mit Einarbeitung, Moderation oder Weiterbildung",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {
+    "result": "Sechs von acht eindeutigen Fällen mit gültiger Dauer erfüllen die 100-Minuten-Grenze. Das sind 75 Prozent. Bezogen auf alle neun eindeutigen Fälle sind es sechs von neun bestätigte Erfüllungen. Bei I fehlt die Dauer.",
+    "tools": "Browser für die Übungen",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {
+    "result": "Die Geräterückgabe bleibt offen. Der Ablauf enthält eine Rückfrage zum Netzteil und eine erneute Sichtprüfung vor dem Abschluss.",
+    "tools": "ChatGPT-Zugang für eigene Modellierungsschritte",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "neuronale-netze-verstehen-und-im-browser-trainieren": {
+    "result": "An demselben Messpunkt werden Trainings- und Testfehler getrennt verglichen. Das Protokoll dokumentiert, dass allein die Lernrate verändert wurde.",
+    "tools": "Ein Browser zum Öffnen des lokalen Labors",
+    "time": "Etwa 12–18 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {
+    "result": "R-18 erscheint einmal. Die Anzahlung bleibt ein eigener belegter Betrag; der Gesamtbetrag stammt aus der Schlussrechnung.",
+    "tools": "ChatGPT-Zugang für die Übung mit fiktiven Dateien",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {
+    "result": "16 Uhr gilt nach H-18. Das Protokoll hält getrennt fest, ob die Suche H-18 liefert und welche Fassung die Antwort tatsächlich belegt.",
+    "tools": "Python-Grundlagen und eine lokale Umgebung mit SQLite FTS5",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-codex-eine-webseite-auf-barrieren-prufen": {
+    "result": "Der Hinweis ist über ein korrektes Bedienelement in der Tabfolge erreichbar. Mit Enter öffnet er sich; der Fokus bleibt beim Bedienen sichtbar.",
+    "tools": "Browser und Tastatur zum Nachprüfen",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "produktfeedback-mit-chatgpt-priorisieren-und-belegen": {
+    "result": "Der Klick betrifft vier Teams. Der Verlust betrifft zwei Teams, hat jedoch die schwerere Auswirkung. G bleibt als Gegenbeleg mit eigenem Anwendungsfall sichtbar.",
+    "tools": "ChatGPT-Zugang zum Ausprobieren der Gruppierung",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {
+    "result": "Die Zeilenzahl allein verdeckt zwei Befunde. A10 ist doppelt und C30 fehlt. Eine Gegenliste zeigt Häufigkeiten pro Soll-ID.",
+    "tools": "SQLite und ein Terminal zum Ausführen der Übungsabfragen",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {
+    "result": "ET-103 liefert einen Treffer, ET-999 einen fachlichen Nichttreffer und 103 eine Eingabefehlermeldung. Die drei Kategorien bleiben getrennt.",
+    "tools": "Grundlagen in Python und dem Terminal",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {
+    "result": "Fassung 3 braucht ihre eigene Prüfung und Freigabe. Der alte Entwurf bleibt als Vorversion erkennbar.",
+    "tools": "Browser für den Kurs",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {
+    "result": "Tag 5 erhält eine ausführbare Vorbereitung. Die Systemaufgabe und der zugehörige Check-in stehen nach bestätigtem Zugang im Plan.",
+    "tools": "ChatGPT-Zugang zum Mitmachen",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
+    "result": "Ein Test fordert P-01 und P-02 ausdrücklich an. Er schlägt im alten Zustand fehl und besteht nach der Korrektur der Datumsgrenze.",
+    "tools": "Python-Grundlagen sowie ein Terminal mit Python und Git",
+    "time": "Etwa 12–18 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "json-ausgaben-mit-chatgpt-erzeugen-und-prufen": {
+    "result": "Das JSON ist parsbar, der Datentyp ist falsch. Mit {\"id\":\"ANF-042\",\"menge\":3} stimmen Datentyp und Original.",
+    "tools": "Zugang zu ChatGPT für das Mitmachen in der Weboberfläche.",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "einen-ki-pilotversuch-im-team-auswerten": {
+    "result": "30 Minuten entsprechen rund 16,0 Prozent. Die 15-Prozent-Schwelle ist erreicht, die 20-Prozent-Schwelle verfehlt. Kritische Befunde bleiben ein eigenständiges Entscheidungskriterium.",
+    "tools": "Zugang zu ChatGPT und ein Tabellenprogramm zum Prüfen der mitgelieferten Arbeitsmappe.",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
+    "result": "Die Fall-ID erscheint überall. Service ergänzt die Rückfrage; Lager ergänzt die Bestandsangabe. Der Kontrolllauf am Projektstamm prüft die gemeinsame Regel allein.",
+    "tools": "Zugang zur lokalen Codex CLI und ein Terminal.",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-openai-codex-ein-gepruftes-webformular-bauen": {
+    "result": "Bei Menge 0 ist der Export gesperrt. Die alte Datei mit Menge 3 kann nicht erneut als aktuelle Ausgabe erzeugt werden.",
+    "tools": "Zugang zu OpenAI Codex sowie ein lokaler Übungsordner, ein Terminal und ein Browser.",
+    "time": "Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {
+    "result": "Nach gezielter Rücknahme von B ist T-0 wieder sichtbar. Die Sortierung aus A besteht ihren separaten Kontrolltest.",
+    "tools": "Installiertes Git, Zugang zur lokalen Codex CLI und ein Terminal.",
+    "time": "Etwa 12–18 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-im-team-einfuhren-kommunikation-mit-chatgpt": {
+    "result": "Ankündigung, FAQ und Agenda kennzeichnen den Zusatztermin einheitlich als offen. Der Haupttermin bleibt bestätigt.",
+    "tools": "Zugang zu ChatGPT und ein Textprogramm für die Vorlagen.",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen": {
+    "result": "AB-730 erhält die geprüfte Mappe. AB-731 bleibt offen und nennt die fehlende Freigabe als nächsten Prüfschritt.",
+    "tools": "Zugang zu OpenAI Codex für die gezeigten Laufbeispiele.",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "interne-schulungen-mit-chatgpt-erstellen": {
+    "result": "Die Lösung zu A nennt die einschlägige Regel. Bei B erhält die belegte Rückfrage den Punkt. Eine erfundene Ausnahme erfüllt das Kriterium nicht.",
+    "tools": "Zugang zu ChatGPT und ein Textprogramm. Für die Übungen nutzt du die fiktive Prozessanleitung aus dem Kurs.",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {
+    "result": "Der 8. Dezember bleibt der bestätigte Zieltermin. Für den 15. Dezember steht eine Rückfrage zur Freigabe im Briefing.",
+    "tools": "Ein ChatGPT-Konto mit Zugriff auf Projekte. Die Kursaufgaben verwenden fiktive Dateien.",
+    "time": "Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "digitaler-selbstschutz-konten-geld-identitat-sichern": {
+    "result": "Zahlung pausieren und über die bereits bekannte Nummer nachfragen. Bleibt die Person unerreichbar, gilt der vorher vereinbarte unabhängige Ersatzweg.",
+    "tools": "Keine IT-Vorkenntnisse. Für die freiwilligen Einstellungsübungen genügt ein Smartphone oder Computer.",
+    "time": "Etwa 5–8 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
+    "result": "Zwei kurze Sätze mit dem neuen Termin und einer klaren Antwortfrist.",
+    "tools": "Zugang zu ChatGPT in der Weboberfläche. Du brauchst keine Vorkenntnisse.",
+    "time": "5–8 Minuten für Nachricht und Gegenprobe.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "openai-codex-python-praxisprojekt-von-null-bis-release": {
+    "result": "Der Test erwartet 13 gültige Stück und zwei Fehlerbelege.",
+    "tools": "Python, Git und Terminal. Für eigene KI-Durchläufe brauchst du Codex-Zugang.",
+    "time": "Etwa 12–18 Minuten mit vorbereitetem Python.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {
+    "result": "Vier Fundstellen für PR-071, ein unnötiger Kontext und ein verwendbarer Aushang.",
+    "tools": "Browser und eine Word-kompatible App. Für den eigenen lokalen Prüflauf Python ab 3.10.",
+    "time": "Etwa 8–12 Minuten für fünf Dateibereiche und die Gegenprobe.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
+  },
+  "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {
+    "result": "11:30 Uhr am Südschalter ist belegt. Die Zuständigkeit für den Ersatzschlüssel bleibt offen.",
+    "tools": "Browser und ChatGPT für das Mitmachen. Den Sollabgleich kannst du von Hand durchführen.",
+    "time": "Etwa 8–12 Minuten für das Belegregister und die Gegenprobe.",
+    "url": "#mitmachbeispiel",
+    "label": "Daten und Prüfauftrag öffnen"
   }
 }

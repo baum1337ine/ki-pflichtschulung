@@ -569,7 +569,7 @@
     "lessonCount": 12
   },
   "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {
-    "seoTitle": "SQLite und SQL-Abfragen mit OpenAI Codex prüfen",
+    "seoTitle": "SQLite mit OpenAI Codex: SQL-Abfragen prüfen",
     "intro": [
       "Deine Bestandsabfrage liefert sechs Zeilen. Trotzdem kann eine Artikelnummer doppelt vorkommen, während eine andere ganz fehlt. Mit einer fiktiven SQLite-Datenbank übst du, solche Fehler anhand von Sollzeilen, Kennungen und Summen zu finden.",
       "Du lässt Codex Leseabfragen formulieren und überprüfst sie mit eigenen Erwartungen. So siehst du, wie Zeitfilter einen Artikel aus der Ausgabe entfernen, wie JOINs Bewegungen vervielfachen und warum ein pauschaler Ersatzwert fehlende Mengen verdecken kann."
@@ -629,7 +629,8 @@
       }
     ],
     "durationMinutes": 34,
-    "lessonCount": 15
+    "lessonCount": 15,
+    "snippet": "Prüfe SQL an einer SQLite-Übungsdatenbank. Die kostenlose Probe zeigt, wie du doppelte und fehlende Artikel trotz passender Zeilenzahl erkennst."
   },
   "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {
     "seoTitle": "Lokalen MCP-Server mit OpenAI Codex verbinden",
@@ -822,7 +823,7 @@
     "lessonCount": 12
   },
   "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {
-    "seoTitle": "Einen 30-Tage-Onboardingplan mit ChatGPT erstellen",
+    "seoTitle": "30-Tage-Onboardingplan mit ChatGPT erstellen und prüfen",
     "intro": [
       "Du erstellst einen 30-Tage-Plan für eine fiktive Projektassistenz. Zwei Arbeitsgrundlagen widersprechen sich und ein entscheidender Systemzugang steht frühestens an Tag 4 zur Verfügung. Damit kannst du üben, welche Aufgaben schon möglich sind und welche Bedingungen vorher geklärt werden müssen.",
       "ChatGPT hilft dir beim Strukturieren der Aufgaben. Du ergänzt Verantwortlichkeiten, Check-ins und überprüfbare Arbeitsergebnisse. In der zweiten Kursübung verschiebt sich der frühestmögliche Zugang auf Tag 8 und du prüfst, wie sich das auf den gesamten Plan auswirkt."
@@ -882,10 +883,11 @@
       }
     ],
     "durationMinutes": 48,
-    "lessonCount": 20
+    "lessonCount": 20,
+    "snippet": "Plane eine fiktive Einarbeitung und prüfe Termine und Abhängigkeiten. In der Arbeitsprobe verschiebst du eine Systemaufgabe bei verspätetem Zugang."
   },
   "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
-    "seoTitle": "Bestehendes Python-Projekt mit OpenAI Codex übernehmen",
+    "seoTitle": "Bestehendes Python-Projekt mit Codex übernehmen",
     "intro": [
       "Du steigst in ein vorhandenes Python-Projekt für einen fiktiven Verleihpool ein. Der Bericht lässt zwei gültige Buchungen am ersten Tag eines Auswertungszeitraums aus, obwohl die bisherigen Tests erfolgreich laufen. Du verfolgst den Datenfluss und machst die Lücke im Testsatz sichtbar.",
       "Mit Codex untersuchst du zuerst den Zustand des Projekts. Anschließend legst du einen Regressionstest für die Datumsgrenze an und prüfst die kleinste passende Korrektur im Git-Diff. Nach der Änderung vergleichst du Bericht, neue Grenzfälle und bisherige Tests."
@@ -946,10 +948,11 @@
       }
     ],
     "durationMinutes": 77,
-    "lessonCount": 26
+    "lessonCount": 26,
+    "snippet": "Lies ein vorhandenes Python-Projekt und prüfe eine kleine Änderung. Die Arbeitsprobe zeigt, wie ein Regressionstest fehlende April-Buchungen sichtbar macht."
   },
   "json-ausgaben-mit-chatgpt-erzeugen-und-prufen": {
-    "seoTitle": "JSON mit ChatGPT erzeugen und prüfen",
+    "seoTitle": "JSON mit ChatGPT erzeugen und Datentypen prüfen",
     "intro": [
       "Wenn aus einem Text automatisch Daten werden sollen, reicht sauber aussehendes JSON allein selten aus. Im Kurs nutzt du fiktive Materialanfragen einer Stadtteilbibliothek, um Felder wie Artikel und Menge kontrolliert aus Freitext zu übernehmen.",
       "Du prüfst die Ausgabe auf drei Ebenen. Erst kontrollierst du, ob sie sich als JSON lesen lässt. Dann prüfst du Datentypen und Pflichtfelder. Zum Schluss vergleichst du die Werte mit der Anfrage. So kannst du bei einem Fehler gezielt die betroffene Stelle nachbessern."
@@ -1010,10 +1013,11 @@
       }
     ],
     "durationMinutes": 68,
-    "lessonCount": 24
+    "lessonCount": 24,
+    "snippet": "Prüfe an einer fiktiven Materialanfrage, ob Felder, Datentypen und Werte stimmen. Die kostenlose Arbeitsprobe zeigt den Unterschied zwischen 3 und „3“."
   },
   "einen-ki-pilotversuch-im-team-auswerten": {
-    "seoTitle": "KI-Pilotversuch mit ChatGPT messbar auswerten",
+    "seoTitle": "KI-Pilotversuch auswerten: Zeitgewinn und Qualität prüfen",
     "intro": [
       "Ein KI-Pilot kann bei der ersten Bearbeitung Zeit sparen und trotzdem mehr Nacharbeit verursachen. In diesem Kurs vergleichst du für zwölf fiktive Arbeitsfälle jeweils die Zeiten vor und nach dem Einsatz der KI. Du kontrollierst auch die Qualität der Erstfassungen.",
       "Mit ChatGPT erstellst du eine Übersicht der Fälle und prüfst die Zahlen danach unabhängig. Fehlende Zeiten und kritische Befunde fließen ausdrücklich in die Auswertung ein. Am Ende steht eine Entscheidungsvorlage mit begründetem Vorschlag für den nächsten Schritt."
@@ -1072,10 +1076,11 @@
       }
     ],
     "durationMinutes": 49,
-    "lessonCount": 18
+    "lessonCount": 18,
+    "snippet": "Berechne die Zeitersparnis aus fiktiven Pilotdaten. Prüfe in der freien Arbeitsprobe auch kritische Qualitätsbefunde und die gewählte Erfolgsschwelle."
   },
   "mit-chatgpt-zwei-datenlisten-abgleichen": {
-    "seoTitle": "Zwei CSV-Listen mit ChatGPT abgleichen",
+    "seoTitle": "Excel- und CSV-Listen mit ChatGPT abgleichen",
     "intro": [
       "Der gleiche Gegenstand kann in zwei Inventarlisten verschieden heißen. Umgekehrt können ähnlich geschriebene Namen auf unterschiedliche Gegenstände verweisen. Im Kurs übst du an zwei kleinen CSV-Dateien, wie du sichere Zuordnungen belegst und ungeklärte Fälle sichtbar hältst.",
       "Du prüfst die von ChatGPT erzeugte Abgleichstabelle an den Originalzeilen. Die Übung deckt unter anderem einen doppelten Eintrag, eine fehlende Zuordnung und eine Artikel-ID mit führenden Nullen ab. Das Ergebnis ist ein Prüfprotokoll, das auch eine zweite Person nachvollziehen kann."
@@ -1134,7 +1139,8 @@
       }
     ],
     "durationMinutes": 54,
-    "lessonCount": 18
+    "lessonCount": 18,
+    "snippet": "Gleiche zwei fiktive Inventurlisten ab. Prüfe Dubletten, führende Nullen und Mengenabweichungen vor der Udemy-Buchung mit Testdaten."
   },
   "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
     "seoTitle": "AGENTS.md mit OpenAI Codex einsetzen und prüfen",
@@ -2467,7 +2473,7 @@
     "lessonCount": 31
   },
   "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
-    "seoTitle": "PDF-Berichte mit Codex aus CSV erzeugen und prüfen",
+    "seoTitle": "PDF-Berichte mit Codex erstellen und an CSV prüfen",
     "intro": [
       "Das fiktive Servicewerk Mühlenbogen benötigt einen A4-Monatsbericht aus 38 CSV-Zeilen. Du legst fest, welche Positionen in den Bericht dürfen, und dokumentierst Ausnahmen wie eine Gutschrift, eine Dublette oder einen Beleg aus dem Vormonat.",
       "Codex hilft beim Aufbau des Berichtsgenerators. Für die Abnahme rechnest du Beträge direkt aus der Originaldatei nach und kontrollierst das PDF Seite für Seite auf vollständige Zeilen, wiederholte Tabellenköpfe und lesbare Sonderzeichen."
@@ -2519,10 +2525,11 @@
       }
     ],
     "durationMinutes": 61,
-    "lessonCount": 30
+    "lessonCount": 30,
+    "snippet": "Rechne einen PDF-Monatsbericht anhand fiktiver CSV-Daten nach. Die Probe zeigt, wie zwei Belegkopien und eine Gutschrift zu 100 Euro netto führen."
   },
   "gemini-notebook-forschungsstand-mit-quellen-prufen": {
-    "seoTitle": "Forschungsstand und Studien mit Gemini Notebook prüfen",
+    "seoTitle": "Studien mit NotebookLM prüfen: Quellen und Prozentpunkte",
     "intro": [
       "Das fiktive Team Lindenhafen prüft, ob es einen KI-Pilot für interne Kurztexte starten soll. Vier Originalstudien untersuchen unterschiedliche Arbeits- und Lernaufgaben. In einer Quellenmatrix hältst du für jede Studie fest, wer womit verglichen wurde und welche Zielgröße gemessen wurde.",
       "Du verfolgst die Quellenverweise aus Gemini Notebook bis zum Original. Anschließend formulierst du zu weit gehende Behauptungen präziser und entwirfst auf Basis der belegten Aussagen einen begrenzten Pilotversuch."
@@ -2573,7 +2580,8 @@
       }
     ],
     "durationMinutes": 44,
-    "lessonCount": 24
+    "lessonCount": 24,
+    "snippet": "Prüfe die Quellen einer fiktiven Studie mit Gemini Notebook. In der Arbeitsprobe unterscheidest du 12 Prozentpunkte, 20 Prozent und den Messzeitpunkt."
   },
   "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {
     "seoTitle": "KI-Ausgaben und erlaubte Datennutzung im Job prüfen",

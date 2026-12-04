@@ -1,0 +1,5 @@
+Fiktive Quellen für eine Übergabe
+V1 | Entwurf | 5. Mai | Start um 15 Uhr.
+B2 | Unterschriebene Änderung | 7. Mai | Der Start am selben Ort verschiebt sich auf 16 Uhr.
+N3 | Nachricht | 8. Mai | Der ursprüngliche Termin stand bei 15 Uhr.
+Variante V4 | Freigegeben | 9. Mai | Der Raum wechselt in den Nebenraum. Die Uhrzeit bleibt unverändert.

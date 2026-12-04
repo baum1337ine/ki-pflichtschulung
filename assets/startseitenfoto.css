@@ -2,6 +2,21 @@
   object-position: 34% center;
 }
 
+.hero-copy .hero-buying-note {
+  margin-block: .4rem .8rem;
+  font-size: .925rem;
+}
+
+.hero-portrait .portrait-proof {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 @media (max-width: 560px) {
   .hero-portrait img {
     width: 72px;
