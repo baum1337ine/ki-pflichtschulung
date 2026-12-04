@@ -753,22 +753,24 @@ def render_catalog(courses, topics, tasks, suggestions):
         <h2 id="suchmaterial-titel">Passende Anleitungen, Vorlagen und Werkzeuge</h2><ul class="text-links"></ul>
       </section>
       <p id="suche-teilbestand" role="status" hidden>Die Suche lädt gerade nur die erste Katalogseite. Weitere Kurse kannst du über die Seitennavigation öffnen.</p>
-      <noscript><p>Durchsuche den Katalog über die Seitennavigation oder öffne <a href="/themen/">die Themenübersicht</a>.</p></noscript>
-      <details class="course-finder compare-picker" id="kurswahl" hidden>
-        <summary>Welcher Kurs passt zu mir?</summary>
-        <form id="kurswahl-form">
-          <div class="compare-fields">
-            <div><label for="kurswahl-aufgabe">Was möchtest du üben?</label><select id="kurswahl-aufgabe" name="aufgabe" required><option value="">Aufgabe auswählen</option>{task_options}</select></div>
-            <div><label for="kurswahl-niveau">Welche Vorkenntnisse bringst du mit?</label><select id="kurswahl-niveau" name="niveau"><option value="">Beides passt</option>{level_options}</select></div>
-            <div><label for="kurswahl-zeit">Wie viel Videozeit hast du?</label><select id="kurswahl-zeit" name="dauer"><option value="">Flexibel</option><option value="kurz">Bis 60 Min.</option><option value="lang">Mehr als 60 Min.</option></select></div>
+      <div id="kurswahl">
+        <noscript><p>Durchsuche den Katalog über die Seitennavigation oder öffne <a href="/themen/">die Themenübersicht</a>.</p></noscript>
+        <details class="course-finder compare-picker" id="kurswahl-assistent" hidden>
+          <summary>Welcher Kurs passt zu mir?</summary>
+          <form id="kurswahl-form">
+            <div class="compare-fields">
+              <div><label for="kurswahl-aufgabe">Was möchtest du üben?</label><select id="kurswahl-aufgabe" name="aufgabe" required><option value="">Aufgabe auswählen</option>{task_options}</select></div>
+              <div><label for="kurswahl-niveau">Welche Vorkenntnisse bringst du mit?</label><select id="kurswahl-niveau" name="niveau"><option value="">Beides passt</option>{level_options}</select></div>
+              <div><label for="kurswahl-zeit">Wie viel Videozeit hast du?</label><select id="kurswahl-zeit" name="dauer"><option value="">Flexibel</option><option value="kurz">Bis 60 Min.</option><option value="lang">Mehr als 60 Min.</option></select></div>
+            </div>
+            <button type="submit" class="button button-dark">Kurse vorschlagen</button>
+          </form>
+          <div id="kurswahl-ergebnis" tabindex="-1" hidden>
+            <p id="kurswahl-status" role="status"></p><ul id="kurswahl-vorschlaege"></ul>
+            <button type="button" class="reset-button" id="kurswahl-filter" hidden>Alle passenden Kurse anzeigen</button>
           </div>
-          <button type="submit" class="button button-dark">Kurse vorschlagen</button>
-        </form>
-        <div id="kurswahl-ergebnis" tabindex="-1" hidden>
-          <p id="kurswahl-status" role="status"></p><ul id="kurswahl-vorschlaege"></ul>
-          <button type="button" class="reset-button" id="kurswahl-filter" hidden>Alle passenden Kurse anzeigen</button>
-        </div>
-      </details>
+        </details>
+      </div>
       <div class="result-bar">
         <p class="result-count" id="kursanzahl" tabindex="-1">{len(courses)} Kurse</p>
         <p id="kursanzahl-live" class="sr-only" role="status"></p>
