@@ -494,6 +494,8 @@ details > summary { min-block-size: 44px; padding-block: .5rem; }
 .feedback-controls select {
   min-width: 0;
   max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   min-height: 2.9rem;
   padding: .45rem;
   border: 1px solid var(--control-border);
