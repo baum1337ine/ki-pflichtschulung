@@ -7,12 +7,11 @@
   const viewport = window.visualViewport;
   let observer;
   function updateScrollSpace() {
-    let height = bar.hidden ? 0 : bar.getBoundingClientRect().height;
-    if (height > (viewport?.height || window.innerHeight) / 3 && !bar.contains(document.activeElement)) {
-      bar.hidden = true;
-      height = 0;
-    }
-    document.documentElement.style.setProperty('--booking-dock-space', (height ? height + 12 : 0) + 'px');
+    const height = bar.hidden ? 0 : bar.getBoundingClientRect().height;
+    const constrained = height > (viewport?.height || window.innerHeight) / 3 && !bar.contains(document.activeElement);
+    // Keep measuring the dock while it is visually hidden so a text-size change can bring it back.
+    bar.style.visibility = constrained ? 'hidden' : '';
+    document.documentElement.style.setProperty('--booking-dock-space', (height && !constrained ? height + 12 : 0) + 'px');
   }
 
   function refresh() {
@@ -46,9 +45,10 @@
 
   bar.addEventListener('focusout', () => requestAnimationFrame(refresh));
   document.addEventListener('focusin', event => {
-    if (!mobile.matches || bar.hidden || bar.contains(event.target) || !event.target.matches(':focus-visible')) return;
+    if (!mobile.matches || bar.hidden || bar.style.visibility === 'hidden'
+      || bar.contains(event.target) || !event.target.matches(':focus-visible')) return;
     requestAnimationFrame(() => {
-      if (bar.hidden) return;
+      if (bar.hidden || bar.style.visibility === 'hidden') return;
       const overlap = event.target.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
       if (overlap >= 0) window.scrollBy({top: overlap + 14, behavior: 'instant'});
     });

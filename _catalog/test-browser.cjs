@@ -178,6 +178,57 @@ async function checkPublicFallbacks(context, page) {
   }
 }
 
+async function checkCatalogNavigation(context, page) {
+  const viewport = page.viewportSize();
+  await page.setViewportSize({width: 1000, height: 800});
+  await page.goto(origin + '/kurse/');
+  await page.getByLabel('Werkzeug', {exact: true}).selectOption('chatgpt');
+  await page.getByLabel('Sortierung', {exact: true}).selectOption('kurz');
+  const search = page.getByLabel('Kurse und Materialien suchen');
+  await search.fill('Datenlisten');
+  const result = page.locator('#kursliste a[href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/"]');
+  await result.click();
+  await page.goBack();
+  await result.waitFor();
+  assert.equal(await search.inputValue(), 'Datenlisten');
+  assert.equal(await page.locator('#werkzeug').inputValue(), 'chatgpt');
+  assert.equal(await page.locator('#sortierung').inputValue(), 'kurz');
+
+  const entries = require('../kurse/suchindex.json');
+  const later = entries[0];
+  await page.evaluate(() => localStorage.removeItem('kip-course-selection'));
+  await page.goto(origin + '/kurse/');
+  await search.fill(later.title);
+  const laterCard = page.locator('#kursliste [data-course="' + later.course + '"]');
+  await laterCard.getByRole('button', {name: /^Zum Vergleich auswählen/}).click();
+  await page.getByRole('button', {name: 'Auf diesem Gerät merken', exact: true}).click();
+
+  const index = '**/kurse/suchindex.json*';
+  let restored = false;
+  await context.route(index, route => restored ? route.fulfill({json: entries}) : route.abort());
+  try {
+    await page.goto(origin + '/kurse/');
+    const early = page.locator('#kursliste .course-card').first();
+    const earlySlug = await early.getAttribute('data-course');
+    await early.getByRole('button', {name: /^Zum Vergleich auswählen/}).click();
+    await page.locator('#katalog-seiten a[rel="next"]').click();
+    await page.waitForURL(/\/kurse\/seite\/2\/$/);
+    await page.getByRole('link', {name: 'Zur Kurssuche und den Filtern'}).click();
+    const retry = page.getByRole('button', {name: 'Weitere Kurse erneut laden', exact: true});
+    await retry.waitFor();
+    restored = true;
+    await retry.click();
+    const compare = page.locator('#vergleich-oeffnen');
+    await compare.waitFor();
+    const selection = new URL(await compare.getAttribute('href'), origin).searchParams.get('kurse');
+    assert.deepEqual(selection.split(','), [later.course, earlySlug]);
+    await page.getByRole('button', {name: 'Auf diesem Gerät löschen', exact: true}).click();
+  } finally {
+    await context.unroute(index);
+    await page.setViewportSize(viewport);
+  }
+}
+
 async function checkExpandedCatalog(context, page) {
   const courses = require('./courses.json');
   await page.goto(origin + '/kurse/');
@@ -772,6 +823,7 @@ async function checkBrowser() {
 
     await page.setViewportSize({width: 320, height: 720});
     await checkPublicFallbacks(context, page);
+    await checkCatalogNavigation(context, page);
     await checkCsvTool(context, page);
     for (const [slug, evidence] of Object.entries(require('./course-evidence.json'))) {
       await page.goto(origin + '/kurse/' + slug + '/');

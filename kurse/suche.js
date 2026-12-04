@@ -551,7 +551,7 @@ async function initializeCatalog() {
       cards.push(...extra.map(prepareCard));
       pages.hidden = true;
       indexStatus.hidden = true;
-      if (extra.length) list.dispatchEvent(new CustomEvent('catalog_cards_added', {detail: extra}));
+      list.dispatchEvent(new CustomEvent('catalog_cards_added', {detail: extra}));
     } else {
       indexStatus.textContent = 'Die Suche zeigt die erste Katalogseite. Weitere Kurse findest du über die Seitennavigation.';
     }

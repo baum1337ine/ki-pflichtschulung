@@ -5,6 +5,7 @@
 | 2026-12-02 | Udemy-Katalog mit 34 Kursen, fünf Themen, drei Übungen und 54 Sitemap-Adressen | Kurs- und Empfehlungslinks sowie Sitemap überprüft |
 | 2026-12-02 | Klickmessung mit Einwilligung, mobile Buchung, Kursvergleich, drei Videos und sieben Praxisanleitungen | 34 Kursseiten, 54 Vorlagenseiten und 62 Sitemap-Adressen lokal geprüft |
 | 2026-12-03 | Katalog auf 47 öffentliche Udemy-Kurse erweitert. 13 neue Kursseiten mit eigenen Übungen und Gegenproben. | Veröffentlichungsstatus, offizielle Udemy-Empfehlungslinks, Kursumfang und Katalogausgabe geprüft |
+| 2026-12-04 | Kurssuche mit Wiederholung nach Abruffehler, bessere Buchung bei großer Schrift und neue Wege zu kostenlosen Übungen | Öffentliche `/sitemap.xml` mit 167 HTML-Adressen und 14 Bildeinträgen, `/sitemap-videos.xml` mit 55 Video-Adressen geprüft. Drei der aufgeführten Bilder auf Dateityp und Einbindung gegengeprüft. |
 
 ## Ausgangswert vom 2. Dezember 2026
 

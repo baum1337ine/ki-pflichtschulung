@@ -140,7 +140,7 @@ def sitemap_entries(payload):
     return dict(zip(urls, entries))
 
 
-def check_atom(payload, url, *, expected_items=None, sitemap=None):
+def check_atom(payload, url, *, expected_items=None, sitemap=None, landing_copy=None):
     root = ET.fromstring(payload)
     if root.tag != f'{{{ATOM["a"]}}}feed' or root.findtext("a:id", namespaces=ATOM) != url:
         raise ValueError(f"Atom-Feed hat eine falsche Kennung: {url}")
@@ -158,6 +158,8 @@ def check_atom(payload, url, *, expected_items=None, sitemap=None):
         summary = entry.findtext("a:summary", default="", namespaces=ATOM).strip()
         if link is None or link.get("href") != target or not title or not summary:
             raise ValueError(f"Atom-Eintrag hat kein eindeutiges Ziel, keinen Titel oder keine Zusammenfassung: {target}")
+        if landing_copy is not None and landing_copy.get(target) != (title, summary):
+            raise ValueError(f"Titel oder Zusammenfassung im Atom-Feed weicht von der Zielseite ab: {target}")
         published = entry.findtext("a:published", default="", namespaces=ATOM)
         updated = entry.findtext("a:updated", default="", namespaces=ATOM)
         if not published or not updated or published > updated:

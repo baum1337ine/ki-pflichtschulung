@@ -10,15 +10,19 @@ catalogReady.then(cardElements => {
   const bookmarks = document.querySelector('#merkliste');
   const bookmarkList = document.querySelector('#merkliste-kurse');
   const clearBookmarks = document.querySelector('#merkliste-leeren');
+  const pagination = document.querySelector('#katalog-seiten');
   const bookmarkKey = 'kip-course-bookmarks';
   const storageKey = 'kip-course-selection';
   const courses = new Map();
-  const sanitize = values => Array.isArray(values) ? [...new Set(values.filter(slug => courses.has(slug)))].slice(0, 3) : [];
+  const sanitize = values => Array.isArray(values)
+    ? [...new Set(values.filter(slug => typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)))].slice(0, 3)
+    : [];
   let saved = null;
   let selected = [];
   let marked = new Set();
   let storageAvailable = true;
   try { saved = localStorage.getItem(storageKey); } catch { storageAvailable = false; }
+  try { selected = sanitize(JSON.parse(saved)); } catch { /* Start with an empty selection. */ }
   try {
     const stored = JSON.parse(localStorage.getItem(bookmarkKey));
     if (Array.isArray(stored)) marked = new Set(stored.filter(slug => typeof slug === 'string'));
@@ -26,6 +30,7 @@ catalogReady.then(cardElements => {
   const navigatorCanCopy = Boolean(navigator.clipboard?.writeText);
 
   function render() {
+    const available = selected.filter(slug => courses.has(slug));
     for (const [slug, {title, button}] of courses) {
       button.hidden = false;
       const active = selected.includes(slug);
@@ -33,7 +38,7 @@ catalogReady.then(cardElements => {
       button.setAttribute('aria-label', (active ? 'Aus Vergleich entfernen: ' : 'Zum Vergleich auswählen: ') + title);
       button.textContent = active ? 'Im Vergleich' : 'Vergleichen';
     }
-    items.replaceChildren(...selected.map(slug => {
+    items.replaceChildren(...available.map(slug => {
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
@@ -43,16 +48,15 @@ catalogReady.then(cardElements => {
       item.append(button);
       return item;
     }));
-    selection.hidden = selected.length === 0;
-    open.hidden = selected.length < 2;
+    selection.hidden = available.length === 0 && saved === null;
+    open.hidden = available.length < 2;
     share.hidden = open.hidden || !navigatorCanCopy;
-    open.href = '/kurse/vergleichen/?kurse=' + encodeURIComponent(selected.join(','));
+    open.href = '/kurse/vergleichen/?kurse=' + encodeURIComponent(available.join(','));
     dock.hidden = open.hidden;
     dock.href = open.href;
-    dock.textContent = selected.length + ' Kurse vergleichen';
+    dock.textContent = available.length + ' Kurse vergleichen';
     remember.textContent = saved === null ? 'Auf diesem Gerät merken' : 'Auf diesem Gerät löschen';
     remember.hidden = !storageAvailable || (!selected.length && saved === null);
-    if (!selected.length && saved !== null) selection.hidden = false;
     renderBookmarks();
   }
 
@@ -157,7 +161,7 @@ catalogReady.then(cardElements => {
         persistBookmarks();
       });
     }
-    try { selected = sanitize([...selected, ...sanitize(JSON.parse(saved))]); } catch { /* Ignore invalid storage. */ }
+    if (pagination.hidden) selected = selected.filter(slug => courses.has(slug));
   }
   registerCards(cardElements);
   document.querySelector('#kursliste').addEventListener('catalog_cards_added', event => {

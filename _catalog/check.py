@@ -5,7 +5,7 @@ import json
 import sys
 import re
 import subprocess
-from collections import defaultdict
+from collections import defaultdict, deque
 from datetime import date, datetime, timedelta, timezone
 from http.client import HTTPConnection
 from itertools import combinations
@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 
 from build import (
     CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX, COURSE_FEED,
-    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT,
+    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, NEW_COURSES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT,
     VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, demo_path, generate,
     learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
     render_course_feed, render_practice_feed, site_header, versioned_generated_asset, watch_path,
@@ -39,6 +39,10 @@ class Page(CrawlPage):
         self.in_title = False
         self.in_time = False
         self.images = {}
+        self.feed_links = []
+        self.video_posters = []
+        self.video_sources = []
+        self.embedded_frames = []
         self.headlines = 0
         self.booking_positions = {}
         self.structured_data = []
@@ -68,12 +72,20 @@ class Page(CrawlPage):
             self.links.append((attributes["src"], ""))
         if name == "video" and "poster" in attributes:
             self.links.append((attributes["poster"], ""))
+            self.video_posters.append(attributes["poster"])
+        if name == "source" and attributes.get("type") == "video/mp4":
+            self.video_sources.append(attributes["src"])
+        if name == "iframe" and "src" in attributes:
+            self.embedded_frames.append(attributes["src"])
         if name == "img" and "src" in attributes:
             self.images[attributes["src"]] = attributes.get("alt") or ""
         if name == "img" and "srcset" in attributes:
             self.links.extend((candidate.strip().split()[0], "") for candidate in attributes["srcset"].split(","))
         if name == "link" and attributes.get("rel") in ("stylesheet", "alternate"):
             self.links.append((attributes["href"], ""))
+        if name == "link" and attributes.get("type") == "application/atom+xml":
+            assert self.in_head and attributes.get("rel") == "alternate" and attributes.get("title"), attributes
+            self.feed_links.append(attributes["href"])
         if name == "meta" and attributes.get("property") == "og:image":
             self.links.append((attributes["content"], ""))
         if name == "meta" and attributes.get("name") == "description":
@@ -109,21 +121,24 @@ class Page(CrawlPage):
 
 def check_sitemap_reachability(pages, locations):
     canonical_routes = {urlsplit(location).path: location for location in locations}
-    visited = {"/"}
-    pending = ["/"]
+    distance = {"/": 0}
+    pending = deque(["/"])
     while pending:
-        route = pending.pop()
+        route = pending.popleft()
         for href in pages[route].crawl_links:
             target = urlsplit(urljoin(ORIGIN + route, href))
             destination = target.path
-            if target.query or destination in visited or destination not in pages:
+            if target.query or destination in distance or destination not in pages:
                 continue
             if canonical_routes.get(destination) != target._replace(fragment="").geturl():
                 continue
-            visited.add(destination)
+            distance[destination] = distance[route] + 1
             pending.append(destination)
-    missing = sorted(canonical_routes.keys() - visited)
+    missing = sorted(canonical_routes.keys() - distance.keys())
     assert not missing, f"Sitemap-Ziele ohne HTML-Linkpfad von der Startseite: {', '.join(missing)}"
+    maximum = max(distance.values())
+    deepest = sorted(route for route, depth in distance.items() if depth == maximum)
+    print(f"Sitemap-Verlinkung · maximal {maximum} Klicks · {len(deepest)} Ziele · {', '.join(deepest[:3])}")
 
 
 def check_robot_rule_precedence():
@@ -343,16 +358,25 @@ def main():
     check_practice_material(ROOT / "assets" / "uebungen", cases)
     check_area_material(ROOT / "assets" / "uebungen", read_json("arbeitsbereiche.json"))
     practice_routes = [practice_path(case) for case in cases]
+    practice_copy = {item["url"]: (item["headline"], item["description"])
+                     for route in practice_routes for item in pages[route].structured_data if item["@type"] == "Article"}
+    course_copy = {item["url"]: (item["name"], item["description"])
+                   for course in courses for item in pages[course_path(course)].structured_data if item["@type"] == "Course"}
     check_atom(expected[PRACTICE_FEED.lstrip("/")], ORIGIN + PRACTICE_FEED,
-               expected_items={ORIGIN + practice_path(case): case["title"] for case in cases}, sitemap=locations)
+               expected_items={ORIGIN + practice_path(case): case["title"] for case in cases}, sitemap=locations,
+               landing_copy=practice_copy)
     check_atom(expected[COURSE_FEED.lstrip("/")], ORIGIN + COURSE_FEED,
                expected_items={ORIGIN + course_path(course): course["title"] for course in recently_listed(courses)[:40]},
-               sitemap=locations)
+               sitemap=locations, landing_copy=course_copy)
     check_atom(render_practice_feed([]), ORIGIN + PRACTICE_FEED, expected_items={})
     check_atom(render_course_feed([]), ORIGIN + COURSE_FEED, expected_items={})
-    assert (PRACTICE_FEED, "") in pages["/"].links, "Praxis-Feed fehlt auf der Startseite"
-    for route in ("/", "/kurse/"):
-        assert (COURSE_FEED, "") in pages[route].links, f"Kurs-Feed fehlt auf {route}"
+    practice_feed_routes = {"/", "/artikel/", PRACTICE, *practice_routes}
+    course_feed_routes = {"/", "/kurse/", NEW_COURSES}
+    for route, record in pages.items():
+        expected_feeds = ([PRACTICE_FEED] if route in practice_feed_routes else [])
+        if route in course_feed_routes:
+            expected_feeds.append(COURSE_FEED)
+        assert record.feed_links == expected_feeds, f"{route}: Atom-Einstiege {record.feed_links!r}"
     assert len(set(practice_routes)) == len(cases)
     assert {PRACTICE, GLOSSARY, EDITORIAL} <= pages.keys()
     robots_parser = check_robots(robots, ORIGIN,
@@ -394,6 +418,17 @@ def main():
         payload = video_payloads[ORIGIN + route]
         assert media["embedUrl"] == payload.findtext("v:player_loc", namespaces=video_namespace), route
         assert media["thumbnailUrl"] == payload.findtext("v:thumbnail_loc", namespaces=video_namespace), route
+        assert pages[route].images.get(urlsplit(media["thumbnailUrl"]).path) is not None, route
+        assert [frame.split("?", 1)[0] for frame in pages[route].embedded_frames] == [media["embedUrl"]], route
+    for url, payload in video_payloads.items():
+        file_url = payload.findtext("v:content_loc", namespaces=video_namespace)
+        if file_url is None:
+            continue
+        route = urlsplit(url).path
+        assert pages[route].canonical == url
+        assert pages[route].video_sources == [urlsplit(file_url).path], route
+        poster = payload.findtext("v:thumbnail_loc", namespaces=video_namespace)
+        assert pages[route].video_posters == [urlsplit(poster).path], route
     for video in demos:
         route = demo_path(video)
         guide_route = f'/artikel/{video["guide"]}/'
