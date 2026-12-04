@@ -1473,18 +1473,19 @@ def render_csv_tool():
         fields.append(f"""<fieldset data-csv-source>
           <legend>Liste {side.upper()}</legend>
           <label for="csv-file-{side}">CSV-, TSV- oder XLSX-Datei auswählen</label>
-          <input id="csv-file-{side}" type="file" accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-          <div hidden><label for="csv-sheets-{side}">Tabellenblatt</label><select id="csv-sheets-{side}" data-sheets></select></div>
+          <input id="csv-file-{side}" type="file" aria-describedby="csv-file-{side}-feedback" accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <p id="csv-file-{side}-feedback" data-file-feedback role="status"></p>
+          <div hidden><label for="csv-sheets-{side}">Tabellenblatt</label>
+          <select id="csv-sheets-{side}" aria-describedby="csv-file-{side}-feedback" data-sheets></select></div>
           <label for="csv-separator-{side}">Trennzeichen</label>
           <select id="csv-separator-{side}" data-separator>
             <option value="auto">Automatisch erkennen</option><option value="semicolon">Semikolon</option>
             <option value="comma">Komma</option><option value="tab">Tabulator</option>
           </select>
           <label for="csv-key-{side}">Schlüsselspalte</label>
-          <select id="csv-key-{side}" data-key disabled><option value="">Spalte auswählen</option></select>
+          <select id="csv-key-{side}" data-key aria-describedby="csv-meldung" disabled><option value="">Spalte auswählen</option></select>
           <label for="csv-amount-{side}">Mengenspalte (optional)</label>
-          <select id="csv-amount-{side}" data-amount disabled><option value="">Keine Mengenprüfung</option></select>
-          <p data-file-feedback role="status"></p>
+          <select id="csv-amount-{side}" data-amount aria-describedby="csv-meldung" disabled><option value="">Keine Mengenprüfung</option></select>
         </fieldset>""")
     columns = ("Schlüssel", "Ergebnis", "Zeile A", "Zeile B", "Menge A", "Menge B", "Differenz B − A")
     headings = "".join(f'<th scope="col">{escape(label)}</th>' for label in columns)
@@ -1502,13 +1503,14 @@ def render_csv_tool():
           <p>Schlüssel werden exakt verglichen. Großschreibung, Leerzeichen und führende Nullen bleiben erhalten. Mengen können ein Dezimalkomma oder einen Dezimalpunkt und bis zu sechs Nachkommastellen enthalten. Verwende keine Tausendertrennzeichen.</p>
           <details><summary>Excel-Dateien und ältere Formate</summary><p>Wähle für den direkten Import ein XLSX-Blatt mit Überschriften in Zeile 1 aus. Verwende für IDs Text oder ein reines Nullformat wie 0000. Bei Formeln liest das Werkzeug den zuletzt in der Datei gespeicherten Wert. Speichere ältere Dateien in Excel als XLSX oder das gewünschte Blatt als CSV UTF-8.</p></details>
           <p class="csv-actions"><button type="submit" class="button button-dark" disabled>Listen abgleichen</button></p>
-          <p role="status" data-csv-message></p>
+          <p id="csv-meldung" role="status" data-csv-message></p>
           <section data-csv-output hidden aria-labelledby="csv-results">
             <h2 id="csv-results" tabindex="-1">Ergebnis des Abgleichs</h2>
             <p data-csv-totals></p>
             <label for="csv-filter">Befund filtern</label>
             <select id="csv-filter" data-csv-filter><option value="">Alle Befunde</option></select>
-            <div class="csv-table">
+            <p id="csv-tabellenhinweis" hidden>Scrolle seitlich, um alle Tabellenspalten zu sehen.</p>
+            <div class="csv-table" role="region" aria-label="Ergebnistabelle" aria-describedby="csv-tabellenhinweis">
               <table class="practice-results"><caption>Abgleich nach Schlüssel</caption>
                 <thead><tr>{headings}</tr></thead><tbody data-csv-preview></tbody>
               </table>

@@ -21,11 +21,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css?v=38d1b92361">
   <link rel="stylesheet" href="/assets/navigation.css?v=74b28c353c">
-  <link rel="stylesheet" href="/assets/csv-abgleich.css?v=cba506c35a">
+  <link rel="stylesheet" href="/assets/csv-abgleich.css?v=e8110f7ffa">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/#werkzeug","name":"Zwei CSV-Dateien online abgleichen","url":"https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/","description":"Vergleiche CSV-, TSV- oder Excel-Dateien anhand einer Schlüsselspalte. Prüfe Dubletten, fehlende Einträge und Mengen lokal im Browser.","applicationCategory":"BusinessApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Praxisfälle","item":"https://ki-pflichtschulung.online/praxis/"},{"@type":"ListItem","position":3,"name":"CSV-Abgleich","item":"https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/"}]}]}</script>
   <script src="/assets/csv-abgleich-core.js?v=e7a8317a39" defer></script>
   <script src="/assets/csv-xlsx.js?v=d4a8af05ce" defer></script>
-  <script src="/assets/csv-abgleich.js?v=edcf95449c" defer></script>
+  <script src="/assets/csv-abgleich.js?v=40feca2eff" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -49,44 +49,47 @@
           <div class="csv-pair"><fieldset data-csv-source>
           <legend>Liste A</legend>
           <label for="csv-file-a">CSV-, TSV- oder XLSX-Datei auswählen</label>
-          <input id="csv-file-a" type="file" accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-          <div hidden><label for="csv-sheets-a">Tabellenblatt</label><select id="csv-sheets-a" data-sheets></select></div>
+          <input id="csv-file-a" type="file" aria-describedby="csv-file-a-feedback" accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <p id="csv-file-a-feedback" data-file-feedback role="status"></p>
+          <div hidden><label for="csv-sheets-a">Tabellenblatt</label>
+          <select id="csv-sheets-a" aria-describedby="csv-file-a-feedback" data-sheets></select></div>
           <label for="csv-separator-a">Trennzeichen</label>
           <select id="csv-separator-a" data-separator>
             <option value="auto">Automatisch erkennen</option><option value="semicolon">Semikolon</option>
             <option value="comma">Komma</option><option value="tab">Tabulator</option>
           </select>
           <label for="csv-key-a">Schlüsselspalte</label>
-          <select id="csv-key-a" data-key disabled><option value="">Spalte auswählen</option></select>
+          <select id="csv-key-a" data-key aria-describedby="csv-meldung" disabled><option value="">Spalte auswählen</option></select>
           <label for="csv-amount-a">Mengenspalte (optional)</label>
-          <select id="csv-amount-a" data-amount disabled><option value="">Keine Mengenprüfung</option></select>
-          <p data-file-feedback role="status"></p>
+          <select id="csv-amount-a" data-amount aria-describedby="csv-meldung" disabled><option value="">Keine Mengenprüfung</option></select>
         </fieldset><fieldset data-csv-source>
           <legend>Liste B</legend>
           <label for="csv-file-b">CSV-, TSV- oder XLSX-Datei auswählen</label>
-          <input id="csv-file-b" type="file" accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-          <div hidden><label for="csv-sheets-b">Tabellenblatt</label><select id="csv-sheets-b" data-sheets></select></div>
+          <input id="csv-file-b" type="file" aria-describedby="csv-file-b-feedback" accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <p id="csv-file-b-feedback" data-file-feedback role="status"></p>
+          <div hidden><label for="csv-sheets-b">Tabellenblatt</label>
+          <select id="csv-sheets-b" aria-describedby="csv-file-b-feedback" data-sheets></select></div>
           <label for="csv-separator-b">Trennzeichen</label>
           <select id="csv-separator-b" data-separator>
             <option value="auto">Automatisch erkennen</option><option value="semicolon">Semikolon</option>
             <option value="comma">Komma</option><option value="tab">Tabulator</option>
           </select>
           <label for="csv-key-b">Schlüsselspalte</label>
-          <select id="csv-key-b" data-key disabled><option value="">Spalte auswählen</option></select>
+          <select id="csv-key-b" data-key aria-describedby="csv-meldung" disabled><option value="">Spalte auswählen</option></select>
           <label for="csv-amount-b">Mengenspalte (optional)</label>
-          <select id="csv-amount-b" data-amount disabled><option value="">Keine Mengenprüfung</option></select>
-          <p data-file-feedback role="status"></p>
+          <select id="csv-amount-b" data-amount aria-describedby="csv-meldung" disabled><option value="">Keine Mengenprüfung</option></select>
         </fieldset></div>
           <p>Schlüssel werden exakt verglichen. Großschreibung, Leerzeichen und führende Nullen bleiben erhalten. Mengen können ein Dezimalkomma oder einen Dezimalpunkt und bis zu sechs Nachkommastellen enthalten. Verwende keine Tausendertrennzeichen.</p>
           <details><summary>Excel-Dateien und ältere Formate</summary><p>Wähle für den direkten Import ein XLSX-Blatt mit Überschriften in Zeile 1 aus. Verwende für IDs Text oder ein reines Nullformat wie 0000. Bei Formeln liest das Werkzeug den zuletzt in der Datei gespeicherten Wert. Speichere ältere Dateien in Excel als XLSX oder das gewünschte Blatt als CSV UTF-8.</p></details>
           <p class="csv-actions"><button type="submit" class="button button-dark" disabled>Listen abgleichen</button></p>
-          <p role="status" data-csv-message></p>
+          <p id="csv-meldung" role="status" data-csv-message></p>
           <section data-csv-output hidden aria-labelledby="csv-results">
             <h2 id="csv-results" tabindex="-1">Ergebnis des Abgleichs</h2>
             <p data-csv-totals></p>
             <label for="csv-filter">Befund filtern</label>
             <select id="csv-filter" data-csv-filter><option value="">Alle Befunde</option></select>
-            <div class="csv-table">
+            <p id="csv-tabellenhinweis" hidden>Scrolle seitlich, um alle Tabellenspalten zu sehen.</p>
+            <div class="csv-table" role="region" aria-label="Ergebnistabelle" aria-describedby="csv-tabellenhinweis">
               <table class="practice-results"><caption>Abgleich nach Schlüssel</caption>
                 <thead><tr><th scope="col">Schlüssel</th><th scope="col">Ergebnis</th><th scope="col">Zeile A</th><th scope="col">Zeile B</th><th scope="col">Menge A</th><th scope="col">Menge B</th><th scope="col">Differenz B − A</th></tr></thead><tbody data-csv-preview></tbody>
               </table>
