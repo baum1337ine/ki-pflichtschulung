@@ -2,13 +2,79 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/eu-ai-act-ki-schulung-pflichtwissen-praxis/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/ki-freigabe-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>KI-Eingaben und Weitergabe an drei Fällen prüfen</video:title>
+      <video:description>Drei fiktive Arbeitsfälle zeigen, wann ein Test möglich ist, wann eine Eingabe pausiert und wann ein Mensch eine Zusage prüfen muss.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/ki-freigabe-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-dokumente-pseudonymisieren-und-restdaten-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/word-restdaten-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Restdaten in fünf Word-Dateibereichen prüfen</video:title>
+      <video:description>In der fiktiven Vorlage steckt derselbe Marker in vier Dateibereichen. Die Gegenprobe setzt ihn nur im Kommentar zurück.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/word-restdaten-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/meeting-beschluss-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen geänderten Beschluss in drei Protokollen nachhalten</video:title>
+      <video:description>Der Beschluss B-07 ändert die Uhrzeit und behält den Ort. Für M-12 fehlt in der Arbeitsprobe weiterhin eine verbindliche Zusage.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/meeting-beschluss-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-lieferantenangebote-vergleichbar-machen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/lieferangebot-frist-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Lieferantenangebote anhand von Nettopreis und Frist prüfen</video:title>
+      <video:description>Für fiktive 100 Stück liegen die Angebote bei 172 und 170 Euro. Die Arbeitsprobe prüft die Lieferzusage und rechnet den günstigeren Fall nach.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/lieferangebot-frist-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/pdf-summe-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine falsche PDF-Summe mit der CSV nachrechnen</video:title>
+      <video:description>Der PDF-Monatsbericht weist 120 Euro aus. Die Arbeitsprobe prüft den Wert gegen die Quelldaten, eine Dublette und eine Gutschrift.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/pdf-summe-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/lieferantentext-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen KI-Entwurf vor dem Versand am Original prüfen</video:title>
+      <video:description>Ein fiktiver Entwurf nennt Mittwoch und enthält eine interne Einstufung. Die Arbeitsprobe korrigiert beides anhand der gültigen Belegfassung.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/lieferantentext-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/ollama-im-buro-dokumente-lokal-prufen-und-belegen/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/ollama-stichtag-arbeitsprobe.jpg</video:thumbnail_loc>
       <video:title>Ollama-Arbeitsprobe zum Quellenstichtag</video:title>
-      <video:description>Zwei Stichtage für dasselbe Lager führen zu unterschiedlichen Fristen. Die redaktionelle Vorschau zeigt, welche Fundstelle eine Antwort belegen soll.</video:description>
+      <video:description>Zwei Stichtage für dasselbe Lager führen zu unterschiedlichen Fristen. Die Arbeitsprobe prüft Gültigkeit und Fundstelle am Original.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/ollama-stichtag-arbeitsprobe.mp4</video:content_loc>
-      <video:duration>18</video:duration>
+      <video:duration>23</video:duration>
       <video:publication_date>2026-12-03</video:publication_date>
     </video:video>
   </url>
@@ -17,9 +83,9 @@
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-storno-arbeitsprobe.jpg</video:thumbnail_loc>
       <video:title>Codex-Arbeitsprobe zum ersten Storno-Test</video:title>
-      <video:description>Der fiktive Kurs hat zwei Plätze, eine aktive und eine stornierte Buchung. Die redaktionelle Vorschau zeigt, welchen Sollwert der erste Regressionstest braucht.</video:description>
+      <video:description>Zwei Plätze, eine aktive und eine stornierte Buchung. Die Arbeitsprobe prüft zuerst den falschen Istwert und danach die korrigierte Ausgabe.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-storno-arbeitsprobe.mp4</video:content_loc>
-      <video:duration>20</video:duration>
+      <video:duration>24</video:duration>
       <video:publication_date>2026-12-03</video:publication_date>
     </video:video>
   </url>
@@ -32,6 +98,39 @@
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/codex-python-vorschau.mp4</video:content_loc>
       <video:duration>23</video:duration>
       <video:publication_date>2026-12-02</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/rag-zum-nachbauen-mit-einem-lokalen-handbuch/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/rag-handbuch-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine Antwort aus dem gültigen Handbuchabschnitt belegen</video:title>
+      <video:description>Die Suche findet 17 Uhr im Archiv und 16 Uhr in der geltenden Fassung. Drei Durchläufe trennen Suchtreffer, Antwort und fehlenden Beleg.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/rag-handbuch-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-codex-eine-webseite-auf-barrieren-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/tastatur-fokus-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Den Raumhinweis vor und nach einer Tastaturkorrektur testen</video:title>
+      <video:description>Das fiktive Beispiel zeigt einen übersprungenen Raumhinweis, die geänderte Fokusreihenfolge und eine Gegenprobe beim Zurückgehen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/tastatur-fokus-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/fundstelle-aushang-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen widersprüchlichen Aushang an drei Quellen prüfen</video:title>
+      <video:description>Die Freigabe B2 bestätigt Freitag um 15:30 Uhr in Raum A. Eine neuere Anfrage für Raum C bleibt als offen dokumentiert.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/fundstelle-aushang-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -50,10 +149,21 @@
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-teilsumme-arbeitsprobe.jpg</video:thumbnail_loc>
       <video:title>ChatGPT-Arbeitsprobe zur fehlenden Menge</video:title>
-      <video:description>50 Stück sind belegt. Ein Wert fehlt und das Ziel liegt bei 60 Stück. Die redaktionelle Vorschau zeigt, was eine geprüfte Antwort über die Zielerreichung aussagen kann.</video:description>
+      <video:description>50 Stück sind belegt. Ein Wert fehlt und das Ziel liegt bei 60 Stück. Die Arbeitsprobe prüft die Antwort vor und nach einem Nachtrag.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-teilsumme-arbeitsprobe.mp4</video:content_loc>
-      <video:duration>19</video:duration>
+      <video:duration>21</video:duration>
       <video:publication_date>2026-12-03</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/csv-monatssumme-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Monatssumme aus sechs Belegen gegenprüfen</video:title>
+      <video:description>Die Arbeitsprobe trennt verbuchte Novemberbeträge, einen offenen Beleg und eine Dezemberbuchung. Der falsche Monatsfilter erhöht die Summe um 15 Euro.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/csv-monatssumme-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -65,6 +175,28 @@
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/notebooklm-quellen-vorschau.mp4</video:content_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-12-02</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-projekt-terminstand-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Den bestätigten Termin in einem ChatGPT-Projekt finden</video:title>
+      <video:description>Im fiktiven Projekt gibt es einen bestätigten Zieltermin und einen neueren Vorschlag. Die Übergabe hält beides mit dem jeweils richtigen Status fest.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-projekt-terminstand-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-termin-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine kurze ChatGPT-Nachricht am Terminplan prüfen</video:title>
+      <video:description>Eine fiktive Terminänderung wird in zwei Sätzen angekündigt. Die Gegenprobe zeigt, wie du eine erfundene Antwortfrist erkennst.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/chatgpt-termin-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-04</video:publication_date>
     </video:video>
   </url>
   <url>

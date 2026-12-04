@@ -12,7 +12,7 @@
       "Vertrauliche Daten und KI-Ergebnisse im Alltag richtig handhaben",
       "Eine Schulung mit Test und Vorlagen dokumentieren"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7477345,
@@ -75,7 +75,7 @@
       "Packungspreise, Zusatzkosten, Warenrabatt und Skonto nachrechnen",
       "Lieferbedingungen prüfen und eine Entscheidungsnotiz mit offenen Rückfragen schreiben"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -171,7 +171,7 @@
       "Gutschriften, Duplikate und freigegebene Positionen in Euro-Cent berechnen",
       "A4-Layout und Bereichssummen mit Sichtprüfung und unabhängiger Gegenrechnung abnehmen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -203,7 +203,7 @@
       "Belegte Sachangaben, offene Aussagen und Freigabe der Weitergabe einzeln bewerten",
       "Korrigierte Entwürfe neu prüfen und eine Versandentscheidung begründen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -299,7 +299,7 @@
       "Gespeicherte Testläufe auswerten und eigene lokale Ollama-Anfragen nachvollziehen",
       "Dokumentkennung, Wortlaut und Aussage abgleichen und nicht belegte Antworten als offen ausweisen"
     ],
-    "updated": "2026-12-02",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-02"
   },
   {
@@ -315,7 +315,7 @@
       "Einen gezielten Regressionstest mit Python unittest schreiben und vor dem Fix ausführen",
       "Eine Codex-Änderung anhand von Diff, Nachbarfällen und Browserprobe abnehmen"
     ],
-    "updated": "2026-12-02",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-02"
   },
   {
@@ -422,7 +422,7 @@
       "Konkrete Treffer als Kontext in ChatGPT verwenden",
       "Fehler bei der Suche und in der Antwort einzeln nachvollziehen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470585,
@@ -437,7 +437,7 @@
       "Textkontraste prüfen und konkrete Barrieren beheben",
       "Die Korrekturen anhand derselben Testschritte verifizieren"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470543,
@@ -512,7 +512,7 @@
       "Widersprüche mit Absatz, Version und Geltungsbereich belegen",
       "Offene Fälle für die fachliche Entscheidung festhalten"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470263,
@@ -617,7 +617,7 @@
       "Antworten aus zwei Promptvarianten getrennt prüfen",
       "Fehler und Verbesserungen in einem Prüfprotokoll erfassen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7469109,
@@ -707,7 +707,7 @@
       "Berichtszahlen unabhängig nachrechnen",
       "Einen Monatsbericht mit nachvollziehbaren Aussagen schreiben"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7466475,
@@ -737,7 +737,7 @@
       "Mehrere Aufgaben mit denselben Projektgrundlagen bearbeiten",
       "Eine Terminanfrage und eine Rollenfrage an den Originalen kontrollieren"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7455315,
@@ -752,7 +752,7 @@
       "Einkäufe planen und Angebote vergleichen",
       "Aufgaben aus dem Mitmachheft auf eigene Beispiele übertragen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7455071,

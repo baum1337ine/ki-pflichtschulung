@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:05.619
+Im PDF stehen hundertzwanzig Euro. In der
+CSV ist dieselbe Buchung doppelt.
+
+00:00:05.699 --> 00:00:09.402
+Eine Gutschrift über zwanzig Euro steht in
+der zweiten Position.
+
+00:00:09.970 --> 00:00:13.290
+Zähle M null eins einmal und ziehe die
+Gutschrift ab.
+
+00:00:13.370 --> 00:00:17.097
+Dein Befund lautet: Seite eins weist zwanzig
+Euro zu viel aus.
+
+00:00:17.637 --> 00:00:20.620
+Fehlt die Freigabe für die Gutschrift,
+bleibt sie offen.
+
+00:00:20.700 --> 00:00:24.137
+Der bestätigte Sollwert steigt dann auf
+hundertzwanzig Euro.
