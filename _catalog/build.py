@@ -2155,7 +2155,7 @@ def render_comparison(by_slug, evidence):
     rendered = page(title, description, COMPARISON, body, [
         item_list([course for course, _ in picks]),
         crumb_data([*ancestors, ("Kursvergleich", COMPARISON)]),
-    ], script="/kurse/vergleich.js")
+    ], script="/kurse/vergleich.js", styles=("/assets/vergleich.css",))
     return rendered, compare_json
 
 

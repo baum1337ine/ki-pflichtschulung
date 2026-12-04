@@ -164,7 +164,13 @@ async function checkNewPracticeJourneys(context, page) {
     await page.setViewportSize({width, height: 800});
     for (const path of ['/', '/kurse/', '/kurse/vergleichen/', '/vorschauen/id-pruefung-demo/', '/praxis/']) {
       await page.goto(origin + path);
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ' ' + path);
+      const overflow = await page.evaluate(() => {
+        if (document.documentElement.scrollWidth <= innerWidth) return [];
+        const elements = [...document.querySelectorAll('main *')].filter(node => node.getBoundingClientRect().right > innerWidth)
+          .slice(0, 6).map(node => node.id || node.className || node.tagName);
+        return [document.documentElement.scrollWidth, ...elements];
+      });
+      assert.deepEqual(overflow, [], width + ' ' + path);
       if (process.env.KIP_SHOT_DIR) {
         await page.screenshot({path: process.env.KIP_SHOT_DIR + '/' + width + '-' + (path.replaceAll('/', '-') || 'start') + '.png'});
       }

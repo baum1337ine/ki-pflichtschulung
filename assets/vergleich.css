@@ -1,0 +1,40 @@
+@media (max-width: 820px) {
+  .compare-picker fieldset,
+  .compare-fields > div,
+  .compare-fields select,
+  .compare-picker input[type="search"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .compare-fields select {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .table-wrap {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .comparison,
+  .comparison :is(tbody, tr, th, td) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .comparison :is(tbody, tbody tr) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .comparison :is(th, td, .action-link) {
+    overflow-wrap: anywhere;
+  }
+
+  .comparison td .action-link {
+    display: inline-block;
+    max-width: 100%;
+    padding-block: .4rem;
+  }
+}
