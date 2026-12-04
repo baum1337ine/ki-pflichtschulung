@@ -26,6 +26,17 @@
   }
 
   const player = document.querySelector('video#video');
+  const playbackHelp = document.querySelector('#video-ladefehler');
+  if (player && playbackHelp) {
+    const showFailure = () => { playbackHelp.hidden = false; };
+    player.addEventListener('error', showFailure, true);
+    player.addEventListener('loadedmetadata', () => { playbackHelp.hidden = true; });
+    if (player.error || player.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showFailure();
+    playbackHelp.querySelector('button').addEventListener('click', () => {
+      player.focus();
+      player.load();
+    });
+  }
   const chapterLinks = document.querySelectorAll('[data-video-start]');
   if (!player || !chapterLinks.length) return;
   const timestamps = new Set([...chapterLinks].map(link => link.dataset.videoStart));
