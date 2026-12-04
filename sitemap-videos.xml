@@ -556,7 +556,7 @@
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/id-pruefung-demo.jpg</video:thumbnail_loc>
       <video:title>Doppelte und fehlende Artikel mit einer Soll-Liste finden</video:title>
-      <video:description>Finde an denselben sechs Soll-IDs eine Dublette und eine fehlende ID. Übertrage das Verfahren zwischen Excel, CSV und SQLite.</video:description>
+      <video:description>Die Video-Demo zeigt, wie die Soll-Liste eine doppelte und eine fehlende Artikel-ID aufdeckt, obwohl der Bestandsbericht gleich viele Zeilen hat.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/id-pruefung-demo.mp4</video:content_loc>
       <video:duration>51</video:duration>
       <video:publication_date>2026-12-04</video:publication_date>
@@ -567,7 +567,7 @@
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/quellen-entscheidung-demo.jpg</video:thumbnail_loc>
       <video:title>Eine bestätigte Uhrzeit und einen Raumwechsel belegen</video:title>
-      <video:description>Vergleiche drei Werkzeugwege anhand derselben Frage, derselben Texte und eines gemeinsamen Bewertungsrasters.</video:description>
+      <video:description>Die Video-Demo prüft drei Quellen für ein Briefing: Eine neue Bestätigung ändert den Raum, die Uhrzeit bleibt ausdrücklich gleich.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/quellen-entscheidung-demo.mp4</video:content_loc>
       <video:duration>56</video:duration>
       <video:publication_date>2026-12-04</video:publication_date>
@@ -578,7 +578,7 @@
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/pdf-betrag-demo.jpg</video:thumbnail_loc>
       <video:title>Einen PDF-Bericht anhand der CSV nachrechnen</video:title>
-      <video:description>Rechne die Nettosumme eines PDF-Monatsberichts aus drei fiktiven CSV-Zeilen nach und prüfe PDF-Tabelle und Zeitraum.</video:description>
+      <video:description>Die Video-Demo rechnet einen PDF-Monatsbericht nach und zeigt, wie sich eine doppelte Buchung und eine Gutschrift auf die Nettosumme auswirken.</video:description>
       <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/pdf-betrag-demo.mp4</video:content_loc>
       <video:duration>55</video:duration>
       <video:publication_date>2026-12-04</video:publication_date>

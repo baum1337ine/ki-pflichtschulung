@@ -33,6 +33,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.canonical = None
         self.title = ""
+        self.description = ""
         self.in_title = False
         self.headlines = 0
         self.booking_positions = {}
@@ -68,6 +69,8 @@ class Page(HTMLParser):
             self.canonical = attributes["href"]
         if name == "meta" and attributes.get("property") == "og:image":
             self.links.append((attributes["content"], ""))
+        if name == "meta" and attributes.get("name") == "description":
+            self.description = attributes["content"]
         if name == "h1":
             self.headlines += 1
         if name == "title":
@@ -222,6 +225,9 @@ def main():
     atom = {"a": "http://www.w3.org/2005/Atom"}
     assert [entry.text for entry in feed.findall("a:entry/a:id", atom)] == [ORIGIN + p for p in practice_routes]
     course_feed = ET.fromstring(expected[COURSE_FEED.lstrip("/")])
+    assert (PRACTICE_FEED, "") in pages["/"].links, "Praxis-Feed fehlt auf der Startseite"
+    for route in ("/", "/kurse/"):
+        assert (COURSE_FEED, "") in pages[route].links, f"Kurs-Feed fehlt auf {route}"
     assert [entry.text for entry in course_feed.findall("a:entry/a:id", atom)] == [
         ORIGIN + course_path(course) for course in recently_listed(courses)[:40]
     ]
@@ -259,6 +265,8 @@ def main():
         assert media["thumbnailUrl"] == payload.findtext("v:thumbnail_loc", namespaces=video_namespace), route
     for video in demos:
         route = demo_path(video)
+        guide_route = f'/artikel/{video["guide"]}/'
+        assert pages[route].description and pages[route].description != pages[guide_route].description, route
         media, = [item for item in pages[route].structured_data if item["@type"] == "VideoObject"]
         clips = media["hasPart"]
         assert len(clips) == len(video["chapters"]) and clips[0]["startOffset"] == 0, route
