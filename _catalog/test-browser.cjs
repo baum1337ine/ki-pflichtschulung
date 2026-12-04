@@ -533,6 +533,7 @@ async function checkBrowser() {
     await page.waitForURL(/vergleichen\/\?kurse=/);
     await page.locator('#kursvergleich-auswahl').waitFor({state: 'visible'});
     assert.equal(await page.locator('#vergleich-liste tr').count(), 2);
+    assert.match(await page.locator('#vergleich-liste [data-compare-field="tools"]').first().innerText(), /Werkzeuge.*ChatGPT/s);
     assert.match(await page.locator('.compare-requirements').nth(1).innerText(), /unabhängigen Kontrollrechnung/);
     assert.ok((await page.locator('#vergleich-liste a[data-udemy-course]').first().getAttribute('href')).includes('?referralCode='));
     for (const row of await page.locator('#vergleich-liste tr').all()) {
@@ -805,6 +806,11 @@ async function checkBrowser() {
     assert.ok(await withoutScripts.locator('#durchfuehrung').isVisible());
     await withoutScripts.goto(preview + '/kurse/vergleichen/');
     assert.match(await withoutScripts.locator('.compare-requirements').first().innerText(), /Google-Konto mit Zugriff/);
+    assert.ok(await withoutScripts.getByRole('link', {name: 'Mit einem Einstiegskurs beginnen'}).isHidden());
+    assert.ok(await withoutScripts.locator('#vergleich-liste [data-compare-field="tools"]').first().isVisible());
+    await withoutScripts.goto(preview + '/vorschauen/');
+    assert.equal(await withoutScripts.getByRole('link', {name: 'Video zu Kundendaten in ChatGPT'}).getAttribute('href'),
+      '/videos/kundendaten-in-chatgpt/');
     await withoutScripts.goto(preview + '/vorschauen/id-pruefung-demo/');
     const chapter = withoutScripts.getByRole('link', {name: /^Kapitel lesen ·/}).first();
     const textTarget = await chapter.getAttribute('href');

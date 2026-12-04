@@ -9,7 +9,7 @@
   const retry = document.querySelector('#vergleich-neuladen');
   const empty = document.querySelector('#vergleich-leer');
   const clear = document.querySelector('#vergleich-leeren');
-  const columns = [['Ergebnis', 'goal'], ['Für wen', 'level'], ['Voraussetzungen', 'requires'],
+  const columns = [['Ergebnis', 'goal'], ['Für wen', 'level'], ['Werkzeuge', 'tools'], ['Voraussetzungen', 'requires'],
     ['Videolänge', 'duration'], ['Arbeitsprobe', 'trial']];
   const tableWrapper = table.closest('.table-wrap');
   const selection = new URLSearchParams(location.search).get('kurse');

@@ -7,6 +7,7 @@ import re
 import subprocess
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+from http.client import HTTPConnection
 from itertools import combinations
 from urllib.parse import urljoin, urlsplit
 
@@ -170,6 +171,31 @@ def report_sitemap_diff(base, locations, images_by_url, video_urls):
                 print(f"{marker} {label} {url}")
 
 
+def check_new_routes_in_preview(base, port):
+    baseline = subprocess.run(
+        ["git", "show", f"{base}:sitemap.xml"], cwd=ROOT, check=True, capture_output=True,
+    ).stdout
+    before = sitemap_entries(baseline)
+    now = sitemap_entries((ROOT / "sitemap.xml").read_bytes())
+    added = sorted(now.keys() - before.keys())
+    connection = HTTPConnection("127.0.0.1", port, timeout=10)
+    try:
+        for url in added:
+            target = urlsplit(url)
+            connection.request("GET", target.path)
+            response = connection.getresponse()
+            payload = response.read()
+            if response.status != 200 or response.headers.get_content_type() != "text/html":
+                raise ValueError(f"{url}: Lokale Vorschau liefert {response.status} · {response.headers.get_content_type()}")
+            page = CrawlPage()
+            page.feed(payload.decode("utf-8"))
+            page.check_indexable(url, response.headers.get_all("X-Robots-Tag", []))
+            print(f"Neue Sitemap-Adresse lokal geprüft: {url}")
+    finally:
+        connection.close()
+    print(f"{len(added)} neue Sitemap-Adressen über lokalen HTTP-Abruf geprüft.")
+
+
 def report_catalog_gaps(courses, evidence):
     for course in courses:
         detail = course["detail"]
@@ -190,7 +216,13 @@ def report_catalog_gaps(courses, evidence):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", help="Git-Referenz zur Prüfung bestehender Kursadressen")
+    parser.add_argument("--preview-port", type=int, help="Neue Sitemap-Adressen auf der lokalen HTTP-Vorschau prüfen")
     args = parser.parse_args()
+    if args.preview_port is not None:
+        if not args.base or not 1 <= args.preview_port <= 65535:
+            parser.error("--preview-port benötigt einen gültigen Port und --base")
+        check_new_routes_in_preview(args.base, args.preview_port)
+        return
     check_robot_rule_precedence()
     courses, topics, portrait = read_catalog()
     if args.base:

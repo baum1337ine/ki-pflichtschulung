@@ -47,6 +47,8 @@ jobs:
           node --check assets/lernen.js
           node _catalog/test-analytics.cjs
       - name: Mobiler Kursweg im Browser
+        env:
+          KIP_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           npm install --prefix "$RUNNER_TEMP/kip-browser" --no-audit --no-fund --save-exact playwright@1.58.2
           "$RUNNER_TEMP/kip-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
@@ -54,6 +56,9 @@ jobs:
           preview_pid=$!
           trap 'kill "$preview_pid"' EXIT
           curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent http://127.0.0.1:8765/ -o /dev/null
+          if [ -n "$KIP_BASE_SHA" ]; then
+            python3 _catalog/check.py --base "$KIP_BASE_SHA" --preview-port 8765
+          fi
           export NODE_PATH="$RUNNER_TEMP/kip-browser/node_modules"
           node _catalog/test-browser.cjs
           node _catalog/test-browser.cjs --webkit

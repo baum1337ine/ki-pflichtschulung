@@ -987,18 +987,23 @@ def render_topic(key, topic, courses, topics):
     first = next(iter(picks or matching), None)
     learning = ""
     if first:
-        second = picks[1] if len(picks) > 1 else first
+        sample = absolute_sample_path(first, first["evidence"])
+        second = next((course for course in matching if course is not first), None)
+        next_course = (f'<li><a href="{course_path(second)}">Vertiefung: {escape(second["title"])}</a></li>'
+                       if second else '<li><a href="/kurse/">Zum vollständigen Katalog</a></li>')
         learning = f"""<section class="wrap section" id="lernfolge">
           <h2>Mit einer Aufgabe beginnen</h2>
           <ol class="steps">
-            <li><a href="{absolute_sample_path(first, first["evidence"])}">Ausgangsdaten und Aufgabe öffnen</a></li>
+            <li><a href="{sample}">Ausgangsdaten und Aufgabe öffnen</a></li>
             <li><a href="{course_path(first)}#praxis-ergebnis">Ergebnis und Prüfweg vergleichen</a></li>
             <li><a href="{course_path(first)}">Kursinhalt und Voraussetzungen ansehen</a></li>
-            <li><a href="{course_path(second)}">Vertiefung: {escape(second["title"])}</a></li>
+            {next_course}
           </ol>
         </section>"""
+    task_link = (f'<p><a class="action-link" href="{sample}">Arbeitsprobe für dieses Thema starten</a></p>' if first else "")
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, topic["label"])}<h1>{escape(topic["title"])}</h1><p>{escape(topic["description"])}</p>
+      {task_link}
     </div></section>
     <div class="wrap section topic-body">
       <section class="prose"><h2>So steigst du ein</h2>{pathway}</section>
@@ -1340,7 +1345,8 @@ def render_practice_index(cases):
     description = "Prüfe Excel-Listen, Lieferantenangebote, einen PDF-Bericht, widersprüchliche Quellen oder einen KI-Einsatz mit fiktiven Daten."
     cards = as_list([
         f'<div class="resource-card"><h2><a href="{practice_path(case)}">{escape(case["short"])}</a></h2>'
-        f'<p>{escape(case["description"])}</p><p><a href="{practice_path(case)}#loesung">Zur Lösung für diesen Fall</a></p></div>'
+        f'<p>{escape(case["description"])}</p><p><a href="{practice_path(case)}#loesung" '
+        f'aria-label="Musterlösung ansehen · {escape(case["short"])}">Musterlösung ansehen</a></p></div>'
         for case in cases
     ], css="course-grid")
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Praxisfälle")}
@@ -2120,7 +2126,7 @@ def render_comparison(by_slug, evidence):
                     "trial": evidence.get(c["slug"], default_course_evidence(c))["time"],
                     "sample": absolute_sample_path(c, evidence.get(c["slug"])),
                     "watch": watch_path(c) if c["video"] else "",
-                    "tools": " ".join(TOOLS[tool] for tool in c["tools"]),
+                    "tools": ", ".join(TOOLS[tool] for tool in c["tools"]),
                     "udemy": referral_url(c)}
         for c in by_slug.values()
     }
@@ -2140,6 +2146,7 @@ def render_comparison(by_slug, evidence):
           <th scope="row" role="rowheader"><a href="{course_path(course)}">{escape(course["title"])}</a></th>
           <td role="cell" data-compare-field="goal"><span class="comparison-key">Ergebnis</span>{outcome}</td>
           <td role="cell" data-compare-field="level"><span class="comparison-key">Für wen</span>{LEVELS[course["level"]]}</td>
+          <td role="cell" data-compare-field="tools"><span class="comparison-key">Werkzeuge</span>{escape(row["tools"])}</td>
           <td role="cell" data-compare-field="requires"><span class="comparison-key">Voraussetzungen</span>{conditions}</td>
           <td role="cell" data-compare-field="duration"><span class="comparison-key">Videolänge</span>{duration_text(detail["durationMinutes"])} Video</td>
           <td role="cell" data-compare-field="trial"><span class="comparison-key">Arbeitsprobe</span>{escape(row["trial"])}</td>
@@ -2167,11 +2174,15 @@ def render_comparison(by_slug, evidence):
       <a class="action-link" id="vergleich-neuladen" href="{COMPARISON}" hidden>Auswahl erneut laden</a>
       <div id="vergleich-leer" class="empty" hidden>
         <a class="action-link" href="/kurse/">Im Katalog passende Kurse auswählen</a>
+        <p><a href="/kurse/?niveau=einstieg">Mit einem Einstiegskurs beginnen</a></p>
       </div>
+      <p>Vergleiche zuerst Lernziel und Voraussetzungen. Die Videolänge gibt dir einen Anhaltspunkt für die Kurswahl.
+      Für die Arbeitsprobe sowie Üben und Wiederholen kannst du zusätzliche Zeit einplanen.</p>
       <div class="table-wrap">
         <table class="comparison" role="table"><caption>Lernziel, Einstieg und Zeitaufwand</caption>
           <thead role="rowgroup"><tr role="row"><th scope="col">Kurs</th><th scope="col" data-compare-field="goal">Ergebnis</th><th scope="col" data-compare-field="level">Für wen</th>
-          <th scope="col" data-compare-field="requires">Voraussetzungen</th><th scope="col" data-compare-field="duration">Videolänge</th>
+          <th scope="col" data-compare-field="tools">Werkzeuge</th><th scope="col" data-compare-field="requires">Voraussetzungen</th>
+          <th scope="col" data-compare-field="duration">Videolänge</th>
           <th scope="col" data-compare-field="trial">Arbeitsprobe</th><th scope="col">Ausprobieren</th><th scope="col">Buchung</th></tr></thead>
           <tbody id="vergleich-liste" role="rowgroup">{''.join(rows)}</tbody>
         </table>
@@ -2419,10 +2430,19 @@ def render_knowledge(guides):
         <a class="action-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe">KI-Antworten mit Fundstellen abgleichen</a>
         <a class="action-link" href="/artikel/notebooklm-quellen-pruefen/#ausgangsdaten">Quellenprüfung mit NotebookLM üben</a>
         <a class="action-link" href="/artikel/ki-schulungsnachweis/#vorlage">KI-Schulungen mit einer Word-Vorlage dokumentieren</a>
-        <a class="action-link" href="{CSV_TOOL}">Eigene CSV-Dateien abgleichen</a>
-        <a class="action-link" href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">Zwei Excel-Listen abgleichen</a>
+        <a class="action-link" href="#daten-pruefen">Aufgaben für PDF, Excel und CSV</a>
       </nav>
     </div></section>
+    <section class="wrap section" id="daten-pruefen">
+      <h2>PDF, Excel und CSV in der Praxis</h2>
+      {article_cards((
+          ("PDF-Monatsbericht anhand einer CSV prüfen", "Belege nachrechnen und Abweichungen zur Berichtssumme finden.",
+           PRACTICE + "pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"),
+          ("Excel-Listen mit führenden Nullen abgleichen", "Prüfe mit Testdaten, welche Artikelnummern beim Import ihre Nullen behalten.",
+           PRACTICE + EXCEL_PRACTICE + "/#import-test"),
+          ("Eigene CSV-Dateien im Browser vergleichen", "Vergleiche zwei Listen nach ID und sieh, welche Zeilen fehlen oder doppelt vorkommen.", CSV_TOOL),
+      ))}
+    </section>
     <section class="wrap section" id="praxisanleitungen">
       <div class="section-head"><h2>Praxisanleitungen</h2><a class="action-link" href="{MATERIALS}">Unterrichtsmaterial herunterladen</a></div>
       {article_cards(practice)}
@@ -2551,7 +2571,7 @@ def render_guide(guide, course, topic, cases):
                 script="/assets/uebung.js", image=TOPIC_PREVIEWS.get(guide["topic"], ""))
 
 
-def render_video_index(courses, topics, demos):
+def render_video_index(courses, topics, demos, article_videos):
     path = "/vorschauen/"
     title = "KI-Videovorschauen und Praxis-Demos"
     description = "Sieh dir konkrete Arbeitsaufgaben zu Quellen, Daten und Programmierung an. Mit deutschen Untertiteln, Transkripten und Testdaten."
@@ -2573,9 +2593,13 @@ def render_video_index(courses, topics, demos):
             groups.append(f'<section><h2>{escape(topic["label"])}</h2>{as_list(items, css="text-links")}</section>')
     more = as_list([f'<a href="{demo_path(video)}">{escape(video["title"])}</a> · {length(video)}'
                     for video in demos], css="text-links")
+    overview = as_list([f'<a href="{article_video_path(video)}">{escape(video["heading"])}</a> · {length(video)}'
+                        for video in article_videos], css="text-links")
+    article_links = f'<h2>Videos zu KI-Kompetenz und Datenschutz</h2>{overview}' if overview else ""
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Videos")}
       <h1>{title}</h1><p>{description}</p></div></section>
       <section class="wrap section prose"><h2>Ausführliche Demos</h2>{more}
+      {article_links}
       <p id="video-filter" hidden><label for="video-suche">Kurze Videos nach Aufgabe oder Werkzeug suchen</label>
       <input id="video-suche" type="search" maxlength="160" aria-controls="video-liste"></p>
       <p id="video-suche-status" role="status"></p><div id="video-liste">{"".join(groups)}</div></section>"""
@@ -2673,7 +2697,7 @@ def generate(courses, topics, portrait):
         "lernwege/index.html": render_learning_index(ways),
         "hilfe/index.html": render_help(),
         "praxis/index.html": render_practice_index(cases),
-        "vorschauen/index.html": render_video_index(courses, topics, demos),
+        "vorschauen/index.html": render_video_index(courses, topics, demos, article_videos),
         CSV_TOOL.lstrip("/") + "index.html": render_csv_tool(),
         COMPETENCE_PLAN.lstrip("/") + "index.html": render_competence_plan(by_slug[FEATURED[-1]]),
         MATERIALS.lstrip("/") + "index.html": render_materials(guides),
