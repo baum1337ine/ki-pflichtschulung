@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doppelte und fehlende IDs in Excel, CSV und SQLite finden | KI-Pflichtschulung</title>
+  <meta name="description" content="Finde an denselben sechs Soll-IDs eine Dublette und eine fehlende ID. Übertrage das Verfahren zwischen Excel, CSV und SQLite.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/artikel/excel-csv-sqlite-dubletten-fehlende-ids/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Doppelte und fehlende IDs in Excel, CSV und SQLite finden">
+  <meta property="og:description" content="Finde an denselben sechs Soll-IDs eine Dublette und eine fehlende ID. Übertrage das Verfahren zwischen Excel, CSV und SQLite.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/artikel/excel-csv-sqlite-dubletten-fehlende-ids/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
+  <meta property="og:image:alt" content="Doppelte und fehlende IDs in Excel, CSV und SQLite finden">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
+  <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","mainEntityOfPage":"https://ki-pflichtschulung.online/artikel/excel-csv-sqlite-dubletten-fehlende-ids/","headline":"Doppelte und fehlende IDs in Excel, CSV und SQLite finden","description":"Finde an denselben sechs Soll-IDs eine Dublette und eine fehlende ID. Übertrage das Verfahren zwischen Excel, CSV und SQLite.","inLanguage":"de","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/redaktion/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Wissen","item":"https://ki-pflichtschulung.online/artikel/"},{"@type":"ListItem","position":3,"name":"Doppelte und fehlende IDs in Excel, CSV und SQLite finden","item":"https://ki-pflichtschulung.online/artikel/excel-csv-sqlite-dubletten-fehlende-ids/"}]}]}</script>
+  <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
+  <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/assets/uebung.js?v=0fbd8a5594" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/" aria-current="location">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+    <section class="page-hero"><div class="wrap">
+      <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/artikel/">Wissen</a></li><li><span aria-current="page">Praxisanleitung</span></li></ol></nav>
+      <h1>Doppelte und fehlende IDs in Excel, CSV und SQLite finden</h1>
+      <p>Finde an denselben sechs Soll-IDs eine Dublette und eine fehlende ID. Übertrage das Verfahren zwischen Excel, CSV und SQLite.</p>
+    </div></section>
+    <div class="wrap section topic-body">
+      <article class="prose">
+        <p class="guide-byline">Von <a href="/redaktion/">KI-Pflichtschulung</a> · Stand <time datetime="2026-12-04">4. Dezember 2026</time>
+          · <a href="/redaktion/">So prüfen wir die Beispiele</a></p>
+        <p class="guide-summary" id="kurzantwort"><strong>Kurzantwort.</strong> Vergleiche Häufigkeiten pro Soll-ID. Ein Vergleich bloßer Zeilenzahlen übersieht eine Dublette und eine fehlende ID, wenn beide sich ausgleichen.</p><p class="guide-byline">Produkt- und Verfahrensgrundlage. <a href="https://www.sqlite.org/lang_aggfunc.html">SQLite-Dokumentation zu Aggregatfunktionen</a>.</p>
+        <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
+        <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.</p><p><a href="/assets/uebungen/excel-csv-sqlite-dubletten-fehlende-ids-uebungspaket.zip" download>Aufgabe, Testdaten und Lösung als ZIP</a></p><p><a class="action-link" href="/vorschauen/id-pruefung-demo/">Diese Aufgabe als ausführliche Video-Demo</a></p><p><a class="action-link" href="/vorschauen/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/">Passende Videovorschau mit Transkript</a></p><pre id="anleitung-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">Soll: A10, A11, B20, B21, C30, D40
+Bericht: A10, A10, A11, B20, B21, D40
+Alle IDs als Text behandeln.</pre><button type="button" class="reset-button copy-data" data-copy="anleitung-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="anleitung-ausgangsdaten-status" class="data-status" role="status"></span></section>
+        <section id="durchfuehrung"><h2>So gehst du vor</h2><ol class="steps"><li><h3>In Excel zählen</h3><p>Erstelle neben der Soll-Liste eine Häufigkeitsspalte per ZÄHLENWENN auf der Berichtsspalte.</p></li><li><h3>Als CSV prüfen</h3><p>Importiere beide ID-Spalten als Text und zähle die Kandidaten pro exaktem Schlüssel.</p></li><li><h3>In SQLite gruppieren</h3><p>Zähle die Zeilen pro ID und gleiche die Tabelle mit allen Soll-IDs ab. Achte darauf, Soll-IDs mit null Treffern mitzuführen.</p></li></ol>
+          <p><a href="/artikel/excel-csv-sqlite-dubletten-fehlende-ids/#durchfuehrung">Diesen Prüfweg verlinken</a></p></section>
+        <section id="soll-ergebnis"><h2>So prüfst du dein Ergebnis</h2><p>A10 hat zwei Treffer, C30 null. Alle anderen vier IDs haben je einen Treffer.</p><p><strong>Häufiger Fehler.</strong> COUNT(*) über den ganzen Bericht ergibt sechs und reicht für die Abnahme nicht. Prüfe zusätzlich jede erwartete ID.</p>
+          <p><a href="/artikel/excel-csv-sqlite-dubletten-fehlende-ids/#soll-ergebnis">Direkt zum Soll-Ergebnis</a>
+          <span id="soll-ergebnis-url" hidden>https://ki-pflichtschulung.online/artikel/excel-csv-sqlite-dubletten-fehlende-ids/#soll-ergebnis</span>
+          <button type="button" class="reset-button" data-copy="soll-ergebnis-url" hidden>Link zum Soll-Ergebnis kopieren</button>
+          <span id="soll-ergebnis-url-status" class="data-status" role="status"></span></p>
+          <a class="button button-dark" href="https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/?referralCode=EA78BC62AC0751A636CE" rel="sponsored" data-udemy-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-cta-position="guide_result">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></section>
+
+        <section id="quellen"><h2>Offizielle Quellen</h2><ul class="text-links"><li><a href="https://www.sqlite.org/lang_aggfunc.html">SQLite-Dokumentation zu Aggregatfunktionen</a></li></ul></section>
+
+      </article>
+      <aside class="guide"><h2>Hier kannst du weiterüben</h2>
+        <p><a href="/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/">Mit Codex SQL-Abfragen an einer SQLite-Datenbank prüfen</a></p>
+        <a class="button button-dark" href="https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/?referralCode=EA78BC62AC0751A636CE" rel="sponsored" data-udemy-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-cta-position="guide">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
+        <a class="action-link" href="/themen/codex-und-python/">Kurse zum Thema vergleichen</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

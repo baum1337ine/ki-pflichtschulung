@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.818
+Der Bestandsbericht zeigt sechs Zeilen.
+Erwartet sind sechs bestimmte Artikel.
+
+00:00:04.898 --> 00:00:09.263
+Wir prüfen jede Kennung einzeln, denn die
+gleiche Zeilenzahl kann Fehler verdecken.
+
+00:00:09.803 --> 00:00:14.520
+In der Soll-Liste steht jede erwartete
+Kennung genau einmal. Im Bericht steht A
+
+00:00:14.520 --> 00:00:15.306
+zehn zweimal.
+
+00:00:15.386 --> 00:00:19.287
+In einer Tabelle oder Datenbank legen wir
+beide Listen getrennt ab.
+
+00:00:19.887 --> 00:00:23.045
+Zähle für jede Soll-Kennung, wie oft sie im
+Bericht vorkommt.
+
+00:00:23.125 --> 00:00:28.628
+A zehn hat zwei Treffer. C dreißig hat null.
+Alle anderen kommen genau einmal vor.
+
+00:00:29.220 --> 00:00:33.380
+Beim Gruppieren in SQLite erscheinen
+fehlende Kennungen im Bericht überhaupt
+
+00:00:33.380 --> 00:00:33.713
+nicht.
+
+00:00:33.793 --> 00:00:37.925
+Gleiche die gruppierten Treffer mit der
+vollständigen Soll-Liste ab. Führe null
+
+00:00:37.925 --> 00:00:39.250
+Treffer ausdrücklich mit.
+
+00:00:39.803 --> 00:00:44.958
+Ersetze das zweite A zehn durch das fehlende
+C dreißig und wiederhole die Prüfung.
+
+00:00:45.038 --> 00:00:49.213
+Jetzt hat jede Soll-Kennung genau einen
+Treffer. Die Zahl sechs war in beiden
+
+00:00:49.213 --> 00:00:50.147
+Varianten gleich.

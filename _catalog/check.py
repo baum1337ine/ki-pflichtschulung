@@ -1,9 +1,13 @@
 """Check generated routes, discoverability, assets and Udemy referral links."""
+import argparse
 import gzip
 import json
 import sys
 import re
+import subprocess
 import xml.etree.ElementTree as ET
+from collections import defaultdict
+from itertools import combinations
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
@@ -11,10 +15,11 @@ from urllib.robotparser import RobotFileParser
 sys.dont_write_bytecode = True
 
 from build import (
-    CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX,
+    CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX, COURSE_FEED,
     EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT,
-    VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, generate,
-    learning_path, practice_path, read_catalog, read_json, referral_url, site_header, watch_path,
+    VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, demo_path, generate,
+    learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
+    site_header, versioned_generated_asset, watch_path,
 )
 from practice_checks import check_area_material, check_practice_material
 
@@ -23,6 +28,8 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.content_links = []
+        self.in_main = False
         self.ids = set()
         self.canonical = None
         self.title = ""
@@ -34,6 +41,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, name, attributes):
         attributes = dict(attributes)
+        if name == "main":
+            self.in_main = True
         if "id" in attributes:
             assert attributes["id"] not in self.ids, f"Doppelte ID: {attributes['id']}"
             self.ids.add(attributes["id"])
@@ -41,6 +50,8 @@ class Page(HTMLParser):
             self.json_ld = []
         if name == "a" and "href" in attributes:
             self.links.append((attributes["href"], attributes.get("rel", "")))
+            if self.in_main:
+                self.content_links.append(attributes["href"])
             if "data-cta-position" in attributes:
                 marker = (attributes["data-udemy-course"], attributes["data-cta-position"])
                 assert marker not in self.booking_positions, marker
@@ -63,6 +74,8 @@ class Page(HTMLParser):
             self.in_title = True
 
     def handle_endtag(self, name):
+        if name == "main":
+            self.in_main = False
         if name == "title":
             self.in_title = False
         if name == "script" and self.json_ld is not None:
@@ -78,14 +91,53 @@ class Page(HTMLParser):
             self.json_ld.append(data)
 
 
+def check_stable_slugs(courses, base):
+    baseline = subprocess.run(
+        ["git", "show", f"{base}:_catalog/courses.json"], cwd=ROOT, check=True, capture_output=True, text=True
+    )
+    existing = {str(c["id"]): c["slug"] for c in json.loads(baseline.stdout)}
+    for course in courses:
+        key = str(course["id"])
+        if key in existing and course["slug"] != existing[key]:
+            raise ValueError(f'Kurs {key} hat bereits die Website-Adresse /kurse/{existing[key]}/. Verwende udemySlug für die Zieladresse.')
+
+
+def report_catalog_gaps(courses, evidence):
+    for course in courses:
+        detail = course["detail"]
+        missing = [label for item, label in (
+            (detail.get("durationMinutes"), "Videolänge"), (detail.get("lessonCount"), "Lektionszahl"),
+            (course["slug"] in evidence, "ausgearbeitete Arbeitsprobe"), (course["video"], "Vorschau"),
+        ) if not item]
+        if missing:
+            print(f'{course_path(course)}: prüfen: {", ".join(missing)}.')
+    for a, b in combinations(courses, 2):
+        if a["topic"] != b["topic"]:
+            continue
+        left, right = [{token for token in re.findall(r"\w+", c["title"].lower()) if len(token) >= 4} for c in (a, b)]
+        if len(left & right) >= 4 and len(left & right) / len(left | right) >= .7:
+            print(f'Ähnliche Kursaufgaben prüfen: {course_path(a)} und {course_path(b)}.')
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", help="Git-Referenz zur Prüfung bestehender Kursadressen")
+    args = parser.parse_args()
     courses, topics, portrait = read_catalog()
+    if args.base:
+        check_stable_slugs(courses, args.base)
     expected = generate(courses, topics, portrait)
+    evidence = read_json("course-evidence.json")
+    report_catalog_gaps(courses, evidence)
     budgets = {
         "index.html": 8, "kurse/index.html": 22, "kurse/vergleichen/index.html": 18,
         "lernwege/daten-pruefen/index.html": 7, "videos/ki-schulung-artikel-4/index.html": 7,
         "praxis/excel-listen-fuehrende-nullen-abgleichen/index.html": 8,
         "kurse/katalog.css": 12, "assets/analytics.js": 7,
+        CATALOG_INDEX.lstrip("/"): 2 + max(0, len(courses) - CATALOG_PAGE_SIZE) * .32,
+        COMPARISON_INDEX.lstrip("/"): 2 + len(courses) * .22,
+        "assets/notebooklm-quellen-reihenfolge-480.png": 65,
+        "assets/dominik-ki-kompetenz-kursmotiv-112.jpg": 12,
     }
     for filename, limit in budgets.items():
         compressed_kib = len(gzip.compress((ROOT / filename).read_bytes(), mtime=0)) / 1024
@@ -117,6 +169,21 @@ def main():
     article_videos = read_json("article-videos.json")
     expected_video_urls = [ORIGIN + watch_path(c) for c in courses if c["video"]]
     expected_video_urls.extend(ORIGIN + article_video_path(video) for video in article_videos)
+    demos = read_json("demo-videos.json")
+    for video in [*(c["video"] for c in courses if c["video"]), *demos]:
+        if video.get("kind") != "work_sample":
+            continue
+        assets = ROOT / "assets" / "vorschauen"
+        size = (assets / video["file"]).stat().st_size
+        assert size <= video["durationSeconds"] * 25_000 + 100_000, f"Video überschreitet das Medienbudget: {video['file']}"
+        poster = assets / (video["file"].removesuffix(".mp4") + ".jpg")
+        assert poster.stat().st_size <= 225_000, f"Poster überschreitet das Medienbudget: {poster.name}"
+        subtitles = (assets / video["captions"]).read_text(encoding="utf-8").strip().split("\n\n")
+        assert subtitles.pop(0).startswith("WEBVTT") and subtitles, video["captions"]
+        for cue in subtitles:
+            time, *lines = cue.splitlines()
+            assert " --> " in time and 1 <= len(lines) <= 2 and max(map(len, lines)) <= 44, video["captions"]
+    expected_video_urls.extend(ORIGIN + demo_path(video) for video in demos)
     assert sorted(video_urls) == sorted(expected_video_urls)
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     assert f"Sitemap: {ORIGIN}{VIDEO_SITEMAP_PATH}" in robots.splitlines()
@@ -154,10 +221,18 @@ def main():
     feed = ET.fromstring(expected[PRACTICE_FEED.lstrip("/")])
     atom = {"a": "http://www.w3.org/2005/Atom"}
     assert [entry.text for entry in feed.findall("a:entry/a:id", atom)] == [ORIGIN + p for p in practice_routes]
+    course_feed = ET.fromstring(expected[COURSE_FEED.lstrip("/")])
+    assert [entry.text for entry in course_feed.findall("a:entry/a:id", atom)] == [
+        ORIGIN + course_path(course) for course in recently_listed(courses)[:40]
+    ]
     assert len(set(practice_routes)) == len(cases)
     assert {PRACTICE, GLOSSARY, EDITORIAL} <= pages.keys()
     robots_parser = RobotFileParser()
     robots_parser.parse(robots.splitlines())
+    bots = ("Googlebot", "Googlebot-Video", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot")
+    for route in ["/", "/kurse/", "/sitemap.xml", VIDEO_SITEMAP_PATH]:
+        for bot in bots:
+            assert robots_parser.can_fetch(bot, ORIGIN + route), (bot, route)
     for route in [PRACTICE, *practice_routes]:
         for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot"):
             assert robots_parser.can_fetch(bot, ORIGIN + route), (bot, route)
@@ -182,9 +257,27 @@ def main():
         payload = video_payloads[ORIGIN + route]
         assert media["embedUrl"] == payload.findtext("v:player_loc", namespaces=video_namespace), route
         assert media["thumbnailUrl"] == payload.findtext("v:thumbnail_loc", namespaces=video_namespace), route
+    for video in demos:
+        route = demo_path(video)
+        media, = [item for item in pages[route].structured_data if item["@type"] == "VideoObject"]
+        clips = media["hasPart"]
+        assert len(clips) == len(video["chapters"]) and clips[0]["startOffset"] == 0, route
+        assert all(clip["startOffset"] < clip["endOffset"] for clip in clips), route
+        assert media["contentUrl"] == video_payloads[ORIGIN + route].findtext("v:content_loc", namespaces=video_namespace), route
+        assert (video["exercise"], "") in pages[route].links, route
+    for url in re.findall(r"\]\((https://ki-pflichtschulung\.online/[^)]+)\)", expected["llms.txt"]):
+        target = urlsplit(url)
+        assert target.path in pages or (ROOT / target.path.lstrip("/")).exists(), url
+        if target.fragment and target.path in pages:
+            assert target.fragment in pages[target.path].ids, url
 
     host = urlsplit(ORIGIN).hostname
+    content_inbound = defaultdict(set)
     for route, page in pages.items():
+        for link in page.content_links:
+            target = urlsplit(urljoin(ORIGIN + route, link))
+            if target.hostname == host and route != target.path:
+                content_inbound[target.path].add(route)
         for link, _ in page.links:
             target = urlsplit(urljoin(ORIGIN + route, link))
             if target.hostname != host:
@@ -193,6 +286,13 @@ def main():
             assert path.is_file() or (path / "index.html").is_file(), f"{route} führt zu {link}"
             if target.fragment and target.path in pages:
                 assert target.fragment in pages[target.path].ids, f"{route} führt zu {link}"
+    weak_links = [route for route in sorted(pages) if route != "/" and pages[route].canonical and not content_inbound[route]]
+    for route in weak_links:
+        print(f"Interne Verlinkung: {route} hat keinen eingehenden Link im Seiteninhalt.")
+    for course in courses:
+        if course["video"]:
+            video_route = watch_path(course)
+            assert len(content_inbound[video_route]) >= 3, f"Videoseite schwach erschlossen: {video_route}"
 
     catalog_routes = {path for path in pages if path == "/kurse/" or path.startswith("/kurse/seite/")}
     catalog_links = {link for path in catalog_routes for link, _ in pages[path].links}
@@ -203,9 +303,12 @@ def main():
     comparison_data = json.loads(expected[COMPARISON_INDEX.lstrip("/")])
     assert set(comparison_data) == {course["slug"] for course in courses}
     indexed = json.loads(expected[CATALOG_INDEX.lstrip("/")])
-    assert [re.search(r'data-course="([a-z0-9-]+)"', card)[1] for card in indexed] == [
+    assert [card["course"] for card in indexed] == [
         course["slug"] for course in courses[CATALOG_PAGE_SIZE:]
     ]
+    for page_name, route in (("kurse/index.html", CATALOG_INDEX), ("kurse/vergleichen/index.html", COMPARISON_INDEX)):
+        asset = versioned_generated_asset(route, expected[route.lstrip("/")])
+        assert f'data-index="{asset}"' in expected[page_name], page_name
     assert {"kurswahl", "kurswahl-vorschlaege", "kurswahl-status", "einrichtung", "vergleich-auswahl"} <= pages["/kurse/"].ids
     for way in read_json("lernwege.json"):
         route = learning_path(way)
@@ -230,6 +333,14 @@ def main():
     for course in courses:
         path = course_path(course)
         course_page = pages[path]
+        example = course["lesson_example"]
+        if example:
+            assert {"mitmachbeispiel", "mitmach-ergebnis", "kurs-ausgangsdaten"} <= course_page.ids, path
+            assert all(example.get(key, "").strip() for key in ("input", "result", "counterexample", "heroResult")), path
+            assert len(example["steps"]) >= 2, path
+        if course["slug"] in evidence:
+            record = evidence[course["slug"]]
+            assert all(record.get(key, "").strip() for key in ("result", "tools", "time", "url", "label")), path
         assert path in catalog_links and {"praxisbeispiel", "praxis-ergebnis", "gegenprobe"} <= course_page.ids, path
         assert path in inbound, f"Kurs hat außerhalb des Katalogs keinen Einstieg: {path}"
         assert {"buchungsfragen", "course_fit_feedback"} <= course_page.ids, path
@@ -239,6 +350,16 @@ def main():
         course_record, = [item for item in course_page.structured_data if item["@type"] == "Course"]
         assert course_record["url"] == course_page.canonical and course_record["name"] == course["title"], path
         assert course_record["teaches"] == course["goals"] and course_record["inLanguage"] == "de", path
+        assert course_record["creator"]["url"] == ORIGIN + "/dozent/", path
+        instance = course_record["hasCourseInstance"]
+        if duration := course["detail"].get("durationMinutes"):
+            assert instance["courseWorkload"] == f"PT{duration}M", path
+        if video := course["video"]:
+            video_paths = [watch_path(course), "/assets/vorschauen/" + video["file"], "/assets/vorschauen/" + video["captions"]]
+            poster = video_payloads[ORIGIN + watch_path(course)].findtext("v:thumbnail_loc", namespaces=video_namespace)
+            for resource in [*(ORIGIN + route for route in video_paths), poster]:
+                for bot in bots:
+                    assert robots_parser.can_fetch(bot, resource), (bot, resource)
         bookings = [(link, rel) for link, rel in pages[path].links if link.startswith("https://www.udemy.com/course/")]
         positions = course_booking_positions(course)
         assert len(bookings) == len(positions) and all(link == referral_url(course) and "sponsored" in rel.split()

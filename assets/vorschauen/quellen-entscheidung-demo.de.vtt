@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.770
+Wir schreiben ein Briefing für den Empfang.
+Es soll die gültige Uhrzeit und den Raum
+
+00:00:04.770 --> 00:00:05.154
+nennen.
+
+00:00:05.234 --> 00:00:08.959
+Zu jeder Angabe brauchen wir eine
+Fundstelle, die genau diese Aussage
+
+00:00:08.959 --> 00:00:09.507
+bestätigt.
+
+00:00:10.053 --> 00:00:15.359
+Q eins bestätigt achtzehn Uhr in Raum A. Q
+zwei fragt Raum B als Ersatz an.
+
+00:00:15.439 --> 00:00:19.537
+Bei Datum und Status sehen wir, dass Q zwei
+nur eine Anfrage ist.
+
+00:00:20.137 --> 00:00:25.002
+Öffne die Fundstelle im Original. Halte den
+bestätigten Wert fest und die Anfrage
+
+00:00:25.002 --> 00:00:25.489
+separat.
+
+00:00:25.569 --> 00:00:30.329
+Das erste Briefing nennt achtzehn Uhr in
+Raum A. Beide Werte stützt Q eins.
+
+00:00:30.887 --> 00:00:35.879
+Jetzt bestätigt Q drei den Wechsel in Raum
+B. Die Uhrzeit bleibt ausdrücklich gleich.
+
+00:00:35.959 --> 00:00:41.173
+Prüfe, ob die neue Antwort genau das ändert.
+Eine neue Quelle ersetzt nicht automatisch
+
+00:00:41.173 --> 00:00:41.961
+alle Angaben.
+
+00:00:42.553 --> 00:00:47.597
+Das aktualisierte Briefing nennt achtzehn
+Uhr in Raum B. Für den Raumwechsel ist Q
+
+00:00:47.597 --> 00:00:48.718
+drei entscheidend.
+
+00:00:48.798 --> 00:00:53.607
+Diesen Sollwert kannst du nutzen, um
+ChatGPT, Notebook L M und eine lokale Suche
+
+00:00:53.607 --> 00:00:54.824
+fair zu vergleichen.

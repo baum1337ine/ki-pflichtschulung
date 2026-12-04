@@ -8,13 +8,26 @@
     "file": "notebooklm-lehruebung.txt",
     "fileLabel": "Übungsquellen und Bewertungsraster (TXT)",
     "guide": "/artikel/notebooklm-quellen-pruefen/",
-    "courses": ["notebooklm-fur-einsteiger-quellen-prufen-und-auswerten", "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen", "ollama-im-buro-dokumente-lokal-prufen-und-belegen"],
+    "courses": [
+      "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
+      "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen",
+      "ollama-im-buro-dokumente-lokal-prufen-und-belegen"
+    ],
     "task": "Eine Einladung vom 5. Mai nennt 15 Uhr. Das unterschriebene Update vom 7. Mai verlegt den Start auf 16 Uhr. Ein älterer Chat wiederholt 15 Uhr. Welche Angabe gehört in dein Briefing?",
     "hint": "Prüfe zuerst die Gültigkeit. Ein später datiertes Dokument reicht nur dann aus, wenn es die ältere Angabe tatsächlich ersetzt.",
     "answers": {
-      "a": ["15 Uhr aus der Einladung", "Die Einladung enthält die alte Planung. Prüfe, welche Quelle diese ausdrücklich ändert."],
-      "b": ["16 Uhr aus dem unterschriebenen Update", "Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt."],
-      "c": ["15 Uhr aus dem Chat", "Eine Wiederholung macht die alte Angabe nicht verbindlich. Suche die dokumentierte Änderung."]
+      "a": [
+        "15 Uhr aus der Einladung",
+        "Die Einladung enthält die alte Planung. Prüfe, welche Quelle diese ausdrücklich ändert."
+      ],
+      "b": [
+        "16 Uhr aus dem unterschriebenen Update",
+        "Richtig. Nenne 16 Uhr mit Fundstelle im Update vom 7. Mai und vermerke, dass es die ältere Angabe ersetzt."
+      ],
+      "c": [
+        "15 Uhr aus dem Chat",
+        "Eine Wiederholung macht die alte Angabe nicht verbindlich. Suche die dokumentierte Änderung."
+      ]
     },
     "correct": "b",
     "transfer": "Wähle zwei freigegebene Quellen zu einer Änderung. Notiere Aussage, Datum, gültige Fundstelle und den Grund, warum du die andere Quelle verwirfst.",
@@ -29,13 +42,26 @@
     "file": "inventur-und-stammdaten.csv",
     "fileLabel": "Übungsdaten zum Listenabgleich (CSV)",
     "guide": "/artikel/datenlisten-mit-chatgpt-abgleichen/",
-    "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen", "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht", "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung"],
+    "courses": [
+      "mit-chatgpt-zwei-datenlisten-abgleichen",
+      "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht",
+      "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung"
+    ],
     "task": "Eine CSV enthält ID 101 mit Menge 4 zweimal, ID 102 mit leerer Menge und ID 103 mit Menge 6. Für jede ID zählt höchstens eine Zeile. Wie lautet die Summe der eindeutig erfassten Mengen?",
     "hint": "Zähle 101 einmal. Eine leere Menge bleibt unbekannt und sollte getrennt im Prüfvermerk stehen.",
     "answers": {
-      "a": ["14, inklusive beider Zeilen für ID 101", "Hier ist die Dublette von 101 noch enthalten. Zähle pro ID höchstens eine Zeile."],
-      "b": ["10 und ein offener Wert für ID 102", "Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen."],
-      "c": ["10 und eine bestätigte Menge von null bei ID 102", "Die Summe stimmt. Aus einer leeren Zelle folgt aber keine bestätigte Null."]
+      "a": [
+        "14, inklusive beider Zeilen für ID 101",
+        "Hier ist die Dublette von 101 noch enthalten. Zähle pro ID höchstens eine Zeile."
+      ],
+      "b": [
+        "10 und ein offener Wert für ID 102",
+        "Richtig. 4 plus 6 ergibt 10. Die fehlende Menge von ID 102 bleibt offen."
+      ],
+      "c": [
+        "10 und eine bestätigte Menge von null bei ID 102",
+        "Die Summe stimmt. Aus einer leeren Zelle folgt aber keine bestätigte Null."
+      ]
     },
     "correct": "b",
     "transfer": "Prüfe eine freigegebene Beispieltabelle. Halte Regel, betroffene Zeile und Einfluss auf die Kennzahl in einem kurzen Prüfprotokoll fest.",
@@ -50,16 +76,116 @@
     "file": "wareneingang-prueffaelle.csv",
     "fileLabel": "Prüffälle für das Python-Projekt (CSV)",
     "guide": "/artikel/codex-regressionstest-python-unittest/",
-    "courses": ["openai-codex-python-praxisprojekt-von-null-bis-release", "softwaretests-mit-codex-vom-fehler-zum-regressionstest", "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen"],
+    "courses": [
+      "openai-codex-python-praxisprojekt-von-null-bis-release",
+      "softwaretests-mit-codex-vom-fehler-zum-regressionstest",
+      "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen"
+    ],
     "task": "Eine Buchung mit Menge 3 wurde storniert. Ein erneut eintreffendes Storno mit derselben Kennung soll den Stand unverändert lassen. Welche Prüfung erfasst den Fehler?",
     "hint": "Führe beide Stornos im selben Test aus. Vergleiche den gespeicherten Stand nach dem ersten und nach dem zweiten Aufruf.",
     "answers": {
-      "a": ["Prüfen, ob ein einzelnes Storno ohne Fehler läuft", "Damit siehst du die Wiederholung nicht. Führe das Storno zweimal mit derselben Kennung aus."],
-      "b": ["Prüfen, ob der Stand nach dem zweiten Storno unverändert ist", "Richtig. Prüfe außerdem, dass das erste Storno die erwartete Änderung tatsächlich ausführt."],
-      "c": ["Nur prüfen, ob eine Meldung im Terminal erscheint", "Eine Meldung belegt den gespeicherten Stand nicht. Prüfe den Zustand direkt."]
+      "a": [
+        "Prüfen, ob ein einzelnes Storno ohne Fehler läuft",
+        "Damit siehst du die Wiederholung nicht. Führe das Storno zweimal mit derselben Kennung aus."
+      ],
+      "b": [
+        "Prüfen, ob der Stand nach dem zweiten Storno unverändert ist",
+        "Richtig. Prüfe außerdem, dass das erste Storno die erwartete Änderung tatsächlich ausführt."
+      ],
+      "c": [
+        "Nur prüfen, ob eine Meldung im Terminal erscheint",
+        "Eine Meldung belegt den gespeicherten Stand nicht. Prüfe den Zustand direkt."
+      ]
     },
     "correct": "b",
     "transfer": "Wähle einen wiederholbaren Vorgang in einem Übungsprojekt. Notiere Startzustand, Aktion und beobachtbaren Endzustand, bevor du den Code änderst.",
     "teaching": "Lass zuerst nur einen erfolgreichen Aufruf testen. Führt den Test anschließend mit wiederholtem Aufruf aus und vergleicht den gespeicherten Zustand."
+  },
+  {
+    "slug": "fundstelle-markieren",
+    "title": "KI-Übung: Die richtige Fundstelle markieren",
+    "description": "Wähle die Fundstelle, die eine geänderte Uhrzeit belegt. Prüfe danach, was ein separater Raumwechsel an der Aussage ändert.",
+    "label": "Die gültige Fundstelle markieren",
+    "result": "Eine bestätigte Aussage direkt mit dem richtigen Originalsatz verbinden.",
+    "file": "belege-fundstellen-uebung.txt",
+    "fileLabel": "Vier fiktive Quellen für das Briefing (TXT)",
+    "guide": "/artikel/ki-dokumentversionen-pruefen/",
+    "courses": [
+      "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
+      "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen",
+      "ollama-im-buro-dokumente-lokal-prufen-und-belegen"
+    ],
+    "task": "Du brauchst einen Beleg für die Aussage „Das Treffen beginnt um 16 Uhr“. Welche der drei Fundstellen trägt diese Aussage?",
+    "hint": "Geh die Freigabe und den Wortlaut je Quelle durch. Ein späterer Rückblick ist keine Bestätigung des alten Termins.",
+    "answers": {
+      "a": [
+        "V1 · Entwurf · „Start um 15 Uhr.“",
+        "Dieser Entwurf nennt einen älteren Plan."
+      ],
+      "b": [
+        "B2 · Unterschriebene Änderung · „Der Start am selben Ort verschiebt sich auf 16 Uhr.“",
+        "B2 belegt den neu bestätigten Beginn um 16 Uhr ausdrücklich."
+      ],
+      "c": [
+        "N3 · Nachricht · „Der ursprüngliche Termin stand bei 15 Uhr.“",
+        "N3 beschreibt den ursprünglichen Stand."
+      ]
+    },
+    "correct": "b",
+    "variation": [
+      "V4 ändert den Raum in den Nebenraum. Welche Aussage zu Zeit und Raum ist belegt?",
+      "16 Uhr bleibt mit B2 belegt. Für den Nebenraum gilt V4."
+    ],
+    "transfer": "Notiere bei der nächsten Übergabe zu jeder geänderten Angabe einen kurzen Originalsatz und seine Fundstelle.",
+    "teaching": "Gib eine Quelle pro Karte aus. Lass die Gruppe je Karte Belegstatus und Aussage erfassen.",
+    "preview": "Fiktive Quellen für eine Übergabe\nV1 | Entwurf | 5. Mai | Start um 15 Uhr.\nB2 | Unterschriebene Änderung | 7. Mai | Der Start am selben Ort verschiebt sich auf 16 Uhr.\nN3 | Nachricht | 8. Mai | Der ursprüngliche Termin stand bei 15 Uhr.\nVariante V4 | Freigegeben | 9. Mai | Der Raum wechselt in den Nebenraum. Die Uhrzeit bleibt unverändert."
+  },
+  {
+    "slug": "csv-fehler-markieren",
+    "title": "CSV-Prüfübung: fehlende IDs, Textmengen und Dubletten finden",
+    "description": "Markiere an fünf fiktiven Zeilen die Datenfehler. Prüfe Kennung, Zahlentyp und Häufigkeit getrennt.",
+    "label": "Fehlerhafte CSV-Zeilen markieren",
+    "result": "Eindeutige, prüfbare Zeilen von vier Fällen mit fehlender ID, Textmenge oder Dublette trennen.",
+    "file": "csv-fehler-markieren.csv",
+    "fileLabel": "Fünf fiktive Artikelzeilen (CSV)",
+    "guide": "/artikel/excel-csv-sqlite-dubletten-fehlende-ids/",
+    "courses": [
+      "mit-chatgpt-zwei-datenlisten-abgleichen",
+      "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen",
+      "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung"
+    ],
+    "task": "Jede Artikelkennung muss vorhanden und eindeutig sein. Die Menge muss als Ziffernfolge vorliegen. Markiere jede Zeile, die vor der Auswertung geprüft werden muss.",
+    "hint": "Bei einer doppelten ID gehören beide Zeilen in die Klärliste. Die Kennung 0042 ist zulässiger Text.",
+    "answers": {
+      "a": [
+        "A · Artikel 0042 · Menge 8",
+        "Gültig."
+      ],
+      "b": [
+        "B · keine Artikel-ID · Menge 3",
+        "Artikel-ID fehlt."
+      ],
+      "c": [
+        "C · Artikel 7A · Menge fünf",
+        "Menge enthält keine Ziffernfolge."
+      ],
+      "d": [
+        "D · Artikel 9B · Menge 6",
+        "Dublette."
+      ],
+      "e": [
+        "E · Artikel 9B · Menge 6",
+        "Dublette."
+      ]
+    },
+    "correct": "b,c,d,e",
+    "solution": "B fehlt die ID. C hat eine Textmenge. D und E teilen dieselbe ID und gehören beide in die Klärliste. A ist auswertbar.",
+    "variation": [
+      "Ersetze in Zeile E die ID 9B durch 9C und wiederhole die Prüfung.",
+      "Nur B und C bleiben offen. D und E besitzen jetzt verschiedene IDs."
+    ],
+    "transfer": "Führe in deiner nächsten Tabelle eine eigene Liste für fehlende Schlüssel, nicht lesbare Werte und Mehrfachtreffer.",
+    "teaching": "Erst jede Zeile isoliert lesen, dann gleiche IDs markieren. Die Gruppe erklärt, warum eine korrekte Menge eine Zeile mit fehlender ID nicht freigibt.",
+    "preview": "Zeile;Artikel;Menge\nA;0042;8\nB;;3\nC;7A;fünf\nD;9B;6\nE;9B;6"
   }
 ]

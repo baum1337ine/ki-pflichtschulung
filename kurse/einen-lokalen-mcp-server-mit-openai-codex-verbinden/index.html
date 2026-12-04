@@ -13,18 +13,19 @@
   <meta property="og:title" content="Lokalen MCP-Server mit OpenAI Codex verbinden">
   <meta property="og:description" content="Binde einen lokalen Lesezugriff auf einen fiktiven Ersatzteilkatalog an Codex an.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">
-  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/vorschauen/mcp-ersatzteil-status-arbeitsprobe.jpg">
   <meta property="og:image:alt" content="Lokalen MCP-Server mit OpenAI Codex verbinden">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/#kurs","name":"Einen lokalen MCP-Server mit OpenAI Codex verbinden","description":"Binde einen lokalen Lesezugriff auf einen fiktiven Ersatzteilkatalog an Codex an.","url":"https://ki-pflichtschulung.online/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/","inLanguage":"de","sameAs":"https://www.udemy.com/course/einen-lokalen-mcp-server-mit-openai-codex-verbinden/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Einen Python-Dienst über STDIO mit Codex verbinden","Werkzeugaufrufe und Antworten mit bekannten Fällen prüfen","Leere Treffer und ungültige Argumente nachvollziehen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT64M"},"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/einen-lokalen-mcp-server-mit-openai-codex-verbinden/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Einen lokalen MCP-Server mit OpenAI Codex verbinden","item":"https://ki-pflichtschulung.online/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
   <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/kurse/buchung.js?v=028a972b44" defer></script>
-  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
+  <script src="/kurse/buchung.js?v=aaa9db921e" defer></script>
+  <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/uebung.js?v=0fbd8a5594" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -43,11 +44,11 @@
         <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>1 Std. 4 Min. Video</li><li>20 Lektionen</li></ul>
         <p class="hero-outcome">Einen Python-Dienst über STDIO mit Codex verbinden</p>
         <div class="hero-booking" data-inline-booking>
-          <a class="button button-outline" data-practice-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-practice-position="hero" href="#praxisbeispiel">Arbeitsprobe starten</a>
-          <a class="button buy" href="https://www.udemy.com/course/einen-lokalen-mcp-server-mit-openai-codex-verbinden/?referralCode=F5555801F7911612D0A4" rel="sponsored" data-udemy-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-cta-position="hero">Kurs auf Udemy ansehen</a>
+          <a class="button button-outline" data-practice-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-practice-position="hero" href="#mitmachbeispiel">Arbeitsprobe starten</a>
+          <a class="button buy" href="https://www.udemy.com/course/einen-lokalen-mcp-server-mit-openai-codex-verbinden/?referralCode=F5555801F7911612D0A4" rel="sponsored" data-udemy-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a>
           <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
         </div>
-        <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Grundlagen in Python und dem Terminal <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+        <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Codex-Zugang und eine lokale Python-Umgebung <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
         <div class="course-jump"><a class="hero-text-link" href="#vorschau">Videovorschau · 27 Sek.</a><a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a></div>
       </div>
     </section>
@@ -55,38 +56,40 @@
       <div class="prose">
         <section class="exercise" id="arbeitsprobe">
           <h2>Was du vor der Buchung ausprobieren kannst</h2>
-          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Drei überprüfbare Beispiele zeigen, ob die Verbindung funktioniert und wie Werkzeugantworten korrekt gelesen werden.</p>
+          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> ET-103 liefert einen Treffer, ET-999 einen fachlichen Nichttreffer und 103 eine Eingabefehlermeldung. Die drei Kategorien bleiben getrennt.</p>
           <p><strong>Werkzeuge.</strong> Grundlagen in Python und dem Terminal</p>
-          <p><strong>Zeitaufwand.</strong> 1 Std. 4 Min. Video auf Udemy. Für die erste Arbeitsprobe kannst du etwa 10 bis 15 Minuten einplanen, zusätzlich zur Einrichtung.</p>
-          <p><a class="action-link" href="#praxisbeispiel" data-journey="resource_open"
-             data-journey-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden">Aufgabe und Gegenprobe öffnen</a></p>
+          <p><strong>Zeitaufwand.</strong> 1 Std. 4 Min. Video auf Udemy. Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.</p>
+          <p><a class="action-link" href="#mitmachbeispiel" data-journey="resource_open"
+             data-journey-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden">Daten und Prüfauftrag öffnen</a></p>
         </section><section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/mcp-ersatzteil-status-arbeitsprobe.jpg" aria-label="Treffer, leeres Ergebnis und Eingabefehler unterscheiden"><source src="/assets/vorschauen/mcp-ersatzteil-status-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/mcp-ersatzteil-status-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">Vorschau mit Transkript · 27 Sek.</a></p></section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
+        <section class="exercise" id="mitmachbeispiel">
+          <span id="praxisbeispiel"></span>
           <h2>Treffer, fehlende Nummer und ungültige Eingabe auseinanderhalten</h2><p>Ein fiktiver Ersatzteilkatalog enthält ET-103. ET-999 existiert nicht und die Eingabe 103 entspricht nicht dem erwarteten Format.</p>
-
-
-          <ol class="goals"><li>Lege fest, welches Ergebnis jede der drei Eingaben liefern soll.</li><li>Rufe den lokalen Dienst für alle drei Fälle auf und halte Rückgabestatus und Antwort fest.</li><li>Vergleiche denselben Aufruf in Codex und markiere, wenn eine Antwort einen Fehler mit einem leeren Treffer verwechselt.</li></ol>
+          <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">Beispielbestand: ET-103 vorhanden, ET-999 fehlt.
+Drei Testeingaben: ET-103, ET-999, 103.
+Das Format verlangt ET- gefolgt von drei Ziffern.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
+          <h3>Aufgabe</h3><ol class="goals"><li>Lege fest, welches Ergebnis jede der drei Eingaben liefern soll.</li><li>Rufe den lokalen Dienst für alle drei Fälle auf und halte Rückgabestatus und Antwort fest.</li><li>Vergleiche denselben Aufruf in Codex und markiere, wenn eine Antwort einen Fehler mit einem leeren Treffer verwechselt.</li></ol>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
-            <p>Drei überprüfbare Beispiele zeigen, ob die Verbindung funktioniert und wie Werkzeugantworten korrekt gelesen werden.</p>
+            <p>ET-103 liefert einen Treffer, ET-999 einen fachlichen Nichttreffer und 103 eine Eingabefehlermeldung. Die drei Kategorien bleiben getrennt.</p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Füge den syntaktisch zulässigen Eintrag ET-999 zu den fiktiven Beispieldaten hinzu und wiederhole alle drei Aufrufe.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>ET-999 liefert nun einen Treffer. Der Treffer für ET-103 und die Fehlermeldung zu 103 bleiben unverändert.</p></details>
           </section>
-          <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-treffer-und-fehlerfaelle-unterscheiden">Treffer und Fehlerfälle unterscheiden</a></p>
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Werkzeugaufrufe und Antworten mit bekannten Fällen prüfen</p>
-
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-treffer-und-fehlerfaelle-unterscheiden">Treffer und Fehlerfälle unterscheiden</a></p><p>Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format.</p></div>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/einen-lokalen-mcp-server-mit-openai-codex-verbinden/?referralCode=F5555801F7911612D0A4" rel="sponsored" data-udemy-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Du verbindest Codex mit einem kleinen Python-Dienst, der einen fiktiven Ersatzteilkatalog durchsucht. Die Übung macht sichtbar, welche Werkzeuge in Codex tatsächlich verfügbar sind und wie ein Werkzeugaufruf mit einem Treffer, einer fehlenden Nummer oder einem ungültigen Argument aussieht.</p>
 <p>Der Dienst läuft lokal über Standardeingabe und Standardausgabe. Du überprüfst ihn zunächst unabhängig, verbindest dann Codex mit der Übungskonfiguration und führst Vergleichsfälle aus. Ein falscher Startpfad zeigt, wie du Anschlussprobleme von Fehlern bei der Datenabfrage trennst.</p><ul class="goals"><li>Einen Python-Dienst über STDIO mit Codex verbinden</li><li>Werkzeugaufrufe und Antworten mit bekannten Fällen prüfen</li><li>Leere Treffer und ungültige Argumente nachvollziehen</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>Codex-Nutzende mit Terminal- und Python-Grundlagen.</p></section>
-        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Grundlagen in Python und dem Terminal</li><li>Codex-Zugang und eine lokale Python-Umgebung</li></ul></section>
+        <section><h2>Für wen sich der Kurs eignet</h2><p>Codex-Nutzende mit Terminal- und Python-Grundlagen.</p>
+          <p><strong>Der Kurs passt zu dir, wenn du diese Aufgabe selbst lösen willst.</strong> Einen Python-Dienst über STDIO mit Codex verbinden</p></section>
+        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Codex-Zugang und eine lokale Python-Umgebung</li><li>Grundlagen in Python und dem Terminal</li></ul></section>
         <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-die-protokollprobe-ohne-codex-ausfuehren"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-die-protokollprobe-ohne-codex-ausfuehren">Die Protokollprobe ohne Codex ausführen</a></h3><p>Starte den Python-Dienst lokal und kontrolliere Werkzeugliste und Antworten mit den bekannten Testeingaben.</p></li><li><h3 id="kursabschnitt-codex-an-den-lokalen-dienst-anschliessen"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-codex-an-den-lokalen-dienst-anschliessen">Codex an den lokalen Dienst anschließen</a></h3><p>Nutze die Projektkonfiguration und prüfe, ob Codex die vereinbarten Lesefunktionen auflisten und aufrufen kann.</p></li><li><h3 id="kursabschnitt-treffer-und-fehlerfaelle-unterscheiden"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-treffer-und-fehlerfaelle-unterscheiden">Treffer und Fehlerfälle unterscheiden</a></h3><p>Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format.</p></li><li><h3 id="kursabschnitt-startpfad-und-werkzeugliste-nachpruefen"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-startpfad-und-werkzeugliste-nachpruefen">Startpfad und Werkzeugliste nachprüfen</a></h3><p>Untersuche einen fehlerhaften Startpfad und kontrolliere nach der Korrektur erneut Aufruf und Ergebnis.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Brauche ich einen externen Dienst für den Übungsserver?</summary><p>Der fiktive Katalog und der lokale Python-Dienst laufen mit der Standardbibliothek. Die Verbindung zu Codex demonstriert der Kurs über STDIO.</p></details>
 <details><summary>Was passiert, wenn ich eine nicht vorhandene Artikelnummer anfrage?</summary><p>Du vergleichst die Antwort mit einem Bestand von null und einem Formatfehler. Ein fehlender Eintrag ist ein eigener Ausgang und wird nicht als Bestand null behandelt.</p></details></section>
 
-        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 45 Min. Video</div><h3><a href="/kurse/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/">MCP-Werkzeuge mit Codex und Vertragstests prüfen</a></h3><p>Angekündigte Werkzeuge, Eingabeschema und tatsächliche Antworten vergleichen</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 46 Min. Video</div><h3><a href="/kurse/mit-codex-eine-api-dokumentation-bauen-und-testen/">Mit Codex eine API-Dokumentation bauen und testen</a></h3><p>HTTP-Anfrage, Antwort und OpenAPI-Vertrag für denselben Vorgang zuordnen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=einen-lokalen-mcp-server-mit-openai-codex-verbinden,mcp-werkzeuge-mit-codex-und-vertragstests-prufen,mit-codex-eine-api-dokumentation-bauen-und-testen">Diese Kurse im Detail vergleichen</a></p></section>
+        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 45 Min. Video</div><h3><a href="/kurse/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/">MCP-Werkzeuge mit Codex und Vertragstests prüfen</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. Angekündigte Werkzeuge, Eingabeschema und tatsächliche Antworten vergleichen</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 46 Min. Video</div><h3><a href="/kurse/mit-codex-eine-api-dokumentation-bauen-und-testen/">Mit Codex eine API-Dokumentation bauen und testen</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. HTTP-Anfrage, Antwort und OpenAPI-Vertrag für denselben Vorgang zuordnen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=einen-lokalen-mcp-server-mit-openai-codex-verbinden,mcp-werkzeuge-mit-codex-und-vertragstests-prufen,mit-codex-eine-api-dokumentation-bauen-und-testen">Diese Kurse im Detail vergleichen</a></p></section>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>
@@ -107,11 +110,12 @@
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">Dominik Schuller</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" data-practice-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-practice-position="aside" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" data-practice-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-practice-position="aside" href="#mitmachbeispiel">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>
     <aside class="mobile-booking" aria-label="Udemy-Buchung" hidden>
+      <p class="mobile-course-title">Einen lokalen MCP-Server mit OpenAI Codex verbinden</p>
       <a class="button button-dark" href="https://www.udemy.com/course/einen-lokalen-mcp-server-mit-openai-codex-verbinden/?referralCode=F5555801F7911612D0A4" rel="sponsored" data-udemy-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-cta-position="mobile">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
     </aside>
   </main>
@@ -120,7 +124,7 @@
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

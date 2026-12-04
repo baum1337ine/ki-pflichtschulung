@@ -5,3 +5,6 @@
   .catalog { padding-block-start: 1.25rem; }
   .search-material h2 { font-size: clamp(1.25rem, 5vw, 1.65rem); }
 }
+@media (min-width: 651px) {
+  .page-hero.catalog-hero { padding-block: clamp(1.25rem, 3.2vw, 2.8rem); }
+}

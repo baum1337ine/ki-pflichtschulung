@@ -1,5 +1,29 @@
 [
   {
+    "queries": ["Doppelte Artikel finden", "Doppelte Artikelnummern in der Inventur finden", "Artikeldubletten prüfen", "Fehlende Artikel in SQLite finden"],
+    "terms": [["artikel", "inventur", "artikelliste", "artikelnummer", "artikelnummern"], ["doppelte", "dubletten", "duplikate", "fehlende"]],
+    "courses": ["mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen", "mit-chatgpt-zwei-datenlisten-abgleichen"],
+    "resources": [["Fiktive Inventurlisten im Browser abgleichen", "/werkzeuge/csv-abgleich/"]]
+  },
+  {
+    "queries": ["SVERWEIS führende Nullen", "Führende Nullen in Excel erhalten", "Excel-Artikelnummern als Text abgleichen", "XVERWEIS führende Nullen"],
+    "terms": [["excel", "sverweis", "xverweis", "artikelliste"], ["fuehrende", "nullen", "textformat"]],
+    "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen"],
+    "resources": [["Excel-Aufgabe mit führenden Nullen", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden"]]
+  },
+  {
+    "queries": ["Aktuelle Dokumentversion finden", "Gültige Fassung eines Dokuments erkennen", "Widersprüchliche Dokumentversionen vergleichen"],
+    "terms": [["dokumentversion", "dokumentversionen", "fassung", "version", "richtlinienfassung"], ["aktuelle", "gueltige", "widerspruechliche", "freigegebene", "finden"]],
+    "courses": ["widerspruchliche-dokumente-mit-chatgpt-am-original-prufen", "ollama-im-buro-dokumente-lokal-prufen-und-belegen"],
+    "resources": [["Dokumentversionen anhand der Quellen prüfen", "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/"]]
+  },
+  {
+    "queries": ["Python CSV Spalten prüfen", "Fehlende CSV-Spalten in Python erkennen", "Python CSV Import testen", "Leere Menge im CSV-Import erkennen"],
+    "terms": [["python", "codex"], ["csv", "csvimport", "spalten"]],
+    "courses": ["openai-codex-python-praxisprojekt-von-null-bis-release", "softwaretests-mit-codex-vom-fehler-zum-regressionstest"],
+    "resources": [["CSV-Import mit Testdaten nachprüfen", "/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe"]]
+  },
+  {
     "terms": [
       ["excel", "csv", "tabelle", "tabellen", "artikelliste", "artikelnummer", "artikelnummern", "sku"],
       ["artikelnummer", "artikelnummern", "sku", "schluessel", "abgleich", "abgleichen", "vergleichen", "bestandsliste", "inventur"]
@@ -12,6 +36,7 @@
     ]
   },
   {
+    "queries": ["PDF mit CSV prüfen", "Zahlen aus einer PDF nachrechnen", "PDF gegen Excel prüfen"],
     "terms": [
       ["pdf", "pdfbericht"],
       ["csv", "excel", "tabelle", "tabellen", "kontrollieren", "bericht", "abnehmen", "pruefen"]

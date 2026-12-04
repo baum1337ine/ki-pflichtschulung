@@ -3,28 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SQLite und SQL-Abfragen mit OpenAI Codex prüfen | KI-Pflichtschulung</title>
-  <meta name="description" content="Arbeite mit einer SQLite-Übungsdatenbank und kontrolliere SQL-Vorschläge anhand fester Sollwerte.">
+  <title>SQLite mit OpenAI Codex: SQL-Abfragen prüfen | KI-Pflichtschulung</title>
+  <meta name="description" content="Prüfe SQL an einer SQLite-Übungsdatenbank. Die kostenlose Probe zeigt, wie du doppelte und fehlende Artikel trotz passender Zeilenzahl erkennst.">
   <link rel="canonical" href="https://ki-pflichtschulung.online/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#11183a">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SQLite und SQL-Abfragen mit OpenAI Codex prüfen">
-  <meta property="og:description" content="Arbeite mit einer SQLite-Übungsdatenbank und kontrolliere SQL-Vorschläge anhand fester Sollwerte.">
+  <meta property="og:title" content="SQLite mit OpenAI Codex: SQL-Abfragen prüfen">
+  <meta property="og:description" content="Prüfe SQL an einer SQLite-Übungsdatenbank. Die kostenlose Probe zeigt, wie du doppelte und fehlende Artikel trotz passender Zeilenzahl erkennst.">
   <meta property="og:url" content="https://ki-pflichtschulung.online/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/">
-  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg">
-  <meta property="og:image:alt" content="SQLite und SQL-Abfragen mit OpenAI Codex prüfen">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/assets/vorschauen/sqlite-bestand-fehlende-id-arbeitsprobe.jpg">
+  <meta property="og:image:alt" content="SQLite mit OpenAI Codex: SQL-Abfragen prüfen">
   <meta property="og:site_name" content="KI-Pflichtschulung">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=cb5a967ebb">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=2fedbda57c">
   <link rel="stylesheet" href="/assets/navigation.css?v=60df65d901">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/#kurs","name":"Mit Codex SQL-Abfragen an einer SQLite-Datenbank prüfen","description":"Arbeite mit einer SQLite-Übungsdatenbank und kontrolliere SQL-Vorschläge anhand fester Sollwerte.","url":"https://ki-pflichtschulung.online/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/","inLanguage":"de","sameAs":"https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Abfragen für fiktive Bestandsdaten formulieren","Fehler bei Zeitfiltern, Summen und doppelten Zeilen entdecken","Fehlende Werte mit Kontrollabfragen sichtbar machen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT34M"},"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Mit Codex SQL-Abfragen an einer SQLite-Datenbank prüfen","item":"https://ki-pflichtschulung.online/kurse/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=92afcf5cb8">
   <script src="/assets/analytics.js?v=0c71cacc57" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/kurse/buchung.js?v=028a972b44" defer></script>
-  <script src="/assets/lernen.js?v=0f165e7848" defer></script>
+  <script src="/kurse/buchung.js?v=aaa9db921e" defer></script>
+  <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/uebung.js?v=0fbd8a5594" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -43,11 +44,11 @@
         <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>34 Min. Video</li><li>15 Lektionen</li></ul>
         <p class="hero-outcome">Abfragen für fiktive Bestandsdaten formulieren</p>
         <div class="hero-booking" data-inline-booking>
-          <a class="button button-outline" data-practice-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-practice-position="hero" href="#praxisbeispiel">Arbeitsprobe starten</a>
-          <a class="button buy" href="https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/?referralCode=EA78BC62AC0751A636CE" rel="sponsored" data-udemy-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-cta-position="hero">Kurs auf Udemy ansehen</a>
+          <a class="button button-outline" data-practice-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-practice-position="hero" href="#mitmachbeispiel">Arbeitsprobe starten</a>
+          <a class="button buy" href="https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/?referralCode=EA78BC62AC0751A636CE" rel="sponsored" data-udemy-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-cta-position="hero">Kurs und Preis auf Udemy ansehen</a>
           <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
         </div>
-        <p class="hero-prerequisites"><strong>Was du brauchst.</strong> SQLite und ein Terminal zum Ausführen der Übungsabfragen <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+        <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Codex-Zugang für eigene Abfragevorschläge <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
         <div class="course-jump"><a class="hero-text-link" href="#vorschau">Videovorschau · 25 Sek.</a><a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a></div>
       </div>
     </section>
@@ -55,38 +56,40 @@
       <div class="prose">
         <section class="exercise" id="arbeitsprobe">
           <h2>Was du vor der Buchung ausprobieren kannst</h2>
-          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Du erhältst eine überprüfbare Solltabelle, mit der auch ein scheinbar korrekter Bericht mit passender Zeilenzahl auffällt.</p>
+          <p><strong>Soll-Ergebnis der Arbeitsprobe.</strong> Die Zeilenzahl allein verdeckt zwei Befunde. A10 ist doppelt und C30 fehlt. Eine Gegenliste zeigt Häufigkeiten pro Soll-ID.</p>
           <p><strong>Werkzeuge.</strong> SQLite und ein Terminal zum Ausführen der Übungsabfragen</p>
-          <p><strong>Zeitaufwand.</strong> 34 Min. Video auf Udemy. Für die erste Arbeitsprobe kannst du etwa 10 bis 15 Minuten einplanen, zusätzlich zur Einrichtung.</p>
-          <p><a class="action-link" href="#praxisbeispiel" data-journey="resource_open"
-             data-journey-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen">Aufgabe und Gegenprobe öffnen</a></p>
+          <p><strong>Zeitaufwand.</strong> 34 Min. Video auf Udemy. Etwa 10–15 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.</p>
+          <p><a class="action-link" href="#mitmachbeispiel" data-journey="resource_open"
+             data-journey-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen">Daten und Prüfauftrag öffnen</a></p>
         </section><section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/sqlite-bestand-fehlende-id-arbeitsprobe.jpg" aria-label="Doppelte und fehlende Artikel trotz passender Zeilenzahl finden"><source src="/assets/vorschauen/sqlite-bestand-fehlende-id-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/sqlite-bestand-fehlende-id-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/">Vorschau mit Transkript · 25 Sek.</a></p></section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
+        <section class="exercise" id="mitmachbeispiel">
+          <span id="praxisbeispiel"></span>
           <h2>Sechs Zeilen mit einer doppelten Artikel-ID untersuchen</h2><p>Im fiktiven Bestandsbericht erscheinen sechs Zeilen. Zwei davon gehören zu A10. C30 fehlt, obwohl alle sechs Artikel im Bericht vorkommen sollen.</p>
-
-
-          <ol class="goals"><li>Schreibe die erwarteten Artikel-IDs auf und vergleiche sie mit den tatsächlichen IDs.</li><li>Prüfe anhand der Ursprungstabellen, wo der doppelte Treffer entsteht und warum C30 ausgefiltert wird.</li><li>Kontrolliere die neue Abfrage an der Referenz für IDs, Summen und Artikel ohne Bewegungen.</li></ol>
+          <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">Soll-IDs: A10, A11, B20, B21, C30, D40
+Report-IDs: A10, A10, A11, B20, B21, D40
+Beide Listen enthalten sechs Zeilen.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
+          <h3>Aufgabe</h3><ol class="goals"><li>Schreibe die erwarteten Artikel-IDs auf und vergleiche sie mit den tatsächlichen IDs.</li><li>Prüfe anhand der Ursprungstabellen, wo der doppelte Treffer entsteht und warum C30 ausgefiltert wird.</li><li>Kontrolliere die neue Abfrage an der Referenz für IDs, Summen und Artikel ohne Bewegungen.</li></ol>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
-            <p>Du erhältst eine überprüfbare Solltabelle, mit der auch ein scheinbar korrekter Bericht mit passender Zeilenzahl auffällt.</p>
+            <p>Die Zeilenzahl allein verdeckt zwei Befunde. A10 ist doppelt und C30 fehlt. Eine Gegenliste zeigt Häufigkeiten pro Soll-ID.</p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Ergänze einen weiteren Artikel ohne Bestandsbewegung in der Übungsdatenbank.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Seine ID erscheint genau einmal im Bericht. Die Summe der Bestandsbewegungen der anderen Artikel bleibt gleich.</p></details>
-          </section>
-          <p class="chapter-bridge"><strong>Passender Kursabschnitt.</strong> <a href="#kursabschnitt-jede-ergebniszeile-abnehmen">Jede Ergebniszeile abnehmen</a></p>
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Fehler bei Zeitfiltern, Summen und doppelten Zeilen entdecken</p>
-
+          </section><p><a data-journey="learning_open" href="/lernwege/csv-fehler-markieren/#aufgabe">Kostenlose Einstiegsaufgabe: Fehlerhafte CSV-Zeilen markieren</a></p>
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-mehrfachzaehlung-durch-joins-aufdecken">Mehrfachzählung durch JOINs aufdecken</a></p><p>Vergleiche Bewegungen vor und nach einer Verknüpfung. Zeige am Ergebnis, welche Zusammenfassung korrekt ist und welche die Menge künstlich erhöht.</p></div>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/?referralCode=EA78BC62AC0751A636CE" rel="sponsored" data-udemy-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Deine Bestandsabfrage liefert sechs Zeilen. Trotzdem kann eine Artikelnummer doppelt vorkommen, während eine andere ganz fehlt. Mit einer fiktiven SQLite-Datenbank übst du, solche Fehler anhand von Sollzeilen, Kennungen und Summen zu finden.</p>
 <p>Du lässt Codex Leseabfragen formulieren und überprüfst sie mit eigenen Erwartungen. So siehst du, wie Zeitfilter einen Artikel aus der Ausgabe entfernen, wie JOINs Bewegungen vervielfachen und warum ein pauschaler Ersatzwert fehlende Mengen verdecken kann.</p><ul class="goals"><li>Abfragen für fiktive Bestandsdaten formulieren</li><li>Fehler bei Zeitfiltern, Summen und doppelten Zeilen entdecken</li><li>Fehlende Werte mit Kontrollabfragen sichtbar machen</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>SQL-Einsteiger und technisch interessierte Anwender.</p></section>
-        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>SQLite und ein Terminal zum Ausführen der Übungsabfragen</li><li>Codex-Zugang für eigene Abfragevorschläge</li></ul></section>
+        <section><h2>Für wen sich der Kurs eignet</h2><p>SQL-Einsteiger und technisch interessierte Anwender.</p>
+          <p><strong>Der Kurs passt zu dir, wenn du diese Aufgabe selbst lösen willst.</strong> Abfragen für fiktive Bestandsdaten formulieren</p></section>
+        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Codex-Zugang für eigene Abfragevorschläge</li><li>SQLite und ein Terminal zum Ausführen der Übungsabfragen</li></ul></section>
         <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-sollzeilen-und-zeitraum-definieren"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-sollzeilen-und-zeitraum-definieren">Sollzeilen und Zeitraum definieren</a></h3><p>Kläre vor der ersten Abfrage, welche Artikel im Bericht erwartet werden und welche Lagerbewegungen in den Zeitraum fallen.</p></li><li><h3 id="kursabschnitt-filtern-und-aggregieren-kontrollieren"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-filtern-und-aggregieren-kontrollieren">Filtern und Aggregieren kontrollieren</a></h3><p>Prüfe Abfragen gegen Artikel ohne verwertbare Bewegungen und gegen Mengen, deren Wert im Ursprung unbekannt ist.</p></li><li><h3 id="kursabschnitt-mehrfachzaehlung-durch-joins-aufdecken"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-mehrfachzaehlung-durch-joins-aufdecken">Mehrfachzählung durch JOINs aufdecken</a></h3><p>Vergleiche Bewegungen vor und nach einer Verknüpfung. Zeige am Ergebnis, welche Zusammenfassung korrekt ist und welche die Menge künstlich erhöht.</p></li><li><h3 id="kursabschnitt-jede-ergebniszeile-abnehmen"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-jede-ergebniszeile-abnehmen">Jede Ergebniszeile abnehmen</a></h3><p>Teste Ausgabe, IDs, Reihenfolge und Werte an einer Referenz. Wiederhole die Prüfung mit einem ergänzten Übungsbestand.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Warum reicht es nicht, nur sechs Ergebniszeilen zu zählen?</summary><p>Eine doppelt enthaltene Artikelnummer kann eine fehlende Nummer ausgleichen. Erst ein Vergleich der eindeutigen IDs und der einzelnen Werte zeigt, ob das Ergebnis vollständig ist.</p></details>
 <details><summary>Werden die Daten bei den Prüfungen verändert?</summary><p>Die Beispiele arbeiten mit Leseabfragen gegen die Übungsdatenbank oder eine getrennte Kopie. Die Arbeit konzentriert sich auf reproduzierbare Ergebnisse.</p></details></section>
-
-        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 4 Min. Video</div><h3><a href="/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">Einen lokalen MCP-Server mit OpenAI Codex verbinden</a></h3><p>Einen Python-Dienst über STDIO mit Codex verbinden</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 45 Min. Video</div><h3><a href="/kurse/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/">MCP-Werkzeuge mit Codex und Vertragstests prüfen</a></h3><p>Angekündigte Werkzeuge, Eingabeschema und tatsächliche Antworten vergleichen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen,einen-lokalen-mcp-server-mit-openai-codex-verbinden,mcp-werkzeuge-mit-codex-und-vertragstests-prufen">Diese Kurse im Detail vergleichen</a></p></section>
+        <section><h2>Zum Nachlesen</h2><ul class="text-links"><li><a href="/artikel/excel-csv-sqlite-dubletten-fehlende-ids/">Doppelte und fehlende IDs in Excel, CSV und SQLite finden</a></li></ul></section>
+        <section class="course-options"><h2>Alternativen für deine Aufgabe</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 4 Min. Video</div><h3><a href="/kurse/einen-lokalen-mcp-server-mit-openai-codex-verbinden/">Einen lokalen MCP-Server mit OpenAI Codex verbinden</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. Einen Python-Dienst über STDIO mit Codex verbinden</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 45 Min. Video</div><h3><a href="/kurse/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/">MCP-Werkzeuge mit Codex und Vertragstests prüfen</a></h3><p>Hier übst du einen anderen Schritt der Aufgabe. Angekündigte Werkzeuge, Eingabeschema und tatsächliche Antworten vergleichen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen,einen-lokalen-mcp-server-mit-openai-codex-verbinden,mcp-werkzeuge-mit-codex-und-vertragstests-prufen">Diese Kurse im Detail vergleichen</a></p></section>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>
@@ -107,11 +110,12 @@
         <dl><div><dt>Dozent</dt><dd><a href="/dozent/">Dominik Schuller</a></dd></div>
         <div><dt>Sprache</dt><dd>Deutsch</dd></div>
         <div><dt>Plattform</dt><dd>Udemy</dd></div></dl>
-        <a class="action-link" data-practice-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-practice-position="aside" href="#praxisbeispiel">Zum Praxisbeispiel</a>
+        <a class="action-link" data-practice-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-practice-position="aside" href="#mitmachbeispiel">Zum Praxisbeispiel</a>
         <p>Den aktuellen Preis und die Buchungsbedingungen findest du direkt auf Udemy.</p>
       </aside>
     </div>
     <aside class="mobile-booking" aria-label="Udemy-Buchung" hidden>
+      <p class="mobile-course-title">Mit Codex SQL-Abfragen an einer SQLite-Datenbank prüfen</p>
       <a class="button button-dark" href="https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/?referralCode=EA78BC62AC0751A636CE" rel="sponsored" data-udemy-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-cta-position="mobile">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
     </aside>
   </main>
@@ -120,7 +124,7 @@
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Fußnavigation">
         <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
-        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/hilfe/">Hilfe</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
         <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
         <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
       </nav>

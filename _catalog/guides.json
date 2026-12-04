@@ -305,5 +305,334 @@
       "file": "uebungen/quellenvergleich-start-und-plaetze.txt",
       "label": "Drei fiktive Quellen zum Vergleich herunterladen"
     }
+  },
+  {
+    "slug": "chatgpt-im-buero-lernen",
+    "topic": "chatgpt",
+    "title": "ChatGPT im Büro lernen: drei Aufgaben für den Einstieg",
+    "description": "Schreibe eine Terminänderung, prüfe einen Betrag und kennzeichne einen offenen Termin. Alle drei Fälle verwenden fiktive Arbeitsdaten.",
+    "summary": "Eine verlässliche KI-Aufgabe beginnt mit überprüfbaren Ausgangsdaten. Prüfe bei jeder Ausgabe Namen, Zahlen und Zusagen am Original.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "A: Treffen bisher Donnerstag 14 Uhr, neu Freitag 10 Uhr, gleicher Raum.\nB: 79 EUR Preis, 9 EUR Versand.\nC: 8. Dezember bestätigt, 15. Dezember als Alternative erwogen.",
+    "steps": [
+      [
+        "Nachricht entwerfen",
+        "Formuliere für A eine höfliche Nachricht in zwei Sätzen. Kontrolliere Wochentag, Uhrzeit und Raum einzeln."
+      ],
+      [
+        "Betrag nachrechnen",
+        "Addiere für B Preis und Versand und nenne ausdrücklich die Grundlage der Summe."
+      ],
+      [
+        "Offenen Stand übergeben",
+        "Schreibe für C eine Zeile für den bestätigten Termin und eine für die noch ausstehende Entscheidung."
+      ]
+    ],
+    "result": "A nennt Freitag 10 Uhr am bisherigen Ort. B kostet insgesamt 88 EUR. In C bleibt der 8. Dezember bestätigt, der 15. Dezember offen.",
+    "pitfall": "Ein plausibler Text kann einen Raum oder eine Zusage erfinden. Markiere in jeder Übung das Feld, für das es im Original einen Beleg gibt.",
+    "links": [],
+    "editorial": true,
+    "package": true
+  },
+  {
+    "slug": "ki-dokumentversionen-pruefen",
+    "topic": "chatgpt",
+    "title": "Dokumentversionen mit KI prüfen: gültigen Stand belegen",
+    "description": "Finde die gültige Fassung einer Arbeitsanweisung, prüfe ihren Geltungsbereich und dokumentiere die entscheidende Fundstelle.",
+    "summary": "Entscheidend sind Gültigkeit und Geltungsbereich. Eine neuere Datei kann eine offene Anfrage oder eine örtlich begrenzte Ergänzung sein.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "A1: freigegebene Grundregel, Ausgabe am Empfang.\nA2: freigegebene Ergänzung, Ausgabe im Lesesaal am Infotisch.\nA3: neuer Entwurf, Ausgabe überall am Seiteneingang.",
+    "steps": [
+      [
+        "Status pro Quelle erfassen",
+        "Schreibe je Quelle Status und Geltungsbereich. Markiere A3 als Entwurf."
+      ],
+      [
+        "Zwei Anfragen lösen",
+        "Belege den Abgabeort im Lesesaal und danach in einem anderen Raum."
+      ],
+      [
+        "Belegregister schreiben",
+        "Halte je Fall Angabe, gültige Quelle und die verworfene Alternative fest."
+      ]
+    ],
+    "result": "Im Lesesaal gilt nach A2 der Infotisch. In anderen Räumen gilt nach A1 der Empfang. A3 ändert den bestätigten Stand nicht.",
+    "pitfall": "„Neueste Datei“ ist keine fachliche Entscheidungsregel. Prüfe, welche Aussage ausdrücklich ersetzt wird.",
+    "links": [],
+    "editorial": true
+  },
+  {
+    "slug": "excel-csv-sqlite-dubletten-fehlende-ids",
+    "topic": "entwicklung",
+    "title": "Doppelte und fehlende IDs in Excel, CSV und SQLite finden",
+    "description": "Finde an denselben sechs Soll-IDs eine Dublette und eine fehlende ID. Übertrage das Verfahren zwischen Excel, CSV und SQLite.",
+    "summary": "Vergleiche Häufigkeiten pro Soll-ID. Ein Vergleich bloßer Zeilenzahlen übersieht eine Dublette und eine fehlende ID, wenn beide sich ausgleichen.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "Soll: A10, A11, B20, B21, C30, D40\nBericht: A10, A10, A11, B20, B21, D40\nAlle IDs als Text behandeln.",
+    "steps": [
+      [
+        "In Excel zählen",
+        "Erstelle neben der Soll-Liste eine Häufigkeitsspalte per ZÄHLENWENN auf der Berichtsspalte."
+      ],
+      [
+        "Als CSV prüfen",
+        "Importiere beide ID-Spalten als Text und zähle die Kandidaten pro exaktem Schlüssel."
+      ],
+      [
+        "In SQLite gruppieren",
+        "Zähle die Zeilen pro ID und gleiche die Tabelle mit allen Soll-IDs ab. Achte darauf, Soll-IDs mit null Treffern mitzuführen."
+      ]
+    ],
+    "result": "A10 hat zwei Treffer, C30 null. Alle anderen vier IDs haben je einen Treffer.",
+    "pitfall": "COUNT(*) über den ganzen Bericht ergibt sechs und reicht für die Abnahme nicht. Prüfe zusätzlich jede erwartete ID.",
+    "links": [
+      [
+        "SQLite-Dokumentation zu Aggregatfunktionen",
+        "https://www.sqlite.org/lang_aggfunc.html"
+      ]
+    ],
+    "editorial": true,
+    "package": true
+  },
+  {
+    "slug": "pdf-bericht-csv-nachrechnen",
+    "topic": "entwicklung",
+    "title": "PDF-Bericht an einer CSV prüfen: Dublette und Gutschrift",
+    "description": "Rechne die Nettosumme eines PDF-Monatsberichts aus drei fiktiven CSV-Zeilen nach und prüfe PDF-Tabelle und Zeitraum.",
+    "summary": "Bei zwei identischen freigegebenen Belegzeilen zählt der Beleg nach der Übungsregel einmal. Eine Gutschrift mindert den Betrag.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "beleg;netto_eur;status\nM-01;120;freigegeben\nM-01;120;freigegeben\nM-02;-20;freigegeben\nPDF-Entwurf: 220 EUR netto",
+    "steps": [
+      [
+        "Regeln festhalten",
+        "Sortiere die eindeutigen Belege und bestätige Vorzeichen und Freigabe am Original."
+      ],
+      [
+        "Betrag prüfen",
+        "Rechne getrennt nach Beleg und übertrage das bestätigte Netto ins Prüfblatt."
+      ],
+      [
+        "Gerenderte PDF öffnen",
+        "Kontrolliere Zeitraum, Tabellenkopf und die sichtbare Summe im PDF-Viewer."
+      ]
+    ],
+    "result": "Der geprüfte Nettobetrag ist 100 EUR. Der Bericht mit 220 EUR hat die Dublette mitgezählt.",
+    "pitfall": "Eine korrekte CSV garantiert eine korrekte PDF-Darstellung nicht. Prüfe Kopfzeile, Einheit und sichtbare Summe separat.",
+    "links": [],
+    "editorial": true
+  },
+  {
+    "slug": "wissensuebergabe-chatgpt-belege",
+    "topic": "teams",
+    "title": "Wissensübergabe mit ChatGPT: Beschlüsse und offene Punkte",
+    "description": "Erstelle aus drei fiktiven Sitzungsnotizen eine Übergabe mit bestätigtem Stand, offenem Punkt und Fundstelle.",
+    "summary": "Eine brauchbare Übergabe unterscheidet bestätigte Beschlüsse von offenen Zuständigkeiten und ordnet jeweils einen Beleg zu.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "S1: Werkzeugausgabe Samstag 10 Uhr.\nS2: freigegeben auf 11:30 Uhr am Südschalter geändert.\nS3: Schalter geprüft. Für den Ersatzschlüssel ist weiter niemand bestätigt.",
+    "steps": [
+      [
+        "Stand ermitteln",
+        "Prüfe, welche Notiz Termin und Ort ausdrücklich ändert."
+      ],
+      [
+        "Offene Entscheidung erfassen",
+        "Trenne die geprüfte Infrastruktur von der ungeklärten Schlüsselübergabe."
+      ],
+      [
+        "Übergabe prüfen",
+        "Notiere je Zeile Status, Fundstelle und nächsten Schritt. Lass unbestätigte Zuständigkeiten offen."
+      ]
+    ],
+    "result": "Samstag 11:30 Uhr am Südschalter ist belegt. Schlüsselübergabe bleibt offen. S3 belegt nur die Prüfung des Schalters.",
+    "pitfall": "Eine erledigte Teilaufgabe ändert den Status anderer Aufgaben nicht ohne passenden Beleg.",
+    "links": [],
+    "editorial": true
+  },
+  {
+    "slug": "ollama-lokal-dokumente-lernen",
+    "topic": "entwicklung",
+    "title": "Mit Ollama lokal eine Dokumentfrist prüfen",
+    "description": "Prüfe an drei fiktiven Fassungen eine Frist und vergleiche die Modellantwort mit dem Original. Der Ablauf funktioniert als Trockenübung ohne Installation.",
+    "summary": "Die fachliche Abnahme einer lokalen Antwort erfolgt mit einer gültigen Fundstelle. Das Modell und seine Antwortqualität gehören getrennt ins Prüfprotokoll.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "ollama-im-buro-dokumente-lokal-prufen-und-belegen",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "EK-24 v1 · archiviert: sieben Arbeitstage.\nEK-24 v2 · gültig ab 1. Oktober: fünf Arbeitstage.\nEK-24 v3 · Entwurf: drei Arbeitstage.\nFrage: Welche Frist gilt am 12. Oktober?",
+    "steps": [
+      [
+        "Richtige Fassung auswählen",
+        "Markiere Gültigkeit und Status der drei Fassungen. Kläre zuerst selbst, welche Quelle die Frage trägt."
+      ],
+      [
+        "Eine lokale Antwort prüfen",
+        "Nutze, wenn vorhanden, ein lokales Modell und gib die drei kurzen Fassungen als Kontext an. Frage nach Wert, Status und Originalstelle."
+      ],
+      [
+        "Antwort gegenprüfen",
+        "Öffne die zitierte Fassung. Wiederhole die Probe mit dem Entwurf als einziger Quelle und dokumentiere den fehlenden gültigen Beleg."
+      ]
+    ],
+    "result": "Fünf Arbeitstage stehen in EK-24 v2. Aus dem Entwurf allein lässt sich am Prüftag keine gültige Frist belegen.",
+    "pitfall": "Lokal ausgeführt beschreibt die Umgebung. Ob eine Aussage stimmt, entscheidet der Beleg.",
+    "links": [
+      [
+        "Offizielle Ollama-Dokumentation",
+        "https://docs.ollama.com/"
+      ]
+    ],
+    "editorial": true,
+    "package": true,
+    "versionNote": "Die Übung hängt von der Wahl des lokalen Modells ab. Die Soll-Frist bleibt unabhängig davon gleich."
+  },
+  {
+    "slug": "chatgpt-notebooklm-lokale-suche-vergleichen",
+    "topic": "chatgpt",
+    "title": "ChatGPT, NotebookLM und lokale Suche an derselben Quelle vergleichen",
+    "description": "Vergleiche drei Werkzeugwege anhand derselben Frage, derselben Texte und eines gemeinsamen Bewertungsrasters.",
+    "summary": "Wähle anhand der Aufgabe. Prüfe beim Vergleich, ob du die gültige Quelle im Ergebnis schnell identifizieren, öffnen und nachlesen kannst.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "Q1 · bestätigt: Start 18 Uhr in Raum A.\nQ2 · angefragt: Raum B als Ersatz.\nQ3 · bestätigt: Wechsel in Raum B, Start unverändert.",
+    "steps": [
+      [
+        "Fragestellung festhalten",
+        "Frage in allen drei Wegen nach bestätigter Uhrzeit, Raum und Fundstelle. Verwende zuerst Q1 und Q2."
+      ],
+      [
+        "Abläufe getrennt vergleichen",
+        "Gib ChatGPT die Texte, hinterlege sie als Quellen im Notebook und suche lokal anhand von Begriffen. Prüfe jeweils die relevante Stelle."
+      ],
+      [
+        "Dieselbe Änderung wiederholen",
+        "Füge Q3 allen drei Wegen hinzu. Markiere je Weg, ob Raum, Uhrzeit und Beleg einzeln überprüfbar sind."
+      ]
+    ],
+    "result": "Erste Runde: 18 Uhr, Raum A. Zweite Runde: 18 Uhr, Raum B. Der Unterschied liegt im Raum und braucht eine neue bestätigte Fundstelle.",
+    "pitfall": "Unterschiedliche Eingaben machen den Vergleich unbrauchbar. Verwende dieselben fiktiven Texte, Fragen und Abnahmekriterien.",
+    "links": [],
+    "editorial": true,
+    "versionNote": "Bei NotebookLM, auch Gemini Notebook genannt, bezieht sich die Übung auf Quellenverweise und den Originaltext."
+  },
+  {
+    "slug": "json-chatgpt-datentypen-pruefen",
+    "topic": "daten",
+    "title": "JSON-Ausgaben mit ChatGPT prüfen: Felder, Datentypen und Werte",
+    "description": "Prüfe vier Varianten einer fiktiven Materialanfrage von der JSON-Syntax bis zum fachlich richtigen Wert.",
+    "summary": "Eine Ausgabe braucht gültige Syntax, den vereinbarten Datentyp und einen am Original belegbaren Wert. Jede dieser Prüfungen kann separat fehlschlagen.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "json-ausgaben-mit-chatgpt-erzeugen-und-prufen",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "Original: ANF-042, 3 Stück.\nA: {\"id\":\"ANF-042\",\"menge\":3}\nB: {\"id\":\"ANF-042\",\"menge\":\"3\"}\nC: {\"id\":\"ANF-042\"}\nD: {\"id\":\"ANF-042\",\"menge\":4}",
+    "steps": [
+      [
+        "Syntax lesen",
+        "Prüfe zuerst, ob jede Ausgabe von einem JSON-Parser gelesen werden kann."
+      ],
+      [
+        "Vertrag abgleichen",
+        "Fordere id als Text und menge als Pflichtfeld mit ganzzahligem Wert."
+      ],
+      [
+        "Mit dem Original vergleichen",
+        "Prüfe, ob die formal passende Zahl genau die originale Stückzahl ist. Markiere pro Variante die erste fehlerhafte Ebene."
+      ]
+    ],
+    "result": "A besteht. B hat einen falschen Datentyp, C ein fehlendes Pflichtfeld und D einen fachlich falschen Wert.",
+    "pitfall": "Ein lesbares JSON-Dokument enthält noch keine geprüfte Fachinformation. Vergleiche Werte und Einheiten separat.",
+    "links": [
+      [
+        "JSON Schema zu numerischen Datentypen",
+        "https://json-schema.org/understanding-json-schema/reference/numeric"
+      ]
+    ],
+    "editorial": true,
+    "versionNote": "Die Probe verwendet JSON Schema mit den dokumentierten Typen string und integer."
+  },
+  {
+    "slug": "bestehendes-python-projekt-pruefen",
+    "topic": "entwicklung",
+    "title": "Ein bestehendes Python-Projekt übernehmen und eine Änderung testen",
+    "description": "Übe an einem fiktiven Monatsbericht, wie du einen Datenfluss nachvollziehst und einen konkreten Fehler mit einem Regressionstest absicherst.",
+    "summary": "Beginne beim beobachteten Ergebnis, leite den Sollwert aus den Eingabedaten ab und bestätige ihn mit einem Test vor und nach der Änderung.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "ein-bestehendes-python-projekt-mit-codex-ubernehmen",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "P-00 · 31.03. · gültig.\nP-01 · 01.04. · gültig.\nP-02 · 03.04. · gültig.\nAuftrag: Nur gültige April-Buchungen ausgeben.",
+    "steps": [
+      [
+        "Datenfluss lesen",
+        "Finde die Stelle, an der der Bericht seine Daten liest, nach Datum filtert und die IDs ausgibt."
+      ],
+      [
+        "Grenztest beschreiben",
+        "Schreibe einen Test, der für den April genau P-01 und P-02 erwartet. Kontrolliere, dass er beim festgestellten Fehler scheitert."
+      ],
+      [
+        "Korrektur abnehmen",
+        "Führe Grenztest und übrige Tests erneut aus. Vergleiche die Berichtsausgabe separat mit den drei Originalzeilen."
+      ]
+    ],
+    "result": "P-01 und P-02 erscheinen. P-00 bleibt wegen des Vortags außerhalb. Der Test macht die Datumsgrenze nachvollziehbar.",
+    "pitfall": "Eine grüne Testsammlung deckt nur Fälle ab, die der vorhandene Testbestand tatsächlich prüft.",
+    "links": [
+      [
+        "Python-Dokumentation zu unittest",
+        "https://docs.python.org/3/library/unittest.html"
+      ]
+    ],
+    "editorial": true,
+    "package": true,
+    "versionNote": "Der Testpfad bezieht sich auf Python 3 mit unittest. Es sind fiktive Buchungsdaten."
+  },
+  {
+    "slug": "ki-pilot-zeit-qualitaet-auswerten",
+    "topic": "teams",
+    "title": "KI-Pilotversuch auswerten: Zeitgewinn und Qualität getrennt prüfen",
+    "description": "Berechne den Zeitgewinn eines fiktiven KI-Piloten und bewerte die offenen Qualitätsbefunde anhand derselben Stichprobe.",
+    "summary": "Eine Entscheidung zum Pilotversuch braucht die Messbasis, Zeit inklusive Nacharbeit sowie eine eigenständige Bewertung kritischer Qualitätsbefunde.",
+    "updated": "2026-12-04",
+    "published": "2026-12-04",
+    "course": "einen-ki-pilotversuch-im-team-auswerten",
+    "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
+    "sample": "Gleiche vollständige Fälle: vorher 187 Min., mit KI inkl. Nacharbeit 157 Min.\nQualität: zwei kritische Befunde offen.\nVergleichsschwellen: 15 und 20 Prozent.",
+    "steps": [
+      [
+        "Paare festlegen",
+        "Vergleiche nur dieselben vollständigen Fälle. Halte ausgeschlossene Fälle separat fest."
+      ],
+      [
+        "Zeitersparnis berechnen",
+        "Rechne 187 minus 157 und teile die Differenz durch die Ausgangszeit."
+      ],
+      [
+        "Qualität getrennt einordnen",
+        "Notiere die kritischen Befunde mit einem nächsten Prüfschritt. Entscheide, ob unter den gewählten Bedingungen eine Erweiterung vertretbar ist."
+      ]
+    ],
+    "result": "Die Zeitersparnis beträgt rund 16 Prozent. Die Zeitwerte erreichen 15 Prozent, aber keine 20 Prozent. Die offenen Befunde müssen separat gelöst und nachgeprüft werden.",
+    "pitfall": "Ein Zeitgewinn kann kritische Fehler verdecken, wenn du beides in eine gemeinsame Punktzahl zusammenziehst.",
+    "links": [],
+    "editorial": true,
+    "package": true
   }
 ]

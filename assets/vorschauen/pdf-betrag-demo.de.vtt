@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:04.626
+Ein fiktiver PDF-Bericht nennt
+zweihundertzwanzig Euro netto. Wir rechnen
+
+00:00:04.626 --> 00:00:07.012
+den Betrag aus den Originalzeilen nach.
+
+00:00:07.092 --> 00:00:11.492
+Die Annahme der Übung lautet: Identische
+freigegebene Belege zählen einmal.
+
+00:00:12.053 --> 00:00:16.395
+M null eins steht zweimal in den Daten,
+jeweils mit hundertzwanzig Euro.
+
+00:00:16.475 --> 00:00:21.705
+M null zwei ist eine Gutschrift über zwanzig
+Euro. In der Datei steht der Betrag mit
+
+00:00:21.705 --> 00:00:22.524
+Minuszeichen.
+
+00:00:23.053 --> 00:00:27.432
+Wir behalten eine eindeutige Zeile für M
+null eins und die separate Zeile für die
+
+00:00:27.432 --> 00:00:28.034
+Gutschrift.
+
+00:00:28.114 --> 00:00:32.421
+Rechne hundertzwanzig minus zwanzig. Damit
+bleiben hundert Euro netto.
+
+00:00:32.970 --> 00:00:37.946
+Öffne jetzt die gerenderte PDF. Kontrolliere
+zuerst den Zeitraum und die sichtbare
+
+00:00:37.946 --> 00:00:38.438
+Einheit.
+
+00:00:38.518 --> 00:00:43.327
+Prüfe danach, dass die Tabelle vollständig
+sichtbar ist und die Nettosumme hundert Euro
+
+00:00:43.327 --> 00:00:43.662
+zeigt.
+
+00:00:44.220 --> 00:00:48.461
+Wenn die Gutschrift erst auf Freigabe
+wartet, bleiben hundertzwanzig Euro
+
+00:00:48.461 --> 00:00:49.050
+bestätigt.
+
+00:00:49.130 --> 00:00:53.391
+Die zwanzig Euro gehören dann in die offenen
+Meldungen und dürfen die bestätigte Summe
+
+00:00:53.391 --> 00:00:54.343
+noch nicht mindern.

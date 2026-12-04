@@ -43,8 +43,13 @@ async function checkSearchCoverage(page) {
     ['Was muss ich bei KI im Einkauf beachten', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
     ['Lieferkosten und Skonto vergleichen', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
     ['ChatGPT Kurs für absolute Anfänger', 'chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft'],
+    ['Doppelte Artikel finden', 'mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen'],
+    ['Artikeldubletten prüfen', 'mit-chatgpt-zwei-datenlisten-abgleichen'],
+    ['SVERWEIS führende Nullen', 'mit-chatgpt-zwei-datenlisten-abgleichen'],
+    ['Aktuelle Dokumentversion finden', 'widerspruchliche-dokumente-mit-chatgpt-am-original-prufen'],
+    ['Python CSV Spalten prüfen', 'openai-codex-python-praxisprojekt-von-null-bis-release'],
   ];
-  const search = page.getByRole('searchbox', {name: 'Kurse und Materialien suchen'});
+  const search = page.getByLabel('Kurse und Materialien suchen');
   for (const [query, slug] of cases) {
     await search.fill(query);
     const entries = page.locator('#kursliste:visible, #suchvorschlaege:visible');
@@ -91,6 +96,105 @@ async function checkPublicFallbacks(context, page) {
   for (const path of ['/lernwege/', '/unterrichtsmaterial/']) {
     await page.goto(origin + path);
     assert.equal(await page.locator('header a[aria-current="location"]').innerText(), 'Wissen');
+  }
+  const comparison = '**/kurse/vergleichsdaten.json*';
+  await context.route(comparison, route => route.abort());
+  try {
+    await page.goto(origin + '/kurse/vergleichen/?kurse=' + valid);
+    await page.locator('#vergleich-neuladen').waitFor();
+    assert.match(await page.locator('#vergleich-neuladen').getAttribute('href'), new RegExp(valid));
+  } finally {
+    await context.unroute(comparison);
+  }
+}
+
+async function checkExpandedCatalog(context, page) {
+  const courses = require('./courses.json');
+  await page.goto(origin + '/kurse/');
+  const query = page.getByLabel('Kurse und Materialien suchen');
+  for (const course of courses) {
+    await query.fill(course.title);
+    const result = page.locator('#kursliste [data-course="' + course.slug + '"] h2 a');
+    await result.waitFor();
+    assert.equal(await result.getAttribute('href'), '/kurse/' + course.slug + '/');
+  }
+  const rows = require('../kurse/suchindex.json');
+  const index = '**/kurse/suchindex.json*';
+  for (const total of [250, 500, 1000]) {
+    await context.route(index, route => route.fulfill({json: Array.from({length: total - 24}, (_, index) => {
+      const sample = rows[index % rows.length];
+      const slug = 'test-kurs-' + index;
+      const label = 'Testkennung-' + index;
+      return {...sample, course: slug, path: '/kurse/' + slug + '/', title: label, search: label};
+    })}));
+    try {
+      await page.goto(origin + '/kurse/');
+      await query.waitFor();
+      assert.match(await page.locator('#kursanzahl').innerText(), new RegExp('^' + total + ' Kurse'));
+      await query.fill('Testkennung-' + (total - 25));
+      await page.locator('#kursliste [data-course="test-kurs-' + (total - 25) + '"]').waitFor();
+    } finally {
+      await context.unroute(index);
+    }
+  }
+}
+
+async function checkNewPracticeJourneys(context, page) {
+  await page.setViewportSize({width: 320, height: 720});
+  await page.goto(origin + '/lernwege/csv-fehler-markieren/');
+  const remember = page.locator('[data-remember-learning]');
+  await remember.click();
+  for (const value of ['b', 'c', 'd', 'e']) await page.locator('input[value="' + value + '"]').check();
+  await page.getByRole('button', {name: 'Antwort prüfen'}).click();
+  assert.match(await page.locator('[data-quiz-result]').innerText(), /A ist auswertbar/);
+  await page.reload();
+  assert.match(await page.locator('[data-learning-status]').innerText(), /abgeschlossen/);
+  await page.locator('[data-reset-learning]').click();
+  await page.goto(origin + '/lernwege/fundstelle-markieren/');
+  await page.locator('input[value="b"]').check();
+  await page.getByRole('button', {name: 'Antwort prüfen'}).click();
+  assert.match(await page.locator('[data-quiz-result]').innerText(), /16 Uhr/);
+  await page.goto(origin + '/vorschauen/');
+  await page.getByLabel('Kurze Videos nach Aufgabe oder Werkzeug suchen').fill('SQLite');
+  assert.ok(await page.locator('#video-liste a[href*="sqlite"]:visible').count());
+  const output = await context.request.get(preview + '/kurse.atom');
+  assert.ok(output.ok());
+  assert.match(await output.text(), /<feed xmlns="http:\/\/www.w3.org\/2005\/Atom"/);
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({width, height: 800});
+    for (const path of ['/', '/kurse/', '/kurse/vergleichen/', '/vorschauen/id-pruefung-demo/', '/praxis/']) {
+      await page.goto(origin + path);
+      const overflow = await page.evaluate(() => {
+        if (document.documentElement.scrollWidth <= innerWidth) return [];
+        const elements = [...document.querySelectorAll('main *')].filter(node => node.getBoundingClientRect().right > innerWidth)
+          .slice(0, 6).map(node => node.id || node.className || node.tagName);
+        return [document.documentElement.scrollWidth, ...elements];
+      });
+      assert.deepEqual(overflow, [], width + ' ' + path);
+      if (process.env.KIP_SHOT_DIR) {
+        await page.screenshot({path: process.env.KIP_SHOT_DIR + '/' + width + '-' + (path.replaceAll('/', '-') || 'start') + '.png'});
+      }
+    }
+  }
+  const media = '**/assets/vorschauen/id-pruefung-demo.mp4*';
+  await context.route(media, route => route.abort());
+  try {
+    await page.goto(origin + '/vorschauen/id-pruefung-demo/');
+    assert.ok(await page.locator('#transkript').isVisible());
+    assert.ok(await page.getByRole('link', {name: 'Mit den Daten aus dem Video üben'}).isVisible());
+  } finally {
+    await context.unroute(media);
+  }
+  const test = await context.newPage();
+  try {
+    await test.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+      get() { throw new DOMException('Speicher blockiert', 'SecurityError'); },
+    }));
+    await test.goto(origin + '/kurse/');
+    await test.getByRole('button', {name: /^Kurs merken/}).first().click();
+    assert.match(await test.locator('#vergleich-auswahl-status').textContent(), /für diese Seite/);
+  } finally {
+    await test.close();
   }
 }
 
@@ -219,8 +323,34 @@ async function checkBrowser() {
     const main = page.locator('main');
     assert.ok((await banner.boundingBox()).y + (await banner.boundingBox()).height <= (await main.boundingBox()).y);
     await page.getByRole('button', {name: 'Ablehnen'}).click();
+    const narrow = await context.newPage();
+    try {
+      await narrow.setViewportSize({width: 320, height: 720});
+      await narrow.goto(origin + '/kurse/vergleichen/');
+      await narrow.locator('#kursvergleich-auswahl').waitFor();
+      const bounds = await narrow.evaluate(() => ({
+        document: document.documentElement.scrollWidth,
+        form: document.querySelector('.compare-picker').clientWidth,
+        fields: document.querySelector('.compare-fields').scrollWidth,
+      }));
+      assert.equal(bounds.document, 320, 'Kursvergleich bei 320 Pixeln: ' + JSON.stringify(bounds));
+      assert.equal(bounds.form, bounds.fields, 'Auswahlfelder bei 320 Pixeln: ' + JSON.stringify(bounds));
+      await narrow.locator('#vergleich-suche').fill('Datenlisten');
+      await narrow.locator('#vergleich-1').selectOption('mit-chatgpt-zwei-datenlisten-abgleichen');
+      await narrow.getByRole('button', {name: 'Auswahl vergleichen'}).click();
+      assert.match(await narrow.locator('#vergleich-liste tr').first().textContent(), /Datenlisten/);
+      for (const width of [390, 1280]) {
+        await narrow.setViewportSize({width, height: 800});
+        await narrow.goto(origin + '/kurse/vergleichen/');
+        await narrow.locator('#kursvergleich-auswahl').waitFor();
+        assert.ok(await narrow.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          'Vergleichsseite bei ' + width + ' Pixeln');
+      }
+    } finally {
+      await narrow.close();
+    }
     const launch = page.locator('#kurs .resource-card').filter({hasText: 'Excel-Listen abgleichen'});
-    await launch.getByRole('link', {name: 'Kostenlose Arbeitsprobe starten'}).click();
+    await launch.getByRole('link', {name: 'Excel-Listen abgleichen'}).click();
     await page.waitForURL(/excel-listen-fuehrende-nullen-abgleichen\/#aufgabe$/);
     assert.equal(await page.getByRole('heading', {name: 'Prüfprotokoll für Excel und KI-Ausgaben'}).count(), 1);
     const importTest = page.locator('#import-test');
@@ -259,7 +389,7 @@ async function checkBrowser() {
     assert.match(await page.locator('#kurswahl-vorschlaege a').first().getAttribute('href'),
       /mit-chatgpt-lieferantenangebote-vergleichbar-machen/);
 
-    const search = page.getByRole('searchbox', {name: 'Kurse und Materialien suchen'});
+    const search = page.getByLabel('Kurse und Materialien suchen');
     await checkSearchCoverage(page);
     const lastCourse = require('./courses.json').at(-1);
     const lastCard = page.locator(`#kursliste .course-card[data-course="${lastCourse.slug}"]`);
@@ -512,6 +642,8 @@ async function checkBrowser() {
     const document = await context.request.get(preview + await templateLink.getAttribute('href'));
     assert.ok(document.ok());
     assert.equal((await document.body()).subarray(0, 4).toString('hex'), '504b0304');
+    await checkExpandedCatalog(context, page);
+    await checkNewPracticeJourneys(context, page);
     assert.deepEqual(errors, []);
 
     const plain = await browser.newContext({javaScriptEnabled: false});

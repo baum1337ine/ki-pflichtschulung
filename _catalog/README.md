@@ -30,6 +30,11 @@ Der Katalog liefert 24 Kurskarten pro statischer Seite. Die Suche lädt die weit
 
 ## Indexierung und laufende Prüfung
 
+- `python3 -B _catalog/check.py --base <git-ref>` prüft zusätzlich, dass bereits veröffentlichte Website-Slugs zu ihrer Kurs-ID passen. Bei einer geänderten Udemy-Adresse wird `udemySlug` verwendet.
+- `python3 -B _catalog/live.py --indexnow-since <vorheriger-live-commit>` erzeugt die Nutzlast für nachweislich geänderte kanonische HTML-Seiten. Jede Datei wird vor Aufnahme bytegenau mit der öffentlich erreichbaren Fassung verglichen. Die Ausgabe kann an den bestehenden IndexNow-Endpunkt gesendet werden.
+- Die tägliche GitHub-Prüfung ruft um 03:35 UTC zentrale öffentliche Website-Wege, eine Kursvorschau, eine ausführliche Demo und ein Übungspaket ab. Der Lauf liest ausschließlich öffentliche Website-Dateien.
+- Für eine Rücknahme zuerst den letzten nachweislich veröffentlichten Stand in einer separaten Arbeitskopie mit dessen `_catalog/build.py --check` und `_catalog/check.py` prüfen. Danach den fehlerhaften Website-Commit per Rücknahme-PR neutralisieren und die Live-Sitemaps, Kursseiten, Buchungsziele und Medien prüfen. Die historischen SHA-Werte stehen in GitHub. Medien, HTML und Suchindex werden gemeinsam wiederhergestellt.
+
 - Nach einem Merge `python3 _catalog/live.py` ausführen. Der Test gleicht alle Sitemap-Adressen, selbstreferenzielle Canonicals und die Buchungspositionen jeder Kursseite ab. Udemy-Zielseiten zusätzlich sparsam lesend prüfen. Ein temporärer Udemy-Fehler entfernt keine Website-Seite.
 - Für IndexNow nach erfolgreichem Live-Check mit `python3 _catalog/live.py --indexnow /kurse/neuer-kurs/` die JSON-Nutzlast erzeugen. Das JSON per HTTPS an `https://api.indexnow.org/indexnow` senden. 200 bestätigt die Annahme. 202 steht für die ausstehende Bestätigung des Schlüssels. Nur veröffentlichte, geänderte URLs einreichen. [IndexNow-Protokoll](https://www.indexnow.org/documentation)
 - Bei geänderten Udemy-Adressen den Website-Slug und Canonical behalten und `udemySlug` ändern. Für einen endgültig eingestellten Kurs zunächst das passende Nachfolgeangebot prüfen. Eine alte URL mit gültigem Nachfolger auf diesen verweisen und aus der Sitemap entfernen. Ist kein Nachfolger sinnvoll, Route aus der Sitemap und den internen Links entfernen. Die bestehende GitHub-Pages-404-Seite übernimmt.
