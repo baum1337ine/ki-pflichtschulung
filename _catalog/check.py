@@ -29,6 +29,7 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.content_links = []
+        self.crawl_links = []
         self.in_main = False
         self.ids = set()
         self.canonical = None
@@ -51,6 +52,8 @@ class Page(HTMLParser):
             self.json_ld = []
         if name == "a" and "href" in attributes:
             self.links.append((attributes["href"], attributes.get("rel", "")))
+            if "nofollow" not in (attributes.get("rel") or "").lower().split():
+                self.crawl_links.append(attributes["href"])
             if self.in_main:
                 self.content_links.append(attributes["href"])
             if "data-cta-position" in attributes:
@@ -92,6 +95,25 @@ class Page(HTMLParser):
             self.title += data
         if self.json_ld is not None:
             self.json_ld.append(data)
+
+
+def check_sitemap_reachability(pages, locations):
+    canonical_routes = {urlsplit(location).path: location for location in locations}
+    visited = {"/"}
+    pending = ["/"]
+    while pending:
+        route = pending.pop()
+        for href in pages[route].crawl_links:
+            target = urlsplit(urljoin(ORIGIN + route, href))
+            destination = target.path
+            if target.query or destination in visited or destination not in pages:
+                continue
+            if canonical_routes.get(destination) != target._replace(fragment="").geturl():
+                continue
+            visited.add(destination)
+            pending.append(destination)
+    missing = sorted(canonical_routes.keys() - visited)
+    assert not missing, f"Sitemap-Ziele ohne HTML-Linkpfad von der Startseite: {', '.join(missing)}"
 
 
 def check_stable_slugs(courses, base):
@@ -217,6 +239,7 @@ def main():
         assert not re.search(r'<script[^>]+src="https://[^"]*(?:googletagmanager|google-analytics)', contents), filename
         pages[route] = page
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
+    check_sitemap_reachability(pages, locations)
     cases = read_json("praxisfaelle.json")
     check_practice_material(ROOT / "assets" / "uebungen", cases)
     check_area_material(ROOT / "assets" / "uebungen", read_json("arbeitsbereiche.json"))
