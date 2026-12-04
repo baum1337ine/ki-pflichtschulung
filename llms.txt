@@ -128,9 +128,9 @@
 
 ### Ausführliche Videodemonstrationen
 
-- [Doppelte und fehlende Artikel mit einer Soll-Liste finden](https://ki-pflichtschulung.online/vorschauen/id-pruefung-demo/): Finde an denselben sechs Soll-IDs eine Dublette und eine fehlende ID. Übertrage das Verfahren zwischen Excel, CSV und SQLite.
-- [Eine bestätigte Uhrzeit und einen Raumwechsel belegen](https://ki-pflichtschulung.online/vorschauen/quellen-entscheidung-demo/): Vergleiche drei Werkzeugwege anhand derselben Frage, derselben Texte und eines gemeinsamen Bewertungsrasters.
-- [Einen PDF-Bericht anhand der CSV nachrechnen](https://ki-pflichtschulung.online/vorschauen/pdf-betrag-demo/): Rechne die Nettosumme eines PDF-Monatsberichts aus drei fiktiven CSV-Zeilen nach und prüfe PDF-Tabelle und Zeitraum.
+- [Doppelte und fehlende Artikel mit einer Soll-Liste finden](https://ki-pflichtschulung.online/vorschauen/id-pruefung-demo/): Die Video-Demo zeigt, wie die Soll-Liste eine doppelte und eine fehlende Artikel-ID aufdeckt, obwohl der Bestandsbericht gleich viele Zeilen hat.
+- [Eine bestätigte Uhrzeit und einen Raumwechsel belegen](https://ki-pflichtschulung.online/vorschauen/quellen-entscheidung-demo/): Die Video-Demo prüft drei Quellen für ein Briefing: Eine neue Bestätigung ändert den Raum, die Uhrzeit bleibt ausdrücklich gleich.
+- [Einen PDF-Bericht anhand der CSV nachrechnen](https://ki-pflichtschulung.online/vorschauen/pdf-betrag-demo/): Die Video-Demo rechnet einen PDF-Monatsbericht nach und zeigt, wie sich eine doppelte Buchung und eine Gutschrift auf die Nettosumme auswirken.
 <!-- Kurskatalog Ende -->
 
 ## Referenzseiten

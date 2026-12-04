@@ -377,7 +377,7 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
                     f'  <meta property="article:modified_time" content="{updated}">\n')
     discovery = (f'  <link rel="alternate" type="application/atom+xml" title="Neue Praxisfälle" href="{PRACTICE_FEED}">\n'
                  if feed else "")
-    if path == NEW_COURSES:
+    if path in ("/", "/kurse/", NEW_COURSES):
         discovery += f'  <link rel="alternate" type="application/atom+xml" title="Neue KI-Kurse" href="{COURSE_FEED}">\n'
     return f"""<!doctype html>
 <html lang="de">
@@ -645,7 +645,8 @@ def render_home(courses, topics, portrait, starts, areas):
         {"@type": "Organization", "@id": ORG, "url": ORIGIN + "/", "name": BRAND,
          "logo": ORIGIN + "/icon-512.png", "sameAs": [YOUTUBE_CHANNEL]},
     ]
-    return page("KI-Kurse auf Deutsch für Beruf und Alltag", description, "/", body, schema, styles=("/assets/startseitenfoto.css",))
+    return page("KI-Kurse auf Deutsch für Beruf und Alltag", description, "/", body, schema,
+                styles=("/assets/startseitenfoto.css",), feed=True)
 
 
 def recently_listed(courses):
