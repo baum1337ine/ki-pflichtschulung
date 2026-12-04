@@ -67,7 +67,6 @@
         cell.setAttribute('role', 'cell');
         const caption = document.createElement('span');
         caption.className = 'comparison-key';
-        caption.setAttribute('aria-hidden', 'true');
         caption.textContent = label;
         cell.append(caption);
         if (Array.isArray(value) && value.length) {

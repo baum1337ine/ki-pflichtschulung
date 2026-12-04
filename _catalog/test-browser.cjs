@@ -323,6 +323,25 @@ async function checkBrowser() {
     const main = page.locator('main');
     assert.ok((await banner.boundingBox()).y + (await banner.boundingBox()).height <= (await main.boundingBox()).y);
     await page.getByRole('button', {name: 'Ablehnen'}).click();
+    const narrow = await context.newPage();
+    try {
+      await narrow.setViewportSize({width: 320, height: 720});
+      await narrow.goto(origin + '/kurse/vergleichen/');
+      await narrow.locator('#kursvergleich-auswahl').waitFor();
+      const bounds = await narrow.evaluate(() => ({
+        document: document.documentElement.scrollWidth,
+        form: document.querySelector('.compare-picker').clientWidth,
+        fields: document.querySelector('.compare-fields').scrollWidth,
+      }));
+      assert.equal(bounds.document, 320, 'Kursvergleich bei 320 Pixeln: ' + JSON.stringify(bounds));
+      assert.equal(bounds.form, bounds.fields, 'Auswahlfelder bei 320 Pixeln: ' + JSON.stringify(bounds));
+      await narrow.locator('#vergleich-suche').fill('Datenlisten');
+      await narrow.locator('#vergleich-1').selectOption('mit-chatgpt-zwei-datenlisten-abgleichen');
+      await narrow.getByRole('button', {name: 'Auswahl vergleichen'}).click();
+      assert.match(await narrow.locator('#vergleich-liste tr').first().textContent(), /Datenlisten/);
+    } finally {
+      await narrow.close();
+    }
     const launch = page.locator('#kurs .resource-card').filter({hasText: 'Excel-Listen abgleichen'});
     await launch.getByRole('link', {name: 'Excel-Listen abgleichen'}).click();
     await page.waitForURL(/excel-listen-fuehrende-nullen-abgleichen\/#aufgabe$/);

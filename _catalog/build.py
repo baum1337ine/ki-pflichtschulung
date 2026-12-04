@@ -2116,11 +2116,11 @@ def render_comparison(by_slug, evidence):
         video_link = f' · <a class="action-link" href="{row["watch"]}">Video</a>' if row["watch"] else ""
         rows.append(f"""<tr role="row">
           <th scope="row" role="rowheader"><a href="{course_path(course)}">{escape(course["title"])}</a></th>
-          <td role="cell" data-compare-field="goal"><span class="comparison-key" aria-hidden="true">Ergebnis</span>{outcome}</td>
-          <td role="cell" data-compare-field="level"><span class="comparison-key" aria-hidden="true">Für wen</span>{LEVELS[course["level"]]}</td>
-          <td role="cell" data-compare-field="requires"><span class="comparison-key" aria-hidden="true">Voraussetzungen</span>{conditions}</td>
-          <td role="cell" data-compare-field="duration"><span class="comparison-key" aria-hidden="true">Videolänge</span>{duration_text(detail["durationMinutes"])} Video</td>
-          <td role="cell" data-compare-field="trial"><span class="comparison-key" aria-hidden="true">Arbeitsprobe</span>{escape(row["trial"])}</td>
+          <td role="cell" data-compare-field="goal"><span class="comparison-key">Ergebnis</span>{outcome}</td>
+          <td role="cell" data-compare-field="level"><span class="comparison-key">Für wen</span>{LEVELS[course["level"]]}</td>
+          <td role="cell" data-compare-field="requires"><span class="comparison-key">Voraussetzungen</span>{conditions}</td>
+          <td role="cell" data-compare-field="duration"><span class="comparison-key">Videolänge</span>{duration_text(detail["durationMinutes"])} Video</td>
+          <td role="cell" data-compare-field="trial"><span class="comparison-key">Arbeitsprobe</span>{escape(row["trial"])}</td>
           <td role="cell">{sample_link}{video_link}</td>
           <td role="cell">{booking_link(course, "comparison", "action-link")}</td>
         </tr>""")
@@ -2128,7 +2128,7 @@ def render_comparison(by_slug, evidence):
     body = f"""    <section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "Kurse vergleichen")}
       <h1>{title}</h1><p>{description}</p>
     </div></section>
-    <section class="wrap section">
+    <section class="wrap section compare-page">
       <form class="compare-picker" id="kursvergleich-auswahl" data-defaults="{','.join(defaults)}" data-index="{index_url}" hidden>
         <p><label for="vergleich-suche">Kurse nach Titel oder Werkzeug filtern</label>
         <input type="search" id="vergleich-suche" maxlength="160" autocomplete="off"></p>
