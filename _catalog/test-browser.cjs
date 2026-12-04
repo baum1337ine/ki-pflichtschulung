@@ -322,6 +322,21 @@ async function checkCsvTool(context, page) {
     assert.match(await page.locator('[data-csv-totals]').innerText(), /Menge geändert.*Doppelter Schlüssel/);
     assert.equal(await page.locator('#csv-results').evaluate(node => node === document.activeElement), true);
     assert.ok(await page.getByRole('link', {name: 'Dubletten und fehlende Schlüssel am Original prüfen'}).isVisible());
+    const viewport = page.viewportSize();
+    await page.setViewportSize({width: 940, height: 850});
+    await page.evaluate(() => { document.documentElement.style.fontSize = '175%'; });
+    await page.locator('#csv-tabellenhinweis').waitFor({state: 'visible'});
+    assert.equal(await page.getByRole('region', {name: 'Ergebnistabelle'}).getAttribute('tabindex'), '0');
+    await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+    await page.setViewportSize(viewport);
+    await page.locator('#csv-tabellenhinweis').waitFor({state: 'hidden'});
+
+    const invalidFile = {name: 'defekt.csv', mimeType: 'text/csv', buffer: Buffer.from('ID;Menge\n"offen;2')};
+    await page.locator('#csv-file-a').setInputFiles(invalidFile);
+    await page.locator('#csv-file-a[aria-invalid="true"]').waitFor();
+    assert.equal(await page.locator('#csv-file-a').getAttribute('aria-describedby'), 'csv-file-a-feedback');
+    assert.match(await page.locator('#csv-file-a-feedback').innerText(), /Korrigiere die Datei/);
+    assert.equal(await page.locator('#csv-file-b').getAttribute('aria-invalid'), null);
     const files = [
       {name: 'bestand.csv', mimeType: 'text/csv', buffer: Buffer.from('ID;Menge\n0042;8\n42;2\nA;1\nA;2\n;4')},
       {name: 'lieferung.tsv', mimeType: 'text/tab-separated-values', buffer: Buffer.from('Artikel\tZahl\n0042\t8\n42\t4\nB\t2')},
@@ -334,7 +349,10 @@ async function checkCsvTool(context, page) {
     await page.locator('#csv-amount-a').selectOption({label: 'Menge'});
     await page.getByRole('button', {name: 'Listen abgleichen'}).click();
     assert.match(await page.locator('[data-csv-message]').innerText(), /beiden Dateien eine Mengenspalte/);
+    assert.equal(await page.locator('#csv-amount-b').getAttribute('aria-invalid'), 'true');
+    assert.equal(await page.locator('#csv-amount-b').evaluate(node => node === document.activeElement), true);
     await page.locator('#csv-amount-b').selectOption({label: 'Zahl'});
+    assert.equal(await page.locator('#csv-amount-b').getAttribute('aria-invalid'), null);
     await page.getByRole('button', {name: 'Listen abgleichen'}).click();
     assert.match(await page.locator('[data-csv-totals]').innerText(), /Doppelter Schlüssel.*Schlüssel fehlt/);
     assert.deepEqual(await page.locator('[data-csv-preview] tr').filter({hasText: 'Menge geändert'}).locator('td').allTextContents(),

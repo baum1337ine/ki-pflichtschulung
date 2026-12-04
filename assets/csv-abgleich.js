@@ -7,6 +7,8 @@
   const output = tool.querySelector('[data-csv-output]');
   const preview = tool.querySelector('[data-csv-preview]');
   const previewNote = tool.querySelector('[data-csv-preview-note]');
+  const resultTable = tool.querySelector('.csv-table');
+  const scrollHint = tool.querySelector('#csv-tabellenhinweis');
   const cards = tool.querySelector('[data-csv-cards]');
   const resultFilter = tool.querySelector('[data-csv-filter]');
   const nextResults = tool.querySelector('[data-csv-more]');
@@ -38,6 +40,10 @@
     cards.replaceChildren();
     totals.textContent = '';
     message.textContent = '';
+    for (const source of sources) {
+      source.key.removeAttribute('aria-invalid');
+      source.amount.removeAttribute('aria-invalid');
+    }
   }
 
   function fill(select, headers, label) {
@@ -52,6 +58,8 @@
     source.book = null;
     source.key.disabled = source.amount.disabled = true;
     source.feedback.textContent = '';
+    source.file.removeAttribute('aria-invalid');
+    source.sheets.removeAttribute('aria-invalid');
     submit.disabled = true;
     fill(source.key, [], 'Spalte auswählen');
     fill(source.amount, [], 'Keine Mengenprüfung');
@@ -68,6 +76,8 @@
     }
     source.key.disabled = source.amount.disabled = false;
     source.separator.disabled = sample || Boolean(source.book);
+    source.file.removeAttribute('aria-invalid');
+    source.sheets.removeAttribute('aria-invalid');
     const label = sample ? 'Beispieldaten geladen. ' : '';
     source.feedback.textContent = label + table.rows.length.toLocaleString('de-DE') + ' Datenzeilen erkannt.';
   }
@@ -78,7 +88,10 @@
     } catch (error) {
       source.table = null;
       source.key.disabled = source.amount.disabled = true;
-      source.feedback.textContent = error.message;
+      const field = source.sheets.parentElement.hidden ? source.file : source.sheets;
+      field.setAttribute('aria-invalid', 'true');
+      source.feedback.textContent = (error.message || 'Das Blatt konnte nicht gelesen werden.')
+        + ' Wähle ein anderes Tabellenblatt oder prüfe die Überschriften in der ersten Zeile.';
     }
     submit.disabled = !filesReady();
   }
@@ -108,7 +121,9 @@
       }
     } catch (error) {
       if (source.revision !== revision) return;
-      source.feedback.textContent = error.message || 'Die Datei konnte nicht gelesen werden.';
+      source.file.setAttribute('aria-invalid', 'true');
+      source.feedback.textContent = (error.message || 'Die Datei konnte nicht gelesen werden.')
+        + ' Korrigiere die Datei oder wähle eine andere aus.';
     }
     submit.disabled = !filesReady();
   }
@@ -147,12 +162,16 @@
     if (!filesReady()) return;
     if (sources.some(source => source.key.value === '')) {
       message.textContent = 'Wähle für beide Dateien eine Schlüsselspalte.';
-      sources.find(source => source.key.value === '').key.focus();
+      const field = sources.find(source => source.key.value === '').key;
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
       return;
     }
     if (sources.filter(source => source.amount.value !== '').length === 1) {
       message.textContent = 'Wähle für die Mengenprüfung in beiden Dateien eine Mengenspalte.';
-      sources.find(source => source.amount.value === '').amount.focus();
+      const field = sources.find(source => source.amount.value === '').amount;
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
       return;
     }
 
@@ -175,11 +194,20 @@
       step.hidden = !step.dataset.csvNext.split(' ').some(kind => counts.has(kind));
     }
     output.hidden = false;
+    updateTableScroll();
     const prefix = usingExample ? 'Beispiel mit fiktiven Daten. ' : '';
     message.textContent = prefix + results.length.toLocaleString('de-DE')
       + ' Ergebnisse. Die Vorschau zeigt Auffälligkeiten zuerst.';
     output.querySelector('h2').focus();
   });
+
+  function updateTableScroll() {
+    const scrollable = resultTable.clientWidth > 0 && resultTable.scrollWidth > resultTable.clientWidth;
+    scrollHint.hidden = !scrollable;
+    if (scrollable) resultTable.tabIndex = 0;
+    else resultTable.removeAttribute('tabindex');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(updateTableScroll).observe(resultTable);
 
   function showResults() {
     const filtered = results.filter(row => !resultFilter.value || row.kind === resultFilter.value);

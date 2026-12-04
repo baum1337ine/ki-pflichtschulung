@@ -50,6 +50,8 @@
   overflow-wrap: anywhere;
 }
 
+.csv-pair [aria-invalid="true"] { border-color: #9c2525; }
+
 .csv-actions {
   margin-block: 1rem;
 }
