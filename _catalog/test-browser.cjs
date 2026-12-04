@@ -646,9 +646,15 @@ async function checkBrowser() {
     await checkNewPracticeJourneys(context, page);
     assert.deepEqual(errors, []);
 
-    const plain = await browser.newContext({javaScriptEnabled: false});
+    const plain = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 800}});
     const withoutScripts = await plain.newPage();
-    await withoutScripts.goto(preview + '/kurse/');
+    await withoutScripts.goto(preview + '/artikel/');
+    const finderLink = withoutScripts.getByRole('link', {name: 'Wie finde ich einen passenden Kurs?'});
+    await finderLink.focus();
+    await finderLink.press('Enter');
+    assert.equal(new URL(withoutScripts.url()).hash, '#kurswahl');
+    assert.equal(await withoutScripts.locator('#kurswahl').getByRole('link', {name: 'die Themenübersicht'}).isVisible(), true);
+    assert.equal(await withoutScripts.locator('#kurswahl-assistent').isVisible(), false);
     await withoutScripts.getByRole('link', {name: 'Nächste Kursseite'}).click();
     assert.equal(await withoutScripts.getByRole('heading', {name: 'KI-Kurskatalog · Seite 2', exact: true}).count(), 1);
     assert.ok(await withoutScripts.locator('.course-card h2 a').count());

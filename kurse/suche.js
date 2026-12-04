@@ -363,7 +363,7 @@ async function initializeCatalog() {
     toggle.textContent = expanded ? 'Filter schließen' : 'Filter öffnen';
   }
 
-  const finder = document.querySelector('#kurswahl');
+  const finder = document.querySelector('#kurswahl-assistent');
   const finderForm = document.querySelector('#kurswahl-form');
   const finderResults = document.querySelector('#kurswahl-ergebnis');
   const finderStatus = document.querySelector('#kurswahl-status');
