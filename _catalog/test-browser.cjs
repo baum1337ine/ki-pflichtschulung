@@ -134,6 +134,13 @@ async function checkPublicFallbacks(context, page) {
   assert.equal(await page.locator('#vergleich-liste tr').count(), 1);
   assert.equal(await page.locator('#vergleich-1').inputValue(), valid);
   assert.match(await page.locator('#vergleich-ladestatus').innerText(), /Verfügbare Kurse bleiben ausgewählt/);
+  await page.getByRole('button', {name: 'Auswahl leeren', exact: true}).click();
+  const backToCatalog = page.getByRole('link', {name: 'Im Katalog passende Kurse auswählen', exact: true});
+  assert.equal(await backToCatalog.evaluate(node => node === document.activeElement), true);
+  assert.equal(await page.locator('#vergleich-liste tr').count(), 0);
+  await page.reload();
+  await backToCatalog.waitFor();
+  assert.equal(await backToCatalog.getAttribute('href'), '/kurse/');
   await page.goto(origin + '/selbsttest/');
   for (const answer of ['unklar', 'nein', 'ja', 'ja', 'ja', 'nein', 'nein', 'nichts']) {
     await page.locator('.opt[data-v="' + answer + '"]').click();
@@ -229,6 +236,13 @@ async function checkNewPracticeJourneys(context, page) {
   try {
     await page.goto(origin + '/vorschauen/id-pruefung-demo/');
     assert.ok(await page.locator('#transkript').isVisible());
+    await page.locator('#video-ladefehler').waitFor();
+    const retry = page.getByRole('button', {name: 'Video erneut laden'});
+    await Promise.all([
+      page.waitForRequest(request => request.url().includes('/assets/vorschauen/id-pruefung-demo.mp4')),
+      retry.click(),
+    ]);
+    assert.equal(await page.getByRole('link', {name: 'Transkript lesen', exact: true}).getAttribute('href'), '#transkript');
     assert.ok(await page.getByRole('link', {name: 'Mit den Daten aus dem Video üben'}).isVisible());
   } finally {
     await context.unroute(media);
@@ -759,6 +773,11 @@ async function checkBrowser() {
     await withoutScripts.goto(preview + '/lernwege/daten-pruefen/');
     assert.equal(await withoutScripts.getByText('Musterlösung ansehen', {exact: true}).isVisible(), true);
     assert.equal(await withoutScripts.getByRole('link', {name: 'Übungsdaten zum Listenabgleich (CSV)'}).isVisible(), true);
+    await withoutScripts.goto(preview + '/artikel/notebooklm-quellen-pruefen/');
+    const guideNav = withoutScripts.getByRole('navigation', {name: 'Abschnitte der Praxisanleitung'});
+    await guideNav.getByRole('link', {name: 'Prüfweg'}).click();
+    assert.equal(new URL(withoutScripts.url()).hash, '#durchfuehrung');
+    assert.ok(await withoutScripts.locator('#durchfuehrung').isVisible());
     await withoutScripts.goto(preview + '/kurse/vergleichen/');
     assert.match(await withoutScripts.locator('.compare-requirements').first().innerText(), /Google-Konto mit Zugriff/);
     await withoutScripts.goto(preview + '/vorschauen/id-pruefung-demo/');
@@ -769,7 +788,10 @@ async function checkBrowser() {
     assert.ok(await withoutScripts.locator(textTarget).isVisible());
     await withoutScripts.goto(preview + '/praxis/csv-monatsbericht-nachrechnen/');
     assert.match(await withoutScripts.getByRole('row', {name: /Summe 260,00/}).innerText(), /260,00/);
-    assert.equal(await withoutScripts.getByRole('link', {name: 'Sechs Belege als CSV laden', exact: true}).isVisible(), true);
+    const csv = withoutScripts.getByRole('link', {name: 'Sechs Belege als CSV laden', exact: true});
+    assert.ok(await csv.isVisible());
+    const downloadDescription = await csv.getAttribute('aria-describedby');
+    assert.match(await withoutScripts.locator('#' + downloadDescription).innerText(), /^\d+(?:,\d)? (?:Byte|kB)$/);
     await withoutScripts.goto(preview + '/praxis/excel-listen-fuehrende-nullen-abgleichen/');
     assert.equal(await withoutScripts.locator('[data-import-options]').isVisible(), false);
     assert.match(await withoutScripts.locator('#loesung').innerText(), /jeweils 8/);

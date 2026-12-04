@@ -1670,13 +1670,18 @@ def render_practice_case(case, course, start=None):
         f' · Stand {visible_date(updated, include_year=True)}'
     )
     terms = " · ".join(f'<a href="{GLOSSARY}#{key}">{escape(PRACTICE_TERMS[key][0])}</a>' for key in case["terms"])
-    assets = [(f"/assets/uebungen/{filename}", label) for filename, label in case["files"]]
+    assets = [(filename, f"/assets/uebungen/{filename}", label) for filename, label in case["files"]]
     links = []
-    for (filename, _), (url, label) in zip(case["files"], assets):
+    for index, (filename, url, label) in enumerate(assets, 1):
         event = case.get("downloadEvents", {}).get(filename)
         tracking = f' data-journey-download="{escape(event)}"' if event else ""
+        length = (ROOT / url.lstrip("/")).stat().st_size
+        size = f"{length / 1000:.1f}".replace(".", ",") + " kB" if length >= 1000 else f"{length} Byte"
+        file_type = Path(filename).suffix.lstrip(".").upper()
+        description = size if file_type in label.upper() else f"{file_type} · {size}"
         links.append(f'<a href="{url}" data-journey="resource_open" data-journey-course="{course["slug"]}"'
-                     f'{tracking} download>{escape(label)}</a>')
+                     f'{tracking} aria-describedby="datei-info-{index}" download>{escape(label)}</a>'
+                     f' · <span id="datei-info-{index}">{description}</span>')
     downloads = as_list(links, css="text-links")
     sources = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in case.get("references", [])],
                       css="text-links")
@@ -1765,7 +1770,7 @@ def render_practice_case(case, course, start=None):
          "name": case["short"], "description": case["task"], "learningResourceType": "Übungsaufgabe",
          "educationalUse": "Üben und Ergebnis prüfen", "isAccessibleForFree": True, "inLanguage": "de",
          "isPartOf": {"@id": canonical + "#artikel"}, "teaches": case["answer"],
-         "associatedMedia": [{"@type": "MediaObject", "contentUrl": ORIGIN + url, "name": label} for url, label in assets]},
+         "associatedMedia": [{"@type": "MediaObject", "contentUrl": ORIGIN + url, "name": label} for _, url, label in assets]},
         crumb_data([*ancestors, (case["short"], path)]),
     ], script=("/assets/uebung.js" if share else "", "/assets/excel-import.js" if excel_demo else ""),
         styles=("/assets/excel-import.css",) if excel_demo else (), image=case["image"],
@@ -2149,13 +2154,19 @@ def render_comparison(by_slug, evidence):
         <p><label for="vergleich-suche">Kurse nach Titel oder Werkzeug filtern</label>
         <input type="search" id="vergleich-suche" maxlength="160" autocomplete="off"></p>
         <fieldset><legend>Eigene Kurse vergleichen</legend><div class="compare-fields">{selectors}</div></fieldset>
-        <button type="submit" class="button button-dark">Auswahl vergleichen</button>
+        <div class="compare-actions">
+          <button type="submit" class="button button-dark">Auswahl vergleichen</button>
+          <button type="button" class="reset-button" id="vergleich-leeren">Auswahl leeren</button>
+        </div>
         <label class="compare-actions"><input id="vergleich-unterschiede" type="checkbox"> Nur Unterschiede anzeigen</label>
         <p id="vergleich-unterschiede-status" role="status"></p>
         <p id="vergleich-status" role="status"></p>
       </form>
       <p id="vergleich-ladestatus" role="status" hidden></p>
       <a class="action-link" id="vergleich-neuladen" href="{COMPARISON}" hidden>Auswahl erneut laden</a>
+      <div id="vergleich-leer" class="empty" hidden>
+        <a class="action-link" href="/kurse/">Im Katalog passende Kurse auswählen</a>
+      </div>
       <div class="table-wrap">
         <table class="comparison" role="table"><caption>Lernziel, Einstieg und Zeitaufwand</caption>
           <thead role="rowgroup"><tr role="row"><th scope="col">Kurs</th><th scope="col" data-compare-field="goal">Ergebnis</th><th scope="col" data-compare-field="level">Für wen</th>
@@ -2234,6 +2245,12 @@ def render_watch(course, evidence=None, demo=None):
                          f' · <a href="#transkript-{i + 1}" aria-label="Kapitel lesen · {escape(entry["label"])}">Kapitel lesen</a>')
         schema["hasPart"] = clips
         chapters = f'<nav aria-label="Videokapitel">{as_list(links, css="text-links")}</nav>'
+    playback_help = (
+        '\n      <div id="video-ladefehler" class="resource-card" hidden>'
+        '<p role="status">Das Video konnte nicht geladen werden. Die Erklärung steht im Transkript.</p>'
+        '<div class="compare-actions"><button type="button" class="reset-button">Video erneut laden</button>'
+        '<a href="#transkript">Transkript lesen</a></div></div>' if demo else ""
+    )
     followup = (
         f'<p><a href="{demo_path(course["demo"])}">Ausführliche Video-Demo ansehen</a></p>'
         if not demo and course.get("demo") else ""
@@ -2242,7 +2259,7 @@ def render_watch(course, evidence=None, demo=None):
       <h1>{escape(title)}</h1>
     </div></section>
     <article class="wrap section prose course-video watch-page">
-      {video_player({**course, "video": video}, preload="metadata", video_id="video")}
+      {video_player({**course, "video": video}, preload="metadata", video_id="video")}{playback_help}
       {sample_link}
       <p>{escape(description)}</p>
       {credit}
@@ -2491,6 +2508,7 @@ def render_guide(guide, course, topic, cases):
     )
     if guide.get("demo"):
         preview = f'<p><a class="action-link" href="{demo_path(guide["demo"])}">Diese Aufgabe als ausführliche Video-Demo</a></p>' + preview
+    sources_jump = ' · <a href="#quellen">Quellen</a>' if sources else ""
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Praxisanleitung")}
       <h1>{escape(title)}</h1>
@@ -2501,7 +2519,8 @@ def render_guide(guide, course, topic, cases):
         <p class="guide-byline">Von <a href="{author_url}">{escape(author_name)}</a> · Stand {visible_date(guide["updated"], include_year=True)}
           · <a href="{EDITORIAL}">So prüfen wir die Beispiele</a></p>
         {summary}{version_note}{inline_source}{alternate_task}
-        <p><a href="#soll-ergebnis">Zum Soll-Ergebnis</a> · <a href="#ausgangsdaten">Zu den Ausgangsdaten</a></p>
+        <nav aria-label="Abschnitte der Praxisanleitung"><a href="#ausgangsdaten">Ausgangsdaten</a>
+          · <a href="#durchfuehrung">Prüfweg</a> · <a href="#soll-ergebnis">Soll-Ergebnis</a>{sources_jump}</nav>
         <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{"".join(downloads)}{preview}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}</section>
         <section id="durchfuehrung"><h2>So gehst du vor</h2>{steps}
           <p><a href="{path}#durchfuehrung">Diesen Prüfweg verlinken</a></p></section>
@@ -2510,7 +2529,8 @@ def render_guide(guide, course, topic, cases):
           <span id="soll-ergebnis-url" hidden>{ORIGIN}{path}#soll-ergebnis</span>
           <button type="button" class="reset-button" data-copy="soll-ergebnis-url" hidden>Link zum Soll-Ergebnis kopieren</button>
           <span id="soll-ergebnis-url-status" class="data-status" role="status"></span></p>
-          {booking_link(course, "guide_result", "button button-dark")}{DISCLOSURE}</section>
+          <div class="compare-actions"><a class="action-link" href="{course_path(course)}">Lernziel des Kurses prüfen</a>
+          {booking_link(course, "guide_result", "button button-dark")}</div>{DISCLOSURE}</section>
         {practice_links(cases, "An einem ausführlichen Fall weiterüben")}
         {observation}{sources}
         {changes}

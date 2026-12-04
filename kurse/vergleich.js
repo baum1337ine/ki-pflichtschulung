@@ -7,12 +7,16 @@
   const differenceStatus = document.querySelector('#vergleich-unterschiede-status');
   const search = document.querySelector('#vergleich-suche');
   const retry = document.querySelector('#vergleich-neuladen');
+  const empty = document.querySelector('#vergleich-leer');
+  const clear = document.querySelector('#vergleich-leeren');
   const columns = [['Ergebnis', 'goal'], ['Für wen', 'level'], ['Voraussetzungen', 'requires'],
     ['Videolänge', 'duration'], ['Arbeitsprobe', 'trial']];
   const tableWrapper = table.closest('.table-wrap');
-  const requested = new URLSearchParams(location.search).get('kurse')?.split(',').filter(Boolean) || [];
+  const selection = new URLSearchParams(location.search).get('kurse');
+  const requested = selection?.split(',').filter(Boolean) || [];
+  const blankSelection = selection === '';
   const requestedSelection = requested.length > 0;
-  if (requestedSelection) {
+  if (requestedSelection || blankSelection) {
     tableWrapper.hidden = true;
     loadStatus.textContent = 'Kursauswahl wird geladen.';
     loadStatus.hidden = false;
@@ -20,8 +24,10 @@
   const response = await fetch(form.dataset.index).catch(() => null);
   const data = response?.ok ? await response.json().catch(() => null) : null;
   if (!data) {
-    tableWrapper.hidden = false;
-    loadStatus.textContent = 'Die Kursdaten konnten nicht geladen werden. Die Tabelle zeigt drei Beispielkurse.';
+    tableWrapper.hidden = blankSelection;
+    empty.hidden = !blankSelection;
+    loadStatus.textContent = blankSelection ? 'Die Kursdaten konnten nicht geladen werden. Der Vergleich bleibt leer.'
+      : 'Die Kursdaten konnten nicht geladen werden. Die Tabelle zeigt drei Beispielkurse.';
     loadStatus.hidden = false;
     retry.href = location.href;
     retry.hidden = false;
@@ -118,14 +124,20 @@
       return row;
     });
     table.replaceChildren(...rows);
+    tableWrapper.hidden = selected.length === 0;
+    empty.hidden = selected.length !== 0;
+    clear.hidden = selected.length === 0;
+    differences.disabled = selected.length < 2;
+    if (differences.disabled) differences.checked = false;
     showDifferences(selected);
-    status.textContent = selected.length === 1 ? 'Ein Kurs ausgewählt. Wähle einen zweiten Kurs zum Vergleichen.'
+    status.textContent = selected.length === 0 ? 'Der Vergleich ist leer. Wähle zwei Kurse aus.'
+      : selected.length === 1 ? 'Ein Kurs ausgewählt. Wähle einen zweiten Kurs zum Vergleichen.'
       : selected.length + ' Kurse im Vergleich.';
   }
 
   const available = [...new Set(requested)].filter(slug => courses.has(slug)).slice(0, 3);
   const revised = requestedSelection && available.length !== requested.length;
-  let current = available.length ? available : defaults;
+  let current = blankSelection ? [] : available.length ? available : defaults;
   differences.addEventListener('change', () => showDifferences(current));
   const normalized = value => value.toLocaleLowerCase('de-DE').normalize('NFD').replace(/\p{M}/gu, '');
   const labels = new Map([...courses].map(([slug, course]) => [slug, normalized(course.title + ' ' + course.tools)]));
@@ -149,14 +161,25 @@
   form.addEventListener('change', event => {
     if (selectors.includes(event.target)) updateOptions(selectors.map(select => select.value));
   });
-  if (available.length) render(current);
-  tableWrapper.hidden = false;
+  if (available.length || blankSelection) render(current);
+  else tableWrapper.hidden = false;
   loadStatus.hidden = !revised;
   if (revised) loadStatus.textContent = available.length
     ? 'Die geteilte Auswahl war unvollständig. Verfügbare Kurse bleiben ausgewählt.'
     : 'Die geteilte Auswahl enthält keine verfügbaren Kurse. Die Tabelle zeigt drei Beispiele.';
   form.hidden = false;
   showDifferences(current);
+  clear.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('kurse', '');
+    history.replaceState(history.state, '', url);
+    current = [];
+    search.value = '';
+    updateOptions(current);
+    loadStatus.hidden = true;
+    render(current);
+    empty.querySelector('a').focus();
+  });
 
   form.addEventListener('submit', event => {
     event.preventDefault();
