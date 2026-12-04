@@ -59,7 +59,7 @@
       "Zwölf Textstellen auf Begriff, Bedeutung und Sprache prüfen",
       "Eine Korrektur nachvollziehbar abnehmen und das Prüfschema auf eigene Fachbegriffe übertragen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -91,7 +91,7 @@
       "Antwortformat und richtige Feldwerte jeweils am definierten Soll prüfen",
       "Ladezeiten, Laufzeiten und Streuung für die erprobte Umgebung einordnen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -107,7 +107,7 @@
       "Abweichungen bei Pflichtfeldern und sichtbaren Ausgaben für bestehende Clients nachweisen",
       "Einen Codex-Auftrag mit reproduzierbaren Vertragstests vorbereiten"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -123,7 +123,7 @@
       "Zahlen, Termine und die Pluralformen für null, einen und mehrere Plätze prüfen",
       "Sprachwechsel per Tastatur, Ersatztexte und schmale Ansichten im Browser abnehmen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -139,7 +139,7 @@
       "Normale Treffer, leere Trefferlisten und ungültige Anfragen als Fälle prüfen",
       "Schema und Beispiele korrigieren und die Kompatibilität zum bestehenden Verbraucher testen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -155,7 +155,7 @@
       "Aufgabenänderungen mit IndexedDB speichern und beim Neustart kontrollieren",
       "Eine neue App-Version übernehmen und den bestehenden Arbeitsstand prüfen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -187,7 +187,7 @@
       "Prozentpunkte, relative Änderungen und Messungen während oder nach KI-Nutzung unterscheiden",
       "Behauptungen an Originalquellen abgleichen und Grenzen für einen Pilotversuch festhalten"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -219,7 +219,7 @@
       "Qualifizierte Dienstfenster, Vertretungen und Rückstände selbst nachrechnen",
       "Nächste Handlung, Zuständigkeit und bestätigte Übernahme ins Schichtbuch eintragen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -235,7 +235,7 @@
       "Rollenübergreifende und getrennte Gruppen mit denselben Kapazitätsregeln rechnen",
       "Teilnahmezeit, Traineraufwand und Kosten getrennt vergleichen und Annahmen dokumentieren"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -251,7 +251,7 @@
       "Gesamtabweichung mit dem passenden Nenner ausrechnen",
       "Basisforecast und Belastungsszenario separat aufbauen und belegen"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -267,7 +267,7 @@
       "Ausschreibungsentwürfe und aggregierte Teamquoten gegen Quellen und Bezugsgrößen prüfen",
       "Entwicklungsgespräche mit konkreten Beobachtungen und belegten Rückfragen vorbereiten"
     ],
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-03"
   },
   {
@@ -283,7 +283,7 @@
       "Zwölf fiktive Konten nach belegten Kriterien für die Betreuung priorisieren",
       "Einen ChatGPT-Antwortassistenten an sechs eigenständigen Fällen testen und die Ergebnisse dokumentieren"
     ],
-    "updated": "2026-12-02",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-02"
   },
   {
@@ -331,7 +331,7 @@
       "Einstiegsaufgaben und drei adaptive Lernpfade entwickeln",
       "Arbeitsproben mit klaren Kriterien bewerten und Lernfortschritte nachvollziehen"
     ],
-    "updated": "2026-12-02",
+    "updated": "2026-12-04",
     "listedOn": "2026-12-02"
   },
   {
@@ -347,7 +347,7 @@
       "KI-Auswertung und Diagramm gegen berechnete Sollwerte prüfen",
       "Eine Entscheidung mit Kennzahlen und ihren Grenzen begründen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7472247,
@@ -377,7 +377,7 @@
       "Rückfragen und Sonderfälle in der Prozesskarte sichtbar machen",
       "Drei mögliche Prozesspfade mit Testfällen durchspielen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7471661,
@@ -392,7 +392,7 @@
       "Gerade Trennlinien und XOR an Beispielen vergleichen",
       "Überanpassung an Trainingskurve und Testfehler erkennen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470685,
@@ -407,7 +407,7 @@
       "Dubletten und fehlende Unterlagen am Original erkennen",
       "Eine CSV mit offenen Prüfpunkten übergeben"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470631,
@@ -452,7 +452,7 @@
       "Häufigkeiten anhand der ursprünglichen Meldungen nachrechnen",
       "Verbesserungsvorschläge mit Beispielen und Gegenbeispielen begründen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470473,
@@ -467,7 +467,7 @@
       "Fehler bei Zeitfiltern, Summen und doppelten Zeilen entdecken",
       "Fehlende Werte mit Kontrollabfragen sichtbar machen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7469711,
@@ -482,7 +482,7 @@
       "Werkzeugaufrufe und Antworten mit bekannten Fällen prüfen",
       "Leere Treffer und ungültige Argumente nachvollziehen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470425,
@@ -497,7 +497,7 @@
       "Eine konkrete Änderung anhand von Kriterien abnehmen",
       "Ablehnung und Wiederholung als eigene Fälle erproben"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470365,
@@ -527,7 +527,7 @@
       "Check-ins und Rückmeldeschleifen einplanen",
       "Den Plan bei verspätetem Zugang auf Folgen prüfen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470097,
@@ -542,7 +542,7 @@
       "Einen Fehler mit einem Regressionstest festhalten",
       "Die Änderung per Diff und erneutem Test abnehmen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7470005,
@@ -557,7 +557,7 @@
       "Falsche Typen, leere Pflichtfelder und unerlaubte Werte finden",
       "Korrigierte Einträge gegen Regeln und Quellen prüfen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7469805,
@@ -572,7 +572,7 @@
       "Beispielzahlen auf Verzerrungen und Lücken prüfen",
       "Eine Entscheidung zum Fortführen, Anpassen oder Beenden begründen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7469617,
@@ -602,7 +602,7 @@
       "Geltungsbereiche und Überschreibungen testen",
       "Beobachtete Ergebnisse den auslösenden Dateien zuordnen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7469369,
@@ -632,7 +632,7 @@
       "Eingaben und Ausgabe im Browser kontrollieren",
       "Den lokalen Export anhand einer Materialanfrage abnehmen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7469273,
@@ -647,7 +647,7 @@
       "Einen unerwünschten Commit gezielt zurücknehmen",
       "Die gewünschte Änderung mit einer Nachprüfung absichern"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7467181,
@@ -662,7 +662,7 @@
       "Eine FAQ aus bestätigten und offenen Angaben entwickeln",
       "Einen 25-minütigen Auftakt planen und Änderungen im Paket abgleichen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7467633,
@@ -677,7 +677,7 @@
       "Angebotsversionen vergleichen und offene Angaben kennzeichnen",
       "Eine Übergabeliste aus überprüften Dateien erstellen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7467349,
@@ -692,7 +692,7 @@
       "Einen Übungsfall mit Lösung entwickeln",
       "Ein Lerncheck-Ergebnis an der Anleitung prüfen"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   },
   {
     "id": 7467455,
@@ -767,6 +767,6 @@
       "Phishing, Fake-Shops und verdächtige Anrufe an Übungsfällen erkennen",
       "Eine Notfallkarte für Kontodiebstahl und Identitätsmissbrauch vorbereiten"
     ],
-    "updated": "2026-12-02"
+    "updated": "2026-12-04"
   }
 ]

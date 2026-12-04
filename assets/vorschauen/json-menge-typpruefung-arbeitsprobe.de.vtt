@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:03.784
+In diesem Beispiel steht die Menge vier in
+Anführungszeichen.
+
+00:00:03.864 --> 00:00:07.823
+So kann die Datei gültiges JSON sein, obwohl
+der Datentyp nicht stimmt.
+
+00:00:08.387 --> 00:00:12.973
+Übertrage die belegte Menge als Zahl. Ändere
+ausschließlich das Mengenfeld.
+
+00:00:13.053 --> 00:00:17.639
+Prüfe die vollständige Ausgabe erneut anhand
+der Anfrage und der Feldregeln.
+
+00:00:18.220 --> 00:00:23.050
+Entferne das Mengenfeld. Die Datei kann
+formal weiterhin gültiges JSON sein.
+
+00:00:23.130 --> 00:00:25.730
+Die Feldprüfung muss die fehlende Menge
+melden.
