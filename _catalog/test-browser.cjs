@@ -119,12 +119,28 @@ async function checkPublicFallbacks(context, page) {
     releaseIndex();
     await context.unroute(index);
   }
-  await context.route(index, route => route.abort());
+  let indexAttempts = 0;
+  await context.route(index, route => {
+    indexAttempts++;
+    return indexAttempts === 1 ? route.abort() : route.fulfill({json: require('../kurse/suchindex.json')});
+  });
   try {
     await page.goto(origin + '/kurse/?q=XVERWEIS');
     assert.ok(await page.locator('#suche-teilbestand').isVisible());
     assert.ok(await page.locator('#katalog-seiten a[rel="next"]').isVisible());
     assert.ok(await page.locator('#suchmaterial a').first().isVisible());
+    const retry = page.getByRole('button', {name: 'Weitere Kurse erneut laden', exact: true});
+    await retry.click();
+    await retry.waitFor({state: 'hidden'});
+    assert.equal(indexAttempts, 2);
+    assert.equal(await page.locator('#kurssuche').inputValue(), 'XVERWEIS');
+    assert.ok(await page.locator('#katalog-seiten').isHidden());
+    const last = require('./courses.json').at(-1);
+    await page.locator('#kurssuche').fill(last.title);
+    const delayedCard = page.locator('.course-card[data-course="' + last.slug + '"]');
+    await delayedCard.getByRole('button', {name: /^Zum Vergleich auswählen/}).click();
+    assert.equal(await delayedCard.getByRole('button', {name: /^Aus Vergleich entfernen/}).getAttribute('aria-pressed'), 'true');
+    await delayedCard.getByRole('button', {name: /^Aus Vergleich entfernen/}).click();
   } finally {
     await context.unroute(index);
   }
@@ -718,6 +734,15 @@ async function checkBrowser() {
       await mobilePage.locator('#praxisbeispiel').scrollIntoViewIfNeeded();
       const mobileBooking = mobilePage.locator('a[data-cta-position="mobile"]');
       await mobileBooking.waitFor({state: 'visible'});
+      if (slug === 'mit-chatgpt-zwei-datenlisten-abgleichen') {
+        await mobilePage.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+        await mobileBooking.waitFor({state: 'hidden'});
+        assert.ok(await mobilePage.locator('a[data-cta-position="hero"]').isVisible());
+        assert.ok(await mobilePage.locator('a[data-cta-position="course_end"]').isVisible());
+        await mobilePage.evaluate(() => { document.documentElement.style.fontSize = ''; });
+        await mobilePage.locator('#praxisbeispiel').scrollIntoViewIfNeeded();
+        await mobileBooking.waitFor({state: 'visible'});
+      }
       await Promise.all([
         mobilePage.waitForURL(expected),
         mobileBooking.tap(),

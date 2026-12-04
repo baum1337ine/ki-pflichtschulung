@@ -20,7 +20,7 @@ from build import (
     render_course_feed, render_practice_feed, site_header, versioned_generated_asset, watch_path,
 )
 from practice_checks import check_area_material, check_practice_material
-from crawl_checks import CRAWLERS, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
+from crawl_checks import CRAWLERS, NOINDEX_ROUTES, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
 
 IMAGE_NAMESPACE = {"image": "http://www.google.com/schemas/sitemap-image/1.1"}
 
@@ -279,12 +279,13 @@ def main():
         page = Page()
         page.feed(contents)
         route = LEGACY_ROUTES.get(filename, "/" + filename.removesuffix("index.html"))
-        if page.canonicals:
+        if route in NOINDEX_ROUTES:
+            assert page.blocks_indexing(page.robots), f"{route}: noindex fehlt ({NOINDEX_ROUTES[route]})"
+            assert not page.canonicals, f"{route}: noindex und Canonical widersprechen der vorgesehenen Ausgabe"
+            assert ORIGIN + route not in locations, filename
+        else:
             page.check_indexable(ORIGIN + route)
             assert page.canonical in locations, filename
-        else:
-            assert filename in LEGACY_ROUTES and page.blocks_indexing(page.robots), filename
-            assert ORIGIN + route not in locations, filename
         assert contents.count('aria-label="Hauptnavigation"') == 1 and site_header(route) in contents, filename
         assert contents.count('aria-label="Fußnavigation"') == 1, filename
         assert page.headlines == 1 and page.title.strip(), filename

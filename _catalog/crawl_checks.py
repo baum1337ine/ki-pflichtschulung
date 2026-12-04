@@ -10,6 +10,13 @@ from urllib.parse import quote, urlsplit
 SITEMAP = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 
+NOINDEX_ROUTES = {
+    "/404.html": "Fehlerseite",
+    "/anfrage/": "Kontaktformular",
+    "/datenschutz.html": "Datenschutzhinweise",
+    "/impressum.html": "Anbieterkennzeichnung",
+}
+
 
 CRAWLERS = {
     "Googlebot": "Google-Suche",

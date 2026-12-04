@@ -23,6 +23,7 @@ async function initializeCatalog() {
   const intents = JSON.parse(document.querySelector('#suchvorschlag-daten').textContent);
   const pages = document.querySelector('#katalog-seiten');
   const indexStatus = document.querySelector('#suche-teilbestand');
+  const retryIndex = document.querySelector('#suche-erneut-laden');
   const hasIndex = Boolean(pages.querySelector('a[rel="next"]'));
   const more = document.querySelector('#katalog-mehr button');
   const pageSize = Number(list.dataset.pageSize);
@@ -104,14 +105,22 @@ async function initializeCatalog() {
     card.querySelector('[data-outcome]').textContent = row.outcome;
     return card;
   }
-  async function loadMoreCards() {
+  async function loadMoreCards(retry = false) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 4000);
-    const response = await fetch(list.dataset.index, {signal: controller.signal}).catch(() => null);
+    const response = await fetch(list.dataset.index, {
+      signal: controller.signal, cache: retry ? 'reload' : 'default'
+    }).catch(() => null);
     const additional = response?.ok ? await response.json().catch(() => null) : null;
     clearTimeout(timer);
-    return Array.isArray(additional) && additional.every(row => row && typeof row.course === 'string')
-      ? additional.map(makeCard) : null;
+    if (!Array.isArray(additional) || !additional.every(row => row && typeof row.course === 'string')) return null;
+    const slugs = new Set(cardElements.map(card => card.dataset.course));
+    const missing = additional.filter(row => {
+      if (slugs.has(row.course)) return false;
+      slugs.add(row.course);
+      return true;
+    });
+    return missing.map(makeCard);
   }
   const pendingIndex = hasIndex ? loadMoreCards() : null;
   let loading = Boolean(pendingIndex);
@@ -534,14 +543,15 @@ async function initializeCatalog() {
   filterCourses();
   const canonicalSelection = writeFilterParameters(new URL(location.href));
   if (canonicalSelection.href !== location.href) history.replaceState(history.state, '', canonicalSelection);
-  if (pendingIndex) {
-    const extra = await pendingIndex;
+  async function finishIndex(request) {
+    const extra = await request;
     loading = false;
     if (extra) {
       cardElements.push(...extra);
       cards.push(...extra.map(prepareCard));
       pages.hidden = true;
       indexStatus.hidden = true;
+      if (extra.length) list.dispatchEvent(new CustomEvent('catalog_cards_added', {detail: extra}));
     } else {
       indexStatus.textContent = 'Die Suche zeigt die erste Katalogseite. Weitere Kurse findest du über die Seitennavigation.';
     }
@@ -549,7 +559,24 @@ async function initializeCatalog() {
     const focused = document.activeElement;
     filterCourses();
     if (focused && list.contains(focused)) focused.focus({preventScroll: true});
-    if (delayedReport) reportSearch(delayedReport);
+    if (delayedReport) {
+      reportSearch(delayedReport);
+      delayedReport = undefined;
+    }
+    return extra !== null;
   }
+  retryIndex.addEventListener('click', async () => {
+    if (loading) return;
+    loading = true;
+    retryIndex.setAttribute('aria-disabled', 'true');
+    indexStatus.textContent = 'Die übrigen Kurse werden erneut geladen.';
+    filterCourses();
+    const success = await finishIndex(loadMoreCards(true));
+    retryIndex.removeAttribute('aria-disabled');
+    if (!success) return;
+    if (document.activeElement === retryIndex) count.focus();
+    retryIndex.hidden = true;
+  });
+  if (pendingIndex && !await finishIndex(pendingIndex)) retryIndex.hidden = false;
   return cardElements;
 }
