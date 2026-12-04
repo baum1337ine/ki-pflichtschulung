@@ -18,23 +18,26 @@ from build import (
     VIDEO_SITEMAP_PATH, course_booking_positions, course_path, demo_path, read_catalog, read_json,
     referral_url, versioned_asset, video_poster, watch_path,
 )
-from crawl_checks import CRAWLERS, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
+from crawl_checks import CRAWLERS, NOINDEX_ROUTES, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
 
 
 class LivePage(CrawlPage):
     def __init__(self):
         super().__init__()
         self.links = {}
+        self.images = {}
 
     def handle_starttag(self, name, attrs):
         super().handle_starttag(name, attrs)
         values = dict(attrs)
         if name == "a" and "data-cta-position" in values:
             self.links[values["data-cta-position"]] = values["href"]
+        if name == "img" and values.get("src"):
+            self.images[values["src"]] = values.get("alt", "")
 
 
-def response_for(url, opener=urllib.request):
-    request = urllib.request.Request(url, headers={"User-Agent": "KI-Pflichtschulung-Websitecheck/1.0", "Cache-Control": "no-cache"})
+def response_for(url, opener=urllib.request, *, agent="KI-Pflichtschulung-Websitecheck/1.0"):
+    request = urllib.request.Request(url, headers={"User-Agent": agent, "Cache-Control": "no-cache"})
     open_url = opener.urlopen if opener is urllib.request else opener.open
     return open_url(request, timeout=16)
 
@@ -174,6 +177,64 @@ def check_crawler_access():
         raise ValueError(f"{path}: HTTP 404 erwartet.")
 
 
+def check_crawl_evidence(courses, live_sitemap):
+    parser = RobotsRules(get(ORIGIN + "/robots.txt").decode("utf-8-sig"))
+    paths = ("/", "/kurse/", *(course_path(course) for course in courses if course["slug"] in (
+        "mit-chatgpt-zwei-datenlisten-abgleichen",
+        "openai-codex-python-praxisprojekt-von-null-bis-release",
+    )))
+    agents = {
+        "Veröffentlichungsprüfung": "KI-Pflichtschulung-Websitecheck/1.0",
+        "Bingbot-Kennung": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+    }
+    for path in paths:
+        url = ORIGIN + path
+        allowed = parser.can_fetch("Bingbot", url)
+        if not allowed or url not in live_sitemap:
+            raise ValueError(f"{url}: Bingbot-Regel erlaubt={allowed}, in Sitemap={url in live_sitemap}")
+        for label, agent in agents.items():
+            audit = RedirectAudit()
+            with response_for(url, urllib.request.build_opener(audit), agent=agent) as response:
+                page = CrawlPage()
+                page.feed(response.read().decode("utf-8"))
+                headers = response.headers.get_all("X-Robots-Tag", [])
+                print(json.dumps({"url": url, "probe": label, "robots_bingbot": allowed,
+                                  "sitemap": url in live_sitemap, "http": response.status,
+                                  "type": response.headers.get_content_type(), "final_url": response.geturl(),
+                                  "redirects": audit.chain, "canonical": page.canonical,
+                                  "meta_robots": page.robots, "x_robots_tag": headers}, ensure_ascii=False))
+                if response.status != 200 or response.geturl() != url or response.headers.get_content_type() != "text/html":
+                    raise ValueError(f"Unerwartete Antwort für {url}")
+                page.check_indexable(url, headers)
+    for path, purpose in NOINDEX_ROUTES.items():
+        if path == "/404.html":
+            continue
+        url = ORIGIN + path
+        page = CrawlPage()
+        page.feed(get(url).decode("utf-8"))
+        if url in live_sitemap or page.canonicals or not page.blocks_indexing(page.robots):
+            raise ValueError(f"{path}: abweichende Indexierungsvorgabe für {purpose}")
+        print(json.dumps({"url": url, "purpose": purpose, "meta_robots": page.robots,
+                          "sitemap": False}, ensure_ascii=False))
+
+
+def check_image_sample(entries):
+    namespace = {"image": "http://www.google.com/schemas/sitemap-image/1.1"}
+    images = [(url, item.text) for url, entry in entries.items() for item in entry.findall("image:image/image:loc", namespace)]
+    for url, image in images[:3]:
+        if not image.startswith(ORIGIN + "/"):
+            raise ValueError(f"Unerwarteter Host für Bild aus der Sitemap: {image}")
+        page = LivePage()
+        page.feed(get(url, indexable_as=url).decode("utf-8"))
+        if not (page.images.get(urlsplit(image).path) or page.images.get(image)):
+            raise ValueError(f"{url}: Sitemap-Bild {image} fehlt im HTML oder hat keinen Alternativtext.")
+        expected = "image/png" if image.endswith(".png") else "image/jpeg"
+        with response_for(image) as response:
+            if response.status != 200 or response.geturl() != image or response.headers.get_content_type() != expected:
+                raise ValueError(f"{image}: Bilddatei oder MIME-Typ weicht ab.")
+            print(f"{image} · {response.status} · {expected} · Bild und Alternativtext im HTML geprüft")
+
+
 def check_index_variants():
     for path, target in (
         ("/kurse/?q=excel&werkzeug=chatgpt&sort=kurz", "/kurse/"),
@@ -235,9 +296,11 @@ def main():
     parser.add_argument("--indexnow", nargs="+", metavar="/PFAD/", help="JSON für geänderte Live-Pfade ausgeben")
     parser.add_argument("--indexnow-since", metavar="GIT-REF", help="Geänderte, exakt live verfügbare Webseiten seit dieser Git-Referenz")
     parser.add_argument("--smoke", action="store_true", help="Wesentliche öffentliche Wege und Varianten prüfen")
+    parser.add_argument("--crawl-evidence", action="store_true", help="Öffentliche Crawl-Signale ohne Aussage zum Bing-Index erfassen")
     parser.add_argument("--media", action="store_true", help="Auch alle veröffentlichten Videodateien, Poster und Untertitel prüfen")
     args = parser.parse_args()
-    live_sitemap = set(sitemap_entries(get(ORIGIN + "/sitemap.xml")))
+    entries = sitemap_entries(get(ORIGIN + "/sitemap.xml"))
+    live_sitemap = set(entries)
     if args.indexnow:
         write_indexnow(args.indexnow, live_sitemap)
         return
@@ -247,6 +310,10 @@ def main():
             write_indexnow(paths, live_sitemap)
         return
     courses, _, _ = read_catalog()
+    if args.crawl_evidence:
+        check_crawl_evidence(courses, live_sitemap)
+        check_image_sample(entries)
+        return
     if args.smoke:
         check_crawler_access()
         check_index_variants()

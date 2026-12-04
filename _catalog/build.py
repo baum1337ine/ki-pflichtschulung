@@ -759,6 +759,7 @@ def render_catalog(courses, topics, tasks, suggestions):
         <a class="action-link" href="/kurse/?q=Dubletten+erkennen">Dubletten erkennen</a>
       </nav>
       <p id="suche-teilbestand" role="status" hidden>Die Suche lädt gerade nur die erste Katalogseite. Weitere Kurse kannst du über die Seitennavigation öffnen.</p>
+      <button type="button" class="reset-button" id="suche-erneut-laden" hidden>Weitere Kurse erneut laden</button>
       <div id="kurswahl">
         <noscript><p>Durchsuche den Katalog über die Seitennavigation oder öffne <a href="/themen/">die Themenübersicht</a>.</p></noscript>
         <details class="course-finder compare-picker" id="kurswahl-assistent" hidden>

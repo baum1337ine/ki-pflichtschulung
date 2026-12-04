@@ -4,10 +4,15 @@
   const buttons = [...document.querySelectorAll('[data-inline-booking] a[data-cta-position]')];
   const visible = new Set();
   const mobile = matchMedia('(max-width: 700px)');
+  const viewport = window.visualViewport;
   let observer;
   function updateScrollSpace() {
-    const height = bar.hidden ? 0 : bar.getBoundingClientRect().height + 12;
-    document.documentElement.style.setProperty('--booking-dock-space', height + 'px');
+    let height = bar.hidden ? 0 : bar.getBoundingClientRect().height;
+    if (height > (viewport?.height || window.innerHeight) / 3 && !bar.contains(document.activeElement)) {
+      bar.hidden = true;
+      height = 0;
+    }
+    document.documentElement.style.setProperty('--booking-dock-space', (height ? height + 12 : 0) + 'px');
   }
 
   function refresh() {
@@ -50,5 +55,6 @@
   });
   if ('ResizeObserver' in window) new ResizeObserver(updateScrollSpace).observe(bar);
   mobile.addEventListener('change', observeButtons);
+  (viewport || window).addEventListener('resize', refresh);
   observeButtons();
 })();
