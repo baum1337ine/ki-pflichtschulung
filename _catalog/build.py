@@ -2754,8 +2754,12 @@ def generate(courses, topics, portrait):
     urls = [f"  <url><loc>{ORIGIN}/kurse/</loc><lastmod>{latest}</lastmod></url>"]
     newest = max((course["listedOn"] for course in recently_listed(courses)), default=SITE_STRUCTURE_UPDATED)
     urls.append(f"  <url><loc>{ORIGIN}{NEW_COURSES}</loc><lastmod>{newest}</lastmod></url>")
+    last_listing_date = max(course.get("listedOn") or SITE_STRUCTURE_UPDATED for course in courses[:CATALOG_PAGE_SIZE])
     for number, start in enumerate(range(CATALOG_PAGE_SIZE, len(courses), CATALOG_PAGE_SIZE), 2):
-        slice_date = max(course["updated"] for course in courses[start:start + CATALOG_PAGE_SIZE])
+        page_courses = courses[start:start + CATALOG_PAGE_SIZE]
+        # A new listing on an earlier page can shift the cards on this page.
+        last_listing_date = max(last_listing_date, *(course.get("listedOn") or SITE_STRUCTURE_UPDATED for course in page_courses))
+        slice_date = max(last_listing_date, *(course["updated"] for course in page_courses))
         urls.append(f"  <url><loc>{ORIGIN}{catalog_page_path(number)}</loc><lastmod>{slice_date}</lastmod></url>")
     last_topic_change = {
         topic_path(topic): max((
