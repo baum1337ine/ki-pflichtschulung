@@ -128,6 +128,334 @@
       "caption": "Original-Kurscover zum deutsch-englischen Fachglossar.",
       "width": 750,
       "height": 422
+    },
+    "eu-ai-act-ki-schulung-pflichtwissen-praxis": {
+      "file": "ergebnis-eu-ai-act-ki-schulung-pflichtwissen-praxis.png",
+      "width": 720,
+      "height": 333,
+      "practiceResult": true,
+      "alt": "Fiktiver Vorgang: Pilotbetrieb möglich. Freigabe unklar: Eingabe pausiert. Ohne menschliche Prüfung: Automatik bleibt aus",
+      "caption": "Entscheidungen für drei Testfälle. Musterergebnis der Arbeitsprobe."
+    },
+    "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
+      "file": "ergebnis-n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Tag und Kennung: Stimmen überein. Uhrzeit: 30 Minuten Abweichung. Entscheidungsnachweis: Bleibt leer",
+      "caption": "Rückfrage vor der Entscheidung. Musterergebnis der Arbeitsprobe."
+    },
+    "claude-code-eine-web-app-mit-regressionstests-umbauen": {
+      "file": "ergebnis-claude-code-eine-web-app-mit-regressionstests-umbauen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Erster Treffer: W-07. Zweiter Treffer: W-03. Gegenprobe: W-12 und W-02 bleiben draußen",
+      "caption": "Erwartete Reihenfolge im Filter. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {
+      "file": "ergebnis-mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Nach Quellenprüfung: V-31 wartet. Nach Freigabe: 1 Eintrag. Bei Wiederholung: Weiterhin 1 Eintrag",
+      "caption": "Ein Vorgang, genau eine Ausgabe. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
+      "file": "ergebnis-mit-ki-einen-stockenden-veranderungsprozess-prufen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Abbruchquote: 20 % → 10 %. Doppelte Abschlüsse: 6 % → 8 %. Nächster Prüfschritt: Übergabe prüfen",
+      "caption": "Zwei Quoten, zwei Richtungen. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {
+      "file": "ergebnis-mit-chatgpt-entscheidungen-und-annahmen-dokumentieren.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Raum A · A1: 3,4 Punkte · buchbar. Raum B · B1: 4,2 Punkte · Termin offen. Vor Auswahl von B: Verfügbarkeit bestätigen",
+      "caption": "Bewertung und Buchbarkeit. Musterergebnis der Arbeitsprobe."
+    },
+    "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {
+      "file": "ergebnis-ki-dokumente-pseudonymisieren-und-restdaten-prufen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Pseudonym PR-071: 4 Fundstellen. Unnötiger Kontext: 1 Angabe. Ergebnis: Aushang verwendbar",
+      "caption": "Prüfung vor dem Aushang. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {
+      "file": "ergebnis-mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Uhrzeit: 11:30 Uhr. Ort: Südschalter. Ersatzschlüssel: Zuständigkeit offen",
+      "caption": "Bestätigter Ablauf und offene Frage. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-chatgpt-lieferantenangebote-vergleichbar-machen": {
+      "file": "ergebnis-mit-chatgpt-lieferantenangebote-vergleichbar-machen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "A · 100 Stück: 172,00 € · rechtzeitig bestätigt. B · 100 Stück: 170,00 € · Ankunft unbestätigt. B mit Skonto: 166,60 € bei erfüllter Bedingung",
+      "caption": "Nettopreise und Liefertermin. Musterergebnis der Arbeitsprobe."
+    },
+    "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
+      "file": "ergebnis-lokale-ki-mit-ollama-modelle-fair-vergleichen.png",
+      "width": 720,
+      "height": 259,
+      "practiceResult": true,
+      "alt": "Ausgabe A: Menge korrekt · Rückgabe offen. Ausgabe B: Zwei fachliche Abweichungen",
+      "caption": "Zwei formal gültige Modellantworten. Musterergebnis der Arbeitsprobe."
+    },
+    "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
+      "file": "ergebnis-mcp-werkzeuge-mit-codex-und-vertragstests-prufen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Feld für Alt-Client: return_by. Strukturierte Ausgabe: 16:00 Uhr. Sichtbare Ausgabe: 16:00 Uhr",
+      "caption": "Vertrag und Anzeige stimmen überein. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-codex-eine-web-app-mehrsprachig-machen": {
+      "file": "ergebnis-mit-codex-eine-web-app-mehrsprachig-machen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Deutsch · Berlin: 18:30 Uhr. Englisch · Berlin: 6:30 PM. Formatprüfung: EUR und Singular bleiben korrekt",
+      "caption": "Ein Termin in zwei Sprachformaten. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-codex-eine-api-dokumentation-bauen-und-testen": {
+      "file": "ergebnis-mit-codex-eine-api-dokumentation-bauen-und-testen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Schema: string · Beispiel A-07. Antwort: A-07. Verbraucher: A-07",
+      "caption": "Derselbe Wert in allen Schritten. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-codex-eine-browser-app-offline-bereitstellen": {
+      "file": "ergebnis-mit-codex-eine-browser-app-offline-bereitstellen.png",
+      "width": 720,
+      "height": 352,
+      "practiceResult": true,
+      "alt": "Aufgabe A: Erledigt. Aufgabe B: Erledigt. Anzeige: 2 erledigte Aufgaben",
+      "caption": "Lokaler Zwischenstand nach Wiederaufruf. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
+      "file": "ergebnis-mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Sollwert aus CSV: 100,00 € netto. Istwert auf Seite 1: 120,00 € netto. Abweichung: 20,00 € zu hoch",
+      "caption": "Prüfbefund für Seite 1. Musterergebnis der Arbeitsprobe."
+    },
+    "gemini-notebook-forschungsstand-mit-quellen-prufen": {
+      "file": "ergebnis-gemini-notebook-forschungsstand-mit-quellen-prufen.png",
+      "width": 720,
+      "height": 353,
+      "practiceResult": true,
+      "alt": "Messung mit Assistenz: 72 %. Absoluter Unterschied: 12 Prozentpunkte. Relativer Unterschied: 20 %",
+      "caption": "Unterschied richtig benennen. Musterergebnis der Arbeitsprobe."
+    },
+    "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {
+      "file": "ergebnis-ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Versandfassung: Donnerstag, 14 Uhr. Interner Vermerk: Separat aufbewahrt. Prüfblatt: Verweis auf bestätigten Beleg",
+      "caption": "Trennung vor dem Versand. Musterergebnis der Arbeitsprobe."
+    },
+    "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {
+      "file": "ergebnis-ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben.png",
+      "width": 720,
+      "height": 340,
+      "practiceResult": true,
+      "alt": "Verfügbar: 15 Minuten. Fehlende Zeit: 10 Minuten. Übergabe: Empfänger und nächster Prüftermin",
+      "caption": "Zeit und Übergabe prüfen. Musterergebnis der Arbeitsprobe."
+    },
+    "personalplanung-mit-ki-skills-und-lernbudget-prufen": {
+      "file": "ergebnis-personalplanung-mit-ki-skills-und-lernbudget-prufen.png",
+      "width": 720,
+      "height": 279,
+      "practiceResult": true,
+      "alt": "Gemeinsame Gruppen: 2 Termine · 4 Trainerstunden. Getrennte Gruppen: 3 Termine · 6 Trainerstunden",
+      "caption": "Zwei Varianten im Vergleich. Musterergebnis der Arbeitsprobe."
+    },
+    "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
+      "file": "ergebnis-ki-im-finanzteam-plan-ist-forecast-und-anomalien.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Mehrbetrag: 6.000 €. Anteil am Plan: 6 %. Nachmeldung: Separat mit Prüfschritt",
+      "caption": "Bestätigte Planabweichung. Musterergebnis der Arbeitsprobe."
+    },
+    "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {
+      "file": "ergebnis-ki-im-personalwesen-kompetenzen-und-feedback-prufen.png",
+      "width": 720,
+      "height": 340,
+      "practiceResult": true,
+      "alt": "Belegt: Offene Fälle nachvollziehbar dokumentieren. Leitungsfunktion: Offen. Werkzeugpflicht: Offen",
+      "caption": "Anforderung mit Beleg. Musterergebnis der Arbeitsprobe."
+    },
+    "ki-fur-customer-success-abwanderung-fruh-erkennen": {
+      "file": "ergebnis-ki-fur-customer-success-abwanderung-fruh-erkennen.png",
+      "width": 720,
+      "height": 340,
+      "practiceResult": true,
+      "alt": "Rückgang: 35 %. 2 Kontakte: 1 bestätigte Episode. Nächster Schritt: Episode und Verlängerung getrennt prüfen",
+      "caption": "Betreuungssignale getrennt halten. Musterergebnis der Arbeitsprobe."
+    },
+    "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {
+      "file": "ergebnis-belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "R-18: Erscheint einmal. Anzahlung: Eigener belegter Betrag. Gesamtbetrag: Aus der Schlussrechnung",
+      "caption": "Belege ohne Doppelzählung. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {
+      "file": "ergebnis-mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "A10: Doppelt vorhanden. C30: Fehlt. Gegenliste: Häufigkeiten pro Soll-ID",
+      "caption": "Beide Befunde hinter der Zeilenzahl. Musterergebnis der Arbeitsprobe."
+    },
+    "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {
+      "file": "ergebnis-einen-lokalen-mcp-server-mit-openai-codex-verbinden.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "ET-103: Treffer. ET-999: Fachlicher Nichttreffer. 103: Eingabefehler",
+      "caption": "Drei getrennte Prüfausgänge. Musterergebnis der Arbeitsprobe."
+    },
+    "ki-agenten-im-buro-mit-freigabepunkten-steuern": {
+      "file": "ergebnis-ki-agenten-im-buro-mit-freigabepunkten-steuern.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Fassung 3: Eigene Prüfung nötig. Freigabe: Für Fassung 3 neu erforderlich. Alter Entwurf: Als Vorversion erkennbar",
+      "caption": "Freigabe eindeutig an Version binden. Musterergebnis der Arbeitsprobe."
+    },
+    "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
+      "file": "ergebnis-widerspruchliche-dokumente-mit-chatgpt-am-original-prufen.png",
+      "width": 720,
+      "height": 286,
+      "practiceResult": true,
+      "alt": "B2 · bestätigt: Freitag, 15:30 Uhr · Raum A. C3 · Rückfrage: Angefragter Wechsel nach Raum C",
+      "caption": "Aushang mit belegter Fundstelle. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {
+      "file": "ergebnis-mit-chatgpt-einen-30-tage-onboardingplan-erstellen.png",
+      "width": 720,
+      "height": 259,
+      "practiceResult": true,
+      "alt": "Tag 5: Ausführbare Vorbereitung. Nach Zugang: Systemaufgabe und Check-in",
+      "caption": "Aufgaben bei offenem Zugang planen. Musterergebnis der Arbeitsprobe."
+    },
+    "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
+      "file": "ergebnis-ein-bestehendes-python-projekt-mit-codex-ubernehmen.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Soll: P-01 und P-02 enthalten. Vorher: Test schlägt fehl. Nach Korrektur: Test besteht",
+      "caption": "Test für die Datumsgrenze. Musterergebnis der Arbeitsprobe."
+    },
+    "json-ausgaben-mit-chatgpt-erzeugen-und-prufen": {
+      "file": "ergebnis-json-ausgaben-mit-chatgpt-erzeugen-und-prufen.png",
+      "width": 720,
+      "height": 333,
+      "practiceResult": true,
+      "alt": "Ursprünglicher Befund: Parsbar, falscher Datentyp. ID: ANF-042. Menge: 3 als Zahl",
+      "caption": "JSON am Original prüfen. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
+      "file": "ergebnis-mit-agents-dateien-verlassliche-codex-auftrage-bauen.png",
+      "width": 720,
+      "height": 340,
+      "practiceResult": true,
+      "alt": "Fall-ID: Erscheint überall. Service · Lager: Rückfrage · Bestandsangabe. Projektstamm: Kontrolllauf für gemeinsame Regel",
+      "caption": "Gemeinsame und lokale Regeln. Musterergebnis der Arbeitsprobe."
+    },
+    "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
+      "file": "ergebnis-chatgpt-antworten-testen-und-prompts-messbar-verbessern.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Zunächst belegt: 50 Stück · Zielerreichung offen. Nachgereichter Wert: 61 Stück insgesamt. Schwellenvergleich: 1 Stück über dem Ziel",
+      "caption": "Zielerreichung mit zwei Datenständen. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-openai-codex-ein-gepruftes-webformular-bauen": {
+      "file": "ergebnis-mit-openai-codex-ein-gepruftes-webformular-bauen.png",
+      "width": 720,
+      "height": 279,
+      "practiceResult": true,
+      "alt": "Aktuelle Menge 0: Export gesperrt. Alte Datei mit Menge 3: Keine neue aktuelle Ausgabe",
+      "caption": "Export bei ungültiger Menge sperren. Musterergebnis der Arbeitsprobe."
+    },
+    "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {
+      "file": "ergebnis-mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen.png",
+      "width": 720,
+      "height": 279,
+      "practiceResult": true,
+      "alt": "Nach Rücknahme von B: T-0 wieder sichtbar. Sortierung aus A: Separater Kontrolltest besteht",
+      "caption": "Eine Änderung gezielt zurücknehmen. Musterergebnis der Arbeitsprobe."
+    },
+    "ki-im-team-einfuhren-kommunikation-mit-chatgpt": {
+      "file": "ergebnis-ki-im-team-einfuhren-kommunikation-mit-chatgpt.png",
+      "width": 720,
+      "height": 313,
+      "practiceResult": true,
+      "alt": "Haupttermin: Bestätigt. Zusatztermin: Offen. Drei Formate: Ankündigung, FAQ und Agenda",
+      "caption": "Termine konsistent kommunizieren. Musterergebnis der Arbeitsprobe."
+    },
+    "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen": {
+      "file": "ergebnis-codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen.png",
+      "width": 720,
+      "height": 259,
+      "practiceResult": true,
+      "alt": "AB-730: Geprüfte Mappe erstellt. AB-731: Offen · Freigabe fehlt",
+      "caption": "Auftragsmappen nach Prüfung. Musterergebnis der Arbeitsprobe."
+    },
+    "interne-schulungen-mit-chatgpt-erstellen": {
+      "file": "ergebnis-interne-schulungen-mit-chatgpt-erstellen.png",
+      "width": 720,
+      "height": 340,
+      "practiceResult": true,
+      "alt": "Fall A: Einschlägige Regel nennen. Fall B: Belegte Rückfrage erhält den Punkt. Erfundene Ausnahme: Kriterium verfehlt",
+      "caption": "Punkte nach belegter Lösung. Musterergebnis der Arbeitsprobe."
+    },
+    "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
+      "file": "ergebnis-daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht.png",
+      "width": 720,
+      "height": 360,
+      "practiceResult": true,
+      "alt": "3 verbuchte Novemberbelege: 260,00 €. RE-04: Offene Angabe · außerhalb der Summe. Ohne Monatsgrenze: 275,00 €",
+      "caption": "Novemberbericht nachrechnen. Musterergebnis der Arbeitsprobe."
+    },
+    "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {
+      "file": "ergebnis-chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen.png",
+      "width": 720,
+      "height": 259,
+      "practiceResult": true,
+      "alt": "8. Dezember: Bestätigter Zieltermin. 15. Dezember: Rückfrage zur Freigabe",
+      "caption": "Briefing mit getrennten Terminarten. Musterergebnis der Arbeitsprobe."
+    },
+    "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
+      "file": "ergebnis-chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft.png",
+      "width": 720,
+      "height": 259,
+      "practiceResult": true,
+      "alt": "Neuer Termin: Freitag, 10 Uhr · gleicher Raum. Antwortfrist: Donnerstagmittag",
+      "caption": "Zwei Sätze mit klaren Angaben. Musterergebnis der Arbeitsprobe."
+    },
+    "digitaler-selbstschutz-konten-geld-identitat-sichern": {
+      "file": "ergebnis-digitaler-selbstschutz-konten-geld-identitat-sichern.png",
+      "width": 720,
+      "height": 352,
+      "practiceResult": true,
+      "alt": "Sofort: Zahlung pausieren. Erste Rückfrage: Bereits bekannte Nummer nutzen. Person unerreichbar: Vereinbarten Ersatzweg nutzen",
+      "caption": "Zahlungsaufforderung unabhängig prüfen. Musterergebnis der Arbeitsprobe."
     }
   }
 }
