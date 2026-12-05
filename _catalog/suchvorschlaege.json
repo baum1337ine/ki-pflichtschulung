@@ -1,29 +1,65 @@
 [
   {
     "queries": ["Doppelte Artikel finden", "Doppelte Artikelnummern in der Inventur finden", "Artikeldubletten prüfen", "Fehlende Artikel in SQLite finden"],
-    "terms": [["artikel", "inventur", "artikelliste", "artikelnummer", "artikelnummern"], ["doppelte", "dubletten", "duplikate", "fehlende"]],
+    "terms": [
+      ["artikel", "inventur", "artikelliste", "artikelnummer", "artikelnummern"],
+      ["doppelte", "dubletten", "duplikate", "fehlende"]
+    ],
     "courses": ["mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen", "mit-chatgpt-zwei-datenlisten-abgleichen"],
-    "resources": [["Fiktive Inventurlisten im Browser abgleichen", "/werkzeuge/csv-abgleich/"]]
+    "resources": [
+      ["Fiktive Inventurlisten im Browser abgleichen", "/werkzeuge/csv-abgleich/"]
+    ]
   },
   {
     "queries": ["SVERWEIS führende Nullen", "Führende Nullen in Excel erhalten", "Excel-Artikelnummern als Text abgleichen", "XVERWEIS führende Nullen"],
-    "terms": [["excel", "sverweis", "xverweis", "powerquery", "artikelliste"], ["fuehrende", "nullen", "textformat"]],
+    "terms": [
+      ["excel", "sverweis", "xverweis", "powerquery", "artikelliste"],
+      ["fuehrende", "nullen", "textformat"]
+    ],
     "exclude": ["pdf", "pdfbericht"],
-    "excelPractice": true,
     "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen"],
-    "resources": [["Excel-Aufgabe mit führenden Nullen", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden"]]
+    "resources": [
+      ["Excel-Aufgabe mit führenden Nullen", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden"]
+    ],
+    "practice": "excel-listen-fuehrende-nullen-abgleichen"
+  },
+  {
+    "queries": ["NotebookLM Quellen prüfen", "NotebookLM für Einsteiger"],
+    "terms": [
+      ["notebooklm"]
+    ],
+    "exclude": ["chatgpt", "ollama", "rag"],
+    "courses": ["notebooklm-fur-einsteiger-quellen-prufen-und-auswerten"],
+    "practice": "notebooklm-quellen-pruefen",
+    "resources": [
+      ["Fiktiven Werkstatttermin mit Quellenbelegen klären", "/artikel/notebooklm-quellen-pruefen/#ausgangsdaten"]
+    ]
   },
   {
     "queries": ["Aktuelle Dokumentversion finden", "Gültige Fassung eines Dokuments erkennen", "Widersprüchliche Dokumentversionen vergleichen"],
-    "terms": [["dokumentversion", "dokumentversionen", "fassung", "version", "richtlinienfassung"], ["aktuelle", "gueltige", "widerspruechliche", "freigegebene", "finden"]],
+    "terms": [
+      ["dokumentversion", "dokumentversionen", "fassung", "version", "richtlinienfassung", "dokument", "dokumente", "fundstellen"],
+      ["aktuelle", "gueltige", "widerspruechliche", "freigegebene", "finden", "widerspruch", "widersprueche", "widerspruchliche", "vergleichen", "quellenbelege"]
+    ],
     "courses": ["widerspruchliche-dokumente-mit-chatgpt-am-original-prufen", "ollama-im-buro-dokumente-lokal-prufen-und-belegen"],
-    "resources": [["Dokumentversionen anhand der Quellen prüfen", "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/"]]
+    "resources": [
+      ["Dokumentversionen anhand der Quellen prüfen", "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/"]
+    ],
+    "practiceExclude": ["notebooklm", "ollama", "gemini", "rag"],
+    "practice": "ki-antworten-mit-fundstellen-pruefen"
   },
   {
     "queries": ["Python CSV Spalten prüfen", "Fehlende CSV-Spalten in Python erkennen", "Python CSV Import testen", "Leere Menge im CSV-Import erkennen"],
-    "terms": [["python", "codex"], ["csv", "csvimport", "spalten"]],
+    "terms": [
+      ["python", "codex"],
+      ["csv", "csvimport", "spalten", "wareneingang", "wareneingangspruefer"]
+    ],
     "courses": ["openai-codex-python-praxisprojekt-von-null-bis-release", "softwaretests-mit-codex-vom-fehler-zum-regressionstest"],
-    "resources": [["CSV-Import mit Testdaten nachprüfen", "/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe"]]
+    "resources": [
+      ["CSV-Import mit Testdaten nachprüfen", "/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe"]
+    ],
+    "practiceExclude": ["pdf", "pdfbericht"],
+    "practice": "ki-generierten-python-csv-import-pruefen"
   },
   {
     "queries": ["Zwei Excel-Listen abgleichen", "Excel-Listen auf Mengenabweichungen prüfen"],
@@ -32,32 +68,52 @@
       ["artikelnummer", "artikelnummern", "sku", "schluessel", "abgleich", "abgleichen", "vergleichen", "bestandsliste", "inventur", "doppelte", "dubletten", "abweichung", "abweichungen"]
     ],
     "exclude": ["pdf", "pdfbericht", "python", "sql", "sqlite"],
-    "excelPractice": true,
+    "practiceExclude": ["lieferantenangebote", "lieferantenangebot", "skonto", "fracht"],
     "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen"],
     "resources": [
       ["Eigene CSV-Dateien direkt abgleichen", "/werkzeuge/csv-abgleich/"],
       ["Excel-Listen mit Testdaten vergleichen", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe"]
-    ]
+    ],
+    "practice": "excel-listen-fuehrende-nullen-abgleichen"
   },
   {
     "queries": ["PDF mit CSV prüfen", "Zahlen aus einer PDF nachrechnen", "PDF gegen Excel prüfen"],
     "terms": [
       ["pdf", "pdfbericht"],
-      ["csv", "excel", "tabelle", "tabellen", "kontrollieren", "bericht", "abnehmen", "pruefen"]
+      ["csv", "excel", "tabelle", "tabellen", "kontrollieren", "bericht", "abnehmen", "pruefen", "nachrechnen", "summenfehler", "monatsbericht"]
     ],
     "courses": ["mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen"],
-    "resources": [["PDF-Bericht an den CSV-Quelldaten prüfen", "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"]]
+    "resources": [
+      ["PDF-Bericht an den CSV-Quelldaten prüfen", "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"]
+    ],
+    "practice": "pdf-monatsbericht-anhand-csv-pruefen"
+  },
+  {
+    "queries": ["CSV-Monatsbericht nachrechnen", "Belege für den Monatsbericht prüfen"],
+    "terms": [
+      ["csv", "beleg", "belege", "belegen", "buchungen"],
+      ["monatsbericht", "monatsabschluss", "novemberbelege"]
+    ],
+    "exclude": ["pdf", "pdfbericht", "python", "sql", "sqlite"],
+    "courses": ["daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht"],
+    "practice": "csv-monatsbericht-nachrechnen",
+    "resources": [
+      ["Monatsbericht aus sechs Belegen nachrechnen", "/praxis/csv-monatsbericht-nachrechnen/#aufgabe"]
+    ]
   },
   {
     "terms": [
       ["angebot", "angebote", "lieferanten", "lieferantenangebot", "lieferantenangebote", "lieferkosten", "fracht", "skonto", "einkauf", "beschaffung"],
-      ["skonto", "rabatt", "zahlungsfrist", "stueckpreis", "liefertermin", "fracht", "vergleichen", "vergleich", "ki", "chatgpt"]
+      ["skonto", "rabatt", "zahlungsfrist", "stueckpreis", "liefertermin", "fracht", "vergleichen", "vergleich", "ki", "chatgpt", "frachtkosten", "nettopreis", "umrechnen", "nachrechnen"]
     ],
     "courses": ["mit-chatgpt-lieferantenangebote-vergleichbar-machen"],
     "resources": [
       ["Skonto, Fracht und Ankunft am Übungsangebot prüfen", "/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#aufgabe"],
       ["KI im Einkauf anwenden", "/themen/ki-im-einkauf/"]
-    ]
+    ],
+    "practiceExclude": ["sql", "sqlite", "python", "pdf", "pdfbericht"],
+    "queries": ["Lieferantenangebote vergleichen", "Lieferkosten und Skonto vergleichen"],
+    "practice": "lieferantenangebote-auf-100-stueck-umrechnen"
   },
   {
     "terms": [
@@ -65,15 +121,33 @@
       ["schulung", "trainieren", "lernen", "ki", "recruiting", "feedback", "personalplanung"]
     ],
     "courses": ["ki-im-personalwesen-kompetenzen-und-feedback-prufen", "personalplanung-mit-ki-skills-und-lernbudget-prufen", "interne-schulungen-mit-chatgpt-erstellen"],
-    "resources": [["Fiktive Personalplanung ausprobieren", "/themen/ki-im-personal/#aufgabe"]]
+    "resources": [
+      ["Fiktive Personalplanung ausprobieren", "/themen/ki-im-personal/#aufgabe"]
+    ]
   },
   {
     "terms": [
       ["chatgpt"],
-      ["anfaenger", "einsteiger", "einstieg", "anfang", "grundlagen", "starten", "unerfahren"]
+      ["anfaenger", "einsteiger", "einstieg", "anfang", "grundlagen", "starten", "unerfahren", "alltagsaufgaben", "mitmachheft"]
     ],
     "courses": ["chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft"],
-    "resources": []
+    "resources": [],
+    "practiceExclude": ["excel", "csv", "pdf", "pdfbericht", "python", "codex", "notebooklm", "ollama", "gemini", "rag"],
+    "queries": ["ChatGPT Kurs für absolute Anfänger", "ChatGPT im Büro für Einsteiger"],
+    "practice": "chatgpt-im-buero-lernen"
+  },
+  {
+    "queries": ["KI-Einsatz freigeben", "EU AI Act KI-Kompetenz", "KI-Schulung Pflicht im Betrieb"],
+    "terms": [
+      ["ki", "ai", "eu", "pflichtschulung", "freigabefaelle"],
+      ["act", "freigabe", "freigeben", "pflicht", "pflichtschulung", "pflichtwissen", "kompetenz", "pilot", "freigabefaelle"]
+    ],
+    "exclude": ["n8n", "agent", "agenten", "automatisierung", "schulungsnachweis", "vorlage"],
+    "courses": ["eu-ai-act-ki-schulung-pflichtwissen-praxis"],
+    "practice": "ki-einsatz-freigabe-pruefen",
+    "resources": [
+      ["Drei fiktive Freigabefälle prüfen", "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe"]
+    ]
   },
   {
     "terms": [

@@ -572,6 +572,85 @@ async function checkExcelBookingJourney(context) {
   }
 }
 
+async function checkPracticeBookingJourneys(context) {
+  const cases = [
+    ['NotebookLM Quellen prüfen', 'artikel/notebooklm-quellen-pruefen',
+      'notebooklm-fur-einsteiger-quellen-prufen-und-auswerten', /Runde zwei.*Werkraum B/s],
+    ['ChatGPT Kurs für absolute Anfänger', 'artikel/chatgpt-im-buero-lernen',
+      'chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft', /88 EUR/],
+    ['KI-Einsatz freigeben', 'praxis/ki-einsatz-freigabe-pruefen',
+      'eu-ai-act-ki-schulung-pflichtwissen-praxis', /T2.*Eingabe pausieren/s],
+    ['Python CSV Spalten prüfen', 'praxis/ki-generierten-python-csv-import-pruefen',
+      'openai-codex-python-praxisprojekt-von-null-bis-release', /Griff, rot/],
+    ['Aktuelle Dokumentversion finden', 'praxis/ki-antworten-mit-fundstellen-pruefen',
+      'widerspruchliche-dokumente-mit-chatgpt-am-original-prufen', /15:30 Uhr/],
+    ['Lieferantenangebote vergleichen', 'praxis/lieferantenangebote-auf-100-stueck-umrechnen',
+      'mit-chatgpt-lieferantenangebote-vergleichbar-machen', /172,00 €.*166,60 €/s],
+    ['PDF gegen Excel prüfen', 'praxis/pdf-monatsbericht-anhand-csv-pruefen',
+      'mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen', /20,00 € zu hoch/],
+    ['CSV-Monatsbericht nachrechnen', 'praxis/csv-monatsbericht-nachrechnen',
+      'daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht', /260,00 €/],
+  ];
+  const page = await context.newPage();
+  await page.setViewportSize({width: 320, height: 640});
+  const handoffs = [];
+  await page.route('https://www.udemy.com/**', route => {
+    handoffs.push(route.request().url());
+    return route.fulfill({contentType: 'text/html', body: '<h1>Udemy-Testziel</h1>'});
+  });
+  try {
+    for (const [query, path, slug, expected] of cases) {
+      const course = require('./courses.json').find(record => record.slug === slug);
+      const destination = 'https://www.udemy.com/course/' + (course.udemySlug || slug) + '/?referralCode=' + course.referralCode;
+      const practice = origin + '/' + path + '/';
+      const article = path.startsWith('artikel/');
+      const start = article ? '#ausgangsdaten' : '#aufgabe';
+      const solution = article ? '#soll-ergebnis' : '#loesung';
+      await page.goto(origin + '/kurse/?' + new URLSearchParams({q: query}));
+      const searchCard = page.locator('[data-search-practice]:visible');
+      const taskLink = searchCard.getByRole('link', {name: 'Kostenlose Arbeitsprobe starten'});
+      assert.equal(await taskLink.getAttribute('href'), '/' + path + '/' + start, query);
+      await taskLink.press('Enter');
+      await page.waitForURL(practice + start);
+      if (article) {
+        await page.getByRole('link', {name: 'Aufgabe Schritt für Schritt bearbeiten'}).press('Enter');
+        await page.waitForURL(practice + '#durchfuehrung');
+      }
+      await page.getByRole('link', {name: 'Ergebnis mit der Musterlösung vergleichen'}).press('Enter');
+      await page.waitForURL(practice + solution);
+      assert.match(await page.locator(solution).innerText(), expected, query);
+      await page.getByRole('link', {name: 'Im passenden Kurs weiterüben'}).press('Enter');
+      await page.waitForURL(practice + '#weiterlernen');
+      const offer = page.locator('#weiterlernen');
+      const position = article ? 'guide_result' : 'practice_end';
+      const booking = offer.locator('[data-cta-position="' + position + '"]');
+      assert.equal(await offer.locator('a[href="/kurse/' + slug + '/"]').count(), 1, query);
+      assert.equal(await booking.getAttribute('href'), destination, query);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, query);
+      await booking.press('Enter');
+      await page.waitForURL(destination);
+      assert.equal(handoffs.at(-1), destination, query);
+    }
+    assert.equal(handoffs.length, cases.length);
+
+    await page.goto(origin + '/kurse/');
+    const search = page.getByLabel('Kurse und Materialien suchen');
+    const cards = page.locator('[data-search-practice]:visible');
+    for (const query of ['NotebookLM und ChatGPT vergleichen', 'Excel-Formeln für ein Diagramm',
+      'KI-Schulungsnachweis Vorlage Word', 'n8n KI-Freigabe', '']) {
+      await search.fill(query);
+      assert.equal(await cards.count(), 0, query);
+    }
+    await search.fill('NotebookLM Quellen prüfen');
+    assert.equal(await cards.count(), 1);
+    await page.getByRole('button', {name: 'Filter öffnen', exact: true}).click();
+    await page.locator('#werkzeug').selectOption('codex');
+    assert.equal(await cards.count(), 0, 'Werkzeugfilter muss zur Arbeitsprobe passen');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
@@ -596,6 +675,7 @@ async function checkBrowser() {
     await checkMobileTextZoom(context);
     await checkCourseHero(context);
     await checkExcelBookingJourney(context);
+    await checkPracticeBookingJourneys(context);
 
     await page.goto(origin + '/');
     const banner = page.locator('.analytics-settings');

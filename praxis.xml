@@ -19,7 +19,7 @@
     <title>CSV-Monatsbericht nachrechnen und Abweichungen belegen</title>
     <link href="https://ki-pflichtschulung.online/praxis/csv-monatsbericht-nachrechnen/"/>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-03T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>Rechne einen fiktiven CSV-Monatsbericht nach. Filtere nach Monat und Buchungsstatus und dokumentiere fehlende Beträge getrennt von der Summe.</summary>
   </entry>
   <entry>
@@ -51,7 +51,7 @@
     <title>Lieferantenangebote auf 100 Stück umrechnen</title>
     <link href="https://ki-pflichtschulung.online/praxis/lieferantenangebote-auf-100-stueck-umrechnen/"/>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-03T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>Rechne zwei fiktive Lieferantenangebote auf 100 Stück um. Vergleiche Nettopreis, Fracht, Skonto und den bestätigten Ankunftstermin mit Beispieldatei.</summary>
   </entry>
   <entry>
@@ -59,7 +59,7 @@
     <title>Einen PDF-Monatsbericht anhand der CSV prüfen</title>
     <link href="https://ki-pflichtschulung.online/praxis/pdf-monatsbericht-anhand-csv-pruefen/"/>
     <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-03T00:00:00Z</updated>
+    <updated>2026-12-05T00:00:00Z</updated>
     <summary>Prüfe einen fiktiven PDF-Monatsbericht anhand fünf CSV-Zeilen. Rechne Gutschrift und Dublette unabhängig nach und dokumentiere die Abweichung.</summary>
   </entry>
 </feed>

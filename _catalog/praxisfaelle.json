@@ -200,7 +200,13 @@
     "nextTask": [
       "Eine fertige PDF am CSV-Original prüfen",
       "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"
-    ]
+    ],
+    "journey": {
+      "title": "Einen Monatsbericht aus CSV nachrechnen",
+      "summary": "Prüfe sechs Belege und rechne nach, welche Beträge in den Novemberbericht gehören.",
+      "outcome": "Aus CSV-Daten einen Monatsbericht erstellen"
+    },
+    "updated": "2026-12-05"
   },
   {
     "slug": "ki-antworten-mit-fundstellen-pruefen",
@@ -276,7 +282,13 @@
     "nextTask": [
       "Eingaben und Freigabe für eine neue Aufgabe prüfen",
       "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe"
-    ]
+    ],
+    "journey": {
+      "title": "Widersprüchliche Dokumente am Original prüfen",
+      "summary": "Klär mit drei fiktiven Quellen, welcher Termin und welcher Raum bestätigt sind.",
+      "outcome": "Mit ChatGPT ein Belegregister anlegen"
+    },
+    "updated": "2026-12-05"
   },
   {
     "slug": "ki-generierten-python-csv-import-pruefen",
@@ -366,7 +378,13 @@
     "nextTask": [
       "In einem bestehenden Projekt die Datumsgrenze testen",
       "/kurse/ein-bestehendes-python-projekt-mit-codex-ubernehmen/#mitmachbeispiel"
-    ]
+    ],
+    "journey": {
+      "title": "Einen Python-CSV-Import abnehmen",
+      "summary": "Teste einen Import an vier Sollwerten, darunter einer echten Null und einem fehlenden Wert.",
+      "outcome": "Mit Codex einen Python-Prüfer bis zum Release bauen"
+    },
+    "updated": "2026-12-05"
   },
   {
     "slug": "ki-einsatz-freigabe-pruefen",
@@ -378,7 +396,7 @@
     "topic": "compliance",
     "course": "eu-ai-act-ki-schulung-pflichtwissen-praxis",
     "guide": "/artikel/kundendaten-in-chatgpt/",
-    "related": "Der Kurs ordnet typische Risiken im KI-Arbeitsalltag ein und zeigt, wie du Aufgaben und Zuständigkeiten beschreibst.",
+    "related": "Im Udemy-Kurs prüfst du an einer fiktiven Kundenanfrage, welche Eingaben für einen sicheren KI-Test geeignet sind. Du hältst Verwendungszweck und nächste Prüfschritte in einem Vermerk fest.",
     "image": "/artikel/ist-ki-schulung-pflicht/video-vorschau.jpg",
     "terms": [
       "soll-ergebnis",
@@ -436,7 +454,13 @@
     "nextTask": [
       "Einen konkreten Lernbedarf im Team prüfen",
       "/themen/ki-im-personal/#aufgabe"
-    ]
+    ],
+    "journey": {
+      "title": "Einen KI-Einsatz vor der Freigabe prüfen",
+      "summary": "Entscheide bei drei fiktiven Kundenanfragen, wann das Team starten kann und was es zuerst klären muss.",
+      "outcome": "KI-Risiken einordnen und einen Prüfvermerk schreiben"
+    },
+    "updated": "2026-12-05"
   },
   {
     "slug": "lieferantenangebote-auf-100-stueck-umrechnen",
@@ -512,7 +536,13 @@
     "nextTask": [
       "Plan, Ist und offene Meldungen abgleichen",
       "/themen/ki-im-controlling/#aufgabe"
-    ]
+    ],
+    "journey": {
+      "title": "Zwei Lieferantenangebote vergleichbar machen",
+      "summary": "Berechne den Preis für 100 Stück mit Fracht und Skonto und prüfe die bestätigte Ankunft.",
+      "outcome": "Mit ChatGPT eine Angebotsmatrix erstellen"
+    },
+    "updated": "2026-12-05"
   },
   {
     "slug": "pdf-monatsbericht-anhand-csv-pruefen",
@@ -592,6 +622,12 @@
     "nextTask": [
       "Weitere Datenfehler im Monatsbericht prüfen",
       "/lernwege/daten-pruefen/#aufgabe"
-    ]
+    ],
+    "journey": {
+      "title": "Einen Rechenfehler im PDF-Bericht belegen",
+      "summary": "Vergleiche fünf CSV-Zeilen mit dem PDF und prüfe den Einfluss von Gutschrift und Dublette.",
+      "outcome": "Mit Codex einen A4-Bericht bauen und abnehmen"
+    },
+    "updated": "2026-12-05"
   }
 ]

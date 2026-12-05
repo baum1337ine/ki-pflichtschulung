@@ -4,7 +4,13 @@
     "topic": "chatgpt",
     "title": "Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen",
     "description": "Prüfe vier widersprüchliche Quellen in Gemini Notebook (NotebookLM) und erstelle ein Briefing, das den Raumwechsel bei gleicher Uhrzeit belegt.",
-    "updated": "2026-12-02",
+    "updated": "2026-12-05",
+    "journey": {
+      "title": "Quellen mit NotebookLM prüfen",
+      "summary": "Vergleiche vier kurze Quellen und belege, wann der Termin stattfindet und welcher Raum freigegeben ist.",
+      "outcome": "Mit NotebookLM ein Briefing mit Quellenbelegen schreiben",
+      "copy": "Im Udemy-Kurs prüfst du für ein fiktives Repair-Café Raum und Startzeit. Du erstellst für das Empfangsteam ein Briefing mit zwei belegten Angaben und erklärst die Abweichung zur älteren Vorlage."
+    },
     "course": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
     "intro": "Ein späterer Hinweis kann einen alten Plan ergänzen, ohne ihn zu ersetzen. In dieser Übung zu einem fiktiven Werkstatttermin prüfst du Termin, Uhrzeit und Raum einzeln. Am Ende hält ein kurzes Briefing fest, was bestätigt ist und auf welcher Fundstelle die Angabe beruht. Der vierte Text zeigt anschließend, ob dein Briefing eine gezielte Änderung korrekt übernimmt.",
     "sample": "[P1] Plan_v1.txt · Entwurf vom 10. Mai\nVorschlag für den Werkstatttermin am 18. Mai, 17 Uhr, in Werkraum A.\n\n[E2] Entscheidung.txt · Freigegeben am 12. Mai\nDer Werkstatttermin findet am 19. Mai um 18 Uhr in Werkraum A statt.\n\n[R3] Raumhinweis.txt · Offene Meldung vom 14. Mai\nWerkraum B ist als Ersatz angefragt. Eine Zusage steht aus.\n\n[R4] Raumbestaetigung.txt · Zusatz für die Gegenprobe\nFür den 19. Mai um 18 Uhr ist Werkraum B bestätigt. Die Freigabe vom 12. Mai wird nur beim Raum geändert.",
@@ -312,8 +318,15 @@
     "title": "ChatGPT im Büro lernen: drei Aufgaben für den Einstieg",
     "description": "Schreibe eine Terminänderung, prüfe einen Betrag und kennzeichne einen offenen Termin. Alle drei Fälle verwenden fiktive Arbeitsdaten.",
     "summary": "Eine verlässliche KI-Aufgabe beginnt mit überprüfbaren Ausgangsdaten. Prüfe bei jeder Ausgabe Namen, Zahlen und Zusagen am Original.",
-    "updated": "2026-12-04",
+    "updated": "2026-12-05",
+    "journey": {
+      "title": "Drei Büroaufgaben mit ChatGPT ausprobieren",
+      "summary": "Schreibe eine Terminänderung, rechne Preis und Versand nach und kennzeichne einen offenen Termin.",
+      "outcome": "ChatGPT an zehn Alltagsaufgaben üben",
+      "copy": "Im Udemy-Kurs übst du mit einem Mitmachheft. Bei einem Angebotsvergleich prüfst du etwa Preis und Versand und hältst einen offenen Liefertermin als Rückfrage fest."
+    },
     "published": "2026-12-04",
+    "packageUpdated": "2026-12-04",
     "course": "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft",
     "intro": "Arbeite mit diesen fiktiven Ausgangsdaten und halte dein Prüfergebnis fest.",
     "sample": "A: Treffen bisher Donnerstag 14 Uhr, neu Freitag 10 Uhr, gleicher Raum.\nB: 79 EUR Preis, 9 EUR Versand.\nC: 8. Dezember bestätigt, 15. Dezember als Alternative erwogen.",
