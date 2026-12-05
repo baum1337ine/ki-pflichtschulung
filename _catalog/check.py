@@ -47,6 +47,7 @@ class Page(CrawlPage):
         self.second_headings = []
         self.in_second_heading = False
         self.booking_positions = {}
+        self.hero_practice = None
         self.catalog_practices = {}
         self.structured_data = []
         self.json_ld = None
@@ -75,6 +76,9 @@ class Page(CrawlPage):
                 slug = attributes["data-catalog-practice"]
                 assert slug not in self.catalog_practices, slug
                 self.catalog_practices[slug] = attributes["href"]
+            if attributes.get("data-practice-position") == "hero":
+                assert self.hero_practice is None
+                self.hero_practice = attributes["href"]
         if name in ("img", "script", "source", "track") and "src" in attributes:
             self.links.append((attributes["src"], ""))
         if name == "video" and "poster" in attributes:
@@ -534,6 +538,7 @@ def main():
         course_page = pages[path]
         slug = course["slug"]
         target = urlsplit(catalog_practices[slug])
+        assert course_page.hero_practice and urljoin(path, course_page.hero_practice) == target.geturl(), path
         target_page = pages[target.path]
         assert target.fragment in target_page.ids, path
         if target.path.startswith(PRACTICE):

@@ -758,12 +758,12 @@ def search_practice_card(resource, href):
     slug = resource["slug"]
     return f"""      <section class="resource-card" data-search-practice="{slug}" aria-labelledby="suchpraxis-{slug}" hidden>
         <h2 id="suchpraxis-{slug}">{escape(journey["title"])}</h2>
-        <p>{escape(journey["summary"])}</p>
         <p><a class="button button-dark" href="{href}">Kostenlose Arbeitsprobe starten</a></p>
+        <p>{escape(journey["summary"])}</p>
       </section>"""
 
 
-def render_catalog(courses, topics, tasks, suggestions, search_practices):
+def render_catalog(courses, topics, tasks, suggestions, practice_resources):
     counts = Counter(course["topic"] for course in courses)
     descriptions = "Vergleiche deutschsprachige Udemy-Kurse nach Thema, Werkzeug, Niveau und Videolänge. Starte zu jedem Kurs direkt eine kostenlose Arbeitsprobe."
     options = "\n".join(
@@ -781,14 +781,13 @@ def render_catalog(courses, topics, tasks, suggestions, search_practices):
     for suggestion in suggestions:
         for slug in suggestion["courses"]:
             query_aliases.setdefault(slug, []).extend(suggestion.get("queries", ()))
-    practice_entries = {resource["course"]: (href, resource["journey"]["title"])
-                        for resource, href in search_practices.values()}
-    practice_entries[EXCEL_COURSE] = EXCEL_PRACTICE_PATH + "#import-test", "Zwei Excel-Listen abgleichen"
+    practice_titles = {href: resource["journey"]["title"] for resource, href in practice_resources.values()}
+    practice_titles[EXCEL_PRACTICE_PATH + "#import-test"] = "Zwei Excel-Listen abgleichen"
     catalog_courses = []
     for course in courses:
         slug = course["slug"]
-        default = course_path(course) + "#mitmachbeispiel", course["lesson_example"]["title"]
-        href, outcome = practice_entries.get(slug, default)
+        href = absolute_sample_path(course, course["evidence"])
+        outcome = practice_titles.get(href, course["lesson_example"]["title"])
         catalog_courses.append({
             **course, "task_keys": course["tasks"],
             "task_search": " ".join(task["search"] for task in course["tasks"].values()),
@@ -800,8 +799,9 @@ def render_catalog(courses, topics, tasks, suggestions, search_practices):
     additional_cards = [card_data(course, topics) for course in catalog_courses[CATALOG_PAGE_SIZE:]]
     index = json.dumps(additional_cards, ensure_ascii=False, separators=(",", ":")) + "\n"
     index_url = versioned_generated_asset(CATALOG_INDEX, index)
+    featured = {suggestion.get("practice") for suggestion in suggestions}
     practice_cards = "\n".join(search_practice_card(resource, href)
-                               for resource, href in search_practices.values())
+                               for slug, (resource, href) in practice_resources.items() if slug in featured)
     body = f"""    <section class="page-hero catalog-hero">
       <div class="wrap">
         {breadcrumb([("Startseite", "/")], "Kurse")}
@@ -831,14 +831,15 @@ def render_catalog(courses, topics, tasks, suggestions, search_practices):
       </form>
       <nav id="excel-suchaufgaben" class="resource-card" aria-label="Excel-Aufgaben" data-search-practice="{EXCEL_PRACTICE}" hidden>
         <h2>Zwei Excel-Listen abgleichen</h2>
-        <p>Vergleiche neun fiktive Zeilen und prüfe führende Nullen, Mehrfachtreffer und Mengenabweichungen.</p>
         <p><a class="button button-dark" href="{EXCEL_PRACTICE_PATH}#import-test">Kostenlose Excel-Arbeitsprobe starten</a></p>
+        <p>Vergleiche neun fiktive Zeilen und prüfe führende Nullen, Mehrfachtreffer und Mengenabweichungen.</p>
         <div class="course-jump">
           <a class="action-link" href="{CSV_TOOL}">Eigene Dateien abgleichen</a>
           <a class="action-link" href="{EXCEL_PRACTICE_PATH}#power-query">Führende Nullen mit Power Query erhalten</a>
         </div>
       </nav>
 {practice_cards}
+      <p id="suchtreffer-arbeitsprobe" hidden><a class="button button-dark" data-result-practice>Arbeitsprobe starten</a></p>
       <section id="suchmaterial" class="resource-card search-material" aria-labelledby="suchmaterial-titel" hidden>
         <h2 id="suchmaterial-titel">Kostenlose Materialien auf dieser Website</h2><ul class="text-links"></ul>
       </section>
@@ -1076,6 +1077,13 @@ def render_topic(key, topic, courses, topics):
     learning = ""
     if first:
         sample = absolute_sample_path(first, first["evidence"])
+        sample_route = sample.partition("#")[0]
+        if sample_route.startswith(PRACTICE):
+            solution_id = "loesung"
+        elif sample_route.startswith("/artikel/"):
+            solution_id = "soll-ergebnis"
+        else:
+            solution_id = "praxis-ergebnis" if first["lesson_example"].get("basedOnPractice") else "mitmach-ergebnis"
         second = next((course for course in matching if course is not first), None)
         next_course = (f'<li><a href="{course_path(second)}">Vertiefung: {escape(second["title"])}</a></li>'
                        if second else '<li><a href="/kurse/">Zum vollständigen Katalog</a></li>')
@@ -1083,7 +1091,7 @@ def render_topic(key, topic, courses, topics):
           <h2>Mit einer Aufgabe beginnen</h2>
           <ol class="steps">
             <li><a href="{sample}">Ausgangsdaten und Aufgabe öffnen</a></li>
-            <li><a href="{course_path(first)}#praxis-ergebnis">Ergebnis und Prüfweg vergleichen</a></li>
+            <li><a href="{sample_route}#{solution_id}">Ergebnis und Prüfweg vergleichen</a></li>
             <li><a href="{course_path(first)}">Kursinhalt und Voraussetzungen ansehen</a></li>
             {next_course}
           </ol>
@@ -2847,9 +2855,9 @@ def generate(courses, topics, portrait):
             raise ValueError(f"Ungültige Kurswahl-Aufgabe: {key}")
     practice_resources = [(case, practice_path(case) + "#aufgabe") for case in cases]
     practice_resources.extend((guide, f'/artikel/{guide["slug"]}/#ausgangsdaten') for guide in guides)
-    search_practices = {resource["slug"]: (resource, href)
-                        for resource, href in practice_resources if resource.get("journey")}
-    practice_owners = {slug: resource["course"] for slug, (resource, _) in search_practices.items()}
+    practice_resources = {resource["slug"]: (resource, href)
+                          for resource, href in practice_resources if resource.get("journey")}
+    practice_owners = {slug: resource["course"] for slug, (resource, _) in practice_resources.items()}
     practice_owners[EXCEL_PRACTICE] = EXCEL_COURSE
     for suggestion in suggestions:
         if not set(suggestion["courses"]) <= by_slug.keys():
@@ -2857,8 +2865,11 @@ def generate(courses, topics, portrait):
         practice = suggestion.get("practice")
         if practice and (practice not in practice_owners or practice_owners[practice] != suggestion["courses"][0]):
             raise ValueError(f"Suchvorschlag und Arbeitsprobe müssen zum selben Kurs führen: {practice}")
-    if set(practice_owners) != {suggestion.get("practice") for suggestion in suggestions if suggestion.get("practice")}:
-        raise ValueError("Jede hervorgehobene Arbeitsprobe braucht einen Suchvorschlag")
+        if practice:
+            owner = practice_owners[practice]
+            target = EXCEL_PRACTICE_PATH + "#import-test" if practice == EXCEL_PRACTICE else practice_resources[practice][1]
+            if absolute_sample_path(by_slug[owner], evidence.get(owner)) != target:
+                raise ValueError(f"Kurssuche und Kurskopf brauchen dieselbe Arbeitsprobe: {owner}")
     for course in courses:
         course["tasks"] = {key: task for key, task in tasks.items() if course["slug"] in task["courses"]}
         course["evidence"] = evidence.get(course["slug"])
@@ -2905,7 +2916,7 @@ def generate(courses, topics, portrait):
         "redaktion/index.html": render_editorial(),
         PRACTICE_FEED.lstrip("/"): render_practice_feed(cases),
     }
-    catalog_outputs = render_catalog(courses, topics, tasks, suggestions, search_practices)
+    catalog_outputs = render_catalog(courses, topics, tasks, suggestions, practice_resources)
     outputs.update(catalog_outputs)
     outputs.update({
         area_path(slug).lstrip("/") + "index.html": render_area(slug, area, by_slug)

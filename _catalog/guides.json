@@ -144,7 +144,14 @@
     "topic": "chatgpt",
     "title": "ChatGPT-Antworten mit drei Gegenproben prüfen",
     "description": "Vergleiche zwei ChatGPT-Prompts mit drei Prüffragen. Prüfe das Ziel von 60 Stück zuerst mit fehlender Angabe und dann mit der bestätigten Summe von 61.",
-    "updated": "2026-12-02",
+    "updated": "2026-12-05",
+    "published": "2026-12-02",
+    "journey": {
+      "title": "ChatGPT-Antworten an einer offenen Menge prüfen",
+      "summary": "Vergleiche zwei Prompts und prüfe, wann die Daten eine Aussage über das Erreichen des Ziels tragen.",
+      "outcome": "Formale und fachliche Fehler in ChatGPT-Antworten auseinanderhalten",
+      "copy": "Im Udemy-Kurs vergleichst du Wortzählung und fachliche Prüfung. Du dokumentierst, weshalb eine Antwort bei einer formalen Anforderung scheitern und inhaltlich trotzdem richtig sein kann."
+    },
     "course": "chatgpt-antworten-testen-und-prompts-messbar-verbessern",
     "intro": "Eine überzeugende Formulierung ist bei der Prüfung einer KI-Antwort nur der Anfang. Das fiktive Messprotokoll zeigt drei Aufgaben mit unterschiedlichen Anforderungen. Eine Frage lässt sich direkt ablesen, eine erfordert eine Rechnung und bei der dritten fehlt eine entscheidende Zahl. Wenn du das Soll zuerst aufschreibst, kannst du zwei Prompt-Varianten nachvollziehbar vergleichen.",
     "sample": "[M1] Messprotokoll · Dienstag · Frühschicht\nStation H1: 18 fertig. Station H2: 12 fertig.\n\n[M2] Messprotokoll · Dienstag · Spätschicht\nStation H1: 20 fertig. Für Station H2 fehlt der Eintrag.\n\n[M3] Zielblatt · Dienstag\nTagesziel für H1 und H2 zusammen: 60 fertige Stücke.",
@@ -179,7 +186,14 @@
     "topic": "entwicklung",
     "title": "Einen Python-Regressionstest mit Codex nachvollziehen",
     "description": "Teste mit Codex und Python unittest, ob ein Storno einen Platz freigibt. Reproduziere den Fehler und bestätige die Korrektur mit drei Tests.",
-    "updated": "2026-12-02",
+    "updated": "2026-12-05",
+    "published": "2026-12-02",
+    "journey": {
+      "title": "Einen Stornofehler mit Python unittest absichern",
+      "summary": "Führe drei Tests vor und nach einer Korrektur aus und prüfe, ob stornierte Buchungen Plätze freigeben.",
+      "outcome": "Mit Codex einen Stornofehler und seine Korrektur belegen",
+      "copy": "Im Udemy-Kurs hältst du den Fehler und seine Korrektur in einem kurzen Vorher-nachher-Nachweis fest. Ein Test zeigt, dass derselbe Storno die Kapazität nur einmal ändert."
+    },
     "course": "softwaretests-mit-codex-vom-fehler-zum-regressionstest",
     "intro": "Eine fiktive Fahrradwerkstatt hat zwei Annahmeplätze. Ein Platz ist aktiv gebucht, der andere wurde storniert. Die Anwendung zeigt trotzdem null freie Plätze. In dieser Übung hältst du den Fehler zunächst mit einem Test fest, gibst Codex einen eng begrenzten Korrekturauftrag und prüfst das Ergebnis selbst.",
     "sample": "import unittest\n\n\ndef freie_plaetze(kapazitaet, status):\n    return kapazitaet - len(status)\n\n\nclass KapazitaetsTest(unittest.TestCase):\n    def test_storno_gibt_platz_frei(self):\n        self.assertEqual(freie_plaetze(2, [\"aktiv\", \"storniert\"]), 1)\n\n    def test_zwei_aktive_buchungen(self):\n        self.assertEqual(freie_plaetze(2, [\"aktiv\", \"aktiv\"]), 0)\n\n    def test_keine_buchungen(self):\n        self.assertEqual(freie_plaetze(2, []), 2)",
@@ -220,7 +234,14 @@
     "topic": "entwicklung",
     "title": "Ollama-Übung zu widersprüchlichen Dokumentversionen",
     "description": "Prüfe mit Ollama lokal, welche Dokumentversion am Stichtag gilt. Belege fünf oder sieben Tage für Lager Nord und erkenne die Quellenlücke für Süd.",
-    "updated": "2026-12-02",
+    "updated": "2026-12-05",
+    "published": "2026-12-02",
+    "journey": {
+      "title": "Dokumentversionen mit Ollama am Stichtag prüfen",
+      "summary": "Prüfe am Beispiel von Lager Nord und Süd, welche Frist gilt und wo eine Quelle fehlt.",
+      "outcome": "Mit Ollama die gültige Rückmeldefrist belegen",
+      "copy": "Im Udemy-Kurs prüfst du drei Fassungen einer Anweisung. Du belegst die gültige Rückmeldefrist und schreibst auf, welche Angaben sich am Original bestätigen lassen."
+    },
     "course": "ollama-im-buro-dokumente-lokal-prufen-und-belegen",
     "intro": "Drei Fassungen einer fiktiven Werkstattanweisung nennen drei unterschiedliche Fristen. Die Prüfung gelingt, wenn du Gültigkeitsbeginn, Freigabe und Einsatzort separat liest. Du kannst die Übung zuerst am Text lösen und danach die Antwort eines bereits lokal ausgeführten Ollama-Modells mit demselben Soll-Ergebnis abgleichen.",
     "sample": "[WA-2] Werkstattanweisung · Ausgabe 2\nFreigegeben für Lager Nord ab 10. April.\nFrist für eine Rückmeldung: 7 Kalendertage.\n\n[WA-3] Werkstattanweisung · Ausgabe 3\nFreigegeben für Lager Nord ab 1. Mai.\nFrist für eine Rückmeldung: 5 Kalendertage.\n\n[WA-4] Werkstattanweisung · Ausgabe 4\nEntwurf für Lager Süd, erstellt am 6. Mai.\nVorgeschlagene Frist: 3 Kalendertage.",

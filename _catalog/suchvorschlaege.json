@@ -62,7 +62,7 @@
     "practice": "ki-generierten-python-csv-import-pruefen"
   },
   {
-    "queries": ["Zwei Excel-Listen abgleichen", "Excel-Listen auf Mengenabweichungen prüfen"],
+    "queries": ["Zwei Excel-Listen abgleichen", "Excel-Listen auf Mengenabweichungen prüfen", "Excel Dateien vergleichen", "Zwei Excel-Dateien miteinander abgleichen"],
     "terms": [
       ["excel", "csv", "tabelle", "tabellen", "artikelliste", "artikelnummer", "artikelnummern", "sku"],
       ["artikelnummer", "artikelnummern", "sku", "schluessel", "abgleich", "abgleichen", "vergleichen", "bestandsliste", "inventur", "doppelte", "dubletten", "abweichung", "abweichungen"]
@@ -137,7 +137,15 @@
     "practice": "chatgpt-im-buero-lernen"
   },
   {
-    "queries": ["KI-Einsatz freigeben", "EU AI Act KI-Kompetenz", "KI-Schulung Pflicht im Betrieb"],
+    "queries": ["ChatGPT Kurs deutsch", "ChatGPT lernen auf Deutsch"],
+    "terms": [["chatgpt"], ["kurs", "kurse", "schulung", "auf"], ["deutsch", "deutschsprachig"]],
+    "practiceExclude": ["excel", "csv", "pdf", "pdfbericht", "python", "codex", "notebooklm", "ollama", "gemini", "rag", "sprachkurs", "vokabeln"],
+    "courses": ["chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft"],
+    "practice": "chatgpt-im-buero-lernen",
+    "resources": []
+  },
+  {
+    "queries": ["KI-Einsatz freigeben", "EU AI Act KI-Kompetenz", "KI-Schulung Pflicht im Betrieb", "KI Pflichtschulung online"],
     "terms": [
       ["ki", "ai", "eu", "pflichtschulung", "freigabefaelle"],
       ["act", "freigabe", "freigeben", "pflicht", "pflichtschulung", "pflichtwissen", "kompetenz", "pilot", "freigabefaelle"]
@@ -148,6 +156,29 @@
     "resources": [
       ["Drei fiktive Freigabefälle prüfen", "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe"]
     ]
+  },
+  {
+    "queries": ["KI-Schulung für Mitarbeiter", "KI-Schulung für Mitarbeitende", "KI-Schulung ohne Vorkenntnisse"],
+    "terms": [["ki"], ["schulung", "pflichtschulung", "training"], ["mitarbeiter", "mitarbeitende", "vorkenntnisse"]],
+    "exclude": ["personalplanung", "schulungsnachweis", "vorlage"],
+    "courses": ["eu-ai-act-ki-schulung-pflichtwissen-praxis"],
+    "practice": "ki-einsatz-freigabe-pruefen",
+    "resources": []
+  },
+  {
+    "queries": ["KI Schulung Artikel 4"],
+    "terms": [["ki"], ["schulung", "kompetenz", "pflicht"], ["artikel"], ["4"]],
+    "exclude": ["schulungsnachweis", "vorlage"],
+    "courses": ["eu-ai-act-ki-schulung-pflichtwissen-praxis"],
+    "practice": "ki-einsatz-freigabe-pruefen",
+    "resources": [["Freigabe einer KI-Aufgabe prüfen", "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe"]]
+  },
+  {
+    "queries": ["KI in der Buchhaltung", "Belege mit KI für die Buchhaltung vorbereiten"],
+    "terms": [["ki", "chatgpt"], ["buchhaltung", "buchfuehrung", "buchfuhrung"]],
+    "exclude": ["steuerberatung", "steuererklaerung", "zertifikat"],
+    "courses": ["belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten"],
+    "resources": []
   },
   {
     "terms": [

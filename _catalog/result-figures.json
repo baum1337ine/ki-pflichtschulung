@@ -631,15 +631,19 @@
     ]
   },
   "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
-    "title": "Zwei Sätze mit klaren Angaben",
+    "title": "Drei Büroaufgaben mit ChatGPT prüfen",
     "rows": [
       [
-        "Neuer Termin",
+        "Terminänderung",
         "Freitag, 10 Uhr · gleicher Raum"
       ],
       [
-        "Antwortfrist",
-        "Donnerstagmittag"
+        "Preis und Versand",
+        "88 Euro insgesamt"
+      ],
+      [
+        "Terminzusage",
+        "8. Dezember bestätigt · 15. Dezember offen"
       ]
     ]
   },
