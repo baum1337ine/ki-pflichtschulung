@@ -774,7 +774,7 @@ async function checkPrioritySearchAndPracticeLinks(context) {
       ['codex-und-python', '/praxis/ki-generierten-python-csv-import-pruefen/#loesung'],
     ]) {
       await page.goto(origin + '/themen/' + topic + '/');
-      const link = page.getByRole('link', {name: 'Ergebnis und Prüfweg vergleichen', exact: true});
+      const link = page.getByRole('link', {name: 'Musterlösung und Prüfweg', exact: true});
       assert.equal(await link.getAttribute('href'), solution);
     }
     const record = require('./courses.json').find(course => course.slug === compliance);
@@ -886,6 +886,103 @@ async function checkDiamondJourneys(context) {
   }
 }
 
+async function checkTopicDesign(context) {
+  const topics = require('./topics.json');
+  const areas = require('./arbeitsbereiche.json');
+  const page = await context.newPage();
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  const textContrast = locator => locator.evaluate(node => {
+    function luminance(css) {
+      const channels = css.match(/[0-9.]+/g).slice(0, 3).map(value => value / 255);
+      const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+      return linear[0] * .2126 + linear[1] * .7152 + linear[2] * .0722;
+    }
+
+    const text = luminance(getComputedStyle(node).color);
+    for (let parent = node; parent; parent = parent.parentElement) {
+      const background = getComputedStyle(parent).backgroundColor;
+      if (background.startsWith('rgb(')) {
+        const fill = luminance(background);
+        return (Math.max(text, fill) + .05) / (Math.min(text, fill) + .05);
+      }
+    }
+    return 0;
+  });
+
+  try {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto(origin + '/themen/');
+    const cards = page.locator('.topic-directory .theme-card');
+    assert.equal(await cards.count(), Object.keys(topics).length);
+    assert.equal(await cards.locator('.theme-icon[aria-hidden="true"]').count(), Object.keys(topics).length);
+    const firstTwo = await cards.nth(1).locator('h3').boundingBox();
+    assert.ok(firstTwo && firstTwo.y + firstTwo.height <= 844, 'Zwei Themen beim ersten mobilen Aufruf sichtbar');
+    assert.ok(await fits());
+    assert.ok(await textContrast(cards.first().locator('.theme-count')) >= 4.5);
+
+    const firstCardLink = cards.first().getByRole('link');
+    await firstCardLink.focus();
+    const focus = await firstCardLink.evaluate(node => {
+      const style = getComputedStyle(node);
+      return node.matches(':focus-visible') && parseFloat(style.outlineWidth) >= 2 &&
+        parseFloat(style.outlineOffset) <= -parseFloat(style.outlineWidth) &&
+        getComputedStyle(node.querySelector('h3')).textDecorationLine.includes('underline');
+    });
+    assert.ok(focus, 'Tastaturfokus bleibt im sichtbaren Kartenrand');
+    await firstCardLink.press('Enter');
+    await page.waitForURL(/\/themen\/chatgpt-und-notebooklm\/$/);
+
+    for (const [key, topic] of Object.entries(topics)) {
+      await page.goto(origin + '/themen/' + topic.slug + '/');
+      const primary = page.getByRole('link', {name: 'Arbeitsprobe starten', exact: true});
+      const secondary = page.getByRole('link', {name: 'Passende Kurse ansehen', exact: true});
+      assert.equal(await page.locator('.topic-actions .button').count(), 1);
+      assert.ok(await textContrast(primary) >= 4.5, topic.slug);
+      assert.ok(await textContrast(secondary) >= 4.5, topic.slug);
+      assert.ok((await primary.boundingBox()).height >= 44, topic.slug);
+      assert.equal(await page.locator('.crumbs .topic-label.' + key).innerText(), topic.label);
+      assert.equal(await primary.getAttribute('href'), await page.locator('.topic-path .topic-task a').getAttribute('href'));
+      assert.equal(await secondary.getAttribute('href'), '#themen-kurse');
+      assert.ok(await page.locator('#themen-kurse h2').isVisible());
+      assert.ok(await fits(), topic.slug);
+    }
+
+    for (const slug of Object.keys(areas)) {
+      await page.goto(origin + '/themen/' + slug + '/');
+      const start = page.getByRole('link', {name: 'Arbeitsprobe starten', exact: true});
+      assert.equal(await page.locator('.topic-actions .button').count(), 1);
+      assert.equal(await start.getAttribute('href'), '#aufgabe');
+      assert.ok(await textContrast(start) >= 4.5, slug);
+      assert.ok((await start.boundingBox()).height >= 44, slug);
+      assert.ok(await fits(), slug);
+    }
+
+    await page.goto(origin + '/themen/');
+    const areaLinks = page.locator('#arbeitsbereiche .topic-area-links a');
+    assert.deepEqual(await areaLinks.evaluateAll(links => links.map(link => link.getAttribute('href'))),
+      Object.keys(areas).map(slug => '/themen/' + slug + '/#aufgabe'));
+    await page.getByRole('link', {name: /^Einkauf Drei Lieferangebote/}).press('Enter');
+    await page.waitForURL(/\/themen\/ki-im-einkauf\/#aufgabe$/);
+    assert.equal(await page.locator('#aufgabe').getAttribute('class'), 'topic-task');
+    assert.equal(await page.locator('#loesung').getAttribute('class'), 'topic-solution');
+    const labels = await page.locator('#loesung .area-status').allTextContents();
+    assert.deepEqual(labels, ['Ankunft bestätigt', 'Ankunft bestätigt', 'Ankunft offen']);
+    for (const status of await page.locator('#loesung .area-status').all()) {
+      assert.ok(await textContrast(status) >= 4.5);
+    }
+
+    await page.setViewportSize({width: 320, height: 720});
+    for (const route of ['/themen/', '/themen/datenanalyse-mit-ki/', '/themen/ki-im-einkauf/']) {
+      await page.goto(origin + route);
+      assert.ok(await fits(), route);
+      await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
+      assert.ok(await fits(), route + ' mit 200 Prozent Schriftgröße');
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
@@ -914,6 +1011,7 @@ async function checkBrowser() {
     await checkInlinePracticeBookingJourneys(context);
     await checkPrioritySearchAndPracticeLinks(context);
     await checkDiamondJourneys(context);
+    await checkTopicDesign(context);
 
     await page.goto(origin + '/');
     const banner = page.locator('.analytics-settings');

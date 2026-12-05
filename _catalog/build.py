@@ -41,6 +41,7 @@ CATALOG_INDEX = "/kurse/suchindex.json"
 COMPARISON_INDEX = "/kurse/vergleichsdaten.json"
 SITE_STRUCTURE_UPDATED = "2026-12-02"
 COURSE_PRESENTATION_UPDATED = "2026-12-05"
+TOPIC_PRESENTATION_UPDATED = "2026-12-05"
 VIDEO_SITEMAP_PATH = "/sitemap-videos.xml"
 LEARNING = "/lernwege/"
 HELP = "/hilfe/"
@@ -483,9 +484,10 @@ def crumb_data(crumbs):
     }
 
 
-def breadcrumb(ancestors, title):
+def breadcrumb(ancestors, title, *, current_class=""):
     links = [f'<a href="{path}">{escape(label)}</a>' for label, path in ancestors]
-    links.append(f'<span aria-current="page">{escape(title)}</span>')
+    styling = f' class="{escape(current_class)}"' if current_class else ""
+    links.append(f'<span aria-current="page"{styling}>{escape(title)}</span>')
     return f'<nav class="crumbs" aria-label="Seitenpfad">{as_list(links, "ol")}</nav>'
 
 
@@ -581,11 +583,13 @@ def cards(courses, topics, *, child_heading="h2", compare=False):
     return '\n'.join(card(course, topics, child_heading, compare=compare) for course in courses)
 
 
-def theme_items(topics, courses):
+def theme_items(topics, courses, *, icons=False):
     counts = Counter(course["topic"] for course in courses)
+    marker = ('<span class="topic-label theme-icon {key}" aria-hidden="true"></span>' if icons
+              else '<span class="theme-line {key}"></span>')
     return "".join(
         f'''<li class="theme-card"><a href="{topic_path(topic)}">
-          <span class="theme-line {key}"></span>
+          {marker.format(key=key)}
           <h3>{escape(topic["label"])}</h3>
           <p>{escape(topic["short"])}</p>
           <span class="theme-count">{counts[key]} {'Kurs' if counts[key] == 1 else 'Kurse'}</span>
@@ -959,28 +963,38 @@ def render_topics(topics, courses, areas):
             ("ollama", TOOLS["ollama"], "lokale Dokumentarbeit"),
         )
     ], css="text-links")
-    body = f"""    <section class="page-hero"><div class="wrap">
-      {breadcrumb(ancestors, "Themen")}<h1>{title}</h1><p>{description}</p>
+    body = f"""    <section class="page-hero topic-heading"><div class="wrap">
+      {breadcrumb(ancestors, "Themen")}<h1>{title}</h1>
+      <p>Finde einen Lernweg oder übe an einer Aufgabe aus deinem Arbeitsbereich.</p>
     </div></section>
-    <section class="wrap section"><h2>Wähle das passende Thema</h2>
-      <ul class="theme-grid">{theme_items(topics, courses)}</ul>
+    <section class="wrap section topic-directory"><h2>Wähle das passende Thema</h2>
+      <ul class="theme-grid">{theme_items(topics, courses, icons=True)}</ul>
     </section>
-    {render_area_links(areas)}
+    {render_area_links(areas, grouped=True)}
     <section class="wrap section" id="werkzeuge"><h2>Mit einem bestimmten Werkzeug üben</h2>{tool_links}</section>"""
     return page(title, description, "/themen/", body,
-                [crumb_data([*ancestors, ("Themen", "/themen/")])])
+                [crumb_data([*ancestors, ("Themen", "/themen/")])],
+                styles=("/assets/themen.css",))
 
 
 def area_path(slug):
     return f"/themen/{slug}/"
 
 
-def render_area_links(areas):
-    links = as_list([
-        f'<a class="action-link" href="{area_path(slug)}#aufgabe">{escape(area["label"])}: '
-        f'{escape(area["taskTitle"].rstrip("."))}</a>'
-        for slug, area in areas.items()
-    ], css="text-links")
+def render_area_links(areas, *, grouped=False):
+    links = []
+    for slug, area in areas.items():
+        label = escape(area["label"])
+        task = escape(area["taskTitle"].rstrip("."))
+        href = area_path(slug) + "#aufgabe"
+        links.append(
+            f'<a href="{href}"><strong>{label}</strong> <span>{task}</span></a>' if grouped
+            else f'<a class="action-link" href="{href}">{label}: {task}</a>'
+        )
+    if grouped:
+        return ('<section class="topic-areas" id="arbeitsbereiche"><div class="wrap section">'
+                '<h2>KI nach Arbeitsbereich</h2>' + as_list(links, css="topic-area-links") + '</div></section>')
+    links = as_list(links, css="text-links")
     return f'<section class="wrap section" id="arbeitsbereiche"><h2>KI nach Arbeitsbereich</h2>{links}</section>'
 
 
@@ -1000,56 +1014,62 @@ def render_area(slug, area, by_slug):
     related = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in area["related"]], css="text-links")
     follow_up = area["followUp"]
 
-    def exercise_table(columns, rows, caption):
+    def exercise_table(columns, rows, caption, *, arrival_status=None):
         head = "".join(f'<th scope="col">{escape(label)}</th>' for label in columns)
-        body = "".join(
-            f'<tr><th scope="row">{escape(row[0])}</th>'
-            + "".join(f"<td>{escape(value)}</td>" for value in row[1:]) + "</tr>"
-            for row in rows
-        )
+        body = []
+        for label, *values in rows:
+            cells = [f"<td>{escape(value)}</td>" for value in values]
+            if arrival_status:
+                status = arrival_status[label]
+                status_label = {"confirmed": "Ankunft bestätigt", "open": "Ankunft offen"}[status]
+                cells[-1] = (f'<td><span class="area-status area-status-{status}">{status_label}</span>'
+                             f'<span class="area-decision">{escape(values[-1])}</span></td>')
+            body.append(f'<tr><th scope="row">{escape(label)}</th>{"".join(cells)}</tr>')
         return (f'<div class="table-wrap area-table" role="region" aria-label="{escape(caption)}" tabindex="0">'
                 f'<table class="practice-results"><caption>{escape(caption)}</caption>'
-                f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+                f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
-    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, area["label"])}
+    body = f"""<section class="page-hero topic-heading"><div class="wrap">{breadcrumb(ancestors, area["label"])}
       <h1>{escape(title)}</h1><p>{escape(description)}</p>
-      <nav class="hero-links" aria-label="Aufgaben und Kurse"><a class="action-link" href="#aufgabe">Arbeitsprobe starten</a>
-        <a class="action-link" href="#zweite-aufgabe">Zweite Arbeitsprobe</a>
+      <nav class="hero-links topic-actions" aria-label="Aufgaben und Kurse">
+        <a class="button" href="#aufgabe">Arbeitsprobe starten</a>
         <a class="action-link" href="#kurse">Passende Kurse ansehen</a></nav>
     </div></section>
     <article class="wrap section prose learning-prose" id="artikel">
       <p class="guide-byline">Arbeitsprobe der <a href="{EDITORIAL}">Redaktion von {BRAND}</a>
         · Datenprüfung am {visible_date(PRACTICE_PUBLISHED, include_year=True)}.</p>
       <p>{escape(area["intro"])}</p>
-      <section id="aufgabe"><h2>{escape(area["taskTitle"])}</h2><p>{escape(area["task"])}</p>
+      <section class="topic-task" id="aufgabe"><h2>{escape(area["taskTitle"])}</h2><p>{escape(area["task"])}</p>
         <p><a href="{data_file}" class="action-link" download>Fiktive Quelldaten als CSV herunterladen</a></p>
         <p class="area-scroll-note">Scrolle die Tabellen seitlich, um weitere Spalten zu sehen.</p>
         {exercise_table(area["columns"], area["inputs"], "Fiktive Ausgangsdaten")}
         <p><a href="#loesung">Zur Musterlösung</a></p>
       </section>
-      <section id="loesung"><h2>Musterlösung</h2>
-        {exercise_table(area["solutionColumns"], area["results"], "Erwartetes Ergebnis")}
+      <section class="topic-solution" id="loesung"><h2>Musterlösung</h2>
+        {exercise_table(area["solutionColumns"], area["results"], "Erwartetes Ergebnis", arrival_status=area.get("arrivalStatus"))}
         <h3 id="gegenprobe">Gegenprobe</h3><p>{escape(area["check"])}</p>
+        <p><a class="action-link" href="#zweite-aufgabe">Zweite Arbeitsprobe öffnen</a></p>
       </section>
-      <section id="zweite-aufgabe" class="exercise"><h2>{escape(follow_up["title"])}</h2>
+      <section id="zweite-aufgabe" class="exercise topic-task"><h2>{escape(follow_up["title"])}</h2>
         <p>{escape(follow_up["task"])}</p>{copyable_data(follow_up["data"], "zweite-ausgangsdaten")}
         <details><summary>Ergebnis abgleichen</summary><p>{escape(follow_up["result"])}</p></details>
       </section>
     </article>
-    <section class="wrap section" id="kurse"><h2>Passende Udemy-Kurse für diese Aufgaben</h2>{courses}
+    <section class="topic-courses topic-area-courses" id="kurse"><div class="wrap section">
+      <h2>Passende Udemy-Kurse für diese Aufgaben</h2>{courses}
       <p><a class="action-link" href="{COMPARISON}?kurse={','.join(area["courses"])}">Diese Kurse im Detail vergleichen</a></p>
       <h3>Weitere kostenlose Arbeitsproben</h3>{related}
-    </section>"""
+    </div></section>"""
     return page(title, description, path, body, [
         {"@type": "LearningResource", "@id": canonical + "#aufgabe", "url": canonical + "#aufgabe",
          "name": area["taskTitle"], "description": area["task"], "inLanguage": "de",
          "isAccessibleForFree": True, "learningResourceType": "Übungsaufgabe",
          "author": {"@type": "Organization", "@id": ORG, "name": BRAND},
-         "datePublished": PRACTICE_PUBLISHED, "dateModified": PRACTICE_PUBLISHED,
+         "datePublished": PRACTICE_PUBLISHED, "dateModified": TOPIC_PRESENTATION_UPDATED,
          "associatedMedia": {"@type": "MediaObject", "contentUrl": ORIGIN + data_file, "encodingFormat": "text/csv"}},
         item_list(selected), crumb_data([*ancestors, (area["label"], path)]),
-    ], image=area["image"], styles=("/assets/arbeitsbereiche.css",), script="/assets/uebung.js",
-        article_dates=(PRACTICE_PUBLISHED, PRACTICE_PUBLISHED))
+    ], image=area["image"], styles=("/assets/arbeitsbereiche.css", "/assets/themen.css"), script="/assets/uebung.js",
+        article_dates=(PRACTICE_PUBLISHED, TOPIC_PRESENTATION_UPDATED))
 
 
 def render_topic(key, topic, courses, topics):
@@ -1089,36 +1109,39 @@ def render_topic(key, topic, courses, topics):
         else:
             solution_id = "praxis-ergebnis" if first["lesson_example"].get("basedOnPractice") else "mitmach-ergebnis"
         second = next((course for course in matching if course is not first), None)
-        next_course = (f'<li><a href="{course_path(second)}">Vertiefung: {escape(second["title"])}</a></li>'
-                       if second else '<li><a href="/kurse/">Zum vollständigen Katalog</a></li>')
+        next_course = (f'<p><a href="{course_path(second)}">Vertiefung: {escape(second["title"])}</a></p>'
+                       if second else '<p><a href="/kurse/">Zum vollständigen Katalog</a></p>')
         learning = f"""<section class="wrap section" id="lernfolge">
           <h2>Mit einer Aufgabe beginnen</h2>
-          <ol class="steps">
-            <li><a href="{sample}">Ausgangsdaten und Aufgabe öffnen</a></li>
-            <li><a href="{sample_route}#{solution_id}">Ergebnis und Prüfweg vergleichen</a></li>
-            <li><a href="{course_path(first)}">Kursinhalt und Voraussetzungen ansehen</a></li>
-            {next_course}
+          <ol class="topic-path">
+            <li class="topic-task"><a href="{sample}">Arbeitsprobe mit Ausgangsdaten</a></li>
+            <li class="topic-solution"><a href="{sample_route}#{solution_id}">Musterlösung und Prüfweg</a></li>
+            <li class="topic-courses"><a href="{course_path(first)}">Kursinhalt und Voraussetzungen</a></li>
           </ol>
+          {next_course}
         </section>"""
-    task_link = (f'<p><a class="action-link" href="{sample}">Arbeitsprobe für dieses Thema starten</a></p>' if first else "")
-    body = f"""    <section class="page-hero"><div class="wrap">
-      {breadcrumb(ancestors, topic["label"])}<h1>{escape(topic["title"])}</h1><p>{escape(topic["description"])}</p>
+    task_link = (f'<nav class="hero-links topic-actions" aria-label="Arbeitsprobe und Kurse">'
+                 f'<a class="button" href="{sample}">Arbeitsprobe starten</a>'
+                 '<a class="action-link" href="#themen-kurse">Passende Kurse ansehen</a></nav>' if first else "")
+    body = f"""    <section class="page-hero topic-heading"><div class="wrap">
+      {breadcrumb(ancestors, topic["label"], current_class=f"topic-label {key}")}
+      <h1>{escape(topic["title"])}</h1><p>{escape(topic["description"])}</p>
       {task_link}
     </div></section>
-    <div class="wrap section topic-body">
+    {learning}
+    <div class="wrap section topic-body topic-overview">
       <section class="prose"><h2>So steigst du ein</h2>{pathway}</section>
       <aside class="guide"><h2>Welcher Kurs passt zu dir?</h2><p>{escape(topic["choose"])}</p>{resources}</aside>
     </div>
-    {learning}
-    {render_course_options(picks, "Einstiege im direkten Vergleich")}
+    <div id="themen-kurse" class="topic-course-options">{render_course_options(picks, "Einstiege im direkten Vergleich")}</div>
     <section class="wrap section" id="themen-videos"><details><summary>Videos zu diesen Aufgaben</summary>{demos}</details></section>
-    <section class="featured"><div class="wrap section">
+    <section class="topic-courses"><div class="wrap section">
       <div class="section-head"><h2>{listing_title}</h2><a class="action-link" href="{listing_link[0]}">{listing_link[1]}</a></div>
       <ul class="course-grid">{cards(visible_courses, topics, child_heading="h3")}</ul>
     </div></section>"""
     return page(topic["title"], topic["description"], path, body,
                 [item_list(visible_courses), crumb_data([*ancestors, (topic["label"], path)])],
-                image=TOPIC_PREVIEWS.get(key, ""))
+                image=TOPIC_PREVIEWS.get(key, ""), styles=("/assets/themen.css",))
 
 
 def referral_url(course):
@@ -3066,7 +3089,7 @@ def generate(courses, topics, portrait):
         urls.append(f"  <url><loc>{ORIGIN}{catalog_page_path(number)}</loc><lastmod>{slice_date}</lastmod></url>")
     last_topic_change = {
         topic_path(topic): max((
-            SITE_STRUCTURE_UPDATED,
+            TOPIC_PRESENTATION_UPDATED,
             *(course["updated"] for course in courses if course["topic"] == key),
             *(guide["updated"] for guide in guides if guide["topic"] == key),
             *(case.get("updated", PRACTICE_PUBLISHED) for case in cases if case["topic"] == key),
@@ -3083,7 +3106,9 @@ def generate(courses, topics, portrait):
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for path in (LEARNING, HELP, *(learning_path(way) for way in ways)))
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
-                for path in (GLOSSARY, EDITORIAL, MATERIALS, COMPETENCE_PLAN, *(area_path(slug) for slug in areas)))
+                for path in (GLOSSARY, EDITORIAL, MATERIALS, COMPETENCE_PLAN))
+    urls.extend(f"  <url><loc>{ORIGIN}{area_path(slug)}</loc><lastmod>{TOPIC_PRESENTATION_UPDATED}</lastmod></url>"
+                for slug in areas)
     urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{latest}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{CSV_TOOL}</loc><lastmod>{CSV_TOOL_UPDATED}</lastmod></url>")
     for case in cases:
