@@ -48,7 +48,7 @@
               <a class="button buy" href="https://www.udemy.com/course/claude-code-eine-web-app-mit-regressionstests-umbauen/?referralCode=B99D7C60F3CBC6209CF7" rel="sponsored" data-udemy-course="claude-code-eine-web-app-mit-regressionstests-umbauen" data-cta-position="hero">Kurs &amp; Preis auf Udemy</a>
               <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
             </div>
-            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> Zwei Treffer in stabiler Reihenfolge, auch nach einer Vereinfachung der Filterfunktion.</p>
+            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> W-07 erscheint vor W-03. Beim Wechsel auf den Status „ausgeliehen“ bleibt W-02 als einziger Treffer.</p>
 
             <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>43 Min. Video</li><li>30 Lektionen</li></ul>
             <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Python ab 3.10, Git und Browser. Claude Code für einen optionalen eigenen Durchlauf. <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
@@ -69,12 +69,12 @@
         <section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/claude-code-filter-gegenprobe-arbeitsprobe.jpg" aria-label="Filtertreffer und Reihenfolge beim Umbau prüfen"><source src="/assets/vorschauen/claude-code-filter-gegenprobe-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/claude-code-filter-gegenprobe-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/claude-code-eine-web-app-mit-regressionstests-umbauen/">Vorschau mit Transkript · 19 Sek.</a></p></section><section class="exercise" id="arbeitsprobe">
           <h2>Die kostenlose Arbeitsprobe</h2>
           <dl class="course-decision-facts">
-            <div><dt>Was du brauchst</dt><dd>Python ab 3.10, Git und Browser. Claude Code für einen optionalen eigenen Durchlauf.</dd></div>
-            <div><dt>Zeit für die Arbeitsprobe</dt><dd>Für die erste Arbeitsprobe kannst du etwa 10 bis 15 Minuten einplanen, zusätzlich zur Einrichtung.</dd></div>
+            <div><dt>Was du brauchst</dt><dd>Die erwartete Filterung kannst du im Browser anhand der vier Zeilen prüfen. Für den lokalen Versionsvergleich im Kurs brauchst du Python ab 3.10 und Git.</dd></div>
+            <div><dt>Zeit für die Arbeitsprobe</dt><dd>Plane etwa 10 Minuten für die beiden Filterzustände und den Reihenfolgenvergleich ein.</dd></div>
             <div><dt>Video auf Udemy</dt><dd>43 Min.</dd></div>
           </dl>
           <p><a class="action-link" href="#mitmachbeispiel" data-journey="resource_open"
-             data-journey-course="claude-code-eine-web-app-mit-regressionstests-umbauen">Aufgabe und Gegenprobe öffnen</a></p>
+             data-journey-course="claude-code-eine-web-app-mit-regressionstests-umbauen">Filterreihenfolge an vier Testzeilen prüfen</a></p>
           <figure class="exercise-figure"><img src="/assets/ergebnis-claude-code-eine-web-app-mit-regressionstests-umbauen.png" width="720" height="313" alt="Erster Treffer: W-07. Zweiter Treffer: W-03. Gegenprobe: W-12 und W-02 bleiben draußen" loading="lazy" decoding="async"><figcaption>Erwartete Reihenfolge im Filter. Musterergebnis der Arbeitsprobe.</figcaption></figure><details><summary>Ergebnis als Text lesen</summary><dl><dt>Erster Treffer</dt><dd>W-07</dd><dt>Zweiter Treffer</dt><dd>W-03</dd><dt>Gegenprobe</dt><dd>W-12 und W-02 bleiben draußen</dd></dl></details>
         </section>
         <section class="exercise" id="mitmachbeispiel">
@@ -87,16 +87,22 @@ W-02 · Winkelbohrer · Werkstatt · ausgeliehen
 W-03 · Spiralbohrer · Werkstatt · verfügbar
 Abfrage · BOHRER | Werkstatt | verfügbar</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Ermittle die Treffer anhand der Suche und der beiden Filter.</li><li>Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.</li><li>Führe denselben Filterfall vor und nach dem Umbau aus.</li></ol>
+          <p><a class="action-link" href="#praxis-ergebnis">Zur Musterlösung</a></p>
           <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>W-07 und danach W-03 erscheinen. W-12 gehört zum Lager. W-02 ist ausgeliehen.</p>
+            <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Wechsle nur den Statusfilter auf ausgeliehen.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Jetzt muss W-02 der einzige Treffer sein. Beide App-Versionen sollen denselben Listenstand zeigen.</p></details>
           </section>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-auftrag-begrenzen">Den Änderungsauftrag an Claude Code begrenzen</a></p><p>Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/claude-code-eine-web-app-mit-regressionstests-umbauen/?referralCode=B99D7C60F3CBC6209CF7" rel="sponsored" data-udemy-course="claude-code-eine-web-app-mit-regressionstests-umbauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          <section class="chapter-bridge" id="nach-arbeitsprobe">
+            <h3>Im Kurs weiterüben</h3>
+            <p><a href="#kursabschnitt-auftrag-begrenzen">Den Änderungsauftrag an Claude Code begrenzen</a></p><p>Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.</p>
+            <p>43 Min. Video · Praxis mit Vorkenntnissen</p>
+            <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/claude-code-eine-web-app-mit-regressionstests-umbauen/?referralCode=B99D7C60F3CBC6209CF7" rel="sponsored" data-udemy-course="claude-code-eine-web-app-mit-regressionstests-umbauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          </section>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Wenn dieselbe Filterregel an mehreren Stellen steht, kann sie bei einem Umbau auseinanderlaufen. Du sicherst die erwarteten Ergebnisse für eine fiktive Materialverwaltung und legst fest, welche Datei sich ändern darf.</p>
 <p>Der Kurs zeigt einen protokollierten Durchlauf mit Claude Code. Du prüfst, ob die Ergebnisliste weiterhin dieselben Treffer in derselben Reihenfolge zeigt. Dazu vergleichst du den Patch, vorhandene Tests und ausgewählte Browserfälle.</p><ul class="goals"><li>Such- und Filterergebnisse als konkreten Verhaltensvertrag festhalten</li><li>Claude Code einen eng umrissenen Umbau an einer separaten Kopie geben</li><li>Diff, Testläufe und sichtbare Ergebnisse vor und nach dem Umbau eigenständig prüfen</li></ul></section>

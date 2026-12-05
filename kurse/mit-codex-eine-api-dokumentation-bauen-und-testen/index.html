@@ -84,16 +84,22 @@
 OpenAPI-Entwurf: type=integer, example=7
 Verbraucher zeigt: A-07</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Vergleiche den tatsächlichen Wert mit Typregel und Beispielwert.</li><li>Passe in der Dokumentationskopie Typ und Beispiel an die beobachtete Antwort an.</li><li>Prüfe anhand einer Wiederholung, ob derselbe Verbraucher das Fach unverändert anzeigen kann.</li></ol>
+          <p><a class="action-link" href="#praxis-ergebnis">Zur Musterlösung</a></p>
           <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>Das lokale Schema erwartet string und zeigt A-07 als Beispiel. Die Antwort und der Verbraucher behalten A-07 bei.</p>
+            <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Setze in einer Testkopie den Typ wieder auf integer, während die API unverändert antwortet.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Die Vertragsprüfung schlägt beim Fachkürzel fehl. Der dokumentierte Fehler lässt sich dem Feld eindeutig zuordnen.</p></details>
           </section>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-schema-und-beispiel-abgleichen">Schema, Regeln und Beispiele korrigieren</a></p><p>Vergleiche Typen und Pflichtfelder sowie die dokumentierte Obergrenze mit den beobachteten Antwortfällen.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-eine-api-dokumentation-bauen-und-testen/?referralCode=A96B7B265279460FEE1F" rel="sponsored" data-udemy-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          <section class="chapter-bridge" id="nach-arbeitsprobe">
+            <h3>Im Kurs weiterüben</h3>
+            <p><a href="#kursabschnitt-schema-und-beispiel-abgleichen">Schema, Regeln und Beispiele korrigieren</a></p><p>Vergleiche Typen und Pflichtfelder sowie die dokumentierte Obergrenze mit den beobachteten Antwortfällen.</p>
+            <p>46 Min. Video · Praxis mit Vorkenntnissen</p>
+            <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-eine-api-dokumentation-bauen-und-testen/?referralCode=A96B7B265279460FEE1F" rel="sponsored" data-udemy-course="mit-codex-eine-api-dokumentation-bauen-und-testen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          </section>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Die fiktive Abholstation Riedbogen ordnet Arbeitsaufträgen ein Fach zu. Der Dokumentationsentwurf nennt dafür eine Zahl, während die API ein Kürzel für Gang und Fach zurückgibt. Du vergleichst die Dokumentation mit der laufenden Implementierung.</p>
 <p>An einem Treffer, einer leeren Liste und einer ungültigen Eingabe lernst du, Parameterregeln, Antwortschema und Beispiele getrennt zu überprüfen. Nach der Korrektur mit Codex führst du dieselben Anfragen und einen Test für den bisherigen Verbraucher erneut aus.</p><ul class="goals"><li>HTTP-Anfrage, Antwort und OpenAPI-Vertrag für denselben Vorgang zuordnen</li><li>Normale Treffer, leere Trefferlisten und ungültige Anfragen als Fälle prüfen</li><li>Schema und Beispiele korrigieren und die Kompatibilität zum bestehenden Verbraucher testen</li></ul></section>

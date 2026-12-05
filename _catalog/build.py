@@ -236,6 +236,23 @@ def validate_detail(slug, detail):
             raise ValueError(f"Ungültige Kursangabe {field}: {slug}")
 
 
+def course_lesson_example(slug, practice, existing):
+    if existing is None:
+        existing = {
+            "title": practice["title"], "intro": practice["brief"],
+            "input": practice.get("input"), "steps": practice["steps"], "result": practice["result"],
+            "counterexample": practice["extension"]["check"], "heroResult": practice["result"],
+            "basedOnPractice": True,
+        }
+    fields = ("title", "intro", "input", "result", "counterexample", "heroResult")
+    steps = existing.get("steps", [])
+    if (not all(isinstance(existing.get(key), str) and existing[key].strip() for key in fields)
+            or not isinstance(steps, list) or len(steps) < 2
+            or not all(isinstance(step, str) and step.strip() for step in steps)):
+        raise ValueError(f"Arbeitsprobe mit Ausgangsdaten, Aufgabe, Musterlösung und Gegenprobe fehlt: {slug}")
+    return existing
+
+
 def read_catalog():
     topics = read_json("topics.json")
     details = read_json("course-details.json")
@@ -299,7 +316,7 @@ def read_catalog():
         course["cover"] = {**cover, "file": "kurscover/" + cover["file"], "small": "kurscover/" + cover["small"],
                            "alt": f'Udemy-Titelbild zum Kurs {course["title"]}'}
         course["video"] = videos.get(slug)
-        course["lesson_example"] = lesson_examples.get(slug)
+        course["lesson_example"] = course_lesson_example(slug, details[slug]["practice"], lesson_examples.get(slug))
         course["practice_chapter"] = practice_chapters.get(slug)
         flags = classification.get(slug, {})
         course["level"] = flags.get("level", "einstieg")
@@ -511,20 +528,26 @@ def card_data(course, topics):
     duration = detail.get("durationMinutes")
     path = course_path(course)
     tools = course["tools"]
-    search_text = " ".join((detail["seoTitle"], detail["practice"]["title"], course["audience"],
+    practice_title = detail["practice"]["title"]
+    outcome = course.get("catalog_outcome", practice_title)
+    practice_titles = " ".join(dict.fromkeys((practice_title, outcome)))
+    search_text = " ".join((detail["seoTitle"], practice_titles, course["audience"],
                             course.get("task_search", ""), course.get("query_search", ""), *course["goals"],
                             *(TOOLS[tool] for tool in tools)))
     access = " ".join(label for label, pattern in (
         ("google", r"Google-Konto"), ("chatgpt", r"ChatGPT-Konto|Zugang zu ChatGPT|Zugang zu .*ChatGPT"),
     ) if any(re.search(pattern, line, re.I) for line in detail["requirements"]))
-    return {
+    row = {
         "course": course["slug"], "topic": topic_key, "topicLabel": topic["label"], "topicHref": topic_path(topic),
         "tools": " ".join(tools), "level": course["level"], "levelLabel": LEVELS[course["level"]],
         "search": search_text, "intent": course.get("query_search", ""), "access": access,
         "minutes": duration or "", "duration": duration_text(duration) + " Video" if duration else "",
         "listed": course.get("listedOn", ""), "setup": course["setup"], "tasks": " ".join(course.get("task_keys", ())),
-        "path": path, "title": course["title"], "description": course["description"], "outcome": detail["practice"]["title"],
+        "path": path, "title": course["title"], "description": course["description"], "outcome": outcome,
     }
+    if "catalog_practice" in course:
+        row["practiceHref"] = course["catalog_practice"]
+    return row
 
 
 def card(course, topics, heading="h2", *, compare=False):
@@ -532,6 +555,11 @@ def card(course, topics, heading="h2", *, compare=False):
     duration_label = f'<span>{row["duration"]}</span>' if row["duration"] else ""
     compare_control = ('<button type="button" class="reset-button compare-toggle" data-compare-toggle '
                        f'aria-label="Zum Vergleich auswählen: {escape(course["title"])}" aria-pressed="false" hidden>Vergleichen</button>') if compare else ""
+    practice = (
+        f'<p><a class="action-link" data-catalog-practice="{row["course"]}" href="{escape(row["practiceHref"])}" '
+        f'aria-label="Arbeitsprobe starten: {escape(row["title"])}">Arbeitsprobe starten</a></p>'
+        if "practiceHref" in row else ""
+    )
     keys = ("topic", "tools", "level", "search", "intent", "access", "minutes", "listed", "setup", "course", "tasks")
     attrs = "".join(f' data-{key}="{escape(str(row[key]))}"' for key in keys)
     return f"""        <li class="course-card"{attrs}>
@@ -539,7 +567,7 @@ def card(course, topics, heading="h2", *, compare=False):
             <div class="card-meta"><a class="topic-label {row["topic"]}" href="{row["topicHref"]}">{escape(row["topicLabel"])}</a>{duration_label}<span>{row["levelLabel"]}</span></div>
             <{heading}><a href="{row["path"]}">{escape(row["title"])}</a></{heading}>
             <p>{escape(row["description"])}</p>
-            <p class="card-outcome"><strong>Praxisaufgabe.</strong> {escape(row["outcome"])}</p>
+            <p class="card-outcome"><strong>Praxisaufgabe.</strong> {escape(row["outcome"])}</p>{practice}
             {compare_control}
             {'<button type="button" class="reset-button" data-bookmark aria-pressed="false" hidden>Merken</button>' if compare else ''}
           </div>
@@ -737,7 +765,7 @@ def search_practice_card(resource, href):
 
 def render_catalog(courses, topics, tasks, suggestions, search_practices):
     counts = Counter(course["topic"] for course in courses)
-    descriptions = "Vergleiche deutschsprachige Udemy-Kurse nach Thema, Werkzeug, Niveau und Videolänge. Jede Kursseite zeigt Lernziele und ein Praxisbeispiel."
+    descriptions = "Vergleiche deutschsprachige Udemy-Kurse nach Thema, Werkzeug, Niveau und Videolänge. Starte zu jedem Kurs direkt eine kostenlose Arbeitsprobe."
     options = "\n".join(
         f'<option value="{key}">{escape(topic["label"])} ({counts[key]})</option>'
         for key, topic in topics.items() if counts[key]
@@ -753,12 +781,20 @@ def render_catalog(courses, topics, tasks, suggestions, search_practices):
     for suggestion in suggestions:
         for slug in suggestion["courses"]:
             query_aliases.setdefault(slug, []).extend(suggestion.get("queries", ()))
-    catalog_courses = [
-        {**course, "task_keys": course["tasks"],
-         "task_search": " ".join(task["search"] for task in course["tasks"].values()),
-         "query_search": " ".join(query_aliases.get(course["slug"], ()))}
-        for course in courses
-    ]
+    practice_entries = {resource["course"]: (href, resource["journey"]["title"])
+                        for resource, href in search_practices.values()}
+    practice_entries[EXCEL_COURSE] = EXCEL_PRACTICE_PATH + "#import-test", "Zwei Excel-Listen abgleichen"
+    catalog_courses = []
+    for course in courses:
+        slug = course["slug"]
+        default = course_path(course) + "#mitmachbeispiel", course["lesson_example"]["title"]
+        href, outcome = practice_entries.get(slug, default)
+        catalog_courses.append({
+            **course, "task_keys": course["tasks"],
+            "task_search": " ".join(task["search"] for task in course["tasks"].values()),
+            "query_search": " ".join(query_aliases.get(slug, ())),
+            "catalog_practice": href, "catalog_outcome": outcome,
+        })
     chunks = [catalog_courses[offset:offset + CATALOG_PAGE_SIZE]
               for offset in range(0, len(courses), CATALOG_PAGE_SIZE)]
     additional_cards = [card_data(course, topics) for course in catalog_courses[CATALOG_PAGE_SIZE:]]
@@ -874,6 +910,7 @@ def render_catalog(courses, topics, tasks, suggestions, search_practices):
       <template id="suchkarte"><li class="course-card"><div class="card-content">
         <div class="card-meta"><a class="topic-label"></a><span data-duration></span><span data-level></span></div>
         <h2><a></a></h2><p data-description></p><p class="card-outcome"><strong>Praxisaufgabe.</strong> <span data-outcome></span></p>
+        <p><a class="action-link" data-catalog-practice>Arbeitsprobe starten</a></p>
         <button type="button" class="reset-button compare-toggle" data-compare-toggle aria-pressed="false" hidden>Vergleichen</button>
         <button type="button" class="reset-button" data-bookmark aria-pressed="false" hidden>Merken</button>
       </div></li></template>
@@ -1154,10 +1191,6 @@ def render_lesson_example(course, *, figure="", next_task=""):
         (item for item in course["detail"]["outline"] if item["title"] == course["practice_chapter"]),
         course["detail"]["outline"][0],
     )
-    chapter_note = (
-        '<div class="chapter-bridge"><h3>Im Kurs weiterüben</h3>'
-        f'<p>{outline_link(course, chapter["title"])}</p><p>{escape(chapter["copy"])}</p></div>'
-    )
     practice = example.get("basedOnPractice")
     legacy = '<span id="praxisbeispiel"></span>' if practice else ""
     result_alias = '<span id="mitmach-ergebnis"></span>' if practice else ""
@@ -1176,13 +1209,19 @@ def render_lesson_example(course, *, figure="", next_task=""):
           <h2>{escape(example["title"])}</h2><p>{escape(example["intro"])}</p>
           <h3>Ausgangsdaten</h3>{copyable_data(example["input"], "kurs-ausgangsdaten")}
           <h3>Aufgabe</h3>{plain_list(example["steps"], "ol", "goals")}
+          <p><a class="action-link" href="#{result_id}">Zur Musterlösung</a></p>
           {figure}{result_alias}
           <details id="{result_id}"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>{escape(example["result"])}</p>
+            <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
           </details>
           {counterexample}{guide_link}{next_task}
-          {chapter_note}
-          <div class="course-end" data-inline-booking>{booking_link(course, "exercise", "button button-dark")}{DISCLOSURE}</div>
+          <section class="chapter-bridge" id="nach-arbeitsprobe">
+            <h3>Im Kurs weiterüben</h3>
+            <p>{outline_link(course, chapter["title"])}</p><p>{escape(chapter["copy"])}</p>
+            {practice_course_format(course)}
+            <div class="course-end" data-inline-booking>{booking_link(course, "exercise", "button button-dark")}{DISCLOSURE}</div>
+          </section>
         </section>"""
 
 

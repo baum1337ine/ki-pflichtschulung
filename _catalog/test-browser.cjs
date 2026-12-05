@@ -54,7 +54,7 @@ async function checkSearchCoverage(page) {
     await search.fill(query);
     const entries = page.locator('#kursliste:visible, #suchvorschlaege:visible');
     assert.ok(await entries.locator('a[href="/kurse/' + slug + '/"]').first().isVisible(), query);
-    assert.ok(await page.locator('#suchvorschlaege:visible a').count() <= 3);
+    assert.ok(await page.locator('#suchvorschlaege:visible li').count() <= 3);
   }
   for (const [query, path] of [
     ['XVERWEIS', '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden'],
@@ -651,6 +651,57 @@ async function checkPracticeBookingJourneys(context) {
   }
 }
 
+async function checkInlinePracticeBookingJourneys(context) {
+  const examples = [
+    ['n8n Freigabe Workflow Testdaten', 'n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen', /30 Minuten/],
+    ['Digitaler Selbstschutz', 'digitaler-selbstschutz-konten-geld-identitat-sichern', /pausieren/i],
+  ];
+  const page = await context.newPage();
+  await page.setViewportSize({width: 320, height: 640});
+  const handoffs = [];
+  await page.route('https://www.udemy.com/**', route => {
+    handoffs.push(route.request().url());
+    return route.fulfill({contentType: 'text/html', body: '<h1>Udemy-Testziel</h1>'});
+  });
+  try {
+    for (const [query, slug, expected] of examples) {
+      const course = require('./courses.json').find(record => record.slug === slug);
+      const destination = 'https://www.udemy.com/course/' + (course.udemySlug || slug) + '/?referralCode=' + course.referralCode;
+      const path = '/kurse/' + slug + '/';
+      await page.goto(origin + '/kurse/?' + new URLSearchParams({q: query}));
+      const result = page.locator('#kursliste [data-course="' + slug + '"]');
+      const taskLink = result.locator('[data-catalog-practice]');
+      assert.equal(await taskLink.getAttribute('href'), path + '#mitmachbeispiel', query);
+      const taskTitle = (await result.locator('.card-outcome').innerText()).replace(/^Praxisaufgabe\.\s+/, '');
+      await taskLink.press('Enter');
+      await page.waitForURL(origin + path + '#mitmachbeispiel');
+      const exercise = page.locator('#mitmachbeispiel');
+      assert.equal(await exercise.getByRole('heading', {level: 2}).innerText(), taskTitle, query);
+      await exercise.getByRole('link', {name: 'Zur Musterlösung', exact: true}).press('Enter');
+      await page.waitForURL(origin + path + '#praxis-ergebnis');
+      const solution = exercise.locator('#praxis-ergebnis');
+      if (await solution.getAttribute('open') === null) {
+        await solution.locator('summary').press('Enter');
+      }
+      assert.match(await solution.innerText(), expected, query);
+      await solution.getByRole('link', {name: 'Im passenden Kurs weiterüben'}).press('Enter');
+      await page.waitForURL(origin + path + '#nach-arbeitsprobe');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, query);
+      await page.locator('#nach-arbeitsprobe [data-cta-position="exercise"]').press('Enter');
+      await page.waitForURL(destination);
+      assert.equal(handoffs.at(-1), destination, query);
+    }
+    assert.equal(handoffs.length, examples.length);
+
+    await page.goto(origin + '/kurse/');
+    await page.getByLabel('Kurse und Materialien suchen').fill('Python CSV Spalten Prüfklops');
+    await page.locator('#suchvorschlaege [data-catalog-practice]').first().waitFor();
+    assert.ok(await page.locator('#suchvorschlaege [data-suggested-courses] li').count() <= 2);
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
@@ -676,6 +727,7 @@ async function checkBrowser() {
     await checkCourseHero(context);
     await checkExcelBookingJourney(context);
     await checkPracticeBookingJourneys(context);
+    await checkInlinePracticeBookingJourneys(context);
 
     await page.goto(origin + '/');
     const banner = page.locator('.analytics-settings');

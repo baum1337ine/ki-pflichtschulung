@@ -84,16 +84,22 @@
 P-01: 01.04., gültig. P-02: 03.04., gültig.
 Beide Buchungen fehlen. Die bisherige Testsammlung besteht.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Suche beide Buchungen in der CSV und notiere ihre IDs und Mengen als Sollwerte.</li><li>Schreibe einen Test, der für den ersten gültigen Tag fehlschlägt, solange der Fehler im Projekt vorhanden ist.</li><li>Führe nach der Korrektur den neuen Test und die bisherige Sammlung aus und gleiche den Bericht erneut mit der CSV ab.</li></ol>
+          <p><a class="action-link" href="#praxis-ergebnis">Zur Musterlösung</a></p>
           <p class="exercise-note">Ein Regressionstest hält erwartetes Verhalten fest, damit derselbe Fehler nach einer späteren Änderung auffällt.</p><span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>Ein Test fordert P-01 und P-02 ausdrücklich an. Er schlägt im alten Zustand fehl und besteht nach der Korrektur der Datumsgrenze.</p>
+            <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Nimm in der Übungsdatei zusätzlich eine gültige Buchung vom 31. März auf.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Der Bericht enthält die April-Buchungen und lässt die Buchung vom Vortag aus. Der Test sichert beide Seiten der Datumsgrenze.</p></details>
           </section>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-einen-regressionstest-fuer-die-grenze-schreiben">Einen Regressionstest für die Grenze schreiben</a></p><p>Ergänze einen Test für den ersten gültigen Tag. Führe ihn vor der Korrektur aus und sichere mindestens einen Vergleichsfall.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/ein-bestehendes-python-projekt-mit-codex-ubernehmen/?referralCode=D139495E21A0F0A4ADCA" rel="sponsored" data-udemy-course="ein-bestehendes-python-projekt-mit-codex-ubernehmen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          <section class="chapter-bridge" id="nach-arbeitsprobe">
+            <h3>Im Kurs weiterüben</h3>
+            <p><a href="#kursabschnitt-einen-regressionstest-fuer-die-grenze-schreiben">Einen Regressionstest für die Grenze schreiben</a></p><p>Ergänze einen Test für den ersten gültigen Tag. Führe ihn vor der Korrektur aus und sichere mindestens einen Vergleichsfall.</p>
+            <p>1 Std. 17 Min. Video · Praxis mit Vorkenntnissen</p>
+            <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/ein-bestehendes-python-projekt-mit-codex-ubernehmen/?referralCode=D139495E21A0F0A4ADCA" rel="sponsored" data-udemy-course="ein-bestehendes-python-projekt-mit-codex-ubernehmen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          </section>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Du steigst in ein vorhandenes Python-Projekt für einen fiktiven Verleihpool ein. Der Bericht lässt zwei gültige Buchungen am ersten Tag eines Auswertungszeitraums aus, obwohl die bisherigen Tests erfolgreich laufen. Du verfolgst den Datenfluss und machst die Lücke im Testsatz sichtbar.</p>
 <p>Mit Codex untersuchst du zuerst den Zustand des Projekts. Anschließend legst du einen Regressionstest für die Datumsgrenze an und prüfst die kleinste passende Korrektur im Git-Diff. Nach der Änderung vergleichst du Bericht, neue Grenzfälle und bisherige Tests.</p><ul class="goals"><li>Datenfluss in einem unübersichtlichen Projekt nachvollziehen</li><li>Einen Fehler mit einem Regressionstest festhalten</li><li>Die Änderung per Diff und erneutem Test abnehmen</li></ul></section>
