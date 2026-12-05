@@ -169,7 +169,8 @@
     "chapter": {
       "title": "Die Fundstellen am Dokument prüfen",
       "copy": "Im Kurs setzt du die Prüfung von Dateinamen, sichtbarem Inhalt und Eigenschaften mit lokalen Übungsdateien um."
-    }
+    },
+    "basedOnPractice": true
   },
   "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {
     "title": "Einen geänderten Beschluss in drei Protokollen belegen",
@@ -186,7 +187,8 @@
     "chapter": {
       "title": "Eine Terminänderung am Original prüfen",
       "copy": "Im Kurs prüfst du, wie sich ein Ersatzbeschluss auf die unveränderten Angaben im Register auswirkt."
-    }
+    },
+    "basedOnPractice": true
   },
   "mit-chatgpt-fachbegriffe-konsistent-verwenden": {
     "title": "Zwei Werkstattzustände im Glossar voneinander abgrenzen",
@@ -887,7 +889,8 @@
     "chapter": {
       "title": "Bei abweichenden Quellen eine Rückfrage auslösen",
       "copy": "Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf."
-    }
+    },
+    "basedOnPractice": true
   },
   "claude-code-eine-web-app-mit-regressionstests-umbauen": {
     "title": "Eine Filterreihenfolge vor dem Umbau festschreiben",
@@ -904,7 +907,8 @@
     "chapter": {
       "title": "Den Änderungsauftrag an Claude Code begrenzen",
       "copy": "Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird."
-    }
+    },
+    "basedOnPractice": true
   },
   "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {
     "title": "Drei Übergänge eines Freigabegraphen vorhersagen",
@@ -921,7 +925,8 @@
     "chapter": {
       "title": "Knoten und Prüfpunkte in LangGraph modellieren",
       "copy": "Setze die Freigabe anhand derselben Kennung fort und zähle die Einträge."
-    }
+    },
+    "basedOnPractice": true
   },
   "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
     "title": "Scan-Abbrüche und doppelte Abschlüsse vergleichen",
@@ -938,7 +943,8 @@
     "chapter": {
       "title": "Beobachtung und Erklärung dokumentieren",
       "copy": "Berechne die Quote doppelter Abschlüsse jeweils bezogen auf alle Abschlüsse."
-    }
+    },
+    "basedOnPractice": true
   },
   "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {
     "title": "Zwei Angebote mit festen Grenzen beurteilen",
@@ -955,6 +961,7 @@
     "chapter": {
       "title": "Bewertungsbeiträge nachvollziehen",
       "copy": "Rechne für jede Option Lage mal 0,60 plus Ausstattung mal 0,40."
-    }
+    },
+    "basedOnPractice": true
   }
 }

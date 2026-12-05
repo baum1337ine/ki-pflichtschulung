@@ -78,24 +78,13 @@
           <figure class="exercise-figure"><img src="/assets/ergebnis-mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen.png" width="720" height="313" alt="Nach Quellenprüfung: V-31 wartet. Nach Freigabe: 1 Eintrag. Bei Wiederholung: Weiterhin 1 Eintrag" loading="lazy" decoding="async"><figcaption>Ein Vorgang, genau eine Ausgabe. Musterergebnis der Arbeitsprobe.</figcaption></figure><details><summary>Ergebnis als Text lesen</summary><dl><dt>Nach Quellenprüfung</dt><dd>V-31 wartet</dd><dt>Nach Freigabe</dt><dd>1 Eintrag</dd><dt>Bei Wiederholung</dt><dd>Weiterhin 1 Eintrag</dd></dl></details>
         </section>
         <section class="exercise" id="mitmachbeispiel">
-
+          <span id="praxisbeispiel"></span>
           <h2>Drei Übergänge eines Freigabegraphen vorhersagen</h2><p>Simuliere die Zustände für eine fiktive Beschriftung. Die Ausgabe schreibt höchstens einen Eintrag je Vorgang.</p>
           <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">V-31 · Objekt: Messingkompass, bestätigte Quelle: IK-12.
 Regeln · Bestätigte Quelle führt zur menschlichen Prüfung. Rückgabe beendet den Vorgang. Freigabe schreibt einen Eintrag.
 Prüfschritt · Nach dem Anhalten folgt ein Neustart und eine Freigabe für V-31 mit derselben Quelle.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Notiere nach der Quellenprüfung den erwarteten Wartezustand für V-31.</li><li>Setze die Freigabe anhand derselben Kennung fort und zähle die Einträge.</li><li>Wiederhole die gleiche Freigabe und prüfe, ob die Anzahl gleich bleibt.</li></ol>
-
-          <details id="mitmach-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
-            <p>V-31 wartet nach der Quellenprüfung. Die Freigabe erzeugt einen Eintrag. Eine unveränderte Wiederholung lässt den Bestand bei einem Eintrag.</p>
-          </details>
-          <h3>Gegenprobe</h3><p>V-31 bleibt beim erwarteten Wartezustand. Für V-99 entsteht aus dieser Aktion kein Eintrag.</p>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-pruefpfad-bauen">Knoten und Prüfpunkte in LangGraph modellieren</a></p><p>Setze die Freigabe anhand derselben Kennung fort und zähle die Einträge.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen/?referralCode=57823EA358E35054750C" rel="sponsored" data-udemy-course="mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        </section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
-          <h2>Drei Übergänge eines Freigabegraphen vorhersagen</h2><p>Simuliere die Zustände für eine fiktive Beschriftung. Die Ausgabe schreibt höchstens einen Eintrag je Vorgang. Die Ausgangsdaten stehen in der Mitmach-Aufgabe oben.</p>
-          <ol class="goals"><li>Notiere nach der Quellenprüfung den erwarteten Wartezustand für V-31.</li><li>Setze die Freigabe anhand derselben Kennung fort und zähle die Einträge.</li><li>Wiederhole die gleiche Freigabe und prüfe, ob die Anzahl gleich bleibt.</li></ol>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>V-31 wartet nach der Quellenprüfung. Die Freigabe erzeugt einen Eintrag. Eine unveränderte Wiederholung lässt den Bestand bei einem Eintrag.</p>
           </details>
@@ -103,9 +92,8 @@ Prüfschritt · Nach dem Anhalten folgt ein Neustart und eine Freigabe für V-31
             <p>Starte wieder im Wartezustand und verwende beim Fortsetzen die unpassende Vorgangskennung V-99.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>V-31 bleibt beim erwarteten Wartezustand. Für V-99 entsteht aus dieser Aktion kein Eintrag.</p></details>
           </section>
-
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Einen Graphen mit LangGraph unterbrechen und per SQLite-Checkpoint fortsetzen</p>
-
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-pruefpfad-bauen">Knoten und Prüfpunkte in LangGraph modellieren</a></p><p>Setze die Freigabe anhand derselben Kennung fort und zähle die Einträge.</p></div>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen/?referralCode=57823EA358E35054750C" rel="sponsored" data-udemy-course="mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Eine automatisch vorgeschlagene Objektbeschriftung braucht einen bestätigten Inventarbeleg. Im Kurs modellierst du den Ablauf als Python-Graph. Der Prüfpfad kann einen Fall zur Klärung zurückgeben oder für eine redaktionelle Entscheidung unterbrechen.</p>
 <p>Du speicherst den Zustand in SQLite und setzt einen wartenden Fall nach einem Neustart fort. Ein erwartetes Ergebnis und eine eindeutige Vorgangskennung machen sichtbar, wann eine Wiederholung denselben Datensatz liefern soll.</p><ul class="goals"><li>Eingaben an einer bestätigten Quelle prüfen und problematische Fälle gezielt zurückgeben</li><li>Einen Graphen mit LangGraph unterbrechen und per SQLite-Checkpoint fortsetzen</li><li>Freigaben, Wiederholungen und Konflikte mit vorgegebenen Sollzuständen abnehmen</li></ul></section>
