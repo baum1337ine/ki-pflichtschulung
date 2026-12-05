@@ -20,6 +20,7 @@ from practice_checks import csv_rows
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://ki-pflichtschulung.online"
 UDEMY = "https://www.udemy.com/course/"
+UDEMY_RATING_SOURCE = "https://www.udemy.com/user/dominik-schuller-5/#all-courses-heading"
 PROFILE = "https://www.udemy.com/user/dominik-schuller-5/"
 BRAND = "KI-Pflichtschulung"
 INSTRUCTOR = "Dominik Schuller"
@@ -236,7 +237,9 @@ def read_catalog():
     topics = read_json("topics.json")
     details = read_json("course-details.json")
     media = read_json("media.json")
+    result_figures = read_json("result-figures.json")
     covers = read_json("course-covers.json")
+    ratings = read_json("udemy-ratings.json")
     courses = read_json("courses.json")
     classification = read_json("classification.json")
     videos = read_json("videos.json")
@@ -248,8 +251,10 @@ def read_catalog():
     slugs = {course["slug"] for course in courses}
     if set(covers) != slugs:
         raise ValueError(f"Kurscover stimmen nicht mit dem Katalog überein. Fehlend: {', '.join(sorted(slugs - covers.keys()))}")
-    if set(details) != slugs or not (set(media["courses"]) | set(videos) | set(classification) | set(lesson_examples)) <= slugs:
+    if set(details) != slugs or not (set(media["courses"]) | set(videos) | set(classification) | set(lesson_examples) | set(ratings)) <= slugs:
         raise ValueError("Kursdaten, Details und Medien stimmen nicht überein")
+    if set(result_figures) != {slug for slug, image in media["courses"].items() if image.get("practiceResult")}:
+        raise ValueError("Ergebnisbilder stimmen nicht mit ihren Vorlagen überein")
     for picture in [media["portrait"], media["portrait"]["startseite"], *media["courses"].values()]:
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.(jpg|webp|png)", picture["file"]):
             raise ValueError(f"Ungültiger Bilddateiname: {picture['file']}")
@@ -272,6 +277,16 @@ def read_catalog():
         validate_detail(slug, details[slug])
         course["detail"] = details[slug]
         course["media"] = media["courses"].get(slug)
+        course["result_figure"] = result_figures.get(slug)
+        rating = ratings.get(slug)
+        if rating:
+            score, count = rating["ratingTenths"], rating["count"]
+            if (rating["udemyId"] != int(course["id"]) or rating["source"] != UDEMY_RATING_SOURCE
+                    or type(score) is not int or not 1 <= score <= 50
+                    or type(count) is not int or count < 1):
+                raise ValueError(f"Bewertung stimmt nicht mit dem Udemy-Kurs überein: {slug}")
+            date.fromisoformat(rating["checkedOn"])
+        course["rating"] = rating
         cover = covers[slug]
         if (source_course_id(cover["source"]) != int(course["id"]) or cover["file"] != slug + ".jpg"
                 or cover["small"] != slug + "-360.jpg" or (cover["width"], cover["height"]) not in {(750, 422), (480, 270)}
@@ -1929,6 +1944,11 @@ def default_course_evidence(course):
 def render_course_evidence(course, evidence):
     duration = course["detail"].get("durationMinutes")
     video_time = f'<div><dt>Video auf Udemy</dt><dd>{duration_text(duration)}</dd></div>' if duration else ""
+    result_figure = ""
+    if result := course["result_figure"]:
+        items = "".join(f"<dt>{escape(label)}</dt><dd>{escape(value)}</dd>" for label, value in result["rows"])
+        result_figure = (render_course_figure(course["media"])
+                         + f'<details><summary>Ergebnis als Text lesen</summary><dl>{items}</dl></details>')
     return f"""<section class="exercise" id="arbeitsprobe">
           <h2>Die kostenlose Arbeitsprobe</h2>
           <dl class="course-decision-facts">
@@ -1938,7 +1958,25 @@ def render_course_evidence(course, evidence):
           </dl>
           <p><a class="action-link" href="{escape(evidence["url"])}" data-journey="resource_open"
              data-journey-course="{course["slug"]}">{escape(evidence["label"])}</a></p>
+          {result_figure}
         </section>"""
+
+
+def render_course_figure(media):
+    return (f'<figure class="exercise-figure">{picture(media)}'
+            f'<figcaption>{escape(media["caption"])}</figcaption></figure>')
+
+
+def render_udemy_rating(rating):
+    if not rating:
+        return ""
+    whole, tenth = divmod(rating["ratingTenths"], 10)
+    count = f'{rating["count"]:,}'.replace(",", ".")
+    label = "Bewertung" if rating["count"] == 1 else "Bewertungen"
+    checked = rating["checkedOn"]
+    return (f'<p class="hero-prerequisites" data-udemy-rating><strong>{whole},{tenth} von 5</strong>'
+            f' aus {count} {label} auf Udemy · Stand {visible_date(checked, include_year=True)} · '
+            f'<a class="hero-text-link" href="{escape(rating["source"])}">Quelle auf Udemy</a></p>')
 
 
 def render_course(course, courses, topics, guides, ways, cases, evidence=None):
@@ -1947,14 +1985,11 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
     topic = topics[course["topic"]]
     detail = course["detail"]
     photo_url = ""
+    example_image = ""
     if course["media"]:
         photo_url = "/assets/" + course["media"]["file"]
-        example_image = (
-            f'<figure class="exercise-figure">{picture(course["media"])}'
-            f'<figcaption>{escape(course["media"]["caption"])}</figcaption></figure>'
-        )
-    else:
-        example_image = ""
+        if not course["media"].get("practiceResult"):
+            example_image = render_course_figure(course["media"])
     facts = ["Deutsch", LEVELS[course["level"]], "Udemy"]
     if detail.get("durationMinutes"):
         facts.append(duration_text(detail["durationMinutes"]) + " Video")
@@ -2073,6 +2108,7 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
               {DISCLOSURE}{completion}
             </div>
             <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> {escape(evidence["result"])}</p>
+            {render_udemy_rating(course["rating"])}
             {facts_list}
             {short_prerequisite}
             <div class="course-jump">
@@ -2837,6 +2873,8 @@ def generate(courses, topics, portrait):
         urls.append(f"  <url><loc>{ORIGIN}{practice_path(case)}</loc><lastmod>{modified}</lastmod></url>")
     for course in courses:
         updated = max(course["updated"], COURSE_PRESENTATION_UPDATED)
+        if course["rating"]:
+            updated = max(updated, course["rating"]["checkedOn"])
         entry = f"  <url><loc>{ORIGIN}{course_path(course)}</loc><lastmod>{updated}</lastmod>"
         for image in (course["cover"], course["media"]):
             if image:

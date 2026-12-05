@@ -31,6 +31,9 @@ Der Katalog liefert 24 Kurskarten pro statischer Seite. Die Suche lädt die weit
 
 ## Indexierung und laufende Prüfung
 
+- Für Ergebnisansichten in `result-figures.json` eine Überschrift und die belegten Paare aus Bezeichnung und Sollwert der zugehörigen Arbeitsprobe erfassen. Mit installiertem Playwright und Chromium erzeugt `node _catalog/render-result-figures.cjs` die PNG-Dateien und Einträge in `media.json`. Prüfe, dass Bild, Alternativtext und aufklappbare Textfassung dieselben Ausgänge zeigen.
+- `udemy-ratings.json` enthält den auf der öffentlichen Udemy-Kurskarte bestätigten Wert in Zehnteln, die genaue Anzahl, das Prüfdatum, die Kurs-ID und die Quelle. Bei einer Aktualisierung Wert und Anzahl gemeinsam am selben Kurs bestätigen. Auch Einzelbewertungen erscheinen mit ihrer Anzahl. Die sichtbaren Quellenangaben bleiben außerhalb des Review-Snippet-Markups für Google. [Google Search Central zu Review-Snippets](https://developers.google.com/search/docs/appearance/structured-data/review-snippet/)
+
 - `python3 -B _catalog/check.py --base <git-ref>` prüft zusätzlich, dass bereits veröffentlichte Website-Slugs zu ihrer Kurs-ID passen. Bei einer geänderten Udemy-Adresse wird `udemySlug` verwendet.
 - `python3 -B _catalog/live.py --indexnow-since <vorheriger-live-commit>` erzeugt die Nutzlast für nachweislich geänderte kanonische HTML-Seiten. Jede Datei wird vor Aufnahme bytegenau mit der öffentlich erreichbaren Fassung verglichen. Die Ausgabe kann an den bestehenden IndexNow-Endpunkt gesendet werden.
 - Die tägliche GitHub-Prüfung ruft um 03:35 UTC zentrale öffentliche Website-Wege, eine Kursvorschau, eine ausführliche Demo und ein Übungspaket ab. Der Lauf liest ausschließlich öffentliche Website-Dateien.

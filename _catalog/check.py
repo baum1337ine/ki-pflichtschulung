@@ -388,6 +388,7 @@ def main():
                                       for image in (course["cover"], course["media"]) if image]
         for course in courses
     }
+    result_figures = read_json("result-figures.json")
     assert images_by_url == expected_images, "Bildeinträge passen nicht zu den Kursabbildungen"
     for url, illustrations in images_by_url.items():
         page = pages[urlsplit(url).path]
@@ -528,6 +529,21 @@ def main():
         course_record, = [item for item in course_page.structured_data if item["@type"] == "Course"]
         assert course_record["url"] == course_page.canonical and course_record["name"] == course["title"], path
         assert course_record["image"] == expected_images[course_page.canonical], path
+        markup = expected[path.lstrip("/") + "index.html"]
+        rating = course["rating"]
+        assert ("data-udemy-rating" in markup) == bool(rating), path
+        if rating:
+            assert (rating["source"], "") in course_page.links and "aggregateRating" not in course_record, path
+            assert f'datetime="{rating["checkedOn"]}"' in markup, path
+        if result := result_figures.get(course["slug"]):
+            image = course["media"]
+            image_file = ROOT / "assets" / image["file"]
+            assert image_file.name == f'ergebnis-{course["slug"]}.png' and image_file.stat().st_size <= 75_000, path
+            with image_file.open("rb") as png:
+                header = png.read(24)
+            assert header.startswith(b"\x89PNG\r\n\x1a\n") and header[12:16] == b"IHDR", path
+            assert (int.from_bytes(header[16:20]), int.from_bytes(header[20:24])) == (image["width"], image["height"]), path
+            assert all(value in image["alt"] for _, value in result["rows"]), path
         assert (ROOT / "assets" / course["cover"]["small"]).stat().st_size <= 48_000, path
         assert (ROOT / "assets" / course["cover"]["file"]).stat().st_size <= 150_000, path
         assert course_record["teaches"] == course["goals"] and course_record["inLanguage"] == "de", path

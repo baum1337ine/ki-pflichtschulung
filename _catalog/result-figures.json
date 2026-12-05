@@ -1,0 +1,663 @@
+{
+  "eu-ai-act-ki-schulung-pflichtwissen-praxis": {
+    "title": "Entscheidungen für drei Testfälle",
+    "rows": [
+      [
+        "Fiktiver Vorgang",
+        "Pilotbetrieb möglich"
+      ],
+      [
+        "Freigabe unklar",
+        "Eingabe pausiert"
+      ],
+      [
+        "Ohne menschliche Prüfung",
+        "Automatik bleibt aus"
+      ]
+    ]
+  },
+  "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
+    "title": "Rückfrage vor der Entscheidung",
+    "rows": [
+      [
+        "Tag und Kennung",
+        "Stimmen überein"
+      ],
+      [
+        "Uhrzeit",
+        "30 Minuten Abweichung"
+      ],
+      [
+        "Entscheidungsnachweis",
+        "Bleibt leer"
+      ]
+    ]
+  },
+  "claude-code-eine-web-app-mit-regressionstests-umbauen": {
+    "title": "Erwartete Reihenfolge im Filter",
+    "rows": [
+      [
+        "Erster Treffer",
+        "W-07"
+      ],
+      [
+        "Zweiter Treffer",
+        "W-03"
+      ],
+      [
+        "Gegenprobe",
+        "W-12 und W-02 bleiben draußen"
+      ]
+    ]
+  },
+  "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {
+    "title": "Ein Vorgang, genau eine Ausgabe",
+    "rows": [
+      [
+        "Nach Quellenprüfung",
+        "V-31 wartet"
+      ],
+      [
+        "Nach Freigabe",
+        "1 Eintrag"
+      ],
+      [
+        "Bei Wiederholung",
+        "Weiterhin 1 Eintrag"
+      ]
+    ]
+  },
+  "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
+    "title": "Zwei Quoten, zwei Richtungen",
+    "rows": [
+      [
+        "Abbruchquote",
+        "20 % → 10 %"
+      ],
+      [
+        "Doppelte Abschlüsse",
+        "6 % → 8 %"
+      ],
+      [
+        "Nächster Prüfschritt",
+        "Übergabe prüfen"
+      ]
+    ]
+  },
+  "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {
+    "title": "Bewertung und Buchbarkeit",
+    "rows": [
+      [
+        "Raum A · A1",
+        "3,4 Punkte · buchbar"
+      ],
+      [
+        "Raum B · B1",
+        "4,2 Punkte · Termin offen"
+      ],
+      [
+        "Vor Auswahl von B",
+        "Verfügbarkeit bestätigen"
+      ]
+    ]
+  },
+  "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {
+    "title": "Prüfung vor dem Aushang",
+    "rows": [
+      [
+        "Pseudonym PR-071",
+        "4 Fundstellen"
+      ],
+      [
+        "Unnötiger Kontext",
+        "1 Angabe"
+      ],
+      [
+        "Ergebnis",
+        "Aushang verwendbar"
+      ]
+    ]
+  },
+  "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {
+    "title": "Bestätigter Ablauf und offene Frage",
+    "rows": [
+      [
+        "Uhrzeit",
+        "11:30 Uhr"
+      ],
+      [
+        "Ort",
+        "Südschalter"
+      ],
+      [
+        "Ersatzschlüssel",
+        "Zuständigkeit offen"
+      ]
+    ]
+  },
+  "mit-chatgpt-lieferantenangebote-vergleichbar-machen": {
+    "title": "Nettopreise und Liefertermin",
+    "rows": [
+      [
+        "A · 100 Stück",
+        "172,00 € · rechtzeitig bestätigt"
+      ],
+      [
+        "B · 100 Stück",
+        "170,00 € · Ankunft unbestätigt"
+      ],
+      [
+        "B mit Skonto",
+        "166,60 € bei erfüllter Bedingung"
+      ]
+    ]
+  },
+  "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
+    "title": "Zwei formal gültige Modellantworten",
+    "rows": [
+      [
+        "Ausgabe A",
+        "Menge korrekt · Rückgabe offen"
+      ],
+      [
+        "Ausgabe B",
+        "Zwei fachliche Abweichungen"
+      ]
+    ]
+  },
+  "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
+    "title": "Vertrag und Anzeige stimmen überein",
+    "rows": [
+      [
+        "Feld für Alt-Client",
+        "return_by"
+      ],
+      [
+        "Strukturierte Ausgabe",
+        "16:00 Uhr"
+      ],
+      [
+        "Sichtbare Ausgabe",
+        "16:00 Uhr"
+      ]
+    ]
+  },
+  "mit-codex-eine-web-app-mehrsprachig-machen": {
+    "title": "Ein Termin in zwei Sprachformaten",
+    "rows": [
+      [
+        "Deutsch · Berlin",
+        "18:30 Uhr"
+      ],
+      [
+        "Englisch · Berlin",
+        "6:30 PM"
+      ],
+      [
+        "Formatprüfung",
+        "EUR und Singular bleiben korrekt"
+      ]
+    ]
+  },
+  "mit-codex-eine-api-dokumentation-bauen-und-testen": {
+    "title": "Derselbe Wert in allen Schritten",
+    "rows": [
+      [
+        "Schema",
+        "string · Beispiel A-07"
+      ],
+      [
+        "Antwort",
+        "A-07"
+      ],
+      [
+        "Verbraucher",
+        "A-07"
+      ]
+    ]
+  },
+  "mit-codex-eine-browser-app-offline-bereitstellen": {
+    "title": "Lokaler Zwischenstand nach Wiederaufruf",
+    "rows": [
+      [
+        "Aufgabe A",
+        "Erledigt"
+      ],
+      [
+        "Aufgabe B",
+        "Erledigt"
+      ],
+      [
+        "Anzeige",
+        "2 erledigte Aufgaben"
+      ]
+    ]
+  },
+  "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
+    "title": "Prüfbefund für Seite 1",
+    "rows": [
+      [
+        "Sollwert aus CSV",
+        "100,00 € netto"
+      ],
+      [
+        "Istwert auf Seite 1",
+        "120,00 € netto"
+      ],
+      [
+        "Abweichung",
+        "20,00 € zu hoch"
+      ]
+    ]
+  },
+  "gemini-notebook-forschungsstand-mit-quellen-prufen": {
+    "title": "Unterschied richtig benennen",
+    "rows": [
+      [
+        "Messung mit Assistenz",
+        "72 %"
+      ],
+      [
+        "Absoluter Unterschied",
+        "12 Prozentpunkte"
+      ],
+      [
+        "Relativer Unterschied",
+        "20 %"
+      ]
+    ]
+  },
+  "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {
+    "title": "Trennung vor dem Versand",
+    "rows": [
+      [
+        "Versandfassung",
+        "Donnerstag, 14 Uhr"
+      ],
+      [
+        "Interner Vermerk",
+        "Separat aufbewahrt"
+      ],
+      [
+        "Prüfblatt",
+        "Verweis auf bestätigten Beleg"
+      ]
+    ]
+  },
+  "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {
+    "title": "Zeit und Übergabe prüfen",
+    "rows": [
+      [
+        "Verfügbar",
+        "15 Minuten"
+      ],
+      [
+        "Fehlende Zeit",
+        "10 Minuten"
+      ],
+      [
+        "Übergabe",
+        "Empfänger und nächster Prüftermin"
+      ]
+    ]
+  },
+  "personalplanung-mit-ki-skills-und-lernbudget-prufen": {
+    "title": "Zwei Varianten im Vergleich",
+    "rows": [
+      [
+        "Gemeinsame Gruppen",
+        "2 Termine · 4 Trainerstunden"
+      ],
+      [
+        "Getrennte Gruppen",
+        "3 Termine · 6 Trainerstunden"
+      ]
+    ]
+  },
+  "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
+    "title": "Bestätigte Planabweichung",
+    "rows": [
+      [
+        "Mehrbetrag",
+        "6.000 €"
+      ],
+      [
+        "Anteil am Plan",
+        "6 %"
+      ],
+      [
+        "Nachmeldung",
+        "Separat mit Prüfschritt"
+      ]
+    ]
+  },
+  "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {
+    "title": "Anforderung mit Beleg",
+    "rows": [
+      [
+        "Belegt",
+        "Offene Fälle nachvollziehbar dokumentieren"
+      ],
+      [
+        "Leitungsfunktion",
+        "Offen"
+      ],
+      [
+        "Werkzeugpflicht",
+        "Offen"
+      ]
+    ]
+  },
+  "ki-fur-customer-success-abwanderung-fruh-erkennen": {
+    "title": "Betreuungssignale getrennt halten",
+    "rows": [
+      [
+        "Rückgang",
+        "35 %"
+      ],
+      [
+        "2 Kontakte",
+        "1 bestätigte Episode"
+      ],
+      [
+        "Nächster Schritt",
+        "Episode und Verlängerung getrennt prüfen"
+      ]
+    ]
+  },
+  "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {
+    "title": "Belege ohne Doppelzählung",
+    "rows": [
+      [
+        "R-18",
+        "Erscheint einmal"
+      ],
+      [
+        "Anzahlung",
+        "Eigener belegter Betrag"
+      ],
+      [
+        "Gesamtbetrag",
+        "Aus der Schlussrechnung"
+      ]
+    ]
+  },
+  "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {
+    "title": "Beide Befunde hinter der Zeilenzahl",
+    "rows": [
+      [
+        "A10",
+        "Doppelt vorhanden"
+      ],
+      [
+        "C30",
+        "Fehlt"
+      ],
+      [
+        "Gegenliste",
+        "Häufigkeiten pro Soll-ID"
+      ]
+    ]
+  },
+  "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {
+    "title": "Drei getrennte Prüfausgänge",
+    "rows": [
+      [
+        "ET-103",
+        "Treffer"
+      ],
+      [
+        "ET-999",
+        "Fachlicher Nichttreffer"
+      ],
+      [
+        "103",
+        "Eingabefehler"
+      ]
+    ]
+  },
+  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {
+    "title": "Freigabe eindeutig an Version binden",
+    "rows": [
+      [
+        "Fassung 3",
+        "Eigene Prüfung nötig"
+      ],
+      [
+        "Freigabe",
+        "Für Fassung 3 neu erforderlich"
+      ],
+      [
+        "Alter Entwurf",
+        "Als Vorversion erkennbar"
+      ]
+    ]
+  },
+  "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
+    "title": "Aushang mit belegter Fundstelle",
+    "rows": [
+      [
+        "B2 · bestätigt",
+        "Freitag, 15:30 Uhr · Raum A"
+      ],
+      [
+        "C3 · Rückfrage",
+        "Angefragter Wechsel nach Raum C"
+      ]
+    ]
+  },
+  "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {
+    "title": "Aufgaben bei offenem Zugang planen",
+    "rows": [
+      [
+        "Tag 5",
+        "Ausführbare Vorbereitung"
+      ],
+      [
+        "Nach Zugang",
+        "Systemaufgabe und Check-in"
+      ]
+    ]
+  },
+  "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
+    "title": "Test für die Datumsgrenze",
+    "rows": [
+      [
+        "Soll",
+        "P-01 und P-02 enthalten"
+      ],
+      [
+        "Vorher",
+        "Test schlägt fehl"
+      ],
+      [
+        "Nach Korrektur",
+        "Test besteht"
+      ]
+    ]
+  },
+  "json-ausgaben-mit-chatgpt-erzeugen-und-prufen": {
+    "title": "JSON am Original prüfen",
+    "rows": [
+      [
+        "Ursprünglicher Befund",
+        "Parsbar, falscher Datentyp"
+      ],
+      [
+        "ID",
+        "ANF-042"
+      ],
+      [
+        "Menge",
+        "3 als Zahl"
+      ]
+    ]
+  },
+  "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
+    "title": "Gemeinsame und lokale Regeln",
+    "rows": [
+      [
+        "Fall-ID",
+        "Erscheint überall"
+      ],
+      [
+        "Service · Lager",
+        "Rückfrage · Bestandsangabe"
+      ],
+      [
+        "Projektstamm",
+        "Kontrolllauf für gemeinsame Regel"
+      ]
+    ]
+  },
+  "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
+    "title": "Zielerreichung mit zwei Datenständen",
+    "rows": [
+      [
+        "Zunächst belegt",
+        "50 Stück · Zielerreichung offen"
+      ],
+      [
+        "Nachgereichter Wert",
+        "61 Stück insgesamt"
+      ],
+      [
+        "Schwellenvergleich",
+        "1 Stück über dem Ziel"
+      ]
+    ]
+  },
+  "mit-openai-codex-ein-gepruftes-webformular-bauen": {
+    "title": "Export bei ungültiger Menge sperren",
+    "rows": [
+      [
+        "Aktuelle Menge 0",
+        "Export gesperrt"
+      ],
+      [
+        "Alte Datei mit Menge 3",
+        "Keine neue aktuelle Ausgabe"
+      ]
+    ]
+  },
+  "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {
+    "title": "Eine Änderung gezielt zurücknehmen",
+    "rows": [
+      [
+        "Nach Rücknahme von B",
+        "T-0 wieder sichtbar"
+      ],
+      [
+        "Sortierung aus A",
+        "Separater Kontrolltest besteht"
+      ]
+    ]
+  },
+  "ki-im-team-einfuhren-kommunikation-mit-chatgpt": {
+    "title": "Termine konsistent kommunizieren",
+    "rows": [
+      [
+        "Haupttermin",
+        "Bestätigt"
+      ],
+      [
+        "Zusatztermin",
+        "Offen"
+      ],
+      [
+        "Drei Formate",
+        "Ankündigung, FAQ und Agenda"
+      ]
+    ]
+  },
+  "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen": {
+    "title": "Auftragsmappen nach Prüfung",
+    "rows": [
+      [
+        "AB-730",
+        "Geprüfte Mappe erstellt"
+      ],
+      [
+        "AB-731",
+        "Offen · Freigabe fehlt"
+      ]
+    ]
+  },
+  "interne-schulungen-mit-chatgpt-erstellen": {
+    "title": "Punkte nach belegter Lösung",
+    "rows": [
+      [
+        "Fall A",
+        "Einschlägige Regel nennen"
+      ],
+      [
+        "Fall B",
+        "Belegte Rückfrage erhält den Punkt"
+      ],
+      [
+        "Erfundene Ausnahme",
+        "Kriterium verfehlt"
+      ]
+    ]
+  },
+  "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
+    "title": "Novemberbericht nachrechnen",
+    "rows": [
+      [
+        "3 verbuchte Novemberbelege",
+        "260,00 €"
+      ],
+      [
+        "RE-04",
+        "Offene Angabe · außerhalb der Summe"
+      ],
+      [
+        "Ohne Monatsgrenze",
+        "275,00 €"
+      ]
+    ]
+  },
+  "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {
+    "title": "Briefing mit getrennten Terminarten",
+    "rows": [
+      [
+        "8. Dezember",
+        "Bestätigter Zieltermin"
+      ],
+      [
+        "15. Dezember",
+        "Rückfrage zur Freigabe"
+      ]
+    ]
+  },
+  "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
+    "title": "Zwei Sätze mit klaren Angaben",
+    "rows": [
+      [
+        "Neuer Termin",
+        "Freitag, 10 Uhr · gleicher Raum"
+      ],
+      [
+        "Antwortfrist",
+        "Donnerstagmittag"
+      ]
+    ]
+  },
+  "digitaler-selbstschutz-konten-geld-identitat-sichern": {
+    "title": "Zahlungsaufforderung unabhängig prüfen",
+    "rows": [
+      [
+        "Sofort",
+        "Zahlung pausieren"
+      ],
+      [
+        "Erste Rückfrage",
+        "Bereits bekannte Nummer nutzen"
+      ],
+      [
+        "Person unerreichbar",
+        "Vereinbarten Ersatzweg nutzen"
+      ]
+    ]
+  }
+}

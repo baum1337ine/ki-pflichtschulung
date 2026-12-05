@@ -494,6 +494,22 @@ async function checkCourseHero(context) {
       await page.waitForURL(/#vorschau$/);
       assert.ok(await page.locator('#vorschau video').isVisible());
     }
+    const ratings = require('./udemy-ratings.json');
+    for (const [slug, rating] of Object.entries(ratings)) {
+      await page.goto(origin + '/kurse/' + slug + '/');
+      const source = page.locator('[data-udemy-rating]');
+      const score = (rating.ratingTenths / 10).toFixed(1).replace('.', ',');
+      assert.match(await source.innerText(), new RegExp(score + ' von 5 aus ' + rating.count + ' Bewertung'));
+      assert.equal(await source.locator('a').getAttribute('href'), rating.source);
+      assert.equal(await source.locator('time').getAttribute('datetime'), rating.checkedOn);
+      const result = page.locator('#arbeitsprobe figure img');
+      await result.scrollIntoViewIfNeeded();
+      await result.evaluate(img => img.decode());
+      assert.ok(await result.isVisible());
+      const plain = page.getByText('Ergebnis als Text lesen', {exact: true});
+      await plain.click();
+      assert.ok(await page.locator('#arbeitsprobe details[open] dd').first().isVisible());
+    }
     await page.goto(origin + '/kurse/vergleichen/');
     await page.getByText('Vergleich nach Arbeitsaufgabe wählen', {exact: true}).click();
     await page.locator('.comparison-presets a').first().click();
