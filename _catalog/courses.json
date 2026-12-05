@@ -15,6 +15,86 @@
     "updated": "2026-12-04"
   },
   {
+    "id": 7478119,
+    "slug": "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen",
+    "topic": "entwicklung",
+    "title": "n8n: Einen KI-Freigabe-Workflow mit Testdaten bauen",
+    "referralCode": "E52BC0B0BA8FB157B7EC",
+    "description": "Setze einen lokalen n8n-Ablauf für Vorschläge, Belegprüfung und protokollierte Freigaben mit Testdaten um.",
+    "audience": "Prozessverantwortliche und Automatisierungsteams, die in n8n eine menschliche Freigabe testbar umsetzen",
+    "goals": [
+      "Einen strukturierten Vorschlag gegen ein vorgegebenes Register prüfen",
+      "Einen belegten Fall per zweitem Formular zur menschlichen Entscheidung weiterleiten",
+      "Wiederholungen, Konflikte und Revisionen über Formularausgang und Protokoll abnehmen"
+    ],
+    "updated": "2026-12-05",
+    "listedOn": "2026-12-05"
+  },
+  {
+    "id": 7478021,
+    "slug": "claude-code-eine-web-app-mit-regressionstests-umbauen",
+    "topic": "entwicklung",
+    "title": "Claude Code: Eine Web-App mit Regressionstests umbauen",
+    "referralCode": "B99D7C60F3CBC6209CF7",
+    "description": "Sichere Filterergebnisse mit Regressionstests und prüfe einen kleinen Python-Umbau unabhängig im Browser.",
+    "audience": "Python-Anwender und technische Teams, die eine vorhandene Web-App mit Claude Code gezielt ändern",
+    "goals": [
+      "Such- und Filterergebnisse als konkreten Verhaltensvertrag festhalten",
+      "Claude Code einen eng umrissenen Umbau an einer separaten Kopie geben",
+      "Diff, Testläufe und sichtbare Ergebnisse vor und nach dem Umbau eigenständig prüfen"
+    ],
+    "updated": "2026-12-05",
+    "listedOn": "2026-12-05"
+  },
+  {
+    "id": 7477847,
+    "slug": "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen",
+    "topic": "entwicklung",
+    "title": "Mit LangGraph einen KI-Ablauf als Zustandsgraph testen",
+    "referralCode": "57823EA358E35054750C",
+    "description": "Baue einen lokalen Zustandsgraphen mit Quellenprüfung, menschlicher Freigabe und Tests für Wiederholungen.",
+    "audience": "Python-Entwickler und technische Teams, die einen KI-Ablauf mit geprüftem Zustand und Freigaben umsetzen",
+    "goals": [
+      "Eingaben an einer bestätigten Quelle prüfen und problematische Fälle gezielt zurückgeben",
+      "Einen Graphen mit LangGraph unterbrechen und per SQLite-Checkpoint fortsetzen",
+      "Freigaben, Wiederholungen und Konflikte mit vorgegebenen Sollzuständen abnehmen"
+    ],
+    "updated": "2026-12-05",
+    "listedOn": "2026-12-05"
+  },
+  {
+    "id": 7477801,
+    "slug": "mit-ki-einen-stockenden-veranderungsprozess-prufen",
+    "topic": "teams",
+    "title": "Mit KI einen stockenden Veränderungsprozess prüfen",
+    "referralCode": "C9CD9C93662DA1AD8D17",
+    "description": "Prüfe widersprüchliche Kennzahlen einer laufenden Umstellung und plane einen begrenzten Test mit nachvollziehbarem Ergebnis.",
+    "audience": "Teamkoordination, Projektleitung und interne Prozessarbeit bei laufenden Umstellungen",
+    "goals": [
+      "Beteiligung, Abbrüche und doppelte Abschlüsse mit passenden Nennern vergleichen",
+      "Aus ChatGPT-Entwürfen prüfbare Annahmen für eine Umstellung ableiten",
+      "Geräteprobe und Übergabeprobe einzeln beurteilen und einen Folgetermin festhalten"
+    ],
+    "updated": "2026-12-05",
+    "listedOn": "2026-12-05"
+  },
+  {
+    "id": 7477501,
+    "slug": "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren",
+    "topic": "teams",
+    "title": "Mit ChatGPT Entscheidungen und Annahmen dokumentieren",
+    "referralCode": "E617BA2AC5419337F490",
+    "description": "Rechne eine gewichtete Bewertung nach und dokumentiere, wann ein neuer Beleg eine Entscheidung verändert.",
+    "audience": "Projektassistenz, Teamleitung und interne Organisation mit dokumentationspflichtigen Auswahlentscheidungen",
+    "goals": [
+      "Ausschlussregeln, Bewertungskriterien und offene Annahmen getrennt erfassen",
+      "Gewichtete Kriterienbeiträge und einen möglichen Rangwechsel nachrechnen",
+      "Einen neuen Beleg in ein versioniertes Entscheidungsmemo mit nächster Aktion übernehmen"
+    ],
+    "updated": "2026-12-05",
+    "listedOn": "2026-12-05"
+  },
+  {
     "id": 7477345,
     "slug": "ki-dokumente-pseudonymisieren-und-restdaten-prufen",
     "title": "KI-Dokumente pseudonymisieren und Restdaten prüfen",

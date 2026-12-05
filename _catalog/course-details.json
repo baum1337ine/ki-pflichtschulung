@@ -3069,5 +3069,310 @@
         "answer": "Im Kurs verwendest du fiktive Sitzungsprotokolle, Prompts und eine Musterlösung. Die kostenlose Aufgabe auf dieser Website enthält ein kurzes eigenes Beispiel mit denselben Prüfschritten."
       }
     ]
+  },
+  "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
+    "seoTitle": "n8n-Kurs für Belegprüfung, menschliche Freigabe und Wiederholungen",
+    "durationMinutes": 46,
+    "lessonCount": 28,
+    "intro": [
+      "Ein KI-Vorschlag für ein Abholfenster kann plausibel klingen und trotzdem vom Register abweichen. Du baust einen lokalen n8n-Ablauf, der solche Abweichungen vor einer menschlichen Entscheidung sichtbar macht.",
+      "Ein zweites Formular erfasst die Freigabe oder Rückgabe. An fiktiven Fällen prüfst du, wie der Ablauf eine Wiederholung behandelt und wie eine Revision als eigener Vorgang erkennbar bleibt."
+    ],
+    "requirementSummary": "Lokaler n8n-Testarbeitsbereich und Python ab 3.10 für den Belegdienst. ChatGPT ist optional.",
+    "requirements": [
+      "Grundkenntnisse in n8n oder Erfahrung mit strukturierten Daten und einfachen Wenn-dann-Abläufen.",
+      "Browser, lokaler n8n-Testarbeitsbereich und Python ab 3.10 für den beiliegenden Belegdienst.",
+      "Die Beispielantwort aus ChatGPT ist enthalten. Einen eigenen Zugang brauchst du für einen zusätzlichen Modelllauf."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-eingabe-begrenzen",
+        "title": "Abholfenster als strukturierte Eingabe erfassen",
+        "copy": "Lege Vorgang, Datum, Uhrzeit und Quellenkennung im Formular für den Modellvorschlag fest."
+      },
+      {
+        "anchor": "kursabschnitt-beleg-verzweigen",
+        "title": "Bei abweichenden Quellen eine Rückfrage auslösen",
+        "copy": "Vergleiche das vorgeschlagene Zeitfenster mit dem fiktiven Register und prüfe beide Zweige."
+      },
+      {
+        "anchor": "kursabschnitt-entscheidung-erfassen",
+        "title": "Die menschliche Entscheidung in einem zweiten Formular erfassen",
+        "copy": "Halte Freigabe oder Rückgabe mit Prüfnotiz für den belegten Vorgang fest."
+      },
+      {
+        "anchor": "kursabschnitt-protokoll-abnehmen",
+        "title": "Wiederholung und Revision im Protokoll testen",
+        "copy": "Prüfe zu jedem Fall das Formular, den Ausführungspfad und die Anzahl neuer Protokolleinträge."
+      }
+    ],
+    "practice": {
+      "title": "Ein Abholfenster mit dem Register abgleichen",
+      "brief": "Der Übungsablauf leitet nur einen passenden Registereintrag an das Entscheidungsformular weiter. Die Ausgangsdaten stehen in der Mitmach-Aufgabe oben.",
+      "steps": [
+        "Gleiche für A-64 Tag, Uhrzeit und Quellenkennung einzeln ab.",
+        "Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.",
+        "Zähle die Entscheidungseinträge, die der Ablauf vor einer menschlichen Freigabe erzeugen soll."
+      ],
+      "result": "Tag und Kennung stimmen. Die Uhrzeit weicht um 30 Minuten ab. Der Ablauf fragt die Uhrzeit nach und erzeugt keinen Entscheidungseintrag.",
+      "extension": {
+        "task": "Ändere den Vorschlag auf Mittwoch, 14:30 Uhr mit Quelle R-21.",
+        "check": "Der Fall erreicht das zweite Formular. Erst die bestätigte Freigabe mit Prüfnotiz erzeugt einen Entscheidungseintrag."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wo treffe ich die Entscheidung?",
+        "answer": "Nach erfolgreicher Belegprüfung öffnet der lokale Workflow ein zweites Formular. Dort trägt eine Person die Entscheidung und ihre Prüfnotiz ein."
+      },
+      {
+        "question": "Was wird für die Übung mitgeliefert?",
+        "answer": "Das Paket enthält fiktive Registerdaten, eine Beispielantwort, die Workflowdatei und einen kleinen Belegdienst für den lokalen Test."
+      }
+    ]
+  },
+  "claude-code-eine-web-app-mit-regressionstests-umbauen": {
+    "seoTitle": "Claude Code für einen geprüften Python-Web-App-Umbau",
+    "durationMinutes": 43,
+    "lessonCount": 30,
+    "intro": [
+      "Wenn dieselbe Filterregel an mehreren Stellen steht, kann sie bei einem Umbau auseinanderlaufen. Du sicherst die erwarteten Ergebnisse für eine fiktive Materialverwaltung und legst fest, welche Datei sich ändern darf.",
+      "Der Kurs zeigt einen protokollierten Durchlauf mit Claude Code. Du prüfst, ob die Ergebnisliste weiterhin dieselben Treffer in derselben Reihenfolge zeigt. Dazu vergleichst du den Patch, vorhandene Tests und ausgewählte Browserfälle."
+    ],
+    "requirementSummary": "Python ab 3.10, Git und Browser. Claude Code für einen optionalen eigenen Durchlauf.",
+    "requirements": [
+      "Grundlagen in Python und im Umgang mit einem Terminal.",
+      "Python ab 3.10, Git und Browser für den Vergleich der lokalen App-Versionen.",
+      "Für den optionalen eigenen Modelllauf brauchst du Claude Code. Ausgangscode, Patch und beide Projektstände sind enthalten."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-filtervertrag-sichern",
+        "title": "Den beobachtbaren Filtervertrag sichern",
+        "copy": "Schreibe Solltreffer und deren Reihenfolge für einzelne und kombinierte Filter auf."
+      },
+      {
+        "anchor": "kursabschnitt-auftrag-begrenzen",
+        "title": "Den Änderungsauftrag an Claude Code begrenzen",
+        "copy": "Lass einen Arbeitsplan für eine unabhängige Kopie entwerfen und prüfe den vorgeschlagenen Umfang."
+      },
+      {
+        "anchor": "kursabschnitt-diff-pruefen",
+        "title": "Die gemeinsame Filterfunktion im Diff prüfen",
+        "copy": "Gleiche im Patch ab, ob Suche, Bereich und Status weiterhin zusammenwirken und die Sortierung bestehen bleibt."
+      },
+      {
+        "anchor": "kursabschnitt-browser-vergleichen",
+        "title": "Zwei App-Stände mit denselben Fällen vergleichen",
+        "copy": "Teste Schreibweise, Filterkombination, leere Trefferliste und Reihenfolge anhand konkreter Sollwerte."
+      }
+    ],
+    "practice": {
+      "title": "Eine Filterreihenfolge vor dem Umbau festschreiben",
+      "brief": "Eine kleine Werkzeugliste durchsucht Namen ohne Beachtung der Großschreibung. Die Filter werden gleichzeitig angewendet. Die Ausgangsdaten stehen in der Mitmach-Aufgabe oben.",
+      "steps": [
+        "Ermittle die Treffer anhand der Suche und der beiden Filter.",
+        "Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.",
+        "Führe denselben Filterfall vor und nach dem Umbau aus."
+      ],
+      "result": "W-07 und danach W-03 erscheinen. W-12 gehört zum Lager. W-02 ist ausgeliehen.",
+      "extension": {
+        "task": "Wechsle nur den Statusfilter auf ausgeliehen.",
+        "check": "Jetzt muss W-02 der einzige Treffer sein. Beide App-Versionen sollen denselben Listenstand zeigen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Welche Tests werden im Kurs verwendet?",
+        "answer": "Du arbeitest mit Regressionstests für die Ausgangsversion und prüfst ausgewählte Filterfälle zusätzlich in zwei laufenden App-Versionen."
+      },
+      {
+        "question": "Was brauche ich für den Vergleich ohne Claude-Code-Konto?",
+        "answer": "Mit Python, Git und einem Browser kannst du die mitgelieferten Projektstände und den aufgezeichneten Patch selbst prüfen."
+      }
+    ]
+  },
+  "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {
+    "seoTitle": "LangGraph-Kurs für Zustände, Checkpoints und Freigabe mit Python",
+    "durationMinutes": 66,
+    "lessonCount": 35,
+    "intro": [
+      "Eine automatisch vorgeschlagene Objektbeschriftung braucht einen bestätigten Inventarbeleg. Im Kurs modellierst du den Ablauf als Python-Graph. Der Prüfpfad kann einen Fall zur Klärung zurückgeben oder für eine redaktionelle Entscheidung unterbrechen.",
+      "Du speicherst den Zustand in SQLite und setzt einen wartenden Fall nach einem Neustart fort. Ein erwartetes Ergebnis und eine eindeutige Vorgangskennung machen sichtbar, wann eine Wiederholung denselben Datensatz liefern soll."
+    ],
+    "requirementSummary": "Python ab 3.10, Terminal, Browser und Installation der Übungspakete. ChatGPT ist optional.",
+    "requirements": [
+      "Grundlagen zu Python-Funktionen und Dictionaries sowie zum Starten eines Skripts im Terminal.",
+      "Python ab 3.10, ein Browser und die Möglichkeit, die angegebenen Pakete lokal zu installieren.",
+      "Eine vollständige Beispielantwort ist enthalten. Ein ChatGPT-Zugang hilft bei einem zusätzlichen eigenen Modelllauf."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-eingaben-pruefen",
+        "title": "Inventarbeleg und Eingabe prüfen",
+        "copy": "Definiere erwartete Felder und entscheide, welche bestätigte Quelle die Beschriftung stützt."
+      },
+      {
+        "anchor": "kursabschnitt-pruefpfad-bauen",
+        "title": "Knoten und Prüfpunkte in LangGraph modellieren",
+        "copy": "Erstelle einen Prüfpfad für vollständige Fälle und eine Rückfrage bei fehlender Quelle."
+      },
+      {
+        "anchor": "kursabschnitt-checkpoint-fortsetzen",
+        "title": "Eine wartende Freigabe aus SQLite fortsetzen",
+        "copy": "Unterbrich den Graphen an der menschlichen Entscheidung und setze dieselbe Vorgangskennung nach dem Neustart fort."
+      },
+      {
+        "anchor": "kursabschnitt-wiederholung-testen",
+        "title": "Erneute Freigaben auf doppelte Einträge prüfen",
+        "copy": "Teste Wiederholung, falsche Kennung und abweichenden Inhalt gegen den vorhandenen lokalen Datensatz."
+      }
+    ],
+    "practice": {
+      "title": "Drei Übergänge eines Freigabegraphen vorhersagen",
+      "brief": "Simuliere die Zustände für eine fiktive Beschriftung. Die Ausgabe schreibt höchstens einen Eintrag je Vorgang. Die Ausgangsdaten stehen in der Mitmach-Aufgabe oben.",
+      "steps": [
+        "Notiere nach der Quellenprüfung den erwarteten Wartezustand für V-31.",
+        "Setze die Freigabe anhand derselben Kennung fort und zähle die Einträge.",
+        "Wiederhole die gleiche Freigabe und prüfe, ob die Anzahl gleich bleibt."
+      ],
+      "result": "V-31 wartet nach der Quellenprüfung. Die Freigabe erzeugt einen Eintrag. Eine unveränderte Wiederholung lässt den Bestand bei einem Eintrag.",
+      "extension": {
+        "task": "Starte wieder im Wartezustand und verwende beim Fortsetzen die unpassende Vorgangskennung V-99.",
+        "check": "V-31 bleibt beim erwarteten Wartezustand. Für V-99 entsteht aus dieser Aktion kein Eintrag."
+      }
+    },
+    "faq": [
+      {
+        "question": "Brauche ich einen externen Modellzugang?",
+        "answer": "Der geprüfte Vorschlag wird mitgeliefert. Du kannst den Graphen, die Prüfschritte und die lokale Freigabe damit nachvollziehen."
+      },
+      {
+        "question": "Was speichert der Checkpoint?",
+        "answer": "Der SQLite-Checkpoint hält den Zustand des lokalen Graphen je Vorgangskennung fest. Die freigegebene Ausgabe wird als eigener lokaler Datensatz geführt."
+      }
+    ]
+  },
+  "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
+    "seoTitle": "Stockende Veränderungen mit Kennzahlen und KI-Gegenproben prüfen",
+    "durationMinutes": 65,
+    "lessonCount": 32,
+    "intro": [
+      "Mehr digital erfasste Vorgänge können gleichzeitig mit mehr doppelten Abschlüssen auftreten. Du untersuchst eine fiktive Umstellung und hältst für jede Kennzahl fest, welche Vorgänge tatsächlich hineinzählen.",
+      "An zwei kleinen Versuchen prüfst du getrennt, was sich beim Erfassen ändert und was an der Übergabe offenbleibt. Du formulierst einen begründeten nächsten Schritt für die zuständige Rolle."
+    ],
+    "requirementSummary": "Browser und Grundrechenarten. Eigener ChatGPT-Durchlauf und lokaler Python-Bericht sind optional.",
+    "requirements": [
+      "Computer mit Browser. Die Fallunterlagen und Vorlagen liefert der Kurs.",
+      "Prozentrechnung beim Vergleich der Quoten. Der Kurs führt durch die einzelnen Schritte.",
+      "Für einen eigenen Modelllauf brauchst du ChatGPT. Der optionale lokale Bericht benötigt Python ab 3.10."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-nenner-festhalten",
+        "title": "Je Kennzahl die Bezugsmenge bestimmen",
+        "copy": "Berechne den Digitalanteil an abgeschlossenen Vorgängen und die Abbruchquote an Scanversuchen."
+      },
+      {
+        "anchor": "kursabschnitt-diagnose-abgrenzen",
+        "title": "Beobachtung und Erklärung dokumentieren",
+        "copy": "Prüfe den Nenner einer Modellantwort und formuliere eine Frage, die sich mit vorhandenen Beobachtungen beantworten lässt."
+      },
+      {
+        "anchor": "kursabschnitt-geraet-und-rolle",
+        "title": "Gerät und Übergaberolle getrennt erproben",
+        "copy": "Halte pro Probe eine Änderung fest und vergleiche ihren Effekt auf die passende Kennzahl."
+      },
+      {
+        "anchor": "kursabschnitt-folgetermin-festlegen",
+        "title": "Einen überprüfbaren Folgetermin übergeben",
+        "copy": "Notiere die betroffene Rolle, das nächste Messfenster und den Befund, den das Team überprüfen soll."
+      }
+    ],
+    "practice": {
+      "title": "Scan-Abbrüche und doppelte Abschlüsse vergleichen",
+      "brief": "Ein Übungsteam stellt die Erfassung von Gerätekarten um. Berechne zwei Kennzahlen vor und nach einem Wechsel des Scanners. Die Ausgangsdaten stehen in der Mitmach-Aufgabe oben.",
+      "steps": [
+        "Berechne die Abbruchquote bezogen auf alle Scanversuche für beide Wochen.",
+        "Berechne die Quote doppelter Abschlüsse jeweils bezogen auf alle Abschlüsse.",
+        "Formuliere, welche Beobachtung auf einen separaten Test der Übergabe hinweist."
+      ],
+      "result": "Die Abbruchquote sinkt von 20 auf 10 Prozent. Doppelte Abschlüsse steigen von 6 auf 8 Prozent. Die zweite Kennzahl rechtfertigt eine gezielte Prüfung der Übergabe.",
+      "extension": {
+        "task": "Ersetze in W2 die vier doppelten Abschlüsse durch zwei.",
+        "check": "Die zweite Quote sinkt dann von 6 auf 4 Prozent. Der Vergleich der Abbruchquoten bleibt gleich."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was überprüfe ich an einer ChatGPT-Diagnose?",
+        "answer": "Prüfe die Ausgangswerte, die verwendeten Nenner und die Grenze zwischen einer Beobachtung und einer möglichen Ursache."
+      },
+      {
+        "question": "Kann ich den Fall ohne Python bearbeiten?",
+        "answer": "Ja. Die Rechnungen und das Diagnoseprotokoll kannst du mit den mitgelieferten Unterlagen bearbeiten. Python brauchst du nur für den optionalen lokalen Bericht."
+      }
+    ]
+  },
+  "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {
+    "seoTitle": "Mit ChatGPT Entscheidungsoptionen bewerten und ein Memo schreiben",
+    "durationMinutes": 55,
+    "lessonCount": 25,
+    "intro": [
+      "Welche Option kann ein Team heute beschließen, wenn die beste Bewertung noch von einer offenen Annahme abhängt? Im Kurs prüfst du drei mögliche Standorte anhand fester Vorgaben und einer nachvollziehbaren Punkteskala.",
+      "Du nutzt ChatGPT für einen Entwurf, rechnest die Beiträge selbst nach und überprüfst, welche Entscheidung sich nach einem neuen Kostenbeleg vertreten lässt. Ein kurzes Memo hält den aktuellen Stand und die nötige nächste Klärung fest."
+    ],
+    "requirementSummary": "Browser und grundlegende Prozentrechnung. ChatGPT und Python für optionale Durchläufe.",
+    "requirements": [
+      "Computer mit Browser und Zugriff auf die mitgelieferten Übungsunterlagen.",
+      "Grundlegende Prozentrechnung hilft bei der Gewichtung und wird im Beispiel erklärt.",
+      "Für einen eigenen Modelldurchlauf brauchst du ChatGPT. Die optionale lokale Browserdemo verwendet Python ab 3.10."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-grenzen-festlegen",
+        "title": "Verbindliche Vorgaben für die Auswahl festlegen",
+        "copy": "Prüfe für jede Möglichkeit das Budget, den rechtzeitigen Beginn und den belegten Zugang."
+      },
+      {
+        "anchor": "kursabschnitt-punkte-nachrechnen",
+        "title": "Bewertungsbeiträge nachvollziehen",
+        "copy": "Rechne gewichtete Teilwerte getrennt aus und kontrolliere eine auffällige Zahl in der Modellantwort."
+      },
+      {
+        "anchor": "kursabschnitt-gewichte-vergleichen",
+        "title": "Den Rangwechsel an der Skala prüfen",
+        "copy": "Verändere ein Gewicht und finde heraus, unter welcher Annahme sich die Reihenfolge der Optionen ändert."
+      },
+      {
+        "anchor": "kursabschnitt-memo-aktualisieren",
+        "title": "Das Memo nach einer neuen Quelle überarbeiten",
+        "copy": "Halte den neuen Kostenstand, die betroffenen Felder und die nächste Aktion mit Quellenkennung fest."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Angebote mit festen Grenzen beurteilen",
+      "brief": "Ein Schulungsraum muss bis Freitag verfügbar sein und darf höchstens 800 Euro kosten. Die Leitung bewertet Lage und Ausstattung. Die Ausgangsdaten stehen in der Mitmach-Aufgabe oben.",
+      "steps": [
+        "Kontrolliere bei beiden Räumen Budget und belegte Verfügbarkeit.",
+        "Rechne für jede Option Lage mal 0,60 plus Ausstattung mal 0,40.",
+        "Schreibe eine Entscheidung und eine Rückfrage mit dem jeweiligen Quellenbeleg."
+      ],
+      "result": "A erreicht 3,4 Punkte und erfüllt beide Vorgaben laut A1. B erreicht 4,2 Punkte. Vor der Auswahl von B muss die Verfügbarkeit bestätigt werden (B1).",
+      "extension": {
+        "task": "Ergänze einen neuen Beleg B2 mit dem bestätigten Freitag für Raum B.",
+        "check": "Mit B2 erfüllt B beide Vorgaben. Seine 4,2 Punkte bleiben gleich und machen B zur bevorzugten Option."
+      }
+    },
+    "faq": [
+      {
+        "question": "Kann ich die Bewertung ohne ChatGPT rechnen?",
+        "answer": "Ja. Du kannst die Skalen und gewichteten Werte von Hand ausrechnen. ChatGPT ist für einen optionalen eigenen Entwurf vorgesehen."
+      },
+      {
+        "question": "Was gehört nach einer Änderung ins Memo?",
+        "answer": "Halte den neuen Befund mit dem Originalbeleg fest und nenne die nächste konkrete Aktion. Die vorige Fassung bleibt zur Nachprüfung nachvollziehbar."
+      }
+    ]
   }
 }

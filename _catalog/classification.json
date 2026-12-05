@@ -38,5 +38,10 @@
   "interne-schulungen-mit-chatgpt-erstellen": {"setup": "dateien"},
   "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {"setup": "dateien"},
   "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {"setup": "browser"},
-  "digitaler-selbstschutz-konten-geld-identitat-sichern": {"setup": "geraet"}
+  "digitaler-selbstschutz-konten-geld-identitat-sichern": {"setup": "geraet"},
+  "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {"level": "praxis", "setup": "lokal", "tools": ["andere"]},
+  "claude-code-eine-web-app-mit-regressionstests-umbauen": {"level": "praxis", "setup": "lokal", "tools": ["andere"]},
+  "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {"level": "praxis", "setup": "lokal", "tools": ["andere"]},
+  "mit-ki-einen-stockenden-veranderungsprozess-prufen": {"level": "praxis", "setup": "browser", "tools": ["chatgpt"]},
+  "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {"level": "praxis", "setup": "browser", "tools": ["chatgpt"]}
 }

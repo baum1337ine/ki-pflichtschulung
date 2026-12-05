@@ -4,8 +4,48 @@
   <title>Neue KI-Kurse bei KI-Pflichtschulung</title>
   <link rel="self" href="https://ki-pflichtschulung.online/kurse.atom"/>
   <link href="https://ki-pflichtschulung.online/kurse/neu/"/>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/</id>
+    <title>n8n: Einen KI-Freigabe-Workflow mit Testdaten bauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/"/>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Setze einen lokalen n8n-Ablauf für Vorschläge, Belegprüfung und protokollierte Freigaben mit Testdaten um.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/claude-code-eine-web-app-mit-regressionstests-umbauen/</id>
+    <title>Claude Code: Eine Web-App mit Regressionstests umbauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/claude-code-eine-web-app-mit-regressionstests-umbauen/"/>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Sichere Filterergebnisse mit Regressionstests und prüfe einen kleinen Python-Umbau unabhängig im Browser.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen/</id>
+    <title>Mit LangGraph einen KI-Ablauf als Zustandsgraph testen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen/"/>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Baue einen lokalen Zustandsgraphen mit Quellenprüfung, menschlicher Freigabe und Tests für Wiederholungen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-ki-einen-stockenden-veranderungsprozess-prufen/</id>
+    <title>Mit KI einen stockenden Veränderungsprozess prüfen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-ki-einen-stockenden-veranderungsprozess-prufen/"/>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Prüfe widersprüchliche Kennzahlen einer laufenden Umstellung und plane einen begrenzten Test mit nachvollziehbarem Ergebnis.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-chatgpt-entscheidungen-und-annahmen-dokumentieren/</id>
+    <title>Mit ChatGPT Entscheidungen und Annahmen dokumentieren</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-chatgpt-entscheidungen-und-annahmen-dokumentieren/"/>
+    <published>2026-12-05T00:00:00Z</published>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <summary>Rechne eine gewichtete Bewertung nach und dokumentiere, wann ein neuer Beleg eine Entscheidung verändert.</summary>
+  </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/kurse/ki-dokumente-pseudonymisieren-und-restdaten-prufen/</id>
     <title>KI-Dokumente pseudonymisieren und Restdaten prüfen</title>

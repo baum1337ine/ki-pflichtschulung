@@ -871,5 +871,90 @@
       "title": "Online-Käufe und Zahlungsanfragen einschätzen",
       "copy": "Du übst an fiktiven Shops und Zahlungsaufforderungen, welche Angaben du vor einer Freigabe abgleichst."
     }
+  },
+  "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
+    "title": "Ein Abholfenster mit dem Register abgleichen",
+    "intro": "Der Übungsablauf leitet nur einen passenden Registereintrag an das Entscheidungsformular weiter.",
+    "input": "A-64 · Register R-21: Mittwoch, 14:30 Uhr.\nVorschlag zum Vorgang A-64 · Mittwoch, 15:00 Uhr, Quelle R-21.\nRegel · Freigabeformular erst bei übereinstimmendem Tag, Zeit und Beleg öffnen.",
+    "steps": [
+      "Gleiche für A-64 Tag, Uhrzeit und Quellenkennung einzeln ab.",
+      "Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.",
+      "Zähle die Entscheidungseinträge, die der Ablauf vor einer menschlichen Freigabe erzeugen soll."
+    ],
+    "result": "Tag und Kennung stimmen. Die Uhrzeit weicht um 30 Minuten ab. Der Ablauf fragt die Uhrzeit nach und erzeugt keinen Entscheidungseintrag.",
+    "heroResult": "Eine konkrete Rückfrage wegen der Uhrzeit und ein leerer Entscheidungsnachweis.",
+    "counterexample": "Der Fall erreicht das zweite Formular. Erst die bestätigte Freigabe mit Prüfnotiz erzeugt einen Entscheidungseintrag.",
+    "chapter": {
+      "title": "Bei abweichenden Quellen eine Rückfrage auslösen",
+      "copy": "Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf."
+    }
+  },
+  "claude-code-eine-web-app-mit-regressionstests-umbauen": {
+    "title": "Eine Filterreihenfolge vor dem Umbau festschreiben",
+    "intro": "Eine kleine Werkzeugliste durchsucht Namen ohne Beachtung der Großschreibung. Die Filter werden gleichzeitig angewendet.",
+    "input": "Reihenfolge der Eingabe\nW-07 · Holzbohrer · Werkstatt · verfügbar\nW-12 · Handbohrer · Lager · verfügbar\nW-02 · Winkelbohrer · Werkstatt · ausgeliehen\nW-03 · Spiralbohrer · Werkstatt · verfügbar\nAbfrage · BOHRER | Werkstatt | verfügbar",
+    "steps": [
+      "Ermittle die Treffer anhand der Suche und der beiden Filter.",
+      "Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.",
+      "Führe denselben Filterfall vor und nach dem Umbau aus."
+    ],
+    "result": "W-07 und danach W-03 erscheinen. W-12 gehört zum Lager. W-02 ist ausgeliehen.",
+    "heroResult": "Zwei Treffer in stabiler Reihenfolge, auch nach einer Vereinfachung der Filterfunktion.",
+    "counterexample": "Jetzt muss W-02 der einzige Treffer sein. Beide App-Versionen sollen denselben Listenstand zeigen.",
+    "chapter": {
+      "title": "Den Änderungsauftrag an Claude Code begrenzen",
+      "copy": "Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird."
+    }
+  },
+  "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {
+    "title": "Drei Übergänge eines Freigabegraphen vorhersagen",
+    "intro": "Simuliere die Zustände für eine fiktive Beschriftung. Die Ausgabe schreibt höchstens einen Eintrag je Vorgang.",
+    "input": "V-31 · Objekt: Messingkompass, bestätigte Quelle: IK-12.\nRegeln · Bestätigte Quelle führt zur menschlichen Prüfung. Rückgabe beendet den Vorgang. Freigabe schreibt einen Eintrag.\nPrüfschritt · Nach dem Anhalten folgt ein Neustart und eine Freigabe für V-31 mit derselben Quelle.",
+    "steps": [
+      "Notiere nach der Quellenprüfung den erwarteten Wartezustand für V-31.",
+      "Setze die Freigabe anhand derselben Kennung fort und zähle die Einträge.",
+      "Wiederhole die gleiche Freigabe und prüfe, ob die Anzahl gleich bleibt."
+    ],
+    "result": "V-31 wartet nach der Quellenprüfung. Die Freigabe erzeugt einen Eintrag. Eine unveränderte Wiederholung lässt den Bestand bei einem Eintrag.",
+    "heroResult": "Warten und Fortsetzen sind am Zustand sichtbar. Derselbe Vorgang erzeugt genau eine Ausgabe.",
+    "counterexample": "V-31 bleibt beim erwarteten Wartezustand. Für V-99 entsteht aus dieser Aktion kein Eintrag.",
+    "chapter": {
+      "title": "Knoten und Prüfpunkte in LangGraph modellieren",
+      "copy": "Setze die Freigabe anhand derselben Kennung fort und zähle die Einträge."
+    }
+  },
+  "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
+    "title": "Scan-Abbrüche und doppelte Abschlüsse vergleichen",
+    "intro": "Ein Übungsteam stellt die Erfassung von Gerätekarten um. Berechne zwei Kennzahlen vor und nach einem Wechsel des Scanners.",
+    "input": "W1 · 40 Scanversuche, 8 Abbrüche. 50 Abschlüsse, davon 3 doppelt.\nW2 · 50 Scanversuche, 5 Abbrüche. 50 Abschlüsse, davon 4 doppelt.\nV2 · In W2 nutzt das Team einen anderen Scanner.",
+    "steps": [
+      "Berechne die Abbruchquote bezogen auf alle Scanversuche für beide Wochen.",
+      "Berechne die Quote doppelter Abschlüsse jeweils bezogen auf alle Abschlüsse.",
+      "Formuliere, welche Beobachtung auf einen separaten Test der Übergabe hinweist."
+    ],
+    "result": "Die Abbruchquote sinkt von 20 auf 10 Prozent. Doppelte Abschlüsse steigen von 6 auf 8 Prozent. Die zweite Kennzahl rechtfertigt eine gezielte Prüfung der Übergabe.",
+    "heroResult": "Halbierte Abbruchquote. Die Quote doppelter Abschlüsse steigt um zwei Prozentpunkte.",
+    "counterexample": "Die zweite Quote sinkt dann von 6 auf 4 Prozent. Der Vergleich der Abbruchquoten bleibt gleich.",
+    "chapter": {
+      "title": "Beobachtung und Erklärung dokumentieren",
+      "copy": "Berechne die Quote doppelter Abschlüsse jeweils bezogen auf alle Abschlüsse."
+    }
+  },
+  "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {
+    "title": "Zwei Angebote mit festen Grenzen beurteilen",
+    "intro": "Ein Schulungsraum muss bis Freitag verfügbar sein und darf höchstens 800 Euro kosten. Die Leitung bewertet Lage und Ausstattung.",
+    "input": "A1 · Raum A kostet 760 EUR und ist am Freitag verfügbar. Lage 3/5, Ausstattung 4/5.\nB1 · Raum B kostet 790 EUR. Die Verfügbarkeit am Freitag ist offen. Lage 5/5, Ausstattung 3/5.\nR1 · Gewichtung: Lage 60 %, Ausstattung 40 %.",
+    "steps": [
+      "Kontrolliere bei beiden Räumen Budget und belegte Verfügbarkeit.",
+      "Rechne für jede Option Lage mal 0,60 plus Ausstattung mal 0,40.",
+      "Schreibe eine Entscheidung und eine Rückfrage mit dem jeweiligen Quellenbeleg."
+    ],
+    "result": "A erreicht 3,4 Punkte und erfüllt beide Vorgaben laut A1. B erreicht 4,2 Punkte. Vor der Auswahl von B muss die Verfügbarkeit bestätigt werden (B1).",
+    "heroResult": "Raum A ist buchbar. Raum B führt in der Bewertung und braucht eine Terminbestätigung.",
+    "counterexample": "Mit B2 erfüllt B beide Vorgaben. Seine 4,2 Punkte bleiben gleich und machen B zur bevorzugten Option.",
+    "chapter": {
+      "title": "Bewertungsbeiträge nachvollziehen",
+      "copy": "Rechne für jede Option Lage mal 0,60 plus Ausstattung mal 0,40."
+    }
   }
 }
