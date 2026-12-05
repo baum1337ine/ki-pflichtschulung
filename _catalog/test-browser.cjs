@@ -473,6 +473,37 @@ async function checkMobileTextZoom(context) {
   }
 }
 
+async function checkCourseHero(context) {
+  const page = await context.newPage();
+  try {
+    await page.setViewportSize({width: 320, height: 640});
+    for (const slug of ['mit-chatgpt-zwei-datenlisten-abgleichen', 'claude-code-eine-web-app-mit-regressionstests-umbauen']) {
+      await page.goto(origin + '/kurse/' + slug + '/');
+      const cover = page.locator('.course-cover');
+      assert.equal(await cover.getAttribute('href'), '#vorschau');
+      const image = cover.locator('img');
+      await image.evaluate(img => img.decode());
+      assert.match(await image.evaluate(img => img.currentSrc), /\/assets\/kurscover\//);
+      assert.match(await page.locator('.hero-outcome').textContent(), /Ergebnis der Arbeitsprobe/);
+      for (const selector of ['[data-practice-position="hero"]', '[data-cta-position="hero"]']) {
+        const bounds = await page.locator(selector).boundingBox();
+        assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 640,
+          slug + ' · ' + selector + ' · ' + JSON.stringify(bounds));
+      }
+      await cover.click();
+      await page.waitForURL(/#vorschau$/);
+      assert.ok(await page.locator('#vorschau video').isVisible());
+    }
+    await page.goto(origin + '/kurse/vergleichen/');
+    await page.getByText('Vergleich nach Arbeitsaufgabe wählen', {exact: true}).click();
+    await page.locator('.comparison-presets a').first().click();
+    await page.locator('#kursvergleich-auswahl').waitFor();
+    assert.equal(await page.locator('#vergleich-liste tr').count(), 2);
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
@@ -495,6 +526,7 @@ async function checkBrowser() {
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     await checkMobileTextZoom(context);
+    await checkCourseHero(context);
 
     await page.goto(origin + '/');
     const banner = page.locator('.analytics-settings');

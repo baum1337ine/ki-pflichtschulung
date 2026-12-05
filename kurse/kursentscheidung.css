@@ -1,0 +1,54 @@
+.course-hero { padding-block: clamp(1.05rem, 3.5vw, 2.8rem); }
+.course-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+.course-hero h1 { font-size: clamp(1.7rem, 4.1vw, 3.2rem); max-width: 24ch; overflow-wrap: anywhere; }
+.course-hero .hero-outcome { color: #fff; line-height: 1.45; margin-block: .9rem .3rem; max-width: 56ch; }
+.hero-outcome strong { display: block; font-size: .86em; color: #e2e8ff; }
+.course-cover { display: grid; align-self: start; max-width: 24rem; width: 100%; color: #fff; border: 1px solid #7281a6; border-radius: .75rem; background: #19294c; overflow: hidden; text-decoration: none; }
+.course-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.course-cover span { display: flex; padding: .55rem .8rem; align-items: center; min-height: 44px; font-size: .92rem; font-weight: 650; }
+.course-cover:hover span, .course-cover:focus-visible span { text-decoration: underline; }
+.course-cover:focus-visible { outline-offset: 3px; }
+.detail section#vorschau { scroll-margin-block-start: 1rem; }
+.course-decision-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin-block: .9rem; }
+.course-decision-facts > div { background: #fff; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .55rem; }
+.course-decision-facts dt { font-weight: 680; }
+.course-decision-facts dd { margin: .2rem 0 0; }
+.comparison-presets { margin-block-end: 1rem; }
+.comparison-presets > summary { cursor: pointer; font-weight: 680; padding-block: .6rem; }
+.comparison-questions { padding-inline-start: 1.15rem; }
+.comparison-questions > li + li { margin-block-start: .65rem; }
+.comparison-questions a { font-weight: 650; text-underline-offset: .18em; }
+.comparison-questions p { margin-block: .25rem .4rem; }
+@media (max-width: 760px) {
+  .course-hero-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .course-hero .crumbs li:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .course-cover { grid-template-columns: minmax(6rem, 132px) minmax(0, 1fr); align-items: center; }
+}
+@media (max-width: 650px) {
+  .course-hero { padding-block: 1rem; }
+  .course-hero h1 { font-size: clamp(1.7rem, 6vw, 2.45rem); }
+}
+@media (max-width: 400px) {
+  .course-hero h1 { font-size: clamp(1.5rem, 6.4vw, 1.7rem); }
+  .course-hero .hero-booking {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    align-items: stretch;
+    gap: .45rem;
+  }
+  .course-hero .hero-booking .button {
+    width: 100%;
+    min-height: 44px;
+    padding: .5rem .4rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .course-hero .hero-booking > p { grid-column: 1 / -1; }
+}

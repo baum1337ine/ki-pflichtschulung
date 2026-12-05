@@ -13,6 +13,61 @@
     </video:video>
   </url>
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/n8n-abholfenster-pruefen-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Eine Zeitabweichung vor der Freigabe finden</video:title>
+      <video:description>Einen fiktiven Vorschlag mit einer Registerzeile vergleichen und den Freigabepfad prüfen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/n8n-abholfenster-pruefen-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-05</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/claude-code-eine-web-app-mit-regressionstests-umbauen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/claude-code-filter-gegenprobe-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Filtertreffer und Reihenfolge beim Umbau prüfen</video:title>
+      <video:description>Eine Werkstattliste nach Bezeichnung, Bereich und Status prüfen und vor dem Umbau die erwartete Reihenfolge festhalten.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/claude-code-filter-gegenprobe-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-12-05</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/langgraph-freigabe-fortsetzen-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Einen wartenden LangGraph-Vorgang fortsetzen</video:title>
+      <video:description>Quelle, Vorgangskennung und Anzahl der Ausgaben an einem fiktiven Vorgang prüfen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/langgraph-freigabe-fortsetzen-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-05</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-ki-einen-stockenden-veranderungsprozess-prufen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/veraenderung-zwei-quoten-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Zwei Quoten bei einer Umstellung richtig vergleichen</video:title>
+      <video:description>Scanversuche und doppelte Abschlüsse mit ihren jeweiligen Bezugsgrößen berechnen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/veraenderung-zwei-quoten-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-05</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/mit-chatgpt-entscheidungen-und-annahmen-dokumentieren/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/entscheidungsmemo-zwei-raeume-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Zwei Räume bewerten und eine offene Annahme prüfen</video:title>
+      <video:description>Eine Übungsentscheidung aus belegter Verfügbarkeit, Budget und gewichteten Punktwerten begründen.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/entscheidungsmemo-zwei-raeume-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-05</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/ki-dokumente-pseudonymisieren-und-restdaten-prufen/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/word-restdaten-arbeitsprobe.jpg</video:thumbnail_loc>

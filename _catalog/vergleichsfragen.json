@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Zwei Listen prüfen oder einen CSV-Import automatisieren?",
+    "explanation": "Beim Listenabgleich dokumentierst du Abweichungen. Im Python-Kurs baust und testest du einen wiederverwendbaren Prüfer für Wareneingänge.",
+    "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen", "openai-codex-python-praxisprojekt-von-null-bis-release"]
+  },
+  {
+    "question": "Quellen in NotebookLM belegen oder ein Belegregister in ChatGPT führen?",
+    "explanation": "Bei NotebookLM verfolgst du Aussagen bis zur Fundstelle. Im ChatGPT-Kurs hältst du den gültigen Stand widersprüchlicher Dokumente fest.",
+    "courses": ["notebooklm-fur-einsteiger-quellen-prufen-und-auswerten", "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen"]
+  },
+  {
+    "question": "KI-Pflichten einordnen oder die Datennutzung im Job prüfen?",
+    "explanation": "Der EU-AI-Act-Kurs ordnet KI-Kompetenz und Pflichten ein. Der zweite Kurs trainiert Entscheidungen an konkreten Arbeitsfällen mit Daten und KI-Ausgaben.",
+    "courses": ["eu-ai-act-ki-schulung-pflichtwissen-praxis", "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen"]
+  },
+  {
+    "question": "Einen Python-Fehler absichern oder eine bestehende Web-App umbauen?",
+    "explanation": "Mit Codex reproduzierst du einen Fehler und sicherst die Korrektur. Mit Claude Code vereinfachst du einen Filter und prüfst das erhaltene Verhalten im Browser.",
+    "courses": ["softwaretests-mit-codex-vom-fehler-zum-regressionstest", "claude-code-eine-web-app-mit-regressionstests-umbauen"]
+  },
+  {
+    "question": "Eine Freigabe mit n8n-Formularen oder mit einem Python-Graphen bauen?",
+    "explanation": "Bei n8n nutzt du visuelle Formularschritte. In LangGraph setzt du wartende Vorgänge mit einem lokalen Checkpoint fort.",
+    "courses": ["n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen", "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen"]
+  }
+]
