@@ -2069,7 +2069,7 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
             <h1>{title}</h1>
             <div class="hero-booking" data-inline-booking>
               <a class="button button-outline" data-practice-course="{course["slug"]}" data-practice-position="hero" href="{sample_path}">Arbeitsprobe starten</a>
-              {booking_link(course, "hero")}
+              {booking_link(course, "hero", label="Kurs & Preis auf Udemy")}
               {DISCLOSURE}{completion}
             </div>
             <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> {escape(evidence["result"])}</p>

@@ -35,3 +35,20 @@
   .course-hero { padding-block: 1rem; }
   .course-hero h1 { font-size: clamp(1.7rem, 6vw, 2.45rem); }
 }
+@media (max-width: 400px) {
+  .course-hero h1 { font-size: clamp(1.5rem, 6.4vw, 1.7rem); }
+  .course-hero .hero-booking {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    align-items: stretch;
+    gap: .45rem;
+  }
+  .course-hero .hero-booking .button {
+    width: 100%;
+    min-height: 44px;
+    padding: .5rem .4rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .course-hero .hero-booking > p { grid-column: 1 / -1; }
+}

@@ -487,7 +487,8 @@ async function checkCourseHero(context) {
       assert.match(await page.locator('.hero-outcome').textContent(), /Ergebnis der Arbeitsprobe/);
       for (const selector of ['[data-practice-position="hero"]', '[data-cta-position="hero"]']) {
         const bounds = await page.locator(selector).boundingBox();
-        assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 640, slug + ' · ' + selector);
+        assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 640,
+          slug + ' · ' + selector + ' · ' + JSON.stringify(bounds));
       }
       await cover.click();
       await page.waitForURL(/#vorschau$/);
