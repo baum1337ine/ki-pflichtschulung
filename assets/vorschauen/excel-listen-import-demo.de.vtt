@@ -1,0 +1,48 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.000
+Neun Zeilen. Prüfe jeden Artikelschlüssel.
+
+00:00:14.000 --> 00:00:29.000
+Der Bestand enthält vier verschiedene
+Artikel.
+
+00:00:29.000 --> 00:00:46.000
+Die Lieferung hat fünf Zeilen und eine
+doppelte ID.
+
+00:00:46.000 --> 00:01:03.000
+Als Text bleiben 0042 und 42 getrennt.
+
+00:01:03.000 --> 00:01:18.000
+Vergleiche Mengen bei genau einem Treffer je
+Liste.
+
+00:01:18.000 --> 00:01:34.000
+Mengenänderung = Lieferung minus Bestand.
+
+00:01:34.000 --> 00:01:52.000
+7A bleibt offen. Zwei Lieferzeilen verlangen
+Klärung.
+
+00:01:52.000 --> 00:02:08.000
+Führe fehlende Kennungen aus beiden Listen
+mit.
+
+00:02:08.000 --> 00:02:26.000
+Die Musterlösung prüft fünf Ergebniszeilen.
+
+00:02:26.000 --> 00:02:44.000
+Zahlenerkennung fasst 0042 und 42 zusammen.
+
+00:02:44.000 --> 00:03:00.000
+Mit Zahlenerkennung treten Mehrfachtreffer
+auf.
+
+00:03:00.000 --> 00:03:19.000
+Importiere die Spalte artikelnummer als
+Text.
+
+00:03:19.000 --> 00:03:36.000
+Notiere Importregel, Sollwerte und offene
+Fragen.

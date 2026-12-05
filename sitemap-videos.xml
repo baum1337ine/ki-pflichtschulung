@@ -640,6 +640,39 @@
     </video:video>
   </url>
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/excel-listen-import-demo/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/excel-listen-import-demo.jpg</video:thumbnail_loc>
+      <video:title>Zwei Excel-Listen mit führenden Nullen abgleichen</video:title>
+      <video:description>Teste zwei Importregeln an neun fiktiven Zeilen. Prüfe fünf Fälle und sieh, wie eine Zahlenerkennung den Abgleich verfälscht.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/excel-listen-import-demo.mp4</video:content_loc>
+      <video:duration>216</video:duration>
+      <video:publication_date>2026-12-05</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/notebooklm-quellen-freigabe-demo/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/notebooklm-quellen-freigabe-demo.jpg</video:thumbnail_loc>
+      <video:title>NotebookLM-Arbeitsprobe mit vier Quellen durchspielen</video:title>
+      <video:description>Prüfe an vier fiktiven Originaltexten Datum, Uhrzeit und Raum eines Termins und belege eine spätere Änderung.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/notebooklm-quellen-freigabe-demo.mp4</video:content_loc>
+      <video:duration>202</video:duration>
+      <video:publication_date>2026-12-05</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-freigabe-drei-faelle-demo/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/ki-freigabe-drei-faelle-demo.jpg</video:thumbnail_loc>
+      <video:title>Eine KI-Freigabe an drei fiktiven Fällen prüfen</video:title>
+      <video:description>Ordne drei Kundenanfragen nach Eingabe, Zuständigkeit und Aktion ein und prüfe eine Variante vor dem Versand.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/ki-freigabe-drei-faelle-demo.mp4</video:content_loc>
+      <video:duration>203</video:duration>
+      <video:publication_date>2026-12-05</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/videos/ki-schulung-artikel-4/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/artikel/ist-ki-schulung-pflicht/video-vorschau.jpg</video:thumbnail_loc>

@@ -3,6 +3,7 @@
     "result": "0042 bleibt eine eigene Artikelnummer und hat in beiden Listen Menge 8. Bei 42 meldest du ein Stück mehr in der Lieferung. Die zwei Zeilen für 7A bleiben zur Prüfung offen.",
     "tools": "Für die Arbeitsprobe genügen der Browser und die Testdaten. Im Kurs arbeitest du mit ChatGPT und einer Tabellen-App oder einem Texteditor.",
     "time": "Plane ungefähr 10 Minuten für Importtest und Gegenprobe ein.",
+    "sampleAccess": "Browser-Test ohne Anmeldung. Die Arbeitsmappe kannst du in Excel nutzen.",
     "url": "/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test",
     "label": "Excel-Arbeitsprobe mit Testdaten öffnen"
   },
@@ -45,6 +46,7 @@
     "result": "Der Termin am 19. Mai um 18 Uhr steht in der Freigabe E2. Die spätere Bestätigung R4 ändert ausschließlich den Raum von A auf B.",
     "tools": "Für die KI-Runde brauchst du ein Google-Konto mit Zugriff auf NotebookLM. Die Quellentexte und die Musterlösung lassen sich auch direkt auf der Seite prüfen.",
     "time": "Das Unterrichtsblatt sieht etwa 15 Minuten für zwei Prüfrunden vor.",
+    "sampleAccess": "Quellen und Musterlösung im Browser. Für einen eigenen NotebookLM-Lauf brauchst du ein Google-Konto.",
     "url": "/artikel/notebooklm-quellen-pruefen/#ausgangsdaten",
     "label": "NotebookLM-Arbeitsprobe mit Quellentexten öffnen"
   },
@@ -52,6 +54,7 @@
     "result": "Drei Testfälle ergeben drei Maßnahmen. Fiktive Vorgänge eignen sich für den Pilotbetrieb. Bei unklarer Freigabe wird die Eingabe pausiert. Die Automatik bleibt ohne menschliche Prüfung deaktiviert.",
     "tools": "Für die Arbeitsprobe reicht der Browser. Für den Musterplan kannst du Word oder eine DOCX-kompatible App verwenden.",
     "time": "Plane ungefähr 10 Minuten für die drei Testfälle und ihre Begründung ein.",
+    "sampleAccess": "Drei fiktive Fälle und die Musterlösung im Browser ohne Anmeldung.",
     "url": "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe",
     "label": "Arbeitsprobe zur KI-Freigabe öffnen"
   },
@@ -59,6 +62,7 @@
     "result": "Für 100 Stück liegen die Nettopreise bei 172,00 Euro und 170,00 Euro. Nur für A ist die rechtzeitige Ankunft bestätigt. Der Skontopreis für B beträgt unter der Zahlungsbedingung 166,60 Euro.",
     "tools": "Für die Arbeitsprobe reichen die Testdaten und ein Taschenrechner oder eine Tabellen-App. Im Kurs baust du die Angebotsmatrix mit ChatGPT.",
     "time": "Plane ungefähr 15 Minuten für Rechnung und Terminprüfung ein.",
+    "sampleAccess": "Die Testdaten sind frei verfügbar. Für die Rechnung genügt ein Taschenrechner.",
     "url": "/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#aufgabe",
     "label": "Arbeitsprobe mit zwei Lieferantenangeboten öffnen"
   },
@@ -66,6 +70,7 @@
     "result": "Nach Ausschluss der Dublette und Abzug der Gutschrift bleiben 100,00 Euro netto. Auf Seite 1 des Prüf-PDFs stehen 120,00 Euro. Der Befund benennt Seite, Istwert und Sollwert.",
     "tools": "Für die Arbeitsprobe genügen ein PDF-Betrachter und die CSV. Für den vollständigen Kurs arbeitest du in Codex mit Python.",
     "time": "Plane ungefähr 15 Minuten für den Abgleich von CSV und PDF ein.",
+    "sampleAccess": "Test-PDF und Quelldaten sind frei verfügbar. Für die eigene Rechnung genügen PDF-Ansicht und Tabellenprogramm.",
     "url": "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe",
     "label": "Arbeitsprobe mit CSV und PDF öffnen"
   },
@@ -73,6 +78,7 @@
     "result": "Drei verbuchte Novemberbelege ergeben 260,00 Euro. Beleg RE-04 bleibt als offene Angabe außerhalb der Summe. Ohne Monatsgrenze läge das Ergebnis bei 275,00 Euro.",
     "tools": "Für die Arbeitsprobe genügen die CSV und eine Tabellen-App oder ein Taschenrechner. Im Kurs nutzt du ChatGPT neben der Kontrollrechnung.",
     "time": "Plane ungefähr 10 Minuten für Filter, Summe und Gegenprobe ein.",
+    "sampleAccess": "Belege und Musterlösung im Browser. Die Rechnung geht mit Tabellenprogramm oder Taschenrechner.",
     "url": "/praxis/csv-monatsbericht-nachrechnen/#aufgabe",
     "label": "CSV-Bericht aus sechs Belegen nachrechnen"
   },
@@ -80,6 +86,7 @@
     "result": "B2 bestätigt Freitag um 15:30 Uhr in Raum A. Der in C3 angefragte Wechsel nach Raum C bleibt als Rückfrage dokumentiert.",
     "tools": "Die fiktiven Texte lassen sich im Browser oder Texteditor prüfen. Für den Kurs brauchst du ChatGPT und eine Tabelle oder ein Textdokument.",
     "time": "Plane ungefähr 10 Minuten für drei Fundstellen und den Aushang ein.",
+    "sampleAccess": "Belegtexte und Musterlösung sind im Browser ohne Anmeldung lesbar.",
     "url": "/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe",
     "label": "Arbeitsprobe mit drei Originalquellen öffnen"
   },
@@ -101,6 +108,7 @@
     "result": "WA-3 belegt fünf Kalendertage. Für Lager Nord am 20. April gilt WA-2 mit sieben Tagen. Für Lager Süd fehlt eine freigegebene Frist.",
     "tools": "Die Quellen lassen sich direkt im Browser prüfen. Für eigene Modellläufe brauchst du Ollama, Python 3 und ein lokal installiertes Modell.",
     "time": "Plane ungefähr 10 Minuten ein, wenn du die drei Fundstellen am Text prüfst.",
+    "sampleAccess": "Quellen und Sollwerte im Browser. Eigene Modellläufe brauchen Ollama und ein lokales Modell.",
     "url": "/artikel/ollama-dokumente-lokal-quellen-version-pruefen/#ausgangsdaten",
     "label": "Quellen und Geltungsbereich der Frist prüfen"
   },
@@ -360,6 +368,7 @@
     "result": "Das Treffen findet Freitag um 10 Uhr am bisherigen Ort statt. Preis und Versand ergeben 88 Euro. Der 8. Dezember ist bestätigt, der 15. Dezember bleibt offen.",
     "tools": "Die drei Aufgaben und ihre Musterlösung kannst du im Browser lesen. Für einen eigenen KI-Durchlauf brauchst du Zugang zu ChatGPT.",
     "time": "Plane etwa 10 Minuten für die drei kurzen Aufgaben und den Vergleich mit der Musterlösung ein.",
+    "sampleAccess": "Aufgaben und Lösung im Browser. Eine eigene KI-Ausgabe setzt ChatGPT-Zugang voraus.",
     "url": "/artikel/chatgpt-im-buero-lernen/#ausgangsdaten",
     "label": "Drei Büroaufgaben mit ChatGPT ausprobieren"
   },
@@ -367,6 +376,7 @@
     "result": "Der Import übernimmt drei Zeilen. „Griff, rot“ bleibt ein Feld. Die Menge 0 ist bekannt, das leere Mengenfeld bleibt offen.",
     "tools": "Zum Nachvollziehen genügen Browser und Testdaten. Für eigene Testläufe im Kurs brauchst du Python, Git und ein Terminal.",
     "time": "Plane etwa 10 Minuten für die drei Zeilen und den Abgleich mit den vier Sollwerten ein.",
+    "sampleAccess": "Testdaten und Sollwerte im Browser. Eigene Testläufe brauchen Python.",
     "url": "/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe",
     "label": "Einen Python-CSV-Import abnehmen"
   },

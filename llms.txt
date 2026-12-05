@@ -9,7 +9,7 @@
 - [Alle KI-Kurse mit Suche](https://ki-pflichtschulung.online/kurse/): Kurskatalog von Dominik Schuller.
 - [Udemy-Kurse vergleichen](https://ki-pflichtschulung.online/kurse/vergleichen/): Aufgaben, Laufzeiten und Voraussetzungen.
 - [Freie KI-Übungen und Lernwege](https://ki-pflichtschulung.online/lernwege/): Aufgaben, Musterlösungen und Kursfolgen.
-- [Praxisfälle mit Testdaten](https://ki-pflichtschulung.online/praxis/): Nachvollziehbare Aufgaben mit Ergebnissen.
+- [Arbeitsproben zu allen Kursen](https://ki-pflichtschulung.online/praxis/): Nach Aufgabe, Werkzeug und Niveau filterbare Übungen mit Testdaten und Musterlösungen.
 - [KI-Unterrichtsmaterial](https://ki-pflichtschulung.online/unterrichtsmaterial/): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.
 - [CSV-Dateien im Browser abgleichen](https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/): Lokaler Vergleich nach Schlüsseln und Mengen.
 - [KI-Kompetenzplan](https://ki-pflichtschulung.online/artikel/ki-kompetenzplan/): Bearbeitbare Word-Vorlage mit ausgefülltem Beispiel.
@@ -136,6 +136,9 @@
 - [Doppelte und fehlende Artikel mit einer Soll-Liste finden](https://ki-pflichtschulung.online/vorschauen/id-pruefung-demo/): Die Video-Demo zeigt, wie die Soll-Liste eine doppelte und eine fehlende Artikel-ID aufdeckt, obwohl der Bestandsbericht gleich viele Zeilen hat.
 - [Eine bestätigte Uhrzeit und einen Raumwechsel belegen](https://ki-pflichtschulung.online/vorschauen/quellen-entscheidung-demo/): Die Video-Demo prüft drei Quellen für ein Briefing: Eine neue Bestätigung ändert den Raum, die Uhrzeit bleibt ausdrücklich gleich.
 - [Einen PDF-Bericht anhand der CSV nachrechnen](https://ki-pflichtschulung.online/vorschauen/pdf-betrag-demo/): Die Video-Demo rechnet einen PDF-Monatsbericht nach und zeigt, wie sich eine doppelte Buchung und eine Gutschrift auf die Nettosumme auswirken.
+- [Zwei Excel-Listen mit führenden Nullen abgleichen](https://ki-pflichtschulung.online/vorschauen/excel-listen-import-demo/): Teste zwei Importregeln an neun fiktiven Zeilen. Prüfe fünf Fälle und sieh, wie eine Zahlenerkennung den Abgleich verfälscht.
+- [NotebookLM-Arbeitsprobe mit vier Quellen durchspielen](https://ki-pflichtschulung.online/vorschauen/notebooklm-quellen-freigabe-demo/): Prüfe an vier fiktiven Originaltexten Datum, Uhrzeit und Raum eines Termins und belege eine spätere Änderung.
+- [Eine KI-Freigabe an drei fiktiven Fällen prüfen](https://ki-pflichtschulung.online/vorschauen/ki-freigabe-drei-faelle-demo/): Ordne drei Kundenanfragen nach Eingabe, Zuständigkeit und Aktion ein und prüfe eine Variante vor dem Versand.
 <!-- Kurskatalog Ende -->
 
 ## Referenzseiten

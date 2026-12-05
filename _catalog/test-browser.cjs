@@ -800,6 +800,92 @@ async function checkPrioritySearchAndPracticeLinks(context) {
   }
 }
 
+async function checkDiamondJourneys(context) {
+  const notebook = 'notebooklm-fur-einsteiger-quellen-prufen-und-auswerten';
+  const compliance = 'eu-ai-act-ki-schulung-pflichtwissen-praxis';
+  const selfProtection = 'digitaler-selbstschutz-konten-geld-identitat-sichern';
+  const page = await context.newPage();
+  await page.setViewportSize({width: 320, height: 640});
+  try {
+    await page.goto(origin + '/kurse/vergleichen/?kurse=' + notebook + ',widerspruchliche-dokumente-mit-chatgpt-am-original-prufen');
+    const cards = page.locator('#vergleich-kurzliste .compare-brief');
+    await cards.nth(1).waitFor();
+    assert.equal(await cards.count(), 2);
+    for (const card of await cards.all()) {
+      const bounds = await card.locator('h3').boundingBox();
+      assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 640, JSON.stringify(bounds));
+    }
+    assert.equal(await page.locator('#vergleich-kurse-waehlen').getAttribute('open'), null);
+    await page.getByText('Kursauswahl ändern', {exact: true}).press('Enter');
+    assert.ok(await page.locator('#vergleich-1').isVisible());
+    await page.getByText('Kursauswahl ändern', {exact: true}).press('Enter');
+    assert.match(await cards.first().locator('[data-compare-brief-access]').innerText(), /Google-Konto/);
+    assert.match(await page.locator('#vergleich-liste [data-compare-field="sampleAccess"]').first().innerText(), /Google-Konto/);
+    const notice = page.locator('.analytics-settings');
+    const noticeBounds = await notice.boundingBox();
+    assert.ok(noticeBounds && noticeBounds.height <= 174, JSON.stringify(noticeBounds));
+    await notice.getByText('Details zur Statistik', {exact: true}).press('Enter');
+    assert.match(await notice.locator('details[open]').innerText(), /30 Minuten/);
+    assert.equal(await notice.getByRole('link', {name: 'Datenschutz'}).getAttribute('href'), '/datenschutz.html#statistik');
+    await notice.getByText('Details zur Statistik', {exact: true}).press('Enter');
+
+    await page.goto(origin + '/kurse/');
+    await page.evaluate(() => catalogReady);
+    const query = page.getByLabel('Kurse und Materialien suchen');
+    const results = page.locator('#kursliste .course-card');
+    for (const phrase of ['Kurs mit Zertifikat', 'EU AI Act Zertifikat', 'KI-Schulung mit Zertifikat']) {
+      await query.fill(phrase);
+      assert.equal(await results.first().getAttribute('data-course'), compliance, phrase);
+    }
+    await query.fill('Excel Übungen');
+    assert.equal(await results.first().getAttribute('data-course'), 'mit-chatgpt-zwei-datenlisten-abgleichen');
+    assert.equal(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).locator('.button').getAttribute('href'),
+      '/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test');
+    await query.fill('DSGVO ChatGPT Kundendaten');
+    assert.equal(await page.locator('#suchmaterial a').first().getAttribute('href'), '/artikel/kundendaten-in-chatgpt/');
+    await query.fill('NotebookLM');
+    assert.match(await page.locator('[data-search-practice]:visible small').innerText(), /Google-Konto/);
+    const sampleNote = results.filter({has: page.locator('[data-catalog-practice="' + notebook + '"]')}).locator('[data-sample-access]');
+    assert.match(await sampleNote.innerText(), /Google-Konto/);
+
+    await page.goto(origin + '/praxis/');
+    const library = page.locator('[data-practice-library-course]');
+    assert.equal(await library.count(), require('./courses.json').length);
+    await page.getByLabel('Werkzeug', {exact: true}).selectOption('gemini-notebook');
+    await page.getByLabel('Niveau', {exact: true}).selectOption('einstieg');
+    await page.getByLabel('Aufgabe suchen', {exact: true}).fill('NotebookLM');
+    const match = page.locator('[data-practice-library-course="' + notebook + '"]');
+    assert.ok(await match.isVisible());
+    await match.press('Enter');
+    await page.waitForURL(/notebooklm-quellen-pruefen\/#ausgangsdaten$/);
+    assert.match(await page.locator('#ausgangsdaten .sample-access').innerText(), /eigenen NotebookLM-Lauf.*Google-Konto/);
+
+    await page.goto(origin + '/kurse/' + selfProtection + '/#mitmachbeispiel');
+    const dock = page.locator('.mobile-booking');
+    await dock.waitFor();
+    const dockBounds = await dock.boundingBox();
+    assert.ok(dockBounds && dockBounds.height <= 112, JSON.stringify(dockBounds));
+    assert.ok((await dock.locator('a').boundingBox()).height >= 44);
+    const share = page.getByText('Arbeitsprobe teilen', {exact: true});
+    await share.press('Enter');
+    await page.getByRole('button', {name: 'Link kopieren', exact: true}).press('Enter');
+    await page.getByText('Link kopiert.', {exact: true}).waitFor();
+    assert.equal(await page.evaluate(() => window.copiedForTest), origin + '/kurse/' + selfProtection + '/#mitmachbeispiel');
+    assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'), /\/arbeitsprobe-digitaler-selbstschutz/);
+
+    for (const video of require('./demo-videos.json').filter(record => record.visualOnly)) {
+      await page.goto(origin + '/vorschauen/' + video.slug + '/');
+      assert.ok(video.durationSeconds >= 180 && video.durationSeconds <= 300);
+      assert.equal(await page.locator('#video track').getAttribute('src'), '/assets/vorschauen/' + video.captions);
+      assert.equal(await page.getByRole('link', {name: 'Mit den Daten aus dem Video üben'}).getAttribute('href'), video.exercise);
+      assert.equal(await page.locator('[data-video-start]').count(), video.chapters.length);
+      assert.ok(await page.locator('#transkript h3').last().isVisible());
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
@@ -827,6 +913,7 @@ async function checkBrowser() {
     await checkPracticeBookingJourneys(context);
     await checkInlinePracticeBookingJourneys(context);
     await checkPrioritySearchAndPracticeLinks(context);
+    await checkDiamondJourneys(context);
 
     await page.goto(origin + '/');
     const banner = page.locator('.analytics-settings');
@@ -1008,6 +1095,7 @@ async function checkBrowser() {
       assert.match(await video.getAttribute('poster'), /\/assets\/vorschauen\/.+\.jpg$/);
     }
     await page.goto(origin + '/praxis/');
+    await page.getByText('Ausführliche Praxisfälle und Musterlösungen', {exact: true}).click();
     await page.getByRole('link', {name: 'Zwei Excel-Listen mit uneinheitlichen IDs abgleichen', exact: true}).click();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
@@ -1037,7 +1125,7 @@ async function checkBrowser() {
     await page.getByRole('button', {name: 'Link kopieren', exact: true}).click();
     await page.getByText('Link kopiert.', {exact: true}).waitFor();
     assert.equal(await page.evaluate(() => window.copiedForTest),
-      origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe');
+      origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test');
     await page.getByRole('link', {name: 'Zur Musterlösung', exact: true}).click();
     await page.waitForURL(/#loesung$/);
     const staticSolution = page.locator('#loesung');

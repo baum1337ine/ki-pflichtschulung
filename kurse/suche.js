@@ -107,6 +107,11 @@ async function initializeCatalog() {
     card.querySelector('[data-level]').textContent = row.levelLabel;
     card.querySelector('[data-description]').textContent = row.description;
     card.querySelector('[data-outcome]').textContent = row.outcome;
+    const access = card.querySelector('[data-sample-access]');
+    if (access && row.sampleAccess) {
+      access.textContent = row.sampleAccess;
+      access.hidden = false;
+    }
     const practice = card.querySelector('[data-catalog-practice]');
     if (practice) {
       practice.dataset.catalogPractice = row.course;

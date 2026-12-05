@@ -9,8 +9,12 @@
   const retry = document.querySelector('#vergleich-neuladen');
   const empty = document.querySelector('#vergleich-leer');
   const clear = document.querySelector('#vergleich-leeren');
+  const overview = document.querySelector('#vergleich-ueberblick');
+  const shortList = document.querySelector('#vergleich-kurzliste');
+  const shortCard = document.querySelector('#vergleich-kurzkarte');
+  const choices = document.querySelector('#vergleich-kurse-waehlen');
   const columns = [['Ergebnis', 'goal'], ['Für wen', 'level'], ['Werkzeuge', 'tools'], ['Voraussetzungen', 'requires'],
-    ['Videolänge', 'duration'], ['Arbeitsprobe', 'trial']];
+    ['Videolänge', 'duration'], ['Arbeitsprobe', 'trial'], ['Zugang zur Probe', 'sampleAccess']];
   const tableWrapper = table.closest('.table-wrap');
   const selection = new URLSearchParams(location.search).get('kurse');
   const requested = selection?.split(',').filter(Boolean) || [];
@@ -18,6 +22,7 @@
   const requestedSelection = requested.length > 0;
   if (requestedSelection || blankSelection) {
     tableWrapper.hidden = true;
+    if (overview) overview.hidden = true;
     loadStatus.textContent = 'Kursauswahl wird geladen.';
     loadStatus.hidden = false;
   }
@@ -25,6 +30,7 @@
   const data = response?.ok ? await response.json().catch(() => null) : null;
   if (!data) {
     tableWrapper.hidden = blankSelection;
+    if (overview) overview.hidden = blankSelection;
     empty.hidden = !blankSelection;
     loadStatus.textContent = blankSelection ? 'Die Kursdaten konnten nicht geladen werden. Der Vergleich bleibt leer.'
       : 'Die Kursdaten konnten nicht geladen werden. Die Tabelle zeigt drei Beispielkurse.';
@@ -54,6 +60,23 @@
   }
 
   function render(selected) {
+    if (shortList && shortCard && overview) {
+      shortList.replaceChildren(...selected.map(slug => {
+        const course = courses.get(slug);
+        const card = shortCard.content.firstElementChild.cloneNode(true);
+        const title = card.querySelector('h3 a');
+        title.href = course.path;
+        title.textContent = course.title;
+        card.querySelector('[data-compare-brief-meta]').textContent = course.level + ' · ' + course.duration;
+        card.querySelector('[data-compare-brief-goal]').textContent = course.goal;
+        card.querySelector('[data-compare-brief-tools]').textContent = course.tools;
+        card.querySelector('[data-compare-brief-sample]').href = course.sample;
+        const access = card.querySelector('[data-compare-brief-access]');
+        if (access) access.textContent = course.sampleAccess || '';
+        return card;
+      }));
+      overview.hidden = !selected.length;
+    }
     const rows = selected.map(slug => {
       const course = courses.get(slug);
       const row = document.createElement('tr');
@@ -85,7 +108,7 @@
           }
           cell.append(requirements);
         } else {
-          cell.append(Array.isArray(value) ? 'Siehe Kursseite' : value);
+          cell.append(Array.isArray(value) || !value ? 'Siehe Kursseite' : value);
         }
         if (key === 'requires' && value.length) {
           const details = document.createElement('a');
@@ -168,12 +191,14 @@
     ? 'Die geteilte Auswahl war unvollständig. Verfügbare Kurse bleiben ausgewählt.'
     : 'Die geteilte Auswahl enthält keine verfügbaren Kurse. Die Tabelle zeigt drei Beispiele.';
   form.hidden = false;
+  if (choices) choices.open = !requestedSelection || current.length < 2;
   showDifferences(current);
   clear.addEventListener('click', () => {
     const url = new URL(location.href);
     url.searchParams.set('kurse', '');
     history.replaceState(history.state, '', url);
     current = [];
+    if (choices) choices.open = true;
     search.value = '';
     updateOptions(current);
     loadStatus.hidden = true;

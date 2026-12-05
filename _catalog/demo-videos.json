@@ -118,5 +118,128 @@
       }
     ],
     "transcript": "Ein fiktiver PDF-Bericht nennt zweihundertzwanzig Euro netto. Wir rechnen den Betrag aus den Originalzeilen nach. Die Annahme der Übung lautet: Identische freigegebene Belege zählen einmal.\n\nM null eins steht zweimal in den Daten, jeweils mit hundertzwanzig Euro. M null zwei ist eine Gutschrift über zwanzig Euro. In der Datei steht der Betrag mit Minuszeichen.\n\nWir behalten eine eindeutige Zeile für M null eins und die separate Zeile für die Gutschrift. Rechne hundertzwanzig minus zwanzig. Damit bleiben hundert Euro netto.\n\nÖffne jetzt die gerenderte PDF. Kontrolliere zuerst den Zeitraum und die sichtbare Einheit. Prüfe danach, dass die Tabelle vollständig sichtbar ist und die Nettosumme hundert Euro zeigt.\n\nWenn die Gutschrift erst auf Freigabe wartet, bleiben hundertzwanzig Euro bestätigt. Die zwanzig Euro gehören dann in die offenen Meldungen und dürfen die bestätigte Summe noch nicht mindern."
+  },
+  {
+    "slug": "excel-listen-import-demo",
+    "course": "mit-chatgpt-zwei-datenlisten-abgleichen",
+    "exercise": "/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test",
+    "title": "Zwei Excel-Listen mit führenden Nullen abgleichen",
+    "description": "Teste zwei Importregeln an neun fiktiven Zeilen. Prüfe fünf Fälle und sieh, wie eine Zahlenerkennung den Abgleich verfälscht.",
+    "file": "excel-listen-import-demo.mp4",
+    "captions": "excel-listen-import-demo.de.vtt",
+    "durationSeconds": 216,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-05",
+    "kind": "work_sample",
+    "visualOnly": true,
+    "chapters": [
+      {
+        "label": "Aufgabe",
+        "second": 0
+      },
+      {
+        "label": "Testdaten",
+        "second": 14
+      },
+      {
+        "label": "Import als Text",
+        "second": 46
+      },
+      {
+        "label": "Fünf Prüffälle",
+        "second": 78
+      },
+      {
+        "label": "Gegenprobe",
+        "second": 146
+      },
+      {
+        "label": "Übertragung in Excel",
+        "second": 180
+      }
+    ],
+    "transcript": "Eine Werkstatt prüft ihre Lieferung gegen den Bestand. Die Artikelnummern 0042 und 42 bezeichnen zwei verschiedene Artikel. Am Ende brauchst du ein Ergebnis pro Schlüssel.\n\nLies zuerst die vier Bestandszeilen. Prüfe Artikelnummern als Text. 0042 und 42 kommen in der Bestandsdatei als zwei eigene Schlüssel vor. Lies nun die fünf Lieferzeilen. 7A erscheint zweimal. 11C ist in der Lieferung neu. Behalte jede Zeile als Originalbeleg.\n\nIm Browser-Test wählst du Als Text. Beide Schrauben behalten getrennte IDs. Überprüfe, dass die Ergebnisliste fünf Schlüssel enthält. Zähle vor dem Mengenvergleich die Vorkommen pro Liste. Vergleiche Mengen bei genau einem Treffer je Liste. Bei null oder mehreren Treffern bleibt die passende Kategorie sichtbar.\n\nFür 0042 ergibt acht minus acht null. Bei 42 ziehst du Bestand drei von Lieferung vier ab. Halte die Richtung der Differenz fest. Zwei Lieferzeilen enthalten je drei Stück für 7A. Die Summe wäre sechs. Kläre zuerst, ob es Teillieferungen oder eine Kopie sind. Prüfe beide Richtungen. 9B fehlt in der Lieferung. 11C fehlt im Bestand. Im Prüfblatt stehen beide, damit keine Liste einseitig als Filter wirkt. Vergleiche deinen Stand mit der Musterlösung. Prüfe je Kennung, ob Treffer, Menge und offene Rückfrage sauber getrennt sind.\n\nWechsle im Browser-Test auf Mit Zahlenerkennung. Das System behandelt 0042 als 42. Beobachte, wie der getrennte Abgleich verschwindet. Die gemeinsame Kennung 42 hat nun auf beiden Seiten mehrere Zeilen. Vergleiche die Ansicht mit dem bestätigten Bestand. Behalte den Textimport für diese Übung bei.\n\nSetze artikelnummer beim CSV-Import auf Text. In der Arbeitsmappe zählt ZÄHLENWENNS die Zeilen je Liste. SUMMEWENNS übernimmt die Menge erst bei genau einem Treffer. Notiere Dateiversion und Importregel. Prüfe die vier Mengen für 0042 und 42 am Original. Halte 7A als Rückfrage fest und vermerke, in welcher Liste 9B und 11C fehlen."
+  },
+  {
+    "slug": "notebooklm-quellen-freigabe-demo",
+    "course": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten",
+    "guide": "notebooklm-quellen-pruefen",
+    "exercise": "/artikel/notebooklm-quellen-pruefen/#ausgangsdaten",
+    "title": "NotebookLM-Arbeitsprobe mit vier Quellen durchspielen",
+    "description": "Prüfe an vier fiktiven Originaltexten Datum, Uhrzeit und Raum eines Termins und belege eine spätere Änderung.",
+    "file": "notebooklm-quellen-freigabe-demo.mp4",
+    "captions": "notebooklm-quellen-freigabe-demo.de.vtt",
+    "durationSeconds": 202,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-05",
+    "kind": "work_sample",
+    "visualOnly": true,
+    "chapters": [
+      {
+        "label": "Aufgabe",
+        "second": 0
+      },
+      {
+        "label": "Ausgangsdaten",
+        "second": 15
+      },
+      {
+        "label": "Prüfauftrag",
+        "second": 82
+      },
+      {
+        "label": "Gegenprobe mit R4",
+        "second": 118
+      },
+      {
+        "label": "Soll-Briefing",
+        "second": 169
+      }
+    ],
+    "transcript": "Das Empfangsteam braucht Datum, Uhrzeit und Raum. Prüfe jede Angabe an ihrem Originalbeleg. Du kannst dieselbe Quellenaufgabe anschließend in NotebookLM wiederholen.\n\nLege P1, E2 und R3 getrennt bereit. Entferne die Quellenkennungen beim Kopieren nicht. R4 bleibt für die Gegenprobe beiseite. Der Plan vom 10. Mai schlägt einen Termin vor. Kennzeichne den Status Entwurf. Die Daten aus P1 brauchst du für den Vergleich. Öffne die Entscheidung vom 12. Mai. Markiere Datum, Uhrzeit und Raum. E2 bestätigt den 19. Mai, 18 Uhr und Werkraum A. Der Raumhinweis ist neuer. Sein Wortlaut meldet eine Anfrage und eine ausstehende Zusage. Trage Werkraum B separat als offenen Punkt ein.\n\nFür einen eigenen Lauf lädst du die drei getrennten Texte in dein Notebook. Fordere je Aussage die Quellenkennung, einen kurzen Originalsatz und den Status an. Vergleiche jede Antwort am Original. Das erwartete Briefing nennt 19. Mai, 18 Uhr und Werkraum A. R3 bleibt als offene Raumanfrage sichtbar.\n\nFüge die vierte Quelle erst jetzt hinzu. Markiere, was in R4 ausdrücklich geändert wird. Vergleiche die neue Antwort mit dem ersten Briefing. Werkraum B ist jetzt bestätigt. Datum und Uhrzeit bleiben bei 19. Mai und 18 Uhr. Notiere E2 als Ausgangsentscheidung und R4 als Beleg für den Wechsel. Wenn die erste Antwort Werkraum B schon bestätigt, öffne R3 und suche nach einer Zusage. Wenn nach Runde zwei auch die Uhrzeit wechselt, prüfe die Einschränkung in R4.\n\nGib den aktuellen Stand mit Fundstellen weiter. So kann das Empfangsteam auch später erklären, warum ein älterer Plan oder die offene Meldung nicht verwendet wird. Übernimm diese Prüffolge für freigegebene eigene Unterlagen. Halte Quellenkennung, Version und Geltungsbereich fest. Trenne unbestätigte Angaben von der Entscheidung."
+  },
+  {
+    "slug": "ki-freigabe-drei-faelle-demo",
+    "course": "eu-ai-act-ki-schulung-pflichtwissen-praxis",
+    "exercise": "/praxis/ki-einsatz-freigabe-pruefen/#aufgabe",
+    "title": "Eine KI-Freigabe an drei fiktiven Fällen prüfen",
+    "description": "Ordne drei Kundenanfragen nach Eingabe, Zuständigkeit und Aktion ein und prüfe eine Variante vor dem Versand.",
+    "file": "ki-freigabe-drei-faelle-demo.mp4",
+    "captions": "ki-freigabe-drei-faelle-demo.de.vtt",
+    "durationSeconds": 203,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-05",
+    "kind": "work_sample",
+    "visualOnly": true,
+    "chapters": [
+      {
+        "label": "Aufgabe",
+        "second": 0
+      },
+      {
+        "label": "Übungsregeln",
+        "second": 15
+      },
+      {
+        "label": "Drei Fälle",
+        "second": 49
+      },
+      {
+        "label": "Musterlösung",
+        "second": 115
+      },
+      {
+        "label": "Gegenprobe",
+        "second": 134
+      },
+      {
+        "label": "Dokumentation",
+        "second": 169
+      }
+    ],
+    "transcript": "Ein fiktives Team nutzt KI für Textentwürfe zu Kundenanfragen. Bestimme, welcher Fall nach den Übungsregeln durchgeführt werden kann und welcher eine Entscheidung braucht.\n\nDie drei Regeln gelten für diesen fiktiven Übungsbetrieb. Halte pro Fall zuerst fest, welche Regel für Daten, Entwurf oder verbindliche Zusage entscheidend ist. Frage: Ist die Eingabe freigegeben? Bleibt der Entwurf intern und prüfbar? Wer entscheidet über Versand oder Zusage? Notiere zu jeder Antwort die zuständige Rolle.\n\nT1 verwendet fiktive Namen und Daten. Der Entwurf bleibt intern und eine zuständige Person ist festgelegt. Ordne den Fall ein, bevor du den Sollwert siehst. Die Eingabe passt zu R1, Entwurf und Prüfung passen zu R2. Der nächste Schritt ist die Erstellung und interne Prüfung des Entwurfs. T2 will eine reale Kundennummer nutzen. Ihre Freigabe ist unklar. Halte die Eingabe zurück, bis die zuständige Stelle entschieden hat, oder nutze fiktive Daten. T3 soll automatisch eine verbindliche Zusage versenden. Prüfe die Außenwirkung. Eine zuständige Person muss im Übungsbetrieb Versand und Zusage freigeben.\n\nT1 ist im Pilot möglich. T2 pausiert, bis die Eingabe geklärt ist. Bei T3 bleibt die Automatik aus. Vergleiche, an welcher Stelle jeder Fall geprüft wird.\n\nErsetze in T3 die Daten durch fiktive Angaben. Frage, ob das den automatischen Versand erlaubt. R1 ist damit erfüllt. Für die Aktion gilt weiterhin R3. Ändere T3 so, dass die Zusage nur als Entwurf vorbereitet und geprüft wird. Lege fest, wer für die Freigabe zuständig ist. Prüfe Versand als eigenen Schritt.\n\nHalte Eingabe, Entscheidung, Rolle und nächste Prüfung fest. Bei T2 protokollierst du zum Beispiel den offenen Beleg zur Freigabe der Kundennummer. Wiederhole den Test, wenn Datenzugriff, Empfänger oder Versandfunktion sich ändern. Die konkreten Einsatzregeln eines echten Betriebs legt die zuständige Stelle fest."
   }
 ]
