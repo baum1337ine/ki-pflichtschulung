@@ -78,12 +78,16 @@ async function checkSearchCoverage(page) {
   assert.ok(methods.includes('/artikel/ollama-dokumente-lokal-quellen-version-pruefen/'));
   await search.fill('Excel');
   assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isVisible());
-  await page.getByRole('link', {name: 'Führende Nullen erhalten'}).click();
-  await page.locator('.filters').waitFor();
-  assert.equal(await search.inputValue(), 'Power Query führende Nullen');
+  assert.equal(await page.getByRole('link', {name: 'Führende Nullen mit Power Query erhalten'}).getAttribute('href'),
+    '/praxis/excel-listen-fuehrende-nullen-abgleichen/#power-query');
+  await search.fill('Power Query führende Nullen');
   assert.equal(await page.locator('#suchmaterial a').first().getAttribute('href'),
     '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden');
-  assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isHidden());
+  assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isVisible());
+  for (const query of ['PDF gegen Excel prüfen', 'Excel-Formeln für ein Diagramm']) {
+    await search.fill(query);
+    assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isHidden());
+  }
   await search.fill('Kartoffelpuffer Flugzeugtüren');
   assert.equal(await page.locator('#suchvorschlaege').isVisible(), false);
   assert.ok(await page.getByRole('link', {name: 'Kostenlose Praxisaufgaben mit Musterlösungen'}).isVisible());
@@ -373,6 +377,8 @@ async function checkCsvTool(context, page) {
     assert.match(await page.locator('[data-csv-totals]').innerText(), /Menge geändert.*Doppelter Schlüssel/);
     assert.equal(await page.locator('#csv-results').evaluate(node => node === document.activeElement), true);
     assert.ok(await page.getByRole('link', {name: 'Dubletten und fehlende Schlüssel am Original prüfen'}).isVisible());
+    assert.equal(await page.getByRole('link', {name: 'Musterlösung ansehen und mit dem passenden Kurs weiterüben'}).getAttribute('href'),
+      '/praxis/excel-listen-fuehrende-nullen-abgleichen/#loesung');
     const viewport = page.viewportSize();
     await page.setViewportSize({width: 940, height: 850});
     await page.evaluate(() => { document.documentElement.style.fontSize = '175%'; });
@@ -520,6 +526,52 @@ async function checkCourseHero(context) {
   }
 }
 
+async function checkExcelBookingJourney(context) {
+  const page = await context.newPage();
+  const practice = origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/';
+  const slug = 'mit-chatgpt-zwei-datenlisten-abgleichen';
+  const course = require('./courses.json').find(record => record.slug === slug);
+  const destination = 'https://www.udemy.com/course/' + (course.udemySlug || slug) + '/?referralCode=' + course.referralCode;
+  const handoffs = [];
+  await page.route('https://www.udemy.com/**', route => {
+    handoffs.push(route.request().url());
+    return route.fulfill({contentType: 'text/html', body: '<h1>Udemy-Testziel</h1>'});
+  });
+  try {
+    await page.setViewportSize({width: 320, height: 640});
+    await page.goto(origin + '/?analytics_test=1');
+    const search = page.getByRole('searchbox', {name: 'Kurs oder Thema suchen'});
+    await search.fill('Zwei Excel-Listen mit Artikelnummern vergleichen');
+    await search.press('Enter');
+    const exercise = page.getByRole('link', {name: 'Kostenlose Excel-Arbeitsprobe starten', exact: true});
+    await exercise.press('Enter');
+    await page.waitForURL(practice + '#import-test');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const demo = page.locator('#import-test');
+    const rows = demo.locator('[data-import-results] tr');
+    assert.equal(await rows.count(), 5);
+    await demo.getByLabel('Als Text', {exact: true}).press('ArrowRight');
+    assert.equal(await rows.count(), 4);
+    await demo.getByLabel('Mit Zahlenerkennung').press('ArrowLeft');
+    assert.equal(await rows.count(), 5);
+    await page.getByRole('link', {name: 'Fünf Prüffälle mit der Musterlösung abgleichen'}).press('Enter');
+    await page.waitForURL(practice + '#loesung');
+    assert.match(await page.locator('#loesung').innerText(), /0042.*jeweils 8.*42.*\+1/s);
+    await page.getByRole('link', {name: 'Im passenden Kurs weiterüben', exact: true}).press('Enter');
+    await page.waitForURL(practice + '#weiterlernen');
+    const next = page.locator('#weiterlernen');
+    const booking = next.locator('[data-cta-position="practice_end"]');
+    assert.match(await next.innerText(), /Prüfprotokoll/);
+    assert.equal(await next.getByRole('link', {name: 'Kursinhalt und Voraussetzungen'}).getAttribute('href'), '/kurse/' + slug + '/');
+    assert.equal(await booking.getAttribute('href'), destination);
+    await booking.press('Enter');
+    await page.waitForURL(destination);
+    assert.deepEqual(handoffs, [destination]);
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
@@ -543,6 +595,7 @@ async function checkBrowser() {
     page.on('pageerror', error => errors.push(error.message));
     await checkMobileTextZoom(context);
     await checkCourseHero(context);
+    await checkExcelBookingJourney(context);
 
     await page.goto(origin + '/');
     const banner = page.locator('.analytics-settings');

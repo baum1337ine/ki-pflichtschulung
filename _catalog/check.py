@@ -44,6 +44,8 @@ class Page(CrawlPage):
         self.video_sources = []
         self.embedded_frames = []
         self.headlines = 0
+        self.second_headings = []
+        self.in_second_heading = False
         self.booking_positions = {}
         self.structured_data = []
         self.json_ld = None
@@ -92,6 +94,9 @@ class Page(CrawlPage):
             self.description = attributes["content"]
         if name == "h1":
             self.headlines += 1
+        if name == "h2":
+            self.second_headings.append("")
+            self.in_second_heading = True
         if name == "title":
             self.in_title = True
         if name == "time":
@@ -104,6 +109,8 @@ class Page(CrawlPage):
             self.in_main = False
         if name == "title":
             self.in_title = False
+        if name == "h2":
+            self.in_second_heading = False
         if name == "time":
             self.in_time = False
         if name == "script" and self.json_ld is not None:
@@ -115,6 +122,8 @@ class Page(CrawlPage):
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if self.in_second_heading:
+            self.second_headings[-1] += data
         if self.json_ld is not None:
             self.json_ld.append(data)
 
@@ -512,6 +521,8 @@ def main():
     for course in courses:
         path = course_path(course)
         course_page = pages[path]
+        headings = [" ".join(heading.split()).casefold() for heading in course_page.second_headings]
+        assert len(headings) == len(set(headings)), f"Doppelte Abschnittsüberschrift: {path}"
         example = course["lesson_example"]
         if example:
             assert {"mitmachbeispiel", "mitmach-ergebnis", "kurs-ausgangsdaten"} <= course_page.ids, path

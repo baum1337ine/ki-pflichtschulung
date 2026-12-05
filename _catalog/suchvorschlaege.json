@@ -7,7 +7,9 @@
   },
   {
     "queries": ["SVERWEIS führende Nullen", "Führende Nullen in Excel erhalten", "Excel-Artikelnummern als Text abgleichen", "XVERWEIS führende Nullen"],
-    "terms": [["excel", "sverweis", "xverweis", "artikelliste"], ["fuehrende", "nullen", "textformat"]],
+    "terms": [["excel", "sverweis", "xverweis", "powerquery", "artikelliste"], ["fuehrende", "nullen", "textformat"]],
+    "exclude": ["pdf", "pdfbericht"],
+    "excelPractice": true,
     "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen"],
     "resources": [["Excel-Aufgabe mit führenden Nullen", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden"]]
   },
@@ -24,11 +26,13 @@
     "resources": [["CSV-Import mit Testdaten nachprüfen", "/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe"]]
   },
   {
+    "queries": ["Zwei Excel-Listen abgleichen", "Excel-Listen auf Mengenabweichungen prüfen"],
     "terms": [
       ["excel", "csv", "tabelle", "tabellen", "artikelliste", "artikelnummer", "artikelnummern", "sku"],
-      ["artikelnummer", "artikelnummern", "sku", "schluessel", "abgleich", "abgleichen", "vergleichen", "bestandsliste", "inventur"]
+      ["artikelnummer", "artikelnummern", "sku", "schluessel", "abgleich", "abgleichen", "vergleichen", "bestandsliste", "inventur", "doppelte", "dubletten", "abweichung", "abweichungen"]
     ],
-    "exclude": ["pdf"],
+    "exclude": ["pdf", "pdfbericht", "python", "sql", "sqlite"],
+    "excelPractice": true,
     "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen"],
     "resources": [
       ["Eigene CSV-Dateien direkt abgleichen", "/werkzeuge/csv-abgleich/"],

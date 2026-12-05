@@ -216,11 +216,13 @@ async function initializeCatalog() {
     }
   }
 
+  function matchesIntent({terms, exclude = []}, words) {
+    return !exclude.some(word => words.has(word)) && terms.every(group => group.some(word => words.has(word)));
+  }
+
   function showSuggestions() {
     const words = new Set(synonyms(normalize(query.value, true)).split(' '));
-    const intent = lastResult ? null : intents.find(({terms, exclude = []}) =>
-      !exclude.some(word => words.has(word)) && terms.every(group => group.some(word => words.has(word)))
-    );
+    const intent = lastResult ? null : intents.find(candidate => matchesIntent(candidate, words));
     suggestedCourses.replaceChildren();
     suggestedResources.replaceChildren();
     if (intent) {
@@ -276,8 +278,11 @@ async function initializeCatalog() {
   function filterCourses() {
     const tokens = synonyms(normalize(query.value)).split(' ').filter(token => token && !fillerWords.has(token));
     const materialQuery = synonyms(normalize(query.value, true));
+    const words = new Set(materialQuery.split(' '));
     const practiceOnly = /\bohne anmeldung\b/.test(materialQuery);
-    excelTasks.hidden = tokens.length !== 1 || tokens[0] !== 'excel';
+    const excelPractice = (tokens.length === 1 && tokens[0] === 'excel')
+      || intents.some(intent => intent.excelPractice && matchesIntent(intent, words));
+    excelTasks.hidden = !excelPractice;
     const matchesFor = practiceOnly ? () => ({matches: [], approximate: false}) : matchQuery(tokens);
     const {matches, approximate} = matchesFor(eligibleCards());
     const weight = card => tokens.reduce((score, token) => score

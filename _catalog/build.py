@@ -46,7 +46,10 @@ LEARNING = "/lernwege/"
 HELP = "/hilfe/"
 PRACTICE = "/praxis/"
 EXCEL_PRACTICE = "excel-listen-fuehrende-nullen-abgleichen"
+EXCEL_PRACTICE_PATH = PRACTICE + EXCEL_PRACTICE + "/"
+EXCEL_COURSE = "mit-chatgpt-zwei-datenlisten-abgleichen"
 CSV_TOOL = "/werkzeuge/csv-abgleich/"
+CSV_TOOL_UPDATED = "2026-12-05"
 COMPETENCE_PLAN = "/artikel/ki-kompetenzplan/"
 COMPETENCE_DOCUMENT = "/assets/uebungen/KI-Kompetenzplan-Vorlage-und-Beispiel.docx"
 MATERIALS = "/unterrichtsmaterial/"
@@ -778,18 +781,23 @@ def render_catalog(courses, topics, tasks, suggestions):
         <button type="reset" class="reset-button">Filter zurücksetzen</button>
         </div>
       </form>
+      <nav id="excel-suchaufgaben" class="resource-card" aria-label="Excel-Aufgaben" hidden>
+        <h2>Zwei Excel-Listen abgleichen</h2>
+        <p>Vergleiche neun fiktive Zeilen und prüfe führende Nullen, Mehrfachtreffer und Mengenabweichungen.</p>
+        <p><a class="button button-dark" href="{EXCEL_PRACTICE_PATH}#import-test">Kostenlose Excel-Arbeitsprobe starten</a></p>
+        <div class="course-jump">
+          <a class="action-link" href="{CSV_TOOL}">Eigene Dateien abgleichen</a>
+          <a class="action-link" href="{EXCEL_PRACTICE_PATH}#power-query">Führende Nullen mit Power Query erhalten</a>
+        </div>
+      </nav>
       <section id="suchmaterial" class="resource-card search-material" aria-labelledby="suchmaterial-titel" hidden>
         <h2 id="suchmaterial-titel">Kostenlose Materialien auf dieser Website</h2><ul class="text-links"></ul>
       </section>
-      <nav id="excel-suchaufgaben" class="course-jump" aria-label="Excel-Aufgaben" hidden>
-        <a class="action-link" href="/kurse/?q=Excel-Listen+abgleichen">Listen abgleichen</a>
-        <a class="action-link" href="/kurse/?q=Power+Query+f%C3%BChrende+Nullen">Führende Nullen erhalten</a>
-        <a class="action-link" href="/kurse/?q=Dubletten+erkennen">Dubletten erkennen</a>
-      </nav>
       <p id="suche-teilbestand" role="status" hidden>Die Suche lädt gerade nur die erste Katalogseite. Weitere Kurse kannst du über die Seitennavigation öffnen.</p>
       <button type="button" class="reset-button" id="suche-erneut-laden" hidden>Weitere Kurse erneut laden</button>
       <div id="kurswahl">
-        <noscript><p>Durchsuche den Katalog über die Seitennavigation oder öffne <a href="/themen/">die Themenübersicht</a>.</p></noscript>
+        <noscript><p>Durchsuche den Katalog über die Seitennavigation oder öffne <a href="/themen/">die Themenübersicht</a>.
+          <a href="{EXCEL_PRACTICE_PATH}#loesung">Die Excel-Arbeitsprobe mit Musterlösung lesen</a>.</p></noscript>
         <details class="course-finder compare-picker" id="kurswahl-assistent" hidden>
           <summary>Welcher Kurs passt zu mir?</summary>
           <form id="kurswahl-form">
@@ -1558,17 +1566,17 @@ def render_csv_tool():
               <li data-csv-next="duplicate missing" hidden><a href="{PRACTICE}{EXCEL_PRACTICE}/#pruefprotokoll">Dubletten und fehlende Schlüssel am Original prüfen</a></li>
               <li data-csv-next="changed invalid" hidden><a href="{PRACTICE}{EXCEL_PRACTICE}/#loesung">Mengenänderungen am Beispiel nachvollziehen</a></li>
               <li data-csv-next="left right" hidden><a href="{PRACTICE}{EXCEL_PRACTICE}/#pruefweg">Einträge prüfen, die nur in einer Liste stehen</a></li>
-              <li data-csv-next="equal matched" hidden><a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Aus einem Abgleich ein Prüfblatt erstellen</a></li>
             </ul>
             <p><button class="button button-dark" type="button" data-csv-download>Ergebnis als CSV speichern</button></p>
             <p>Importiere die Ergebnisdatei in Excel über „Daten“ und „Aus Text/CSV“. Setze die Schlüsselspalte auf Text, damit Excel führende Nullen beibehält.</p>
+            <p><a class="action-link" href="{EXCEL_PRACTICE_PATH}#loesung">Musterlösung ansehen und mit dem passenden Kurs weiterüben</a></p>
           </section>
         </form>
       </section>
       <section><h2>So liest du das Ergebnis</h2>
         <p>Ein Schlüssel, der in mindestens einer Liste mehrfach vorkommt, bleibt als Dublette offen. Die Zeilennummern führen zu allen Fundstellen. Bei zwei eindeutigen Zeilen vergleicht das Werkzeug auf Wunsch die Mengen. Die Differenz ist Menge B minus Menge A.</p>
         <p><a href="{PRACTICE}{EXCEL_PRACTICE}/#import-test">Mit den fiktiven Excel-Listen üben</a></p>
-        <p><a href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/">Kursinhalt und Voraussetzungen zum Listenabgleich ansehen</a></p>
+        <p><a href="/kurse/{EXCEL_COURSE}/">Kursinhalt und Voraussetzungen zum Listenabgleich ansehen</a></p>
       </section>
     </div>"""
     canonical = ORIGIN + CSV_TOOL
@@ -1678,7 +1686,6 @@ def render_excel_import_demo():
     return f"""<section id="import-test" class="excel-import" data-excel-import>
         <h2>Führende Nullen im Browser testen</h2>
         <p>Vergleiche dieselben neun Zeilen mit zwei Importregeln. Als Text bleiben 0042 und 42 getrennt. Bei der Zahlenerkennung fallen beide unter den Schlüssel 42. Die Übung läuft mit fiktiven Daten im Browser.</p>
-        <p><a class="action-link" href="{CSV_TOOL}">Eigene CSV-Dateien abgleichen</a></p>
         <fieldset data-import-options hidden>
           <legend>Artikelnummern importieren</legend>
           <label><input type="radio" name="excel-import-mode" value="text" checked> Als Text</label>
@@ -1700,6 +1707,10 @@ def render_excel_import_demo():
             <tbody data-import-source>{input_rows}</tbody>
           </table>
         </details>
+        <p class="course-jump">
+          <a class="action-link" href="#loesung">Fünf Prüffälle mit der Musterlösung abgleichen</a>
+          <a href="{CSV_TOOL}">Eigene Excel- oder CSV-Listen abgleichen</a>
+        </p>
       </section>"""
 
 
@@ -1765,7 +1776,20 @@ def render_practice_case(case, course, start=None):
     video_step = f'<p><a href="{watch_path(course)}">Video-Arbeitsprobe zum Kurs ansehen</a></p>' if course["video"] else ""
     protocol = ""
     excel_demo = case["slug"] == EXCEL_PRACTICE
-    demo_link = '<p><a class="button button-dark" href="#import-test">Listenabgleich im Browser testen</a></p>' if excel_demo else ""
+    demo_link = (
+        '<p><a class="button button-dark" href="#import-test">Excel-Arbeitsprobe im Browser starten</a></p>'
+        if excel_demo else ""
+    )
+    task_link = '<p><a class="action-link" href="#import-test">Mit den Testdaten direkt im Browser üben</a></p>' if excel_demo else ""
+    course_heading = "Mit ChatGPT ein Prüfblatt erstellen" if excel_demo else "Mit dem passenden Kurs weiterüben"
+    course_duration = course["detail"].get("durationMinutes")
+    course_time = (
+        f'<p>{duration_text(course_duration)} Video · {escape(LEVELS[course["level"]])}</p>'
+        if excel_demo and course_duration else ""
+    )
+    solution_next = (
+        ' · <a class="action-link" href="#weiterlernen">Im passenden Kurs weiterüben</a>' if excel_demo else ""
+    )
     package_link = (
         f'<p><a class="button button-dark" href="/assets/uebungen/{PACKAGE}" download>Excel-Paket herunterladen (ZIP)</a></p>'
         if excel_demo else ""
@@ -1781,18 +1805,18 @@ def render_practice_case(case, course, start=None):
             f'<p><a href="{path}#pruefprotokoll">Prüfprotokoll direkt verlinken</a></p></section>'
         )
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, case["short"])}
-      <h1>{escape(title)}</h1><p>{escape(case["description"])}</p></div></section>
+      <h1>{escape(title)}</h1><p>{escape(case["description"])}</p>{demo_link}</div></section>
     <article class="wrap section prose learning-prose practice-case" id="artikel">
       <p class="guide-byline">{authorship}</p>
       <section id="kurzantwort"><h2>Kurzantwort</h2><p>{escape(case["answer"])}</p></section>
       <p><a href="#aufgabe">Zur Aufgabe und den Testdaten</a> · <a href="#loesung">Zur Musterlösung</a></p>
-      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>{package_link}{demo_link}{downloads}{share}</section>{methods}{demo}
+      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>{task_link}{package_link}{downloads}{share}</section>{demo}{methods}
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
         <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
-        <p><a href="{path}#loesung">Direktlink zu dieser Musterlösung</a> · <a href="#pruefweg">Ergebnis selbst nachprüfen</a></p>
+        <p><a href="{path}#loesung">Direktlink zu dieser Musterlösung</a> · <a href="#pruefweg">Ergebnis selbst nachprüfen</a>{solution_next}</p>
       </section>
-      <section id="weiterlernen"><h2>Mit dem passenden Kurs weiterüben</h2><p>{escape(case["related"])}</p>{booking}
+      <section id="weiterlernen"><h2>{course_heading}</h2><p>{escape(case["related"])}</p>{course_time}{booking}
       {comparison_links(course["comparison_questions"])}
         <p><a href="{escape(case["guide"])}">Zur passenden Praxisanleitung</a></p>{video_step}{next_step}
       </section>
@@ -2867,7 +2891,8 @@ def generate(courses, topics, portrait):
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for path in (LEARNING, HELP, *(learning_path(way) for way in ways)))
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
-                for path in (PRACTICE, GLOSSARY, EDITORIAL, MATERIALS, CSV_TOOL, COMPETENCE_PLAN, *(area_path(slug) for slug in areas)))
+                for path in (PRACTICE, GLOSSARY, EDITORIAL, MATERIALS, COMPETENCE_PLAN, *(area_path(slug) for slug in areas)))
+    urls.append(f"  <url><loc>{ORIGIN}{CSV_TOOL}</loc><lastmod>{CSV_TOOL_UPDATED}</lastmod></url>")
     for case in cases:
         modified = case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
         urls.append(f"  <url><loc>{ORIGIN}{practice_path(case)}</loc><lastmod>{modified}</lastmod></url>")

@@ -78,7 +78,7 @@
           <figure class="exercise-figure"><img src="/assets/ergebnis-claude-code-eine-web-app-mit-regressionstests-umbauen.png" width="720" height="313" alt="Erster Treffer: W-07. Zweiter Treffer: W-03. Gegenprobe: W-12 und W-02 bleiben draußen" loading="lazy" decoding="async"><figcaption>Erwartete Reihenfolge im Filter. Musterergebnis der Arbeitsprobe.</figcaption></figure><details><summary>Ergebnis als Text lesen</summary><dl><dt>Erster Treffer</dt><dd>W-07</dd><dt>Zweiter Treffer</dt><dd>W-03</dd><dt>Gegenprobe</dt><dd>W-12 und W-02 bleiben draußen</dd></dl></details>
         </section>
         <section class="exercise" id="mitmachbeispiel">
-
+          <span id="praxisbeispiel"></span>
           <h2>Eine Filterreihenfolge vor dem Umbau festschreiben</h2><p>Eine kleine Werkzeugliste durchsucht Namen ohne Beachtung der Großschreibung. Die Filter werden gleichzeitig angewendet.</p>
           <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">Reihenfolge der Eingabe
 W-07 · Holzbohrer · Werkstatt · verfügbar
@@ -87,18 +87,7 @@ W-02 · Winkelbohrer · Werkstatt · ausgeliehen
 W-03 · Spiralbohrer · Werkstatt · verfügbar
 Abfrage · BOHRER | Werkstatt | verfügbar</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Ermittle die Treffer anhand der Suche und der beiden Filter.</li><li>Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.</li><li>Führe denselben Filterfall vor und nach dem Umbau aus.</li></ol>
-
-          <details id="mitmach-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
-            <p>W-07 und danach W-03 erscheinen. W-12 gehört zum Lager. W-02 ist ausgeliehen.</p>
-          </details>
-          <h3>Gegenprobe</h3><p>Jetzt muss W-02 der einzige Treffer sein. Beide App-Versionen sollen denselben Listenstand zeigen.</p>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-auftrag-begrenzen">Den Änderungsauftrag an Claude Code begrenzen</a></p><p>Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/claude-code-eine-web-app-mit-regressionstests-umbauen/?referralCode=B99D7C60F3CBC6209CF7" rel="sponsored" data-udemy-course="claude-code-eine-web-app-mit-regressionstests-umbauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        </section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
-          <h2>Eine Filterreihenfolge vor dem Umbau festschreiben</h2><p>Eine kleine Werkzeugliste durchsucht Namen ohne Beachtung der Großschreibung. Die Filter werden gleichzeitig angewendet. Die Ausgangsdaten stehen in der Mitmach-Aufgabe oben.</p>
-          <ol class="goals"><li>Ermittle die Treffer anhand der Suche und der beiden Filter.</li><li>Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.</li><li>Führe denselben Filterfall vor und nach dem Umbau aus.</li></ol>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>W-07 und danach W-03 erscheinen. W-12 gehört zum Lager. W-02 ist ausgeliehen.</p>
           </details>
@@ -106,9 +95,8 @@ Abfrage · BOHRER | Werkstatt | verfügbar</pre><button type="button" class="res
             <p>Wechsle nur den Statusfilter auf ausgeliehen.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Jetzt muss W-02 der einzige Treffer sein. Beide App-Versionen sollen denselben Listenstand zeigen.</p></details>
           </section>
-
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Claude Code einen eng umrissenen Umbau an einer separaten Kopie geben</p>
-
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-auftrag-begrenzen">Den Änderungsauftrag an Claude Code begrenzen</a></p><p>Notiere die erwartete Reihenfolge, die vom ursprünglichen Bestand vorgegeben wird.</p></div>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/claude-code-eine-web-app-mit-regressionstests-umbauen/?referralCode=B99D7C60F3CBC6209CF7" rel="sponsored" data-udemy-course="claude-code-eine-web-app-mit-regressionstests-umbauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Wenn dieselbe Filterregel an mehreren Stellen steht, kann sie bei einem Umbau auseinanderlaufen. Du sicherst die erwarteten Ergebnisse für eine fiktive Materialverwaltung und legst fest, welche Datei sich ändern darf.</p>
 <p>Der Kurs zeigt einen protokollierten Durchlauf mit Claude Code. Du prüfst, ob die Ergebnisliste weiterhin dieselben Treffer in derselben Reihenfolge zeigt. Dazu vergleichst du den Patch, vorhandene Tests und ausgewählte Browserfälle.</p><ul class="goals"><li>Such- und Filterergebnisse als konkreten Verhaltensvertrag festhalten</li><li>Claude Code einen eng umrissenen Umbau an einer separaten Kopie geben</li><li>Diff, Testläufe und sichtbare Ergebnisse vor und nach dem Umbau eigenständig prüfen</li></ul></section>

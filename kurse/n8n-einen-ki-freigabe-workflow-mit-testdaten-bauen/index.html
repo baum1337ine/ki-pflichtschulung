@@ -78,24 +78,13 @@
           <figure class="exercise-figure"><img src="/assets/ergebnis-n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen.png" width="720" height="313" alt="Tag und Kennung: Stimmen überein. Uhrzeit: 30 Minuten Abweichung. Entscheidungsnachweis: Bleibt leer" loading="lazy" decoding="async"><figcaption>Rückfrage vor der Entscheidung. Musterergebnis der Arbeitsprobe.</figcaption></figure><details><summary>Ergebnis als Text lesen</summary><dl><dt>Tag und Kennung</dt><dd>Stimmen überein</dd><dt>Uhrzeit</dt><dd>30 Minuten Abweichung</dd><dt>Entscheidungsnachweis</dt><dd>Bleibt leer</dd></dl></details>
         </section>
         <section class="exercise" id="mitmachbeispiel">
-
+          <span id="praxisbeispiel"></span>
           <h2>Ein Abholfenster mit dem Register abgleichen</h2><p>Der Übungsablauf leitet nur einen passenden Registereintrag an das Entscheidungsformular weiter.</p>
           <h3>Ausgangsdaten</h3><pre id="kurs-ausgangsdaten" class="sample" tabindex="0" aria-label="Ausgangsdaten">A-64 · Register R-21: Mittwoch, 14:30 Uhr.
 Vorschlag zum Vorgang A-64 · Mittwoch, 15:00 Uhr, Quelle R-21.
 Regel · Freigabeformular erst bei übereinstimmendem Tag, Zeit und Beleg öffnen.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Gleiche für A-64 Tag, Uhrzeit und Quellenkennung einzeln ab.</li><li>Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.</li><li>Zähle die Entscheidungseinträge, die der Ablauf vor einer menschlichen Freigabe erzeugen soll.</li></ol>
-
-          <details id="mitmach-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
-            <p>Tag und Kennung stimmen. Die Uhrzeit weicht um 30 Minuten ab. Der Ablauf fragt die Uhrzeit nach und erzeugt keinen Entscheidungseintrag.</p>
-          </details>
-          <h3>Gegenprobe</h3><p>Der Fall erreicht das zweite Formular. Erst die bestätigte Freigabe mit Prüfnotiz erzeugt einen Entscheidungseintrag.</p>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-beleg-verzweigen">Bei abweichenden Quellen eine Rückfrage auslösen</a></p><p>Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/?referralCode=E52BC0B0BA8FB157B7EC" rel="sponsored" data-udemy-course="n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
-        </section>
-        <section class="exercise" id="praxisbeispiel">
-          <p class="section-label">Praxisbeispiel</p>
-          <h2>Ein Abholfenster mit dem Register abgleichen</h2><p>Der Übungsablauf leitet nur einen passenden Registereintrag an das Entscheidungsformular weiter. Die Ausgangsdaten stehen in der Mitmach-Aufgabe oben.</p>
-          <ol class="goals"><li>Gleiche für A-64 Tag, Uhrzeit und Quellenkennung einzeln ab.</li><li>Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.</li><li>Zähle die Entscheidungseinträge, die der Ablauf vor einer menschlichen Freigabe erzeugen soll.</li></ol>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>Tag und Kennung stimmen. Die Uhrzeit weicht um 30 Minuten ab. Der Ablauf fragt die Uhrzeit nach und erzeugt keinen Entscheidungseintrag.</p>
           </details>
@@ -103,9 +92,8 @@ Regel · Freigabeformular erst bei übereinstimmendem Tag, Zeit und Beleg öffne
             <p>Ändere den Vorschlag auf Mittwoch, 14:30 Uhr mit Quelle R-21.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Der Fall erreicht das zweite Formular. Erst die bestätigte Freigabe mit Prüfnotiz erzeugt einen Entscheidungseintrag.</p></details>
           </section>
-
-          <p><strong>Im vollständigen Kurs geht es weiter.</strong> Einen belegten Fall per zweitem Formular zur menschlichen Entscheidung weiterleiten</p>
-
+          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-beleg-verzweigen">Bei abweichenden Quellen eine Rückfrage auslösen</a></p><p>Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.</p></div>
+          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/?referralCode=E52BC0B0BA8FB157B7EC" rel="sponsored" data-udemy-course="n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Ein KI-Vorschlag für ein Abholfenster kann plausibel klingen und trotzdem vom Register abweichen. Du baust einen lokalen n8n-Ablauf, der solche Abweichungen vor einer menschlichen Entscheidung sichtbar macht.</p>
 <p>Ein zweites Formular erfasst die Freigabe oder Rückgabe. An fiktiven Fällen prüfst du, wie der Ablauf eine Wiederholung behandelt und wie eine Revision als eigener Vorgang erkennbar bleibt.</p><ul class="goals"><li>Einen strukturierten Vorschlag gegen ein vorgegebenes Register prüfen</li><li>Einen belegten Fall per zweitem Formular zur menschlichen Entscheidung weiterleiten</li><li>Wiederholungen, Konflikte und Revisionen über Formularausgang und Protokoll abnehmen</li></ul></section>
