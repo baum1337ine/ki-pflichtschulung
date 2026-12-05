@@ -78,9 +78,9 @@ async function checkSearchCoverage(page) {
   assert.ok(methods.includes('/artikel/ollama-dokumente-lokal-quellen-version-pruefen/'));
   await search.fill('Excel');
   assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isVisible());
-  await page.getByRole('link', {name: 'Führende Nullen erhalten'}).click();
-  await page.locator('.filters').waitFor();
-  assert.equal(await search.inputValue(), 'Power Query führende Nullen');
+  assert.equal(await page.getByRole('link', {name: 'Führende Nullen mit Power Query erhalten'}).getAttribute('href'),
+    '/praxis/excel-listen-fuehrende-nullen-abgleichen/#power-query');
+  await search.fill('Power Query führende Nullen');
   assert.equal(await page.locator('#suchmaterial a').first().getAttribute('href'),
     '/praxis/excel-listen-fuehrende-nullen-abgleichen/#methoden');
   assert.ok(await page.getByRole('navigation', {name: 'Excel-Aufgaben'}).isVisible());

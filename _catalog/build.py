@@ -787,7 +787,7 @@ def render_catalog(courses, topics, tasks, suggestions):
         <p><a class="button button-dark" href="{EXCEL_PRACTICE_PATH}#import-test">Kostenlose Excel-Arbeitsprobe starten</a></p>
         <div class="course-jump">
           <a class="action-link" href="{CSV_TOOL}">Eigene Dateien abgleichen</a>
-          <a class="action-link" href="/kurse/?q=Power+Query+f%C3%BChrende+Nullen">Führende Nullen erhalten</a>
+          <a class="action-link" href="{EXCEL_PRACTICE_PATH}#power-query">Führende Nullen mit Power Query erhalten</a>
         </div>
       </nav>
       <section id="suchmaterial" class="resource-card search-material" aria-labelledby="suchmaterial-titel" hidden>
