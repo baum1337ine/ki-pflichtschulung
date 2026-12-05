@@ -1226,10 +1226,18 @@ async function checkBrowser() {
       await mobileBooking.waitFor({state: 'visible'});
       if (slug === 'mit-chatgpt-zwei-datenlisten-abgleichen') {
         await mobilePage.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+        await mobilePage.waitForFunction(() => {
+          const dock = document.querySelector('.mobile-booking');
+          const height = window.visualViewport?.height || innerHeight;
+          return dock.hidden || getComputedStyle(dock).visibility === 'hidden'
+            || dock.getBoundingClientRect().height <= height / 3;
+        });
+        await mobilePage.setViewportSize({width: 360, height: 240});
         await mobileBooking.waitFor({state: 'hidden'});
         assert.ok(await mobilePage.locator('a[data-cta-position="hero"]').isVisible());
         assert.ok(await mobilePage.locator('a[data-cta-position="course_end"]').isVisible());
         await mobilePage.evaluate(() => { document.documentElement.style.fontSize = ''; });
+        await mobilePage.setViewportSize({width: 360, height: 800});
         await mobilePage.locator('#praxisbeispiel').scrollIntoViewIfNeeded();
         await mobileBooking.waitFor({state: 'visible'});
       }
@@ -1249,7 +1257,7 @@ async function checkBrowser() {
       await page.goto(origin + '/kurse/' + slug + '/');
       const trial = page.locator('#arbeitsprobe');
       assert.match(await trial.innerText(), /Video auf Udemy/);
-      assert.equal(await trial.getByRole('link').getAttribute('href'), evidence.url);
+      assert.equal(await trial.locator('[data-journey="resource_open"]').getAttribute('href'), evidence.url);
       assert.match(await page.locator('[data-cta-position="hero"]').getAttribute('href'), /referralCode=/);
       if (slug.startsWith('eu-ai-act-')) {
         assert.match(await page.locator('[data-completion-note]').innerText(), /Abschlusstest und ein Udemy-Kurszertifikat/);
