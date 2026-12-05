@@ -135,6 +135,10 @@ def check_area_material(directory, areas):
     purchasing = result_rows("ki-im-einkauf")
     quotes = csv_rows(directory, areas["ki-im-einkauf"]["file"], delimiter=";")
     assert set(purchasing) == {row["angebot"] for row in quotes}
+    assert areas["ki-im-einkauf"]["arrivalStatus"] == {
+        row["angebot"]: "confirmed" if row["bestaetigte_ankunft"] else "open"
+        for row in quotes
+    }
     for quote in quotes:
         pack = int(quote["menge_pro_pack"])
         packs = (120 + pack - 1) // pack

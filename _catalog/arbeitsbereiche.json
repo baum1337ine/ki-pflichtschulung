@@ -48,21 +48,26 @@
         "A",
         "120 Stück",
         "180,00 €",
-        "Günstigstes Angebot mit bestätigter Ankunft"
+        "Günstigstes fristgerechtes Angebot"
       ],
       [
         "B",
         "120 Stück",
         "184,00 €",
-        "Rechtzeitig bestätigt. Vier Euro teurer"
+        "Rechtzeitig. Vier Euro teurer als A"
       ],
       [
         "C",
         "125 Stück",
         "160,00 €",
-        "Fünf Stück über Bedarf. Ankunft offen"
+        "Fünf Stück über Bedarf"
       ]
     ],
+    "arrivalStatus": {
+      "A": "confirmed",
+      "B": "confirmed",
+      "C": "open"
+    },
     "check": "Fordere von C eine Bestätigung für die Ankunft bis 12. Februar an. Bei fristgerechter Bestätigung kostet C 20 Euro weniger als A. Halte die fünf zusätzlichen Einheiten in der Entscheidung fest.",
     "courses": {
       "mit-chatgpt-lieferantenangebote-vergleichbar-machen": "Wenn du Angebotspositionen, Lieferkosten und Zahlungsbedingungen systematisch vergleichen willst.",

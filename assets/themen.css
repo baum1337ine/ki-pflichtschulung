@@ -1,0 +1,209 @@
+.topic-heading { padding-block: clamp(1.15rem, 3.5vw, 2.75rem); }
+.topic-heading .crumbs { margin-bottom: .7rem; }
+.topic-heading .crumbs ol { align-items: baseline; }
+.topic-heading .crumbs .topic-label { text-decoration: none; }
+.topic-heading .wrap > p { margin-top: .65rem; }
+.topic-actions { gap: .25rem 1rem; margin-top: 1rem; }
+.learning-prose .guide-byline time { white-space: normal; }
+
+.topic-directory,
+.topic-areas .wrap,
+#lernfolge,
+.topic-overview,
+.topic-area-courses .wrap {
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+}
+.topic-directory .theme-grid { gap: .65rem; margin-top: .85rem; }
+.topic-directory .theme-card a { border-radius: inherit; }
+.topic-directory .theme-card a:focus-visible,
+.topic-area-links a:focus-visible {
+  outline: 3px solid #4940b8;
+  outline-offset: -4px;
+}
+.topic-directory .theme-card a:focus-visible h3,
+.topic-area-links a:is(:hover, :focus-visible) span { text-decoration: underline; }
+.topic-directory .theme-card p { margin-block: .4rem .65rem; }
+.topic-directory .theme-count { font-weight: 630; }
+
+.theme-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  margin-bottom: .65rem;
+  border-radius: .45rem;
+}
+.theme-icon.chatgpt::before {
+  content: "";
+  width: .95rem;
+  height: .69rem;
+  margin-bottom: .18rem;
+  border: 2px solid currentColor;
+  border-radius: .2rem;
+}
+.theme-icon.chatgpt::after {
+  content: "";
+  position: absolute;
+  inset: auto auto .44rem .71rem;
+  width: .3rem;
+  height: .29rem;
+  border-inline-start: 2px solid currentColor;
+  transform: skewY(-32deg);
+}
+.theme-icon.entwicklung::before {
+  content: "</>";
+  font: 700 .88rem ui-monospace, monospace;
+}
+.theme-icon.compliance::before {
+  content: "";
+  width: .94rem;
+  height: 1.05rem;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 20%, 92% 63%, 76% 84%, 50% 100%, 24% 84%, 8% 63%, 0 20%);
+}
+.theme-icon.compliance::after {
+  content: "";
+  position: absolute;
+  width: .4rem;
+  height: .24rem;
+  margin-top: -.12rem;
+  border: solid var(--white);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.theme-icon.daten::before,
+.theme-icon.teams::before {
+  content: "";
+  width: 1rem;
+  height: .83rem;
+  border: 2px solid currentColor;
+  border-radius: .12rem;
+}
+.theme-icon.daten::before {
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+.theme-icon.teams::before { width: .82rem; height: 1rem; }
+.theme-icon.teams::after {
+  content: "";
+  position: absolute;
+  width: .43rem;
+  height: .26rem;
+  margin-top: -.1rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+.topic-areas,
+.topic-courses { background: #f5f6fa; }
+.topic-area-links {
+  list-style: none;
+  padding: 0;
+  margin: .85rem 0 0;
+  border-block: 1px solid var(--line);
+}
+.topic-area-links li + li { border-top: 1px solid var(--line); }
+.topic-area-links a {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, .3fr) minmax(0, 1fr) .65rem;
+  align-items: center;
+  gap: .16rem .85rem;
+  min-height: 44px;
+  padding: .62rem .7rem;
+  color: #243373;
+  border-radius: .35rem;
+  text-decoration: none;
+}
+.topic-area-links a::after {
+  content: "";
+  width: .47rem;
+  height: .47rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.topic-path {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .55rem;
+  margin: .8rem 0 .65rem;
+  padding-inline-start: 1.6rem;
+}
+.topic-path li { margin-inline-start: 1.35rem; }
+.topic-path li:first-child { margin-inline-start: 0; }
+.topic-path li::marker { color: var(--muted); font-weight: 700; }
+.topic-path a { display: flex; align-items: center; min-height: 44px; font-weight: 700; color: #243373; }
+.topic-path :is(.topic-task, .topic-solution, .topic-courses) { padding: .2rem .65rem; }
+.topic-task {
+  min-width: 0;
+  padding: clamp(.85rem, 2.5vw, 1.3rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #f1f5fb;
+}
+.topic-solution {
+  min-width: 0;
+  padding-inline-start: clamp(.65rem, 2.5vw, 1rem);
+  border-inline-start: .2rem solid #6574a1;
+}
+.topic-course-options .course-options { margin-block: .7rem 0; }
+.topic-area-courses .course-grid { margin-block: .8rem; }
+.topic-area-courses .resource-card { background: var(--white); }
+.area-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .12rem .37rem;
+  border-radius: .3rem;
+  font-weight: 700;
+  font-size: .88rem;
+}
+.area-status::before { content: ""; flex: none; }
+.area-status-confirmed { color: #235a41; background: #e7f2eb; }
+.area-status-confirmed::before {
+  width: .47rem;
+  height: .28rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.area-status-open { color: #664a19; background: #f6eddc; }
+.area-status-open::before {
+  width: .42rem;
+  height: .42rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.area-decision { display: block; margin-top: .23rem; }
+
+@media (max-width: 39rem) {
+  .topic-heading .wrap > p { font-size: 1rem; }
+  .topic-directory .theme-card a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: .6rem;
+    align-items: start;
+    padding: .64rem .7rem;
+  }
+  .topic-directory :is(h3, p, .theme-count) { grid-column: 2; }
+  .topic-directory .theme-icon { grid-row: 1 / span 3; margin: 0; }
+  .topic-directory .theme-card p { margin-block: .2rem .3rem; }
+  .topic-area-links a { grid-template-columns: minmax(0, 1fr) .65rem; }
+  .topic-area-links a span { grid-row: 2; }
+  .topic-area-links a::after { grid-area: 1 / 2 / span 2; }
+}
+
+@media (max-width: 52rem) {
+  .topic-path { grid-template-columns: minmax(0, 1fr); }
+  .topic-path li { margin-inline-start: 0; }
+}
+
+@media (forced-colors: active) {
+  .topic-directory .theme-card a:focus-visible,
+  .topic-area-links a:focus-visible { outline-color: Highlight; }
+}
