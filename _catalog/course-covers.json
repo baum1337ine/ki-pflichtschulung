@@ -1,0 +1,442 @@
+{
+  "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {
+    "file": "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten.jpg",
+    "height": 422,
+    "small": "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470685_b08b_3.jpg",
+    "width": 750
+  },
+  "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
+    "file": "chatgpt-antworten-testen-und-prompts-messbar-verbessern.jpg",
+    "height": 422,
+    "small": "chatgpt-antworten-testen-und-prompts-messbar-verbessern-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7469369_4de1.jpg",
+    "width": 750
+  },
+  "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
+    "file": "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft.jpg",
+    "height": 422,
+    "small": "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7455315_fe3c_2.jpg",
+    "width": 750
+  },
+  "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {
+    "file": "chatgpt-fur-weiterbildung-lernpfade-und-assessments.jpg",
+    "height": 422,
+    "small": "chatgpt-fur-weiterbildung-lernpfade-und-assessments-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7472743_fe45.jpg",
+    "width": 750
+  },
+  "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {
+    "file": "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen.jpg",
+    "height": 422,
+    "small": "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7466313_b6fe_2.jpg",
+    "width": 750
+  },
+  "claude-code-eine-web-app-mit-regressionstests-umbauen": {
+    "file": "claude-code-eine-web-app-mit-regressionstests-umbauen.jpg",
+    "height": 422,
+    "small": "claude-code-eine-web-app-mit-regressionstests-umbauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7478021_7642_2.jpg",
+    "width": 750
+  },
+  "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen": {
+    "file": "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen.jpg",
+    "height": 422,
+    "small": "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7467633_df73.jpg",
+    "width": 750
+  },
+  "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
+    "file": "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht.jpg",
+    "height": 422,
+    "small": "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7467455_b9cb.jpg",
+    "width": 750
+  },
+  "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {
+    "file": "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung.jpg",
+    "height": 422,
+    "small": "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7472417_0f6a.jpg",
+    "width": 750
+  },
+  "digitaler-selbstschutz-konten-geld-identitat-sichern": {
+    "file": "digitaler-selbstschutz-konten-geld-identitat-sichern.jpg",
+    "height": 422,
+    "small": "digitaler-selbstschutz-konten-geld-identitat-sichern-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7455071_d271.jpg",
+    "width": 750
+  },
+  "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
+    "file": "ein-bestehendes-python-projekt-mit-codex-ubernehmen.jpg",
+    "height": 422,
+    "small": "ein-bestehendes-python-projekt-mit-codex-ubernehmen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470097_45b3.jpg",
+    "width": 750
+  },
+  "einen-ki-pilotversuch-im-team-auswerten": {
+    "file": "einen-ki-pilotversuch-im-team-auswerten.jpg",
+    "height": 422,
+    "small": "einen-ki-pilotversuch-im-team-auswerten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7469805_b869.jpg",
+    "width": 750
+  },
+  "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {
+    "file": "einen-lokalen-mcp-server-mit-openai-codex-verbinden.jpg",
+    "height": 422,
+    "small": "einen-lokalen-mcp-server-mit-openai-codex-verbinden-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7469711_e50a.jpg",
+    "width": 750
+  },
+  "eu-ai-act-ki-schulung-pflichtwissen-praxis": {
+    "file": "eu-ai-act-ki-schulung-pflichtwissen-praxis.jpg",
+    "height": 422,
+    "small": "eu-ai-act-ki-schulung-pflichtwissen-praxis-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7267219_cc3f_4.jpg",
+    "width": 750
+  },
+  "gemini-notebook-forschungsstand-mit-quellen-prufen": {
+    "file": "gemini-notebook-forschungsstand-mit-quellen-prufen.jpg",
+    "height": 422,
+    "small": "gemini-notebook-forschungsstand-mit-quellen-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7475525_123d.jpg",
+    "width": 750
+  },
+  "interne-schulungen-mit-chatgpt-erstellen": {
+    "file": "interne-schulungen-mit-chatgpt-erstellen.jpg",
+    "height": 422,
+    "small": "interne-schulungen-mit-chatgpt-erstellen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7467349_cf28.jpg",
+    "width": 750
+  },
+  "json-ausgaben-mit-chatgpt-erzeugen-und-prufen": {
+    "file": "json-ausgaben-mit-chatgpt-erzeugen-und-prufen.jpg",
+    "height": 422,
+    "small": "json-ausgaben-mit-chatgpt-erzeugen-und-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470005_81f6_2.jpg",
+    "width": 750
+  },
+  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {
+    "file": "ki-agenten-im-buro-mit-freigabepunkten-steuern.jpg",
+    "height": 422,
+    "small": "ki-agenten-im-buro-mit-freigabepunkten-steuern-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470425_8bc2_2.jpg",
+    "width": 750
+  },
+  "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {
+    "file": "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben.jpg",
+    "height": 422,
+    "small": "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7475007_2390.jpg",
+    "width": 750
+  },
+  "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {
+    "file": "ki-dokumente-pseudonymisieren-und-restdaten-prufen.jpg",
+    "height": 422,
+    "small": "ki-dokumente-pseudonymisieren-und-restdaten-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7477345_ffb3.jpg",
+    "width": 750
+  },
+  "ki-fur-customer-success-abwanderung-fruh-erkennen": {
+    "file": "ki-fur-customer-success-abwanderung-fruh-erkennen.jpg",
+    "height": 422,
+    "small": "ki-fur-customer-success-abwanderung-fruh-erkennen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7472947_8b19.jpg",
+    "width": 750
+  },
+  "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
+    "file": "ki-im-finanzteam-plan-ist-forecast-und-anomalien.jpg",
+    "height": 422,
+    "small": "ki-im-finanzteam-plan-ist-forecast-und-anomalien-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7474537_2904_2.jpg",
+    "width": 750
+  },
+  "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {
+    "file": "ki-im-personalwesen-kompetenzen-und-feedback-prufen.jpg",
+    "height": 422,
+    "small": "ki-im-personalwesen-kompetenzen-und-feedback-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7473451_a8a1.jpg",
+    "width": 750
+  },
+  "ki-im-team-einfuhren-kommunikation-mit-chatgpt": {
+    "file": "ki-im-team-einfuhren-kommunikation-mit-chatgpt.jpg",
+    "height": 422,
+    "small": "ki-im-team-einfuhren-kommunikation-mit-chatgpt-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7467181_eec0_2.jpg",
+    "width": 750
+  },
+  "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {
+    "file": "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen.jpg",
+    "height": 422,
+    "small": "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7475273_1382.jpg",
+    "width": 750
+  },
+  "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
+    "file": "lokale-ki-mit-ollama-modelle-fair-vergleichen.jpg",
+    "height": 422,
+    "small": "lokale-ki-mit-ollama-modelle-fair-vergleichen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7476737_0661.jpg",
+    "width": 750
+  },
+  "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
+    "file": "mcp-werkzeuge-mit-codex-und-vertragstests-prufen.jpg",
+    "height": 422,
+    "small": "mcp-werkzeuge-mit-codex-und-vertragstests-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7476711_f5e4.jpg",
+    "width": 750
+  },
+  "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
+    "file": "mit-agents-dateien-verlassliche-codex-auftrage-bauen.jpg",
+    "height": 422,
+    "small": "mit-agents-dateien-verlassliche-codex-auftrage-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7469445_e7ff.jpg",
+    "width": 750
+  },
+  "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {
+    "file": "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7477221_b928.jpg",
+    "width": 750
+  },
+  "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {
+    "file": "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7471567_ea2a_2.jpg",
+    "width": 750
+  },
+  "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {
+    "file": "mit-chatgpt-einen-30-tage-onboardingplan-erstellen.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-einen-30-tage-onboardingplan-erstellen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470263_2559_3.jpg",
+    "width": 750
+  },
+  "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {
+    "file": "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7477501_4174.jpg",
+    "width": 750
+  },
+  "mit-chatgpt-fachbegriffe-konsistent-verwenden": {
+    "file": "mit-chatgpt-fachbegriffe-konsistent-verwenden.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-fachbegriffe-konsistent-verwenden-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7477091_c1db.jpg",
+    "width": 750
+  },
+  "mit-chatgpt-lieferantenangebote-vergleichbar-machen": {
+    "file": "mit-chatgpt-lieferantenangebote-vergleichbar-machen.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-lieferantenangebote-vergleichbar-machen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7476751_0817_2.jpg",
+    "width": 750
+  },
+  "mit-chatgpt-zwei-datenlisten-abgleichen": {
+    "file": "mit-chatgpt-zwei-datenlisten-abgleichen.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-zwei-datenlisten-abgleichen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7469617_9a1e.jpg",
+    "width": 750
+  },
+  "mit-codex-eine-api-dokumentation-bauen-und-testen": {
+    "file": "mit-codex-eine-api-dokumentation-bauen-und-testen.jpg",
+    "height": 422,
+    "small": "mit-codex-eine-api-dokumentation-bauen-und-testen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7476661_9b49.jpg",
+    "width": 750
+  },
+  "mit-codex-eine-browser-app-offline-bereitstellen": {
+    "file": "mit-codex-eine-browser-app-offline-bereitstellen.jpg",
+    "height": 422,
+    "small": "mit-codex-eine-browser-app-offline-bereitstellen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7476343_bbfd_2.jpg",
+    "width": 750
+  },
+  "mit-codex-eine-web-app-mehrsprachig-machen": {
+    "file": "mit-codex-eine-web-app-mehrsprachig-machen.jpg",
+    "height": 422,
+    "small": "mit-codex-eine-web-app-mehrsprachig-machen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7476693_fb3e.jpg",
+    "width": 750
+  },
+  "mit-codex-eine-webseite-auf-barrieren-prufen": {
+    "file": "mit-codex-eine-webseite-auf-barrieren-prufen.jpg",
+    "height": 422,
+    "small": "mit-codex-eine-webseite-auf-barrieren-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470585_53f0.jpg",
+    "width": 750
+  },
+  "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
+    "file": "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen.jpg",
+    "height": 422,
+    "small": "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7475767_809e.jpg",
+    "width": 750
+  },
+  "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {
+    "file": "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen.jpg",
+    "height": 422,
+    "small": "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470473_40fe_4.jpg",
+    "width": 750
+  },
+  "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {
+    "file": "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen.jpg",
+    "height": 422,
+    "small": "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7469273_0b99.jpg",
+    "width": 750
+  },
+  "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
+    "file": "mit-ki-einen-stockenden-veranderungsprozess-prufen.jpg",
+    "height": 422,
+    "small": "mit-ki-einen-stockenden-veranderungsprozess-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7477801_582d.jpg",
+    "width": 750
+  },
+  "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {
+    "file": "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen.jpg",
+    "height": 422,
+    "small": "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7477847_a83a_2.jpg",
+    "width": 750
+  },
+  "mit-openai-codex-ein-gepruftes-webformular-bauen": {
+    "file": "mit-openai-codex-ein-gepruftes-webformular-bauen.jpg",
+    "height": 422,
+    "small": "mit-openai-codex-ein-gepruftes-webformular-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7469109_2781.jpg",
+    "width": 750
+  },
+  "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
+    "file": "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen.jpg",
+    "height": 422,
+    "small": "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7478119_7e35.jpg",
+    "width": 750
+  },
+  "neuronale-netze-verstehen-und-im-browser-trainieren": {
+    "file": "neuronale-netze-verstehen-und-im-browser-trainieren.jpg",
+    "height": 422,
+    "small": "neuronale-netze-verstehen-und-im-browser-trainieren-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7471661_6c39_2.jpg",
+    "width": 750
+  },
+  "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
+    "file": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten.jpg",
+    "height": 422,
+    "small": "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7466475_1d79.jpg",
+    "width": 750
+  },
+  "ollama-im-buro-dokumente-lokal-prufen-und-belegen": {
+    "file": "ollama-im-buro-dokumente-lokal-prufen-und-belegen.jpg",
+    "height": 422,
+    "small": "ollama-im-buro-dokumente-lokal-prufen-und-belegen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7473155_ae6f.jpg",
+    "width": 750
+  },
+  "openai-codex-python-praxisprojekt-von-null-bis-release": {
+    "file": "openai-codex-python-praxisprojekt-von-null-bis-release.jpg",
+    "height": 422,
+    "small": "openai-codex-python-praxisprojekt-von-null-bis-release-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7472247_7865_2.jpg",
+    "width": 750
+  },
+  "personalplanung-mit-ki-skills-und-lernbudget-prufen": {
+    "file": "personalplanung-mit-ki-skills-und-lernbudget-prufen.jpg",
+    "height": 422,
+    "small": "personalplanung-mit-ki-skills-und-lernbudget-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7474807_d0d5.jpg",
+    "width": 750
+  },
+  "produktfeedback-mit-chatgpt-priorisieren-und-belegen": {
+    "file": "produktfeedback-mit-chatgpt-priorisieren-und-belegen.jpg",
+    "height": 422,
+    "small": "produktfeedback-mit-chatgpt-priorisieren-und-belegen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470543_bbf9.jpg",
+    "width": 750
+  },
+  "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {
+    "file": "rag-zum-nachbauen-mit-einem-lokalen-handbuch.jpg",
+    "height": 422,
+    "small": "rag-zum-nachbauen-mit-einem-lokalen-handbuch-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470631_410a_2.jpg",
+    "width": 750
+  },
+  "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {
+    "file": "softwaretests-mit-codex-vom-fehler-zum-regressionstest.jpg",
+    "height": 422,
+    "small": "softwaretests-mit-codex-vom-fehler-zum-regressionstest-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7473287_3319.jpg",
+    "width": 750
+  },
+  "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
+    "file": "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen.jpg",
+    "height": 422,
+    "small": "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470365_ec14.jpg",
+    "width": 750
+  }
+}

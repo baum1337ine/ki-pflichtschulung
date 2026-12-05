@@ -384,16 +384,18 @@ def main():
                                   "/assets/navigation.css", "/kurse/suche.js"],
                                  [ORIGIN + "/sitemap.xml", ORIGIN + VIDEO_SITEMAP_PATH])
     expected_images = {
-        ORIGIN + course_path(course): [f'{ORIGIN}/assets/{course["media"]["file"]}']
-        for course in courses if course["media"]
+        ORIGIN + course_path(course): [f'{ORIGIN}/assets/{image["file"]}'
+                                      for image in (course["cover"], course["media"]) if image]
+        for course in courses
     }
     assert images_by_url == expected_images, "Bildeinträge passen nicht zu den Kursabbildungen"
-    for url, (image_url,) in images_by_url.items():
-        image_path = urlsplit(image_url).path
+    for url, illustrations in images_by_url.items():
         page = pages[urlsplit(url).path]
-        assert page.images.get(image_path, "").strip(), f"Abbildung oder Alternativtext fehlt: {image_url}"
-        assert (ROOT / image_path.lstrip("/")).is_file(), image_url
-        assert robots_parser.can_fetch("Googlebot-Image", image_url), image_url
+        for image_url in illustrations:
+            image_path = urlsplit(image_url).path
+            assert page.images.get(image_path, "").strip(), f"Abbildung oder Alternativtext fehlt: {image_url}"
+            assert (ROOT / image_path.lstrip("/")).is_file(), image_url
+            assert robots_parser.can_fetch("Googlebot-Image", image_url), image_url
     for route in [PRACTICE, *practice_routes]:
         for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Applebot"):
             assert robots_parser.can_fetch(bot, ORIGIN + route), (bot, route)
@@ -525,6 +527,9 @@ def main():
             assert chapter.get("legacyAnchor", chapter["anchor"]) in course_page.ids, path
         course_record, = [item for item in course_page.structured_data if item["@type"] == "Course"]
         assert course_record["url"] == course_page.canonical and course_record["name"] == course["title"], path
+        assert course_record["image"] == expected_images[course_page.canonical], path
+        assert (ROOT / "assets" / course["cover"]["small"]).stat().st_size <= 48_000, path
+        assert (ROOT / "assets" / course["cover"]["file"]).stat().st_size <= 150_000, path
         assert course_record["teaches"] == course["goals"] and course_record["inLanguage"] == "de", path
         assert course_record["creator"]["url"] == ORIGIN + "/dozent/", path
         instance = course_record["hasCourseInstance"]
