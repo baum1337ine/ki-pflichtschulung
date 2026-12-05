@@ -49,6 +49,7 @@ class Page(CrawlPage):
         self.booking_positions = {}
         self.hero_practice = None
         self.catalog_practices = {}
+        self.library_practices = {}
         self.structured_data = []
         self.json_ld = None
 
@@ -76,6 +77,10 @@ class Page(CrawlPage):
                 slug = attributes["data-catalog-practice"]
                 assert slug not in self.catalog_practices, slug
                 self.catalog_practices[slug] = attributes["href"]
+            if "data-practice-library-course" in attributes:
+                slug = attributes["data-practice-library-course"]
+                assert slug not in self.library_practices, slug
+                self.library_practices[slug] = attributes["href"]
             if attributes.get("data-practice-position") == "hero":
                 assert self.hero_practice is None
                 self.hero_practice = attributes["href"]
@@ -452,8 +457,9 @@ def main():
         assert pages[route].video_posters == [urlsplit(poster).path], route
     for video in demos:
         route = demo_path(video)
-        guide_route = f'/artikel/{video["guide"]}/'
-        assert pages[route].description and pages[route].description != pages[guide_route].description, route
+        exercise_route = urlsplit(video["exercise"]).path
+        assert pages[route].description and pages[route].description != pages[exercise_route].description, route
+        assert (route, "") in pages[exercise_route].links, route
         media, = [item for item in pages[route].structured_data if item["@type"] == "VideoObject"]
         clips = media["hasPart"]
         assert len(clips) == len(video["chapters"]) and clips[0]["startOffset"] == 0, route
@@ -504,6 +510,7 @@ def main():
         catalog_practices.update(practices)
     comparison_data = json.loads(expected[COMPARISON_INDEX.lstrip("/")])
     assert set(comparison_data) == {course["slug"] for course in courses}
+    assert pages[PRACTICE].library_practices == catalog_practices
     indexed = json.loads(expected[CATALOG_INDEX.lstrip("/")])
     assert [card["course"] for card in indexed] == [
         course["slug"] for course in courses[CATALOG_PAGE_SIZE:]
@@ -550,9 +557,11 @@ def main():
             position, next_step = "exercise", "nach-arbeitsprobe"
         assert next_step in target_page.ids and "#" + next_step in target_page.content_links, path
         assert target_page.booking_positions[(slug, position)] == referral_url(course), path
+        assert comparison_data[slug]["sampleAccess"] == course["sample_access"], path
         headings = [" ".join(heading.split()).casefold() for heading in course_page.second_headings]
         assert len(headings) == len(set(headings)), f"Doppelte Abschnittsüberschrift: {path}"
-        assert {"mitmachbeispiel", "mitmach-ergebnis", "kurs-ausgangsdaten", "nach-arbeitsprobe"} <= course_page.ids, path
+        assert {"mitmachbeispiel", "mitmach-ergebnis", "kurs-ausgangsdaten", "nach-arbeitsprobe", "arbeitsproben-link"} <= course_page.ids, path
+        assert (ORIGIN + path + "#mitmachbeispiel", "") in course_page.links, path
         assert "#nach-arbeitsprobe" in course_page.content_links, path
         if course["slug"] in evidence:
             record = evidence[course["slug"]]

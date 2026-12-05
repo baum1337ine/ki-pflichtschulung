@@ -77,6 +77,14 @@
     "practice": "excel-listen-fuehrende-nullen-abgleichen"
   },
   {
+    "queries": ["Excel Übungen", "Excel Arbeitsprobe", "Excel Aufgaben mit Testdaten", "Übung zu Excel-Listen"],
+    "terms": [["excel"], ["uebung", "uebungen", "ubung", "ubungen", "arbeitsprobe", "aufgabe", "aufgaben", "testdaten"]],
+    "exclude": ["pdf", "pdfbericht", "python", "sql", "sqlite", "diagramm", "diagramme", "pivot", "pivottabelle"],
+    "courses": ["mit-chatgpt-zwei-datenlisten-abgleichen"],
+    "practice": "excel-listen-fuehrende-nullen-abgleichen",
+    "resources": [["Excel-Listen mit Testdaten vergleichen", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe"]]
+  },
+  {
     "queries": ["PDF mit CSV prüfen", "Zahlen aus einer PDF nachrechnen", "PDF gegen Excel prüfen"],
     "terms": [
       ["pdf", "pdfbericht"],
@@ -161,6 +169,14 @@
     "queries": ["KI-Schulung für Mitarbeiter", "KI-Schulung für Mitarbeitende", "KI-Schulung ohne Vorkenntnisse"],
     "terms": [["ki"], ["schulung", "pflichtschulung", "training"], ["mitarbeiter", "mitarbeitende", "vorkenntnisse"]],
     "exclude": ["personalplanung", "schulungsnachweis", "vorlage"],
+    "courses": ["eu-ai-act-ki-schulung-pflichtwissen-praxis"],
+    "practice": "ki-einsatz-freigabe-pruefen",
+    "resources": []
+  },
+  {
+    "queries": ["Kurs mit Zertifikat", "KI Schulung mit Zertifikat", "EU AI Act Zertifikat", "KI-Kurs mit Abschlusszertifikat"],
+    "terms": [["zertifikat", "abschlusszertifikat"], ["ki", "ai", "eu", "pflichtschulung", "kurs"]],
+    "exclude": ["word", "vorlage", "unternehmen", "copilot", "notebooklm", "python", "excel"],
     "courses": ["eu-ai-act-ki-schulung-pflichtwissen-praxis"],
     "practice": "ki-einsatz-freigabe-pruefen",
     "resources": []

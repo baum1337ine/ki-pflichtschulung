@@ -12,7 +12,7 @@
       try {
         await navigator.clipboard.writeText(source.textContent);
         status.textContent = sharing ? 'Link kopiert.' : formula ? 'Formel kopiert.' : 'Ausgangsdaten kopiert.';
-        if (sharing) {
+        if (sharing && !button.hasAttribute('data-copy-untracked')) {
           document.dispatchEvent(new CustomEvent('site_journey', {
             detail: {action: 'share_copy', value: 'open', course: button.dataset.copyCourse}
           }));

@@ -208,8 +208,9 @@
   panel.setAttribute('aria-labelledby', 'analytics-heading');
   panel.hidden = true;
   panel.innerHTML = '<div><h2 id="analytics-heading" tabindex="-1">Optionale Statistik</h2>'
-    + '<p>Mit deiner Einwilligung zählen wir Besuche, Kurswahl und Klicks auf Downloads und Udemy. Kampagnen können bis zu 30 Minuten im selben Tab zugeordnet werden. '
-    + '<a href="/datenschutz.html#statistik">Datenschutz</a></p></div>'
+    + '<p>Mit Einwilligung zählen wir Besuche, Kurswahl und Klicks.</p>'
+    + '<details><summary>Details zur Statistik</summary><p>Wir zählen Klicks auf Downloads und auf Udemy. Kampagnen können bis zu 30 Minuten im selben Tab zugeordnet werden. '
+    + '<a href="/datenschutz.html#statistik">Datenschutz</a></p></details></div>'
     + '<div class="analytics-actions"><button type="button" value="declined">Ablehnen</button>'
     + '<button type="button" value="accepted">Erlauben</button></div>';
   const mainContent = document.querySelector('main, [role="main"]');
