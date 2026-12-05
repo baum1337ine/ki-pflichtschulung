@@ -15,7 +15,8 @@ async function initializeCatalog() {
   const share = document.querySelector('#suche-teilen');
   const shareStatus = document.querySelector('#suche-teilen-status');
   const material = document.querySelector('#suchmaterial');
-  const excelTasks = document.querySelector('#excel-suchaufgaben');
+  const practiceCards = new Map([...document.querySelectorAll('[data-search-practice]')]
+    .map(card => [card.dataset.searchPractice, card]));
   const materialList = material.querySelector('ul');
   const resourceData = JSON.parse(document.querySelector('#suchmaterial-daten').textContent);
   const suggestedCourses = suggestions.querySelector('[data-suggested-courses]');
@@ -220,8 +221,27 @@ async function initializeCatalog() {
     return !exclude.some(word => words.has(word)) && terms.every(group => group.some(word => words.has(word)));
   }
 
-  function showSuggestions() {
-    const words = new Set(synonyms(normalize(query.value, true)).split(' '));
+  let visiblePractice;
+  function showPractice(tokens, words, eligible) {
+    const matchesFilters = filters.some(({select}) => select.value)
+      ? new Set(eligible.map(({element}) => element.dataset.course))
+      : null;
+    const excelPractice = 'excel-listen-fuehrende-nullen-abgleichen';
+    const intent = intents.find(candidate => candidate.practice
+      && (!matchesFilters || matchesFilters.has(candidate.courses[0]))
+      && !candidate.practiceExclude?.some(word => words.has(word))
+      && (matchesIntent(candidate, words)
+        || (candidate.practice === excelPractice && tokens.length === 1 && tokens[0] === 'excel')));
+    const card = practiceCards.get(intent?.practice);
+    if (card !== visiblePractice) {
+      if (visiblePractice) visiblePractice.hidden = true;
+      if (card) card.hidden = false;
+      visiblePractice = card;
+    }
+    return card?.querySelector('a').getAttribute('href');
+  }
+
+  function showSuggestions(words, practiceHref) {
     const intent = lastResult ? null : intents.find(candidate => matchesIntent(candidate, words));
     suggestedCourses.replaceChildren();
     suggestedResources.replaceChildren();
@@ -234,7 +254,8 @@ async function initializeCatalog() {
         item.append(card.element.querySelector('h2 a').cloneNode(true));
         suggestedCourses.append(item);
       }
-      for (const [label, url] of intent.resources.slice(0, 3 - suggestedCourses.childElementCount)) {
+      const resources = intent.resources.filter(([, href]) => href !== practiceHref);
+      for (const [label, url] of resources.slice(0, 3 - suggestedCourses.childElementCount)) {
         const item = document.createElement('li');
         const link = document.createElement('a');
         link.href = url;
@@ -249,12 +270,13 @@ async function initializeCatalog() {
     return suggestedCourses.childElementCount + suggestedResources.childElementCount;
   }
 
-  function showMaterials(raw, practiceOnly) {
+  function showMaterials(raw, practiceOnly, practiceHref) {
     const ignored = new Set(['ki', 'mit', 'und', 'fuer', 'kurs', 'ohne', 'anmeldung', 'ausprobieren', 'kostenlos']);
     const tokens = [...new Set(raw.split(' ')
       .filter(word => word.length >= 3 && !ignored.has(word) && !fillerWords.has(word)))];
     const found = [];
     for (const [type, title, href, words] of resourceData) {
+      if (href === practiceHref) continue;
       const label = synonyms(normalize(title, true));
       const haystack = synonyms(normalize(words, true)) + ' ' + label;
       if ((!tokens.length && !practiceOnly) || !tokens.every(word => haystack.includes(word))) continue;
@@ -280,11 +302,10 @@ async function initializeCatalog() {
     const materialQuery = synonyms(normalize(query.value, true));
     const words = new Set(materialQuery.split(' '));
     const practiceOnly = /\bohne anmeldung\b/.test(materialQuery);
-    const excelPractice = (tokens.length === 1 && tokens[0] === 'excel')
-      || intents.some(intent => intent.excelPractice && matchesIntent(intent, words));
-    excelTasks.hidden = !excelPractice;
+    const eligible = eligibleCards();
+    const practiceHref = showPractice(tokens, words, eligible);
     const matchesFor = practiceOnly ? () => ({matches: [], approximate: false}) : matchQuery(tokens);
-    const {matches, approximate} = matchesFor(eligibleCards());
+    const {matches, approximate} = matchesFor(eligible);
     const weight = card => tokens.reduce((score, token) => score
       + (card.title.includes(token) ? 5 : 0)
       + (card.intent.includes(token) ? 4 : 0)
@@ -302,8 +323,8 @@ async function initializeCatalog() {
     const shown = matches.slice(0, visibleLimit);
     list.replaceChildren(...shown.map(card => card.element));
     const remaining = lastResult - shown.length;
-    const nearby = practiceOnly || loading ? 0 : showSuggestions();
-    const resources = showMaterials(materialQuery, practiceOnly);
+    const nearby = practiceOnly || loading ? 0 : showSuggestions(words, practiceHref);
+    const resources = showMaterials(materialQuery, practiceOnly, practiceHref);
     count.textContent = (practiceOnly ? 'Ohne Anmeldung ausprobieren' : hitLabel(lastResult, approximate))
       + (remaining > 0 ? ' · ' + shown.length + ' angezeigt' : '')
       + (nearby ? ' · ' + nearby + (nearby === 1 ? ' Vorschlag' : ' Vorschläge') + ' zur Aufgabe' : '')
