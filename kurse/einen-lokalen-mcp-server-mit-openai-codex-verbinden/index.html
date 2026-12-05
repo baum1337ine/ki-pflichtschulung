@@ -84,16 +84,22 @@
 Drei Testeingaben: ET-103, ET-999, 103.
 Das Format verlangt ET- gefolgt von drei Ziffern.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Lege fest, welches Ergebnis jede der drei Eingaben liefern soll.</li><li>Rufe den lokalen Dienst für alle drei Fälle auf und halte Rückgabestatus und Antwort fest.</li><li>Vergleiche denselben Aufruf in Codex und markiere, wenn eine Antwort einen Fehler mit einem leeren Treffer verwechselt.</li></ol>
+          <p><a class="action-link" href="#praxis-ergebnis">Zur Musterlösung</a></p>
           <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>ET-103 liefert einen Treffer, ET-999 einen fachlichen Nichttreffer und 103 eine Eingabefehlermeldung. Die drei Kategorien bleiben getrennt.</p>
+            <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Füge den syntaktisch zulässigen Eintrag ET-999 zu den fiktiven Beispieldaten hinzu und wiederhole alle drei Aufrufe.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>ET-999 liefert nun einen Treffer. Der Treffer für ET-103 und die Fehlermeldung zu 103 bleiben unverändert.</p></details>
           </section>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-treffer-und-fehlerfaelle-unterscheiden">Treffer und Fehlerfälle unterscheiden</a></p><p>Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/einen-lokalen-mcp-server-mit-openai-codex-verbinden/?referralCode=F5555801F7911612D0A4" rel="sponsored" data-udemy-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          <section class="chapter-bridge" id="nach-arbeitsprobe">
+            <h3>Im Kurs weiterüben</h3>
+            <p><a href="#kursabschnitt-treffer-und-fehlerfaelle-unterscheiden">Treffer und Fehlerfälle unterscheiden</a></p><p>Vergleiche einen Treffer mit Bestand null, eine fehlende Artikelnummer und eine Eingabe im falschen Format.</p>
+            <p>1 Std. 4 Min. Video · Praxis mit Vorkenntnissen</p>
+            <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/einen-lokalen-mcp-server-mit-openai-codex-verbinden/?referralCode=F5555801F7911612D0A4" rel="sponsored" data-udemy-course="einen-lokalen-mcp-server-mit-openai-codex-verbinden" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          </section>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Du verbindest Codex mit einem kleinen Python-Dienst, der einen fiktiven Ersatzteilkatalog durchsucht. Die Übung macht sichtbar, welche Werkzeuge in Codex tatsächlich verfügbar sind und wie ein Werkzeugaufruf mit einem Treffer, einer fehlenden Nummer oder einem ungültigen Argument aussieht.</p>
 <p>Der Dienst läuft lokal über Standardeingabe und Standardausgabe. Du überprüfst ihn zunächst unabhängig, verbindest dann Codex mit der Übungskonfiguration und führst Vergleichsfälle aus. Ein falscher Startpfad zeigt, wie du Anschlussprobleme von Fehlern bei der Datenabfrage trennst.</p><ul class="goals"><li>Einen Python-Dienst über STDIO mit Codex verbinden</li><li>Werkzeugaufrufe und Antworten mit bekannten Fällen prüfen</li><li>Leere Treffer und ungültige Argumente nachvollziehen</li></ul></section>

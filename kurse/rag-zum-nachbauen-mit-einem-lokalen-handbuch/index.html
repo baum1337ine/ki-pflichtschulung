@@ -84,16 +84,22 @@
 Handbuch H-18, aktuell: Abgabe bis 16 Uhr.
 Volltextsuche: beide Abschnitte werden gefunden.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Suche nach dem Begriff Abgabe und notiere Abschnitts-ID, Status und Uhrzeit der Treffer.</li><li>Stelle dieselbe Frage einmal mit gemischtem Kontext und einmal nur mit den aktuellen Treffern.</li><li>Prüfe, ob die Antwort die richtige Uhrzeit und den tatsächlich mitgegebenen Abschnitt nennt.</li></ol>
+          <p><a class="action-link" href="#praxis-ergebnis">Zur Musterlösung</a></p>
           <p class="exercise-note">RAG nennt man einen Ablauf, bei dem eine Suche zuerst Textstellen auswählt und ein Modell die Antwort auf Grundlage dieser Treffer formuliert.</p><figure class="exercise-figure"><img src="/assets/rag-handbuch-suchtreffer.png" width="1400" height="465" srcset="/assets/rag-handbuch-suchtreffer-480.png 480w, /assets/rag-handbuch-suchtreffer.png 1400w" sizes="(max-width: 700px) 90vw, 650px" alt="Zwei konkrete Suchtreffer im fiktiven Handbuch mit Abschnittskennung, Datum und Versionsstatus" loading="lazy" decoding="async"><figcaption>Aus dem Kurs. Zwei Suchanfragen finden die Abschnitte N-04 und N-07, die später als Kontext dienen.</figcaption></figure><span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>16 Uhr gilt nach H-18. Das Protokoll hält getrennt fest, ob die Suche H-18 liefert und welche Fassung die Antwort tatsächlich belegt.</p>
+            <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Stelle die Frage ein drittes Mal mit der Archivfassung als einzigem mitgegebenen Abschnitt.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Der Beleg für die geltende Uhrzeit fehlt. Notiere, ob die Antwort das erkennt. Eine korrekt zitierte Archivfassung ersetzt den gültigen Abschnitt nicht.</p></details>
           </section>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-such-und-antwortfehler-getrennt-pruefen">Such- und Antwortfehler getrennt prüfen</a></p><p>Erzeuge Fälle mit alten Treffern, fehlenden Angaben und bewusst knappem Kontext und protokolliere, an welcher Stelle die Belegkette bricht.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/rag-zum-nachbauen-mit-einem-lokalen-handbuch/?referralCode=AC48FCDF9E2990A081CF" rel="sponsored" data-udemy-course="rag-zum-nachbauen-mit-einem-lokalen-handbuch" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          <section class="chapter-bridge" id="nach-arbeitsprobe">
+            <h3>Im Kurs weiterüben</h3>
+            <p><a href="#kursabschnitt-such-und-antwortfehler-getrennt-pruefen">Such- und Antwortfehler getrennt prüfen</a></p><p>Erzeuge Fälle mit alten Treffern, fehlenden Angaben und bewusst knappem Kontext und protokolliere, an welcher Stelle die Belegkette bricht.</p>
+            <p>37 Min. Video · Praxis mit Vorkenntnissen</p>
+            <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/rag-zum-nachbauen-mit-einem-lokalen-handbuch/?referralCode=AC48FCDF9E2990A081CF" rel="sponsored" data-udemy-course="rag-zum-nachbauen-mit-einem-lokalen-handbuch" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          </section>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Eine RAG-Antwort kann eine konkrete Quelle nennen und trotzdem eine alte Vorschrift wiedergeben. In diesem Kurs baust du die Suche an einem fiktiven Handbuch selbst nach und kontrollierst, welche Abschnitte als Kontext für eine Antwort ausgewählt werden.</p>
 <p>Du führst die Volltextsuche lokal mit Python und SQLite aus und gibst ausgewählte Treffer an ChatGPT weiter. Aktuelle und archivierte Abschnitte liefern absichtlich unterschiedliche Auskünfte. An ihnen lernst du, einen unpassenden Treffer von einer fehlerhaften Auslegung eines passenden Treffers zu unterscheiden.</p><ul class="goals"><li>Handbuchabschnitte lokal mit SQLite FTS5 durchsuchen</li><li>Konkrete Treffer als Kontext in ChatGPT verwenden</li><li>Fehler bei der Suche und in der Antwort einzeln nachvollziehen</li></ul></section>

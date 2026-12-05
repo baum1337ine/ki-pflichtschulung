@@ -48,7 +48,7 @@
               <a class="button buy" href="https://www.udemy.com/course/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/?referralCode=E52BC0B0BA8FB157B7EC" rel="sponsored" data-udemy-course="n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen" data-cta-position="hero">Kurs &amp; Preis auf Udemy</a>
               <p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p>
             </div>
-            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> Eine konkrete Rückfrage wegen der Uhrzeit und ein leerer Entscheidungsnachweis.</p>
+            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> Der Vorschlag weicht um 30 Minuten vom Register ab. Der Ablauf fragt die Uhrzeit nach und erzeugt keinen Entscheidungseintrag.</p>
 
             <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>46 Min. Video</li><li>28 Lektionen</li></ul>
             <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Lokaler n8n-Testarbeitsbereich und Python ab 3.10 für den Belegdienst. ChatGPT ist optional. <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
@@ -69,12 +69,12 @@
         <section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/n8n-abholfenster-pruefen-arbeitsprobe.jpg" aria-label="Eine Zeitabweichung vor der Freigabe finden"><source src="/assets/vorschauen/n8n-abholfenster-pruefen-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/n8n-abholfenster-pruefen-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/">Vorschau mit Transkript · 18 Sek.</a></p></section><section class="exercise" id="arbeitsprobe">
           <h2>Die kostenlose Arbeitsprobe</h2>
           <dl class="course-decision-facts">
-            <div><dt>Was du brauchst</dt><dd>Lokaler n8n-Testarbeitsbereich und Python ab 3.10 für den Belegdienst. ChatGPT ist optional.</dd></div>
-            <div><dt>Zeit für die Arbeitsprobe</dt><dd>Für die erste Arbeitsprobe kannst du etwa 10 bis 15 Minuten einplanen, zusätzlich zur Einrichtung.</dd></div>
+            <div><dt>Was du brauchst</dt><dd>Für den Sollabgleich reichen der Browser und die fiktiven Vorgangsdaten. Für den Nachbau im Kurs brauchst du n8n und Python ab 3.10.</dd></div>
+            <div><dt>Zeit für die Arbeitsprobe</dt><dd>Plane etwa 10 Minuten für den Registerabgleich und die Gegenprobe ein.</dd></div>
             <div><dt>Video auf Udemy</dt><dd>46 Min.</dd></div>
           </dl>
           <p><a class="action-link" href="#mitmachbeispiel" data-journey="resource_open"
-             data-journey-course="n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen">Aufgabe und Gegenprobe öffnen</a></p>
+             data-journey-course="n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen">Freigabe mit fiktiven Vorgangsdaten prüfen</a></p>
           <figure class="exercise-figure"><img src="/assets/ergebnis-n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen.png" width="720" height="313" alt="Tag und Kennung: Stimmen überein. Uhrzeit: 30 Minuten Abweichung. Entscheidungsnachweis: Bleibt leer" loading="lazy" decoding="async"><figcaption>Rückfrage vor der Entscheidung. Musterergebnis der Arbeitsprobe.</figcaption></figure><details><summary>Ergebnis als Text lesen</summary><dl><dt>Tag und Kennung</dt><dd>Stimmen überein</dd><dt>Uhrzeit</dt><dd>30 Minuten Abweichung</dd><dt>Entscheidungsnachweis</dt><dd>Bleibt leer</dd></dl></details>
         </section>
         <section class="exercise" id="mitmachbeispiel">
@@ -84,16 +84,22 @@
 Vorschlag zum Vorgang A-64 · Mittwoch, 15:00 Uhr, Quelle R-21.
 Regel · Freigabeformular erst bei übereinstimmendem Tag, Zeit und Beleg öffnen.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Gleiche für A-64 Tag, Uhrzeit und Quellenkennung einzeln ab.</li><li>Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.</li><li>Zähle die Entscheidungseinträge, die der Ablauf vor einer menschlichen Freigabe erzeugen soll.</li></ol>
+          <p><a class="action-link" href="#praxis-ergebnis">Zur Musterlösung</a></p>
           <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>Tag und Kennung stimmen. Die Uhrzeit weicht um 30 Minuten ab. Der Ablauf fragt die Uhrzeit nach und erzeugt keinen Entscheidungseintrag.</p>
+            <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Ändere den Vorschlag auf Mittwoch, 14:30 Uhr mit Quelle R-21.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Der Fall erreicht das zweite Formular. Erst die bestätigte Freigabe mit Prüfnotiz erzeugt einen Entscheidungseintrag.</p></details>
           </section>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-beleg-verzweigen">Bei abweichenden Quellen eine Rückfrage auslösen</a></p><p>Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/?referralCode=E52BC0B0BA8FB157B7EC" rel="sponsored" data-udemy-course="n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          <section class="chapter-bridge" id="nach-arbeitsprobe">
+            <h3>Im Kurs weiterüben</h3>
+            <p><a href="#kursabschnitt-beleg-verzweigen">Bei abweichenden Quellen eine Rückfrage auslösen</a></p><p>Bestimme den erwarteten Pfad und schreibe die konkrete Rückfrage auf.</p>
+            <p>46 Min. Video · Praxis mit Vorkenntnissen</p>
+            <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/?referralCode=E52BC0B0BA8FB157B7EC" rel="sponsored" data-udemy-course="n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          </section>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Ein KI-Vorschlag für ein Abholfenster kann plausibel klingen und trotzdem vom Register abweichen. Du baust einen lokalen n8n-Ablauf, der solche Abweichungen vor einer menschlichen Entscheidung sichtbar macht.</p>
 <p>Ein zweites Formular erfasst die Freigabe oder Rückgabe. An fiktiven Fällen prüfst du, wie der Ablauf eine Wiederholung behandelt und wie eine Revision als eigener Vorgang erkennbar bleibt.</p><ul class="goals"><li>Einen strukturierten Vorschlag gegen ein vorgegebenes Register prüfen</li><li>Einen belegten Fall per zweitem Formular zur menschlichen Entscheidung weiterleiten</li><li>Wiederholungen, Konflikte und Revisionen über Formularausgang und Protokoll abnehmen</li></ul></section>

@@ -84,16 +84,22 @@
 Report-IDs: A10, A10, A11, B20, B21, D40
 Beide Listen enthalten sechs Zeilen.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Schreibe die erwarteten Artikel-IDs auf und vergleiche sie mit den tatsächlichen IDs.</li><li>Prüfe anhand der Ursprungstabellen, wo der doppelte Treffer entsteht und warum C30 ausgefiltert wird.</li><li>Kontrolliere die neue Abfrage an der Referenz für IDs, Summen und Artikel ohne Bewegungen.</li></ol>
+          <p><a class="action-link" href="#praxis-ergebnis">Zur Musterlösung</a></p>
           <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>Die Zeilenzahl allein verdeckt zwei Befunde. A10 ist doppelt und C30 fehlt. Eine Gegenliste zeigt Häufigkeiten pro Soll-ID.</p>
+            <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
           </details>
           <section aria-labelledby="gegenprobe"><h3 id="gegenprobe">Gegenprobe</h3>
             <p>Ergänze einen weiteren Artikel ohne Bestandsbewegung in der Übungsdatenbank.</p>
             <details><summary>Erwartetes Ergebnis anzeigen</summary><p>Seine ID erscheint genau einmal im Bericht. Die Summe der Bestandsbewegungen der anderen Artikel bleibt gleich.</p></details>
           </section><p><a data-journey="learning_open" href="/lernwege/csv-fehler-markieren/#aufgabe">Kostenlose Einstiegsaufgabe: Fehlerhafte CSV-Zeilen markieren</a></p>
-          <div class="chapter-bridge"><h3>Im Kurs weiterüben</h3><p><a href="#kursabschnitt-mehrfachzaehlung-durch-joins-aufdecken">Mehrfachzählung durch JOINs aufdecken</a></p><p>Vergleiche Bewegungen vor und nach einer Verknüpfung. Zeige am Ergebnis, welche Zusammenfassung korrekt ist und welche die Menge künstlich erhöht.</p></div>
-          <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/?referralCode=EA78BC62AC0751A636CE" rel="sponsored" data-udemy-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          <section class="chapter-bridge" id="nach-arbeitsprobe">
+            <h3>Im Kurs weiterüben</h3>
+            <p><a href="#kursabschnitt-mehrfachzaehlung-durch-joins-aufdecken">Mehrfachzählung durch JOINs aufdecken</a></p><p>Vergleiche Bewegungen vor und nach einer Verknüpfung. Zeige am Ergebnis, welche Zusammenfassung korrekt ist und welche die Menge künstlich erhöht.</p>
+            <p>34 Min. Video · Praxis mit Vorkenntnissen</p>
+            <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen/?referralCode=EA78BC62AC0751A636CE" rel="sponsored" data-udemy-course="mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
+          </section>
         </section>
         <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Deine Bestandsabfrage liefert sechs Zeilen. Trotzdem kann eine Artikelnummer doppelt vorkommen, während eine andere ganz fehlt. Mit einer fiktiven SQLite-Datenbank übst du, solche Fehler anhand von Sollzeilen, Kennungen und Summen zu finden.</p>
 <p>Du lässt Codex Leseabfragen formulieren und überprüfst sie mit eigenen Erwartungen. So siehst du, wie Zeitfilter einen Artikel aus der Ausgabe entfernen, wie JOINs Bewegungen vervielfachen und warum ein pauschaler Ersatzwert fehlende Mengen verdecken kann.</p><ul class="goals"><li>Abfragen für fiktive Bestandsdaten formulieren</li><li>Fehler bei Zeitfiltern, Summen und doppelten Zeilen entdecken</li><li>Fehlende Werte mit Kontrollabfragen sichtbar machen</li></ul></section>

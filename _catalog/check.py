@@ -47,6 +47,7 @@ class Page(CrawlPage):
         self.second_headings = []
         self.in_second_heading = False
         self.booking_positions = {}
+        self.catalog_practices = {}
         self.structured_data = []
         self.json_ld = None
 
@@ -70,6 +71,10 @@ class Page(CrawlPage):
                 marker = (attributes["data-udemy-course"], attributes["data-cta-position"])
                 assert marker not in self.booking_positions, marker
                 self.booking_positions[marker] = attributes["href"]
+            if "data-catalog-practice" in attributes:
+                slug = attributes["data-catalog-practice"]
+                assert slug not in self.catalog_practices, slug
+                self.catalog_practices[slug] = attributes["href"]
         if name in ("img", "script", "source", "track") and "src" in attributes:
             self.links.append((attributes["src"], ""))
         if name == "video" and "poster" in attributes:
@@ -484,16 +489,22 @@ def main():
 
     catalog_routes = {path for path in pages if path == "/kurse/" or path.startswith("/kurse/seite/")}
     catalog_links = {link for path in catalog_routes for link, _ in pages[path].links}
+    catalog_practices = {}
     for route in catalog_routes:
         page_courses = {link for link, _ in pages[route].links if re.fullmatch(r"/kurse/[a-z0-9-]+/", link)
                         and link != "/kurse/vergleichen/"}
         assert 0 < len(page_courses) <= CATALOG_PAGE_SIZE, route
+        practices = pages[route].catalog_practices
+        assert {"/kurse/" + slug + "/" for slug in practices} == page_courses, route
+        assert not practices.keys() & catalog_practices.keys(), route
+        catalog_practices.update(practices)
     comparison_data = json.loads(expected[COMPARISON_INDEX.lstrip("/")])
     assert set(comparison_data) == {course["slug"] for course in courses}
     indexed = json.loads(expected[CATALOG_INDEX.lstrip("/")])
     assert [card["course"] for card in indexed] == [
         course["slug"] for course in courses[CATALOG_PAGE_SIZE:]
     ]
+    assert all(card["practiceHref"] == catalog_practices[card["course"]] for card in indexed)
     for page_name, route in (("kurse/index.html", CATALOG_INDEX), ("kurse/vergleichen/index.html", COMPARISON_INDEX)):
         asset = versioned_generated_asset(route, expected[route.lstrip("/")])
         assert f'data-index="{asset}"' in expected[page_name], page_name
@@ -521,13 +532,23 @@ def main():
     for course in courses:
         path = course_path(course)
         course_page = pages[path]
+        slug = course["slug"]
+        target = urlsplit(catalog_practices[slug])
+        target_page = pages[target.path]
+        assert target.fragment in target_page.ids, path
+        if target.path.startswith(PRACTICE):
+            position, next_step = "practice_end", "weiterlernen"
+        elif target.path.startswith("/artikel/"):
+            position, next_step = "guide_result", "weiterlernen"
+        else:
+            assert target.path == path, path
+            position, next_step = "exercise", "nach-arbeitsprobe"
+        assert next_step in target_page.ids and "#" + next_step in target_page.content_links, path
+        assert target_page.booking_positions[(slug, position)] == referral_url(course), path
         headings = [" ".join(heading.split()).casefold() for heading in course_page.second_headings]
         assert len(headings) == len(set(headings)), f"Doppelte Abschnittsüberschrift: {path}"
-        example = course["lesson_example"]
-        if example:
-            assert {"mitmachbeispiel", "mitmach-ergebnis", "kurs-ausgangsdaten"} <= course_page.ids, path
-            assert all(example.get(key, "").strip() for key in ("input", "result", "counterexample", "heroResult")), path
-            assert len(example["steps"]) >= 2, path
+        assert {"mitmachbeispiel", "mitmach-ergebnis", "kurs-ausgangsdaten", "nach-arbeitsprobe"} <= course_page.ids, path
+        assert "#nach-arbeitsprobe" in course_page.content_links, path
         if course["slug"] in evidence:
             record = evidence[course["slug"]]
             assert all(record.get(key, "").strip() for key in ("result", "tools", "time", "url", "label")), path

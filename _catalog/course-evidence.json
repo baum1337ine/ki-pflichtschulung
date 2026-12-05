@@ -6,6 +6,41 @@
     "url": "/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe",
     "label": "Excel-Arbeitsprobe mit Testdaten öffnen"
   },
+  "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
+    "result": "Der Vorschlag weicht um 30 Minuten vom Register ab. Der Ablauf fragt die Uhrzeit nach und erzeugt keinen Entscheidungseintrag.",
+    "tools": "Für den Sollabgleich reichen der Browser und die fiktiven Vorgangsdaten. Für den Nachbau im Kurs brauchst du n8n und Python ab 3.10.",
+    "time": "Plane etwa 10 Minuten für den Registerabgleich und die Gegenprobe ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Freigabe mit fiktiven Vorgangsdaten prüfen"
+  },
+  "claude-code-eine-web-app-mit-regressionstests-umbauen": {
+    "result": "W-07 erscheint vor W-03. Beim Wechsel auf den Status „ausgeliehen“ bleibt W-02 als einziger Treffer.",
+    "tools": "Die erwartete Filterung kannst du im Browser anhand der vier Zeilen prüfen. Für den lokalen Versionsvergleich im Kurs brauchst du Python ab 3.10 und Git.",
+    "time": "Plane etwa 10 Minuten für die beiden Filterzustände und den Reihenfolgenvergleich ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Filterreihenfolge an vier Testzeilen prüfen"
+  },
+  "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {
+    "result": "V-31 wartet nach der Quellenprüfung. Die Freigabe erzeugt einen Eintrag. Dieselbe Freigabe erneut auszuführen lässt den Bestand bei einem Eintrag.",
+    "tools": "Den Zustandsverlauf kannst du mit den Testdaten im Browser nachvollziehen. Für den Nachbau im Kurs brauchst du Python ab 3.10 und die angegebenen Pakete.",
+    "time": "Plane etwa 10 Minuten für die Zustandsübergänge und die Gegenprobe ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Warten, Fortsetzen und Wiederholen am Testfall prüfen"
+  },
+  "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
+    "result": "Die Scan-Abbruchquote sinkt von 20 auf 10 Prozent. Doppelte Abschlüsse steigen von 6 auf 8 Prozent und geben Anlass, die Übergabe zu prüfen.",
+    "tools": "Ein Browser und ein Taschenrechner genügen für die Arbeitsprobe. Einen eigenen Modelllauf kannst du im Kurs mit ChatGPT durchführen.",
+    "time": "Plane etwa 10 Minuten für beide Quoten und die Gegenprobe ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Abbruchquote und doppelte Abschlüsse nachrechnen"
+  },
+  "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {
+    "result": "Raum A erreicht 3,4 Punkte und ist für Freitag bestätigt. Raum B erreicht 4,2 Punkte. Für B fehlt noch die Terminbestätigung.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und ein Taschenrechner. Für einen eigenen Modelllauf brauchst du ChatGPT.",
+    "time": "Plane etwa 10 Minuten für beide Bewertungen und die Termin-Gegenprobe ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Zwei Angebote mit festen Grenzen beurteilen"
+  },
   "notebooklm-fur-einsteiger-quellen-prufen-und-auswerten": {
     "result": "Der Termin am 19. Mai um 18 Uhr steht in der Freigabe E2. Die spätere Bestätigung R4 ändert ausschließlich den Raum von A auf B.",
     "tools": "Für die KI-Runde brauchst du ein Google-Konto mit Zugriff auf NotebookLM. Die Quellentexte und die Musterlösung lassen sich auch direkt auf der Seite prüfen.",

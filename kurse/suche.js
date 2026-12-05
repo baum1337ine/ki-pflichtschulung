@@ -104,6 +104,12 @@ async function initializeCatalog() {
     card.querySelector('[data-level]').textContent = row.levelLabel;
     card.querySelector('[data-description]').textContent = row.description;
     card.querySelector('[data-outcome]').textContent = row.outcome;
+    const practice = card.querySelector('[data-catalog-practice]');
+    if (practice) {
+      practice.dataset.catalogPractice = row.course;
+      practice.href = row.practiceHref || row.path + '#mitmachbeispiel';
+      practice.setAttribute('aria-label', 'Arbeitsprobe starten: ' + row.title);
+    }
     return card;
   }
   async function loadMoreCards(retry = false) {
@@ -126,8 +132,13 @@ async function initializeCatalog() {
   const pendingIndex = hasIndex ? loadMoreCards() : null;
   let loading = Boolean(pendingIndex);
   const prepareCard = element => {
-    const searchText = searchable(element.textContent + ' ' + element.dataset.search);
-    const title = searchable(element.querySelector('h2').textContent);
+    const rawTitle = element.querySelector('h2').textContent;
+    const body = [...element.querySelectorAll('.card-content > p')]
+      .filter(paragraph => !paragraph.querySelector('[data-catalog-practice]'))
+      .map(paragraph => paragraph.textContent);
+    const searchText = searchable([rawTitle, element.querySelector('.card-meta').textContent,
+      ...body, element.dataset.search].join(' '));
+    const title = searchable(rawTitle);
     const intent = searchable(element.dataset.intent);
     const tools = searchable(element.dataset.tools);
     return { element, searchText, title, intent, tools, words: new Set(searchText.split(' ')) };
@@ -251,7 +262,11 @@ async function initializeCatalog() {
         const card = eligible.get(slug);
         if (!card || suggestedCourses.childElementCount >= (intent.resources.length ? 2 : 3)) continue;
         const item = document.createElement('li');
+        const practice = card.element.querySelector('[data-catalog-practice]');
         item.append(card.element.querySelector('h2 a').cloneNode(true));
+        if (practice && practice.getAttribute('href') !== practiceHref) {
+          item.append(' · ', practice.cloneNode(true));
+        }
         suggestedCourses.append(item);
       }
       const resources = intent.resources.filter(([, href]) => href !== practiceHref);
