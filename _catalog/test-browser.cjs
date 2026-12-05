@@ -769,6 +769,14 @@ async function checkPrioritySearchAndPracticeLinks(context) {
       await hero.press('Enter');
       await page.waitForURL(origin + expected);
     }
+    for (const [topic, solution] of [
+      ['chatgpt-und-notebooklm', '/artikel/chatgpt-im-buero-lernen/#soll-ergebnis'],
+      ['codex-und-python', '/praxis/ki-generierten-python-csv-import-pruefen/#loesung'],
+    ]) {
+      await page.goto(origin + '/themen/' + topic + '/');
+      const link = page.getByRole('link', {name: 'Ergebnis und Prüfweg vergleichen', exact: true});
+      assert.equal(await link.getAttribute('href'), solution);
+    }
     const record = require('./courses.json').find(course => course.slug === compliance);
     const destination = 'https://www.udemy.com/course/' + (record.udemySlug || compliance) + '/?referralCode=' + record.referralCode;
     await page.route(destination, route => route.fulfill({contentType: 'text/html', body: '<h1>Udemy-Testziel</h1>'}));
@@ -795,8 +803,8 @@ async function checkPrioritySearchAndPracticeLinks(context) {
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
+  const context = await browser.newContext({viewport: {width: 360, height: 800}});
   try {
-    const context = await browser.newContext({viewport: {width: 360, height: 800}});
     await context.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
       configurable: true, value: {writeText: async value => { window.copiedForTest = value; }}
     }));
@@ -947,7 +955,7 @@ async function checkBrowser() {
     const booking = page.locator('a[data-cta-position="hero"]');
     assert.match(await booking.getAttribute('href'), /^https:\/\/www\.udemy\.com\/course\/[^/]+\/\?referralCode=[-\w]+$/);
     await page.getByRole('link', {name: 'Arbeitsprobe starten', exact: true}).click();
-    assert.match(page.url(), /\/praxis\/excel-listen-fuehrende-nullen-abgleichen\/#aufgabe$/);
+    await page.waitForURL(/\/praxis\/excel-listen-fuehrende-nullen-abgleichen\/#import-test$/);
     assert.equal(requests.length, 0);
 
     await page.getByRole('link', {name: 'Lernwege', exact: true}).click();
@@ -1223,6 +1231,7 @@ async function checkBrowser() {
     assert.equal(await withoutScripts.getByText('Neun Originalzeilen ansehen').isVisible(), true);
     console.log('Kurssuche, Excel-Test, Unterrichtsdownload, Empfehlungslink, Einwilligung und mobile Ansichten geprüft.');
   } finally {
+    await context.unrouteAll({behavior: 'ignoreErrors'});
     await browser.close();
   }
 }

@@ -1077,6 +1077,13 @@ def render_topic(key, topic, courses, topics):
     learning = ""
     if first:
         sample = absolute_sample_path(first, first["evidence"])
+        sample_route = sample.partition("#")[0]
+        if sample_route.startswith(PRACTICE):
+            solution_id = "loesung"
+        elif sample_route.startswith("/artikel/"):
+            solution_id = "soll-ergebnis"
+        else:
+            solution_id = "praxis-ergebnis" if first["lesson_example"].get("basedOnPractice") else "mitmach-ergebnis"
         second = next((course for course in matching if course is not first), None)
         next_course = (f'<li><a href="{course_path(second)}">Vertiefung: {escape(second["title"])}</a></li>'
                        if second else '<li><a href="/kurse/">Zum vollständigen Katalog</a></li>')
@@ -1084,7 +1091,7 @@ def render_topic(key, topic, courses, topics):
           <h2>Mit einer Aufgabe beginnen</h2>
           <ol class="steps">
             <li><a href="{sample}">Ausgangsdaten und Aufgabe öffnen</a></li>
-            <li><a href="{course_path(first)}#praxis-ergebnis">Ergebnis und Prüfweg vergleichen</a></li>
+            <li><a href="{sample_route}#{solution_id}">Ergebnis und Prüfweg vergleichen</a></li>
             <li><a href="{course_path(first)}">Kursinhalt und Voraussetzungen ansehen</a></li>
             {next_course}
           </ol>
