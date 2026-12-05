@@ -4,6 +4,37 @@
   .catalog-hero .wrap > p { margin-top: .6rem; }
   .catalog { padding-block-start: 1.25rem; }
   .search-material h2 { font-size: clamp(1.25rem, 5vw, 1.65rem); }
+
+  .page-hero.catalog-hero.search-active { padding-block: .75rem; }
+  .catalog-hero.search-active h1 { font-size: clamp(1.22rem, 5vw, 1.6rem); }
+  .catalog-hero.search-active .crumbs,
+  .catalog-hero.search-active .wrap > p { display: none; }
+  .catalog-hero.search-active + .catalog { padding-block-start: .65rem; }
+  .catalog-hero.search-active + .catalog .filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .45rem .6rem;
+  }
+  .catalog-hero.search-active + .catalog .filters .filter-toggle { margin-top: 0; }
+  .catalog-hero.search-active + .catalog .filter-options { grid-column: 1 / -1; }
+  .catalog-hero.search-active + .catalog .query-field > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .catalog-hero.search-active + .catalog #suchtreffer-arbeitsprobe { margin-top: .75rem; }
+  .catalog-hero.search-active + .catalog [data-search-practice] {
+    margin-top: .75rem;
+    padding: .8rem 1rem;
+  }
+  .catalog-hero.search-active + .catalog [data-search-practice] h2 {
+    font-size: clamp(1.18rem, 5vw, 1.45rem);
+    line-height: 1.22;
+  }
 }
 @media (min-width: 651px) {
   .page-hero.catalog-hero { padding-block: clamp(1.25rem, 3.2vw, 2.8rem); }

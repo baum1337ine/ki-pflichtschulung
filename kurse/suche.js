@@ -15,6 +15,8 @@ async function initializeCatalog() {
   const share = document.querySelector('#suche-teilen');
   const shareStatus = document.querySelector('#suche-teilen-status');
   const material = document.querySelector('#suchmaterial');
+  const catalogHero = document.querySelector('.catalog-hero');
+  const resultPractice = document.querySelector('#suchtreffer-arbeitsprobe');
   const practiceCards = new Map([...document.querySelectorAll('[data-search-practice]')]
     .map(card => [card.dataset.searchPractice, card]));
   const materialList = material.querySelector('ul');
@@ -70,7 +72,8 @@ async function initializeCatalog() {
     return text.replace(/\bchat gpt\b/g, 'chatgpt')
       .replace(/\bgemini notebook\b|\bnotebook lm\b/g, 'notebooklm')
       .replace(/\bki verordnung\b|\bki vo\b/g, 'eu ai act')
-      .replace(/\btabellendatei\b|\bexcel datei\b|\btabellenkalkulation\b/g, 'csv')
+      .replace(/\btabellendatei(?:en)?\b|\btabellenkalkulation\b/g, 'csv')
+      .replace(/\bexcel datei(?:en)?\b/g, 'excel')
       .replace(/\bregression test\b/g, 'regressionstest')
       .replace(/\bpdf bericht\b/g, 'pdfbericht')
       .replace(/\bartikeldubletten\b|\bdoppelte artikelnummern\b/g, 'doppelte artikel')
@@ -312,13 +315,26 @@ async function initializeCatalog() {
     return materialList.childElementCount;
   }
 
+  function showResultPractice(card) {
+    if (!resultPractice) return;
+    const practice = card?.element.querySelector('[data-catalog-practice]');
+    resultPractice.hidden = !practice;
+    if (!practice) return;
+    const link = resultPractice.firstElementChild;
+    const href = practice.getAttribute('href');
+    link.href = href;
+    link.textContent = 'Arbeitsprobe starten · ' + card.element.querySelector('h2').textContent;
+    return href;
+  }
+
   function filterCourses() {
     const tokens = synonyms(normalize(query.value)).split(' ').filter(token => token && !fillerWords.has(token));
+    catalogHero?.classList.toggle('search-active', Boolean(query.value.trim()));
     const materialQuery = synonyms(normalize(query.value, true));
     const words = new Set(materialQuery.split(' '));
     const practiceOnly = /\bohne anmeldung\b/.test(materialQuery);
     const eligible = eligibleCards();
-    const practiceHref = showPractice(tokens, words, eligible);
+    const selectedPractice = showPractice(tokens, words, eligible);
     const matchesFor = practiceOnly ? () => ({matches: [], approximate: false}) : matchQuery(tokens);
     const {matches, approximate} = matchesFor(eligible);
     const weight = card => tokens.reduce((score, token) => score
@@ -330,10 +346,14 @@ async function initializeCatalog() {
       kurz: (a, b) => (Number(a.element.dataset.minutes) || Infinity) - (Number(b.element.dataset.minutes) || Infinity),
     };
     const taskOrder = Object.keys(tasks.get(form.elements.aufgabe.value)?.courses || {});
-    const preferred = new Map(taskOrder.map((slug, index) => [slug, index]));
+    const taskRank = new Map(taskOrder.map((slug, index) => [slug, index]));
     matches.sort(compare[sorting.value] || ((a, b) => weight(b) - weight(a)
-      || (preferred.get(a.element.dataset.course) ?? cards.length)
-      - (preferred.get(b.element.dataset.course) ?? cards.length)));
+      || (taskRank.get(a.element.dataset.course) ?? cards.length)
+      - (taskRank.get(b.element.dataset.course) ?? cards.length)));
+    const highlight = mobile.matches && !loading && tokens.length && !selectedPractice && !practiceOnly
+      && !approximate && matches.length === 1;
+    const resultHref = showResultPractice(highlight ? matches[0] : null);
+    const practiceHref = selectedPractice || resultHref;
     lastResult = matches.length;
     const shown = matches.slice(0, visibleLimit);
     list.replaceChildren(...shown.map(card => card.element));
@@ -507,7 +527,10 @@ async function initializeCatalog() {
   sorting.value = params.get('sort') || '';
   expanded = Boolean(saved?.expanded);
   showFilterPanel();
-  mobile.addEventListener('change', showFilterPanel);
+  mobile.addEventListener('change', () => {
+    showFilterPanel();
+    filterCourses();
+  });
   toggle.addEventListener('click', () => {
     expanded = !expanded;
     showFilterPanel();

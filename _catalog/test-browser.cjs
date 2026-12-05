@@ -702,6 +702,96 @@ async function checkInlinePracticeBookingJourneys(context) {
   }
 }
 
+async function checkPrioritySearchAndPracticeLinks(context) {
+  const compliance = 'eu-ai-act-ki-schulung-pflichtwissen-praxis';
+  const excel = 'mit-chatgpt-zwei-datenlisten-abgleichen';
+  const chatgpt = 'chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft';
+  const page = await context.newPage();
+  await page.setViewportSize({width: 320, height: 640});
+  try {
+    await page.goto(origin + '/kurse/');
+    await page.evaluate(() => catalogReady);
+    const search = page.getByLabel('Kurse und Materialien suchen');
+    const matches = page.locator('#kursliste .course-card');
+    for (const [phrase, slug] of [
+      ['KI Pflichtschulung online', compliance],
+      ['KI-Schulung für Mitarbeiter', compliance],
+      ['KI-Schulung für Mitarbeitende', compliance],
+      ['KI Schulung Artikel 4', compliance],
+      ['KI-Schulung ohne Vorkenntnisse', compliance],
+      ['Excel Dateien vergleichen', excel],
+      ['Zwei Excel-Dateien miteinander abgleichen', excel],
+      ['ChatGPT Kurs deutsch', chatgpt],
+      ['KI in der Buchhaltung', 'belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten'],
+    ]) {
+      await search.fill(phrase);
+      assert.equal(await matches.first().getAttribute('data-course'), slug, phrase);
+      assert.ok(await page.locator('#suchvorschlaege').isHidden(), phrase);
+    }
+    const genericPractice = page.locator('#suchtreffer-arbeitsprobe [data-result-practice]');
+    assert.equal(await genericPractice.getAttribute('href'),
+      '/kurse/belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten/#mitmachbeispiel');
+    await search.fill('MS Copilot im Büro');
+    assert.equal(await matches.count(), 0);
+    assert.equal(await page.locator('[data-search-practice]:visible, #suchtreffer-arbeitsprobe:visible').count(), 0);
+    for (const phrase of ['Mitarbeiter mit KI überwachen', 'Deutsch lernen mit ChatGPT']) {
+      await search.fill(phrase);
+      assert.equal(await page.locator('[data-search-practice]:visible').count(), 0, phrase);
+    }
+    await search.fill('');
+    assert.ok(await page.locator('.catalog-hero').evaluate(hero => !hero.classList.contains('search-active')));
+    for (const [width, height] of [[320, 640], [390, 844]]) {
+      await page.setViewportSize({width, height});
+      await page.goto(origin + '/kurse/?q=NotebookLM');
+      await page.evaluate(() => catalogReady);
+      const bounds = await page.locator('[data-search-practice]:visible .button').boundingBox();
+      assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= height, JSON.stringify({width, height, bounds}));
+      assert.ok(bounds.height >= 44, JSON.stringify({width, height, bounds}));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      const filters = page.getByRole('button', {name: 'Filter öffnen', exact: true});
+      await filters.press('Enter');
+      await page.locator('#werkzeug').selectOption('codex');
+      assert.equal(await page.locator('[data-search-practice]:visible, #suchtreffer-arbeitsprobe:visible').count(), 0);
+    }
+    for (const [slug, phrase] of [
+      [excel, 'Excel Dateien vergleichen'],
+      [chatgpt, 'ChatGPT Kurs deutsch'],
+      ['openai-codex-python-praxisprojekt-von-null-bis-release', 'Python CSV Import testen'],
+      ['softwaretests-mit-codex-vom-fehler-zum-regressionstest', 'Softwaretests mit Codex'],
+    ]) {
+      await page.goto(origin + '/kurse/?' + new URLSearchParams({q: phrase}));
+      await page.evaluate(() => catalogReady);
+      const link = page.locator('#kursliste [data-catalog-practice="' + slug + '"]');
+      const expected = await link.getAttribute('href');
+      await page.goto(origin + '/kurse/' + slug + '/');
+      const hero = page.locator('[data-practice-position="hero"]');
+      assert.equal(new URL(await hero.getAttribute('href'), page.url()).href, origin + expected, slug);
+      await hero.press('Enter');
+      await page.waitForURL(origin + expected);
+    }
+    const record = require('./courses.json').find(course => course.slug === compliance);
+    const destination = 'https://www.udemy.com/course/' + (record.udemySlug || compliance) + '/?referralCode=' + record.referralCode;
+    await page.route(destination, route => route.fulfill({contentType: 'text/html', body: '<h1>Udemy-Testziel</h1>'}));
+    await page.goto(origin + '/artikel/ki-schulungsnachweis/#vorlage');
+    await page.getByRole('link', {name: 'KI-Freigabe an drei Fällen üben', exact: true}).press('Enter');
+    const practice = origin + '/praxis/ki-einsatz-freigabe-pruefen/';
+    await page.waitForURL(practice + '#aufgabe');
+    await page.getByRole('link', {name: 'Ergebnis mit der Musterlösung vergleichen', exact: true}).press('Enter');
+    await page.waitForURL(practice + '#loesung');
+    await page.getByRole('link', {name: 'Im passenden Kurs weiterüben', exact: true}).press('Enter');
+    await page.waitForURL(practice + '#weiterlernen');
+    const booking = page.locator('#weiterlernen [data-cta-position="practice_end"]');
+    assert.equal(await booking.getAttribute('href'), destination);
+    await booking.press('Enter');
+    await page.waitForURL(destination);
+    await page.goto(origin + '/artikel/ist-ki-schulung-pflicht/');
+    assert.equal(await page.getByRole('link', {name: 'Arbeitsprobe zur KI-Freigabe', exact: true}).getAttribute('href'),
+      '/praxis/ki-einsatz-freigabe-pruefen/#aufgabe');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkBrowser() {
   checkCsvRules();
   const browser = await runtime.launch();
@@ -728,6 +818,7 @@ async function checkBrowser() {
     await checkExcelBookingJourney(context);
     await checkPracticeBookingJourneys(context);
     await checkInlinePracticeBookingJourneys(context);
+    await checkPrioritySearchAndPracticeLinks(context);
 
     await page.goto(origin + '/');
     const banner = page.locator('.analytics-settings');

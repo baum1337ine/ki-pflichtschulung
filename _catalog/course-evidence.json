@@ -3,7 +3,7 @@
     "result": "0042 bleibt eine eigene Artikelnummer und hat in beiden Listen Menge 8. Bei 42 meldest du ein Stück mehr in der Lieferung. Die zwei Zeilen für 7A bleiben zur Prüfung offen.",
     "tools": "Für die Arbeitsprobe genügen der Browser und die Testdaten. Im Kurs arbeitest du mit ChatGPT und einer Tabellen-App oder einem Texteditor.",
     "time": "Plane ungefähr 10 Minuten für Importtest und Gegenprobe ein.",
-    "url": "/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe",
+    "url": "/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test",
     "label": "Excel-Arbeitsprobe mit Testdaten öffnen"
   },
   "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
@@ -357,18 +357,18 @@
     "label": "Daten und Prüfauftrag öffnen"
   },
   "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
-    "result": "Zwei kurze Sätze mit dem neuen Termin und einer klaren Antwortfrist.",
-    "tools": "Zugang zu ChatGPT in der Weboberfläche. Du brauchst keine Vorkenntnisse.",
-    "time": "5–8 Minuten für Nachricht und Gegenprobe.",
-    "url": "#mitmachbeispiel",
-    "label": "Daten und Prüfauftrag öffnen"
+    "result": "Das Treffen findet Freitag um 10 Uhr am bisherigen Ort statt. Preis und Versand ergeben 88 Euro. Der 8. Dezember ist bestätigt, der 15. Dezember bleibt offen.",
+    "tools": "Die drei Aufgaben und ihre Musterlösung kannst du im Browser lesen. Für einen eigenen KI-Durchlauf brauchst du Zugang zu ChatGPT.",
+    "time": "Plane etwa 10 Minuten für die drei kurzen Aufgaben und den Vergleich mit der Musterlösung ein.",
+    "url": "/artikel/chatgpt-im-buero-lernen/#ausgangsdaten",
+    "label": "Drei Büroaufgaben mit ChatGPT ausprobieren"
   },
   "openai-codex-python-praxisprojekt-von-null-bis-release": {
-    "result": "Der Test erwartet 13 gültige Stück und zwei Fehlerbelege.",
-    "tools": "Python, Git und Terminal. Für eigene KI-Durchläufe brauchst du Codex-Zugang.",
-    "time": "Etwa 12–18 Minuten mit vorbereitetem Python.",
-    "url": "#mitmachbeispiel",
-    "label": "Daten und Prüfauftrag öffnen"
+    "result": "Der Import übernimmt drei Zeilen. „Griff, rot“ bleibt ein Feld. Die Menge 0 ist bekannt, das leere Mengenfeld bleibt offen.",
+    "tools": "Zum Nachvollziehen genügen Browser und Testdaten. Für eigene Testläufe im Kurs brauchst du Python, Git und ein Terminal.",
+    "time": "Plane etwa 10 Minuten für die drei Zeilen und den Abgleich mit den vier Sollwerten ein.",
+    "url": "/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe",
+    "label": "Einen Python-CSV-Import abnehmen"
   },
   "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {
     "result": "Vier Fundstellen für PR-071, ein unnötiger Kontext und ein verwendbarer Aushang.",
