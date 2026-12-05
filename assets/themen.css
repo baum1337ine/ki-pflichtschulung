@@ -4,6 +4,13 @@
 .topic-heading .crumbs .topic-label { text-decoration: none; }
 .topic-heading .wrap > p { margin-top: .65rem; }
 .topic-actions { gap: .25rem 1rem; margin-top: 1rem; }
+.topic-actions a,
+.topic-task .reset-button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
 
 .topic-directory,
 .topic-areas .wrap,
@@ -150,6 +157,8 @@
   padding-inline-start: clamp(.65rem, 2.5vw, 1rem);
   border-inline-start: .2rem solid #6574a1;
 }
+.topic-task .area-table,
+.topic-solution .area-table { max-inline-size: 100%; }
 .topic-course-options .course-options { margin-block: .7rem 0; }
 .topic-area-courses .course-grid { margin-block: .8rem; }
 .topic-area-courses .resource-card { background: var(--white); }

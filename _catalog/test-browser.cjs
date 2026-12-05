@@ -976,7 +976,15 @@ async function checkTopicDesign(context) {
       await page.goto(origin + route);
       assert.ok(await fits(), route);
       await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
-      assert.ok(await fits(), route + ' mit 200 Prozent Schriftgröße');
+      const layout = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        overflowing: [...document.querySelectorAll('body *')].filter(node =>
+          !node.parentElement.closest('.area-table, pre') &&
+          node.getBoundingClientRect().right > document.documentElement.clientWidth + 1
+        ).slice(0, 8).map(node => node.tagName + '.' + [...node.classList].join('.')),
+      }));
+      assert.equal(layout.document, layout.viewport, route + ' mit 200 Prozent Schriftgröße · ' + JSON.stringify(layout));
     }
   } finally {
     await page.close();
