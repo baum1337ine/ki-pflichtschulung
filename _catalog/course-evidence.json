@@ -393,5 +393,21 @@
     "time": "Etwa 8–12 Minuten für das Belegregister und die Gegenprobe.",
     "url": "#mitmachbeispiel",
     "label": "Daten und Prüfauftrag öffnen"
+  },
+  "ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen": {
+    "result": "modell.json weicht vom Manifest ab. Die Lizenz des fremden Beispielsatzes ist ungeklärt. Der Klassifizierer gibt „buchung“ aus, obwohl der Prüfsatz als mehrdeutig markiert ist. Die drei Befunde stehen getrennt im Übergabeprotokoll.",
+    "label": "Modellpaket an drei Kriterien prüfen",
+    "tools": "Für die Arbeitsprobe reichen die Testdaten im Browser. Den Build aus dem Kurs wiederholst du mit Python 3.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "lokale-ki-mit-open-webui-ein-schulungslabor-einrichten": {
+    "result": "Die Oberfläche war erreichbar. Der Zugriff aus dem Lernkonto funktionierte erst in Prüfung C. Die Uhrzeit 09:30 Uhr stimmt. Raum K8 ist falsch. In Quelle L-17 steht Raum K2.",
+    "label": "Modellzugriff und Antwort am Original prüfen",
+    "tools": "Für die Arbeitsprobe reichen das fiktive Protokoll und die Quelle im Browser. Den Laboraufbau wiederholst du mit Open WebUI und Ollama.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
   }
 }

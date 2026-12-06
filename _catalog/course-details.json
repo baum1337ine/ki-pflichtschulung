@@ -4400,5 +4400,113 @@
     ],
     "durationMinutes": 36,
     "lessonCount": 14
+  },
+  "ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen": {
+    "seoTitle": "KI-Modelle paketieren: Modellkarten, Lizenzen und Prüfsummen",
+    "intro": [
+      "Übergib ein kleines Modellpaket mit Manifest, Modellkarte und Prüfprotokoll. Ein zweites Team kann damit den Dateistand prüfen und die Ausgaben unabhängig wiederholen.",
+      "Du baust das Paket zweimal, erkennst eine veränderte Datei und hältst eine belegte Modellgrenze sowie einen offenen Nachweis zum Fremdmaterial fest."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-modellpaket-bauen",
+        "title": "Ein Modellpaket reproduzieren",
+        "copy": "Zwei lokale Python-Builds erzeugen und Modellartefakt, Quellcode, Trainingsbeispiele und Prüfsätze getrennt übergeben."
+      },
+      {
+        "anchor": "kursabschnitt-manifest-pruefen",
+        "title": "Dateistand und Modellverhalten prüfen",
+        "copy": "Eine veränderte oder fehlende Datei am Manifest erkennen und Ausgaben mit bekannten und neuen Prüfsätzen vergleichen."
+      },
+      {
+        "anchor": "kursabschnitt-modellkarte-uebergeben",
+        "title": "Modellkarte und Lizenznachweise dokumentieren",
+        "copy": "Eine beobachtete Modellgrenze belegen, Herkunft und Nutzung dokumentieren und offene Nachweise für die Übergabe kennzeichnen."
+      }
+    ],
+    "practice": {
+      "title": "Ein Modellpaket anhand von drei Freigabekriterien prüfen",
+      "brief": "Ein fiktives Team will ein kleines Modellpaket übergeben. Ordne Dateiabweichung, offenen Lizenznachweis und fehlerhafte Modellprobe getrennt zu.",
+      "input": "Sichtprüfung: Die Werte sind die ersten 12 Stellen der SHA-256-Prüfsummen.\nDatei | Manifest | geprüfte Kopie\nmodell.json | c9c54ddd984b | 3cdbed2583e9\nmodellkarte.md | 794462062698 | 794462062698\n\nFremder Beispielsatz: Herkunft erfasst, Lizenztext fehlt.\nFiktive Modellprobe: „Kann ich zugleich buchen und stornieren?“\nSoll laut Prüfset: mehrdeutig. Ausgabe des Modells: buchung.",
+      "steps": [
+        "Vergleiche je Datei den Wert aus dem Manifest mit dem Wert der Kopie. Nenne die abweichende Datei.",
+        "Halte fest, welcher Beleg zur Nutzung des fremden Beispielsatzes fehlt.",
+        "Vergleiche Ausgabeklasse und Sollwert. Formuliere den konkreten Modellfehler für das Prüfprotokoll."
+      ],
+      "result": "modell.json weicht vom Manifest ab. Die Lizenz des fremden Beispielsatzes ist ungeklärt. Der Klassifizierer gibt „buchung“ aus, obwohl der Prüfsatz als mehrdeutig markiert ist. Die drei Befunde stehen getrennt im Übergabeprotokoll.",
+      "extension": {
+        "task": "Die Kopie von modell.json wird wiederhergestellt. Ihr Wert entspricht jetzt dem Manifest. Lizenznachweis und Modellprobe bleiben wie zuvor. Welche Befunde bleiben offen?",
+        "check": "Die Dateiabweichung ist behoben. Der Lizenznachweis fehlt weiterhin und der Fehler beim mehrdeutigen Satz bleibt bestehen."
+      }
+    },
+    "requirements": [
+      "Python 3 und grundlegende Terminalkenntnisse. Der Kursfall nutzt die Python-Standardbibliothek."
+    ],
+    "faq": [
+      {
+        "question": "Brauche ich ein großes Sprachmodell oder eine GPU?",
+        "answer": "Für den Kursfall genügen Python 3 und seine Standardbibliothek. Er verwendet einen kleinen lokalen Textklassifizierer und fiktive Daten."
+      },
+      {
+        "question": "Was belegt eine passende Prüfsumme?",
+        "answer": "Sie hilft zu belegen, dass die geprüfte Datei dem dokumentierten Stand entspricht. Modellgüte und Lizenznachweise beurteilst du getrennt."
+      }
+    ],
+    "durationMinutes": 41,
+    "lessonCount": 30
+  },
+  "lokale-ki-mit-open-webui-ein-schulungslabor-einrichten": {
+    "seoTitle": "Lokale KI mit Open WebUI: Ein Schulungslabor einrichten",
+    "intro": [
+      "Richte auf einem Unterrichtsrechner ein lokales Labor ein und erstelle ein Prüfblatt für Start, Modellzugriff und Antwortqualität.",
+      "Du prüfst dieselbe Anfrage aus der Administrations- und der Lernrolle. Nach dem Start kontrollierst du die tatsächliche Modellausgabe anhand der fiktiven Originalquelle."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-lokales-labor-vorbereiten",
+        "title": "Lokales Labor vorbereiten",
+        "copy": "Open WebUI mit eigener Datenablage und einem lokal verfügbaren Ollama-Modell auf dem Unterrichtsrechner vorbereiten."
+      },
+      {
+        "anchor": "kursabschnitt-rollen-und-modell-pruefen",
+        "title": "Lernrolle und Administration getrennt prüfen",
+        "copy": "Mit denselben Testschritten überprüfen, ob der passende Unterrichtseintrag sichtbar und sein Basismodell nutzbar ist."
+      },
+      {
+        "anchor": "kursabschnitt-befund-am-original-pruefen",
+        "title": "Antwort am Original prüfen und übergeben",
+        "copy": "Eine sichtbare Modellantwort mit der Quelle vergleichen und Erreichbarkeit, Modellzugriff und fachlichen Befund getrennt dokumentieren."
+      }
+    ],
+    "practice": {
+      "title": "Im Lernkonto Zugriff und Inhalt getrennt abnehmen",
+      "brief": "Du erhältst drei fiktive Beobachtungen aus einem Schulungslabor. Entscheide, was bereits funktioniert und welche Angabe im Antworttext unbrauchbar ist.",
+      "input": "Originalquelle L-17: Übung beginnt um 09:30 Uhr in Raum K2.\nPrüfung A: Oberfläche lokal erreichbar. Das Admin-Konto erhält eine Modellantwort.\nPrüfung B: Im Lernkonto erscheint „Model not found“ beim gleichen Unterrichtseintrag.\nPrüfung C nach der gezielten Korrektur: Das Lernkonto erhält „09:30 Uhr, Raum K8“.",
+      "steps": [
+        "Notiere für A getrennt den Zustand der Oberfläche und den Test aus dem Admin-Konto.",
+        "Ordne B dem Modellzugriff des Lernkontos zu und C der Wiederholung derselben Anfrage nach der Korrektur.",
+        "Vergleiche Uhrzeit und Raum einzeln mit Originalquelle L-17. Formuliere den fachlichen Restbefund."
+      ],
+      "result": "Die Oberfläche war erreichbar. Der Zugriff aus dem Lernkonto funktionierte erst in Prüfung C. Die Uhrzeit 09:30 Uhr stimmt. Raum K8 ist falsch. In Quelle L-17 steht Raum K2.",
+      "extension": {
+        "task": "In der Wiederholung erscheint im Lernkonto nun „09:00 Uhr, Raum K2“. Die Originalquelle bleibt gleich. Was ändert sich in deinem Protokoll?",
+        "check": "Der Modellzugriff bleibt bestätigt. Jetzt stimmt Raum K2. Die Uhrzeit 09:00 Uhr weicht von 09:30 Uhr ab und bleibt als fachlicher Fehler im Protokoll."
+      }
+    },
+    "requirements": [
+      "Ein Rechner mit Speicherplatz, grundlegende Terminalkenntnisse, Python und Ollama. Für die Installation kann Internetzugang nötig sein."
+    ],
+    "faq": [
+      {
+        "question": "Muss ich für die Arbeitsprobe Open WebUI installieren?",
+        "answer": "Die Ausgangsdaten, das Prüfprotokoll und die Musterlösung stehen direkt auf der Seite. Für den Nachbau im Kurs brauchst du Open WebUI, Ollama und ein lokales Modell."
+      },
+      {
+        "question": "Reicht es, wenn die Oberfläche lädt und das Modell antwortet?",
+        "answer": "Das belegt den getesteten Start und den Zugriff im Lernkonto. Ob die Antwort die Quelle korrekt wiedergibt, prüfst du separat."
+      }
+    ],
+    "durationMinutes": 41,
+    "lessonCount": 30
   }
 }

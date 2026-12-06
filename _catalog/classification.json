@@ -315,5 +315,20 @@
     "tools": [
       "codex"
     ]
+  },
+  "ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "lokale-ki-mit-open-webui-ein-schulungslabor-einrichten": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama",
+      "andere"
+    ]
   }
 }

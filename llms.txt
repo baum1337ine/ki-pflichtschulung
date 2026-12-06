@@ -37,6 +37,8 @@
 
 ### Kurse und Praxisbeispiele
 
+- [KI-Modelle paketieren: Modellkarten, Lizenzen und Prüfsummen](https://ki-pflichtschulung.online/kurse/ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen/): Mit Python ein lokales Modellpaket bauen, Dateien am Manifest prüfen und offene Lizenznachweise in der Modellkarte festhalten.
+- [Lokale KI mit Open WebUI: Ein Schulungslabor einrichten](https://ki-pflichtschulung.online/kurse/lokale-ki-mit-open-webui-ein-schulungslabor-einrichten/): Ein lokales Open-WebUI-Labor mit Ollama vorbereiten, den Modellzugriff aus der Lernrolle testen und Antworten an fiktiven Originalquellen prüfen.
 - [KI-Release-Kommunikation: Aus Git wird ein Änderungsblatt](https://ki-pflichtschulung.online/kurse/ki-release-kommunikation-aus-git-wird-ein-anderungsblatt/): Schreibe ein prüfbares Änderungsblatt aus Git und unterscheide belegte Änderungen vom tatsächlich getesteten Umfang.
 - [ChatGPT für Umfragen: Offene Antworten sauber codieren](https://ki-pflichtschulung.online/kurse/chatgpt-fur-umfragen-offene-antworten-sauber-codieren/): Codiere offene Umfrageantworten mit einem klaren Codebuch und prüfe Themenhäufigkeiten anhand konkreter Belege.
 - [KI-Produktdaten: Shoptexte und Produktversprechen belegen](https://ki-pflichtschulung.online/kurse/ki-produktdaten-shoptexte-und-produktversprechen-belegen/): Prüfe Shoptexte an Varianten und Quellenrevisionen und markiere Produktversprechen, für die ein Beleg fehlt.
