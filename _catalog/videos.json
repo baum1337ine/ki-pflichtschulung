@@ -811,5 +811,69 @@
     "kind": "work_sample",
     "syntheticVoice": true,
     "voiceSource": "https://huggingface.co/rhasspy/piper-voices/blob/cf910fb/de/de_DE/thorsten/medium/MODEL_CARD"
+  },
+  "ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen": {
+    "file": "modellpaket-manifest-arbeitsprobe.mp4",
+    "captions": "modellpaket-manifest-arbeitsprobe.de.vtt",
+    "title": "Modellpaket prüfen: Datei, Lizenz und Modellprobe",
+    "description": "Eine veränderte Datei am Manifest erkennen und getrennt prüfen, ob der Lizenznachweis vorliegt und die Modellprobe stimmt.",
+    "transcript": "Zwei Teams erhalten dasselbe kleine Modellpaket. Bevor du es übergibst, trennst du Dateistand, Lizenznachweis und Modellprobe.\n\nIm Manifest stehen zwei Dateien. Die Prüfsumme der Modellkarte stimmt. Beim Modell selbst weicht die geprüfte Kopie ab. Genau diese Datei markierst du.\n\nDu stellst die richtige Datei wieder her. Jetzt stimmen beide Prüfsummen. Der Lizenznachweis für den fremden Beispielsatz fehlt weiterhin. Auch der mehrdeutige Testsatz wird noch falsch eingeordnet.\n\nIm Übergabeprotokoll hältst du die drei Befunde getrennt fest. Probiere den Abgleich direkt auf der Kursseite.",
+    "chapters": [
+      {
+        "label": "Modellpaket prüfen",
+        "second": 0
+      },
+      {
+        "label": "Manifest vergleichen",
+        "second": 8
+      },
+      {
+        "label": "Gegenprobe: Datei repariert",
+        "second": 18
+      },
+      {
+        "label": "Übergabe festhalten",
+        "second": 30
+      }
+    ],
+    "durationSeconds": 38.167,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-06",
+    "updatedOn": "2026-12-06",
+    "kind": "work_sample",
+    "syntheticVoice": true
+  },
+  "lokale-ki-mit-open-webui-ein-schulungslabor-einrichten": {
+    "file": "open-webui-labor-arbeitsprobe.mp4",
+    "captions": "open-webui-labor-arbeitsprobe.de.vtt",
+    "title": "Open WebUI im Schulungslabor: Modellzugriff und Antwort prüfen",
+    "description": "Aus einem fiktiven Laborprotokoll ablesen, wann der Modellzugriff im Lernkonto funktioniert und welche Angabe von der Originalquelle abweicht.",
+    "transcript": "Die Oberfläche lädt. Ein Test als Administrator läuft durch. Für das Schulungslabor zählt auch, was das Lernkonto tatsächlich kann.\n\nMit derselben Anfrage meldet das Lernkonto: Modell nicht gefunden. Nach der gezielten Korrektur erhält es eine Antwort. Damit ist der Modellzugriff bestätigt.\n\nIn der Originalquelle beginnt die Übung um halb zehn in Raum K zwei. Die Antwort nennt Raum K acht. Die Zeit stimmt, der Raum ist falsch.\n\nIn der Gegenprobe stimmt der Raum, doch die Uhrzeit weicht ab. Halte Zugriff, Zeit und Raum getrennt fest. Die Arbeitsprobe steht auf der Kursseite.",
+    "chapters": [
+      {
+        "label": "Lernkonto prüfen",
+        "second": 0
+      },
+      {
+        "label": "Modellzugriff abnehmen",
+        "second": 8
+      },
+      {
+        "label": "Antwort am Original prüfen",
+        "second": 18
+      },
+      {
+        "label": "Gegenprobe: Zeit geändert",
+        "second": 28
+      }
+    ],
+    "durationSeconds": 38.333,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-06",
+    "updatedOn": "2026-12-06",
+    "kind": "work_sample",
+    "syntheticVoice": true
   }
 }
