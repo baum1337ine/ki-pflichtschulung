@@ -3374,5 +3374,1031 @@
         "answer": "Halte den neuen Befund mit dem Originalbeleg fest und nenne die nächste konkrete Aktion. Die vorige Fassung bleibt zur Nachprüfung nachvollziehbar."
       }
     ]
+  },
+  "ki-release-kommunikation-aus-git-wird-ein-anderungsblatt": {
+    "seoTitle": "KI-Release-Kommunikation: Aus Git wird ein Änderungsblatt",
+    "intro": [
+      "Eine Commit-Nachricht kann eine Änderung ankündigen, die im späteren Release wieder entfernt wurde. Für eine belastbare Aussage prüfst du die Endstände und das konkret beobachtete Verhalten.",
+      "Im Kurs vergleichst du Tags und CSV-Exporte, prüfst einen ChatGPT-Entwurf und übergibst einen Text für Kunden sowie eine interne Notiz mit dem geklärten Testumfang."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-freigabestand-bestimmen",
+        "title": "Freigabestand bestimmen",
+        "copy": "Wähle Anfangs- und Zieltag und vergleiche Commit-Historie mit dem endgültigen Dateibaum."
+      },
+      {
+        "anchor": "kursabschnitt-verhalten-belegen",
+        "title": "Verhalten belegen",
+        "copy": "Erzeuge den Export beider Stände und halte pro sichtbarer Änderung eine Fundstelle fest."
+      },
+      {
+        "anchor": "kursabschnitt-kommunikation-abnehmen",
+        "title": "Kommunikation abnehmen",
+        "copy": "Korrigiere zu breite Aussagen und trenne Kundentext und interne Prüfinformation."
+      }
+    ],
+    "practice": {
+      "title": "Drei Änderungsbehauptungen gegen einen fiktiven Git-Stand prüfen",
+      "brief": "Vergleiche die Aussagen im Entwurf mit dem Endstand und den Testergebnissen.",
+      "input": "Entwurf: „CSV-Export, Dunkelmodus, Android geprüft“. Endstand: CSV-Export vorhanden, Dunkelmodus zurückgenommen. Test: CSV-Download im Desktop-Browser bestanden.",
+      "steps": [
+        "Streiche die Aussagen, die im Endstand nicht enthalten sind.",
+        "Trenne vorhandene Funktionen vom nachgewiesenen Testumfang.",
+        "Formuliere einen Kundensatz und ergänze nur nach Beleg die weitere Plattform."
+      ],
+      "result": "„CSV-Export verfügbar und im Desktop-Browser geprüft“ ist belegt. Dunkelmodus und Android werden gestrichen.",
+      "extension": {
+        "task": "Ergänze einen bestandenen Android-Test für den CSV-Download.",
+        "check": "Der Testumfang darf jetzt auch den CSV-Download unter Android nennen. Der Dunkelmodus bleibt entfallen."
+      }
+    },
+    "requirements": [
+      "Git und Python 3 für die praktische Wiederholung. Für eigene Modellläufe ist ein ChatGPT-Zugang nötig."
+    ],
+    "faq": [
+      {
+        "question": "Reicht die Commit-Liste als Beleg?",
+        "answer": "Sie hilft beim Auffinden. Der Dateibaum des Zieltags und der ausgeführte Test zeigen, was tatsächlich im Release steckt."
+      },
+      {
+        "question": "Was mache ich mit einer Funktion, die nur teilweise getestet wurde?",
+        "answer": "Beschreibe den tatsächlich geprüften Anwendungsfall und lass eine weitergehende Aussage bis zum Beleg offen."
+      }
+    ],
+    "durationMinutes": 43,
+    "lessonCount": 31
+  },
+  "chatgpt-fur-umfragen-offene-antworten-sauber-codieren": {
+    "seoTitle": "ChatGPT für Umfragen: Offene Antworten sauber codieren",
+    "intro": [
+      "Rückmeldungen zu einem Workshop können mehrere Anliegen enthalten. Damit eine Auswertung nachvollziehbar bleibt, brauchst du feste Einheiten, Zuordnungsregeln und eine definierte Bezugsmenge.",
+      "Im Kurs erstellst du ein Codebuch, vergleichst ChatGPT-Codes anhand stabiler Antwort-IDs und hältst Stellen für eine zusätzliche Sichtung offen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-codebuch-entwerfen",
+        "title": "Codebuch entwerfen",
+        "copy": "Lege Analyseeinheit, Einschluss und Ausschluss sowie Regeln für Mehrfachcodierung fest."
+      },
+      {
+        "anchor": "kursabschnitt-ausgabe-am-original-prufen",
+        "title": "Ausgabe am Original prüfen",
+        "copy": "Vergleiche Codesätze pro ID und markiere zusätzliche oder fehlende Zuordnungen mit einem Textbeleg."
+      },
+      {
+        "anchor": "kursabschnitt-haufigkeiten-berichten",
+        "title": "Häufigkeiten berichten",
+        "copy": "Nenne für jede Kategorie die Bezugsmenge und führe offene Grenzfälle eigens auf."
+      }
+    ],
+    "practice": {
+      "title": "Vier Umfrageantworten nach zwei Regeln codieren",
+      "brief": "Zähle Antworten pro Thema. Doppelte Zuordnung ist erlaubt. „Mehr Zeit“ bekommt den Code Zeit, „mehr Beispiele“ den Code Beispiele.",
+      "input": "U1: „Mehr Zeit“; U2: „Mehr Beispiele“; U3: „Mehr Zeit und mehr Beispiele“; U4: „Alles klar“.",
+      "steps": [
+        "Vergebe für jede ID alle zutreffenden Codes.",
+        "Zähle pro Code die Zahl verschiedener Antwort-IDs.",
+        "Teile jeden Themenwert durch vier und prüfe die neue Antwort bei unveränderter Bezugsmenge."
+      ],
+      "result": "Zeit 2 von 4, Beispiele 2 von 4. U3 erhält beide Codes. U4 erhält keinen der beiden Codes.",
+      "extension": {
+        "task": "Ändere U4 in „Ich wünsche mir mehr Beispiele“.",
+        "check": "Zeit bleibt 2 von 4. Beispiele steigt auf 3 von 4."
+      }
+    },
+    "requirements": [
+      "Browser und Texteditor. ChatGPT für eigene Modellläufe, Python ab 3.10 für die optionale lokale Prüfung."
+    ],
+    "faq": [
+      {
+        "question": "Kann eine Antwort zwei Codes bekommen?",
+        "answer": "Ja, wenn das Codebuch Mehrfachcodierung zulässt und die Antwort beide Definitionen erfüllt."
+      },
+      {
+        "question": "Warum kann die Summe der Anteile über 100 Prozent liegen?",
+        "answer": "Mehrfachcodierung zählt dieselbe Antwort in mehreren Kategorien. Die Bezugsmenge bleibt dabei gleich."
+      }
+    ],
+    "durationMinutes": 39,
+    "lessonCount": 25
+  },
+  "ki-produktdaten-shoptexte-und-produktversprechen-belegen": {
+    "seoTitle": "KI-Produktdaten: Shoptexte und Produktversprechen belegen",
+    "intro": [
+      "Eine Produktfamilie kann mehrere Varianten mit anderen Eigenschaften haben. Ein plausibler ChatGPT-Entwurf kann daher eine korrekte Angabe aus dem falschen Datenblatt übernehmen.",
+      "Im Kurs hältst du je Aussage fest, welche Quelle für welche Variante und Revision gilt. Du gibst einen belegten Entwurf mit klar markierten offenen Punkten an die Redaktion weiter."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-varianten-zuordnen",
+        "title": "Varianten zuordnen",
+        "copy": "Ermittle die genaue Artikelkennung und die Gültigkeit der jeweiligen Produktquelle."
+      },
+      {
+        "anchor": "kursabschnitt-aussagen-mit-fundstellen-schreiben",
+        "title": "Aussagen mit Fundstellen schreiben",
+        "copy": "Fordere zu überprüfbaren Entwurfsangaben jeweils eine Belegzeile."
+      },
+      {
+        "anchor": "kursabschnitt-entwurf-am-original-prufen",
+        "title": "Entwurf am Original prüfen",
+        "copy": "Halte falsche Werte, veraltete Hinweise und offene Freigaben separat fest."
+      }
+    ],
+    "practice": {
+      "title": "Ein Lastversprechen für zwei Produktvarianten prüfen",
+      "brief": "Bewerte nur den Entwurf für die fiktive Variante B.",
+      "input": "Datenblatt R2: A trägt 12 kg, B trägt 8 kg. Eine alte Revision nennt für B 10 kg. Shopentwurf B verspricht 12 kg und Spülmaschinenfestigkeit. Für die Reinigung liegt kein Beleg vor.",
+      "steps": [
+        "Suche die gültige Revision und den dort belegten Wert für Variante B.",
+        "Vergleiche Last und Reinigungsaussage getrennt mit ihren jeweiligen Quellen.",
+        "Schreibe die belegte Aussage auf und halte den fehlenden Pflegebeleg als offenen Prüfschritt fest."
+      ],
+      "result": "Für B sind 8 kg belegt. Spülmaschinenfestigkeit bleibt offen und gehört nicht in den freigegebenen Entwurf.",
+      "extension": {
+        "task": "Ein freigegebener Pflegehinweis R3 bestätigt für B „Handwäsche“.",
+        "check": "Der Text kann Handwäsche nennen. Die Lastangabe bleibt bei 8 kg und das Spülmaschinenversprechen entfällt."
+      }
+    },
+    "requirements": [
+      "Browser und Texteditor. ChatGPT-Zugang für eigene Modellläufe. Python ab 3.10 wird nur für die optionale Zusatzübung benötigt."
+    ],
+    "faq": [
+      {
+        "question": "Kann ich die Angabe einer Nachbarvariante übernehmen?",
+        "answer": "Verwende nur Quellen, die ausdrücklich für die Zielvariante gelten, oder halte den Punkt zur Klärung offen."
+      },
+      {
+        "question": "Wie kennzeichne ich ein unbelegtes Versprechen?",
+        "answer": "Entferne es aus dem freigegebenen Text und notiere die fehlende Quelle im Prüfvermerk."
+      }
+    ],
+    "durationMinutes": 41,
+    "lessonCount": 25
+  },
+  "mit-lokaler-ki-flachen-in-fotos-messen": {
+    "seoTitle": "Mit lokaler KI Flächen in Fotos messen",
+    "intro": [
+      "Eine Pixelzahl allein ist keine Fläche. Erst die Messreferenz für die vorbehandelte Aufnahme liefert einen Maßstab, mit dem sich das Ergebnis in Quadratmillimeter übertragen lässt.",
+      "Im Kurs entzerrst du Fotos mit Referenzecken, wendest einen lokalen Klassifizierer an und vergleichst die geschätzte Fläche an unabhängigen Kontrollbildern."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-mastab-herleiten",
+        "title": "Maßstab herleiten",
+        "copy": "Verwende die vier Referenzecken und rechne die bekannte Referenzfläche auf die entzerrte Pixelzahl um."
+      },
+      {
+        "anchor": "kursabschnitt-maskenergebnis-prufen",
+        "title": "Maskenergebnis prüfen",
+        "copy": "Ordne Objekt- und Hintergrundpixel zu und kontrolliere die Maskengrenze an einem unabhängigen Foto."
+      },
+      {
+        "anchor": "kursabschnitt-abweichung-dokumentieren",
+        "title": "Abweichung dokumentieren",
+        "copy": "Vergleiche geschätzte und bekannte Fläche und protokolliere, wann der Messwert zurückgestellt werden muss."
+      }
+    ],
+    "practice": {
+      "title": "Eine Fläche aus drei Kontrollwerten herleiten",
+      "brief": "Die fiktive Aufnahme ist bereits entzerrt. Bestimme den Flächenmaßstab und die Abweichung.",
+      "input": "Referenzfläche 100 mm² bei 400 Pixeln. Objektmaske 120 Pixel. Unabhängiger Kontrollwert 32 mm².",
+      "steps": [
+        "Teile die bekannte Referenzfläche durch die Pixelzahl der Referenz.",
+        "Multipliziere diese Fläche pro Pixel mit der Pixelzahl der Objektmaske.",
+        "Subtrahiere den unabhängigen Kontrollwert von der Schätzung und wiederhole die Rechnung mit 128 Pixeln."
+      ],
+      "result": "0,25 mm² pro Pixel. Die Schätzung beträgt 30 mm² und liegt 2 mm² unter dem Kontrollwert.",
+      "extension": {
+        "task": "Setze die Maske auf 128 Objektpixel bei unveränderter Referenz.",
+        "check": "Die Schätzung beträgt 32 mm². Die Abweichung ist null."
+      }
+    },
+    "requirements": [
+      "Computer mit Python, NumPy und Pillow. Erste Erfahrung mit Python und der Kommandozeile hilft beim Nachvollziehen."
+    ],
+    "faq": [
+      {
+        "question": "Genügt ein Referenzmaß an einer Ecke?",
+        "answer": "Die Kursschritte prüfen die Geometrie mehrerer Referenzpunkte. Eine schräge Aufnahme ohne passende Entzerrung kann Werte verzerren."
+      },
+      {
+        "question": "Wie berechne ich die Fläche aus der Maske?",
+        "answer": "Multipliziere die gezählten Objektpixel mit der Fläche pro Pixel der entzerrten Aufnahme."
+      }
+    ],
+    "durationMinutes": 41,
+    "lessonCount": 22
+  },
+  "mit-codex-eine-wcag-konforme-epub-ausgabe-prufen": {
+    "seoTitle": "Mit Codex eine WCAG-konforme EPUB-Ausgabe prüfen",
+    "intro": [
+      "Ein formal lesbares EPUB kann weiterhin ein unpassendes Inhaltsverzeichnis oder fehlende Bildbeschreibungen haben. Automatische Meldungen sind der Einstieg zu konkreten Prüfstellen.",
+      "Im Kurs ordnest du EPUBCheck- und Ace-Befunde am Paket zu und gibst Codex einen begrenzten Korrekturauftrag. Danach öffnest du die korrigierte Ausgabe im Reader und hältst weitere offene Prüfpunkte fest."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-paket-und-navigation-prufen",
+        "title": "Paket und Navigation prüfen",
+        "copy": "Vergleiche Inhaltsverzeichnis, Lesereihenfolge und tatsächliche XHTML-Ziele."
+      },
+      {
+        "anchor": "kursabschnitt-linterbefunde-zuordnen",
+        "title": "Linterbefunde zuordnen",
+        "copy": "Ordne Meldungen dem betroffenen Element oder Metadateneintrag zu und begrenze den Korrekturauftrag."
+      },
+      {
+        "anchor": "kursabschnitt-im-reader-abnehmen",
+        "title": "Im Reader abnehmen",
+        "copy": "Öffne die verlinkte Stelle und prüfe Alternativtext sowie die verbleibenden Kriterien."
+      }
+    ],
+    "practice": {
+      "title": "Ein EPUB-Inhaltsverzeichnis gegen zwei Dateiziele prüfen",
+      "brief": "Bestimme zwei unabhängige Befunde in diesem fiktiven EPUB.",
+      "input": "Navigation: „Aufgabe“ → kap2.xhtml#aufgabe. Tatsächlicher Anker: kap1.xhtml#aufgabe. In kap2.xhtml steht eine Ergebnisgrafik ohne beschreibenden Alternativtext.",
+      "steps": [
+        "Vergleiche den im Inhaltsverzeichnis angegebenen Dateinamen mit dem Ort des Aufgabenankers.",
+        "Halte die Ergebnisgrafik ohne beschreibenden Alternativtext separat fest.",
+        "Prüfe nach der Navigationskorrektur, welcher Befund noch offen ist."
+      ],
+      "result": "Der Nav-Link führt zum falschen Ziel. Die Ergebnisgrafik braucht einen passenden Alternativtext.",
+      "extension": {
+        "task": "Setze den Nav-Link auf kap1.xhtml#aufgabe.",
+        "check": "Die Navigation ist korrigiert. Der fehlende Alternativtext bleibt als zweiter Prüffall offen."
+      }
+    },
+    "requirements": [
+      "HTML-Grundlagen und ein EPUB-Reader. Für die praktische Wiederholung sind Java, EPUBCheck, Ace, Python und Codex vorgesehen."
+    ],
+    "faq": [
+      {
+        "question": "Belegt ein leerer Fehlerbericht die vollständige Barrierefreiheit?",
+        "answer": "Er belegt die ausgeführten automatischen Prüfungen. Die Reader-Probe und die fachliche Bewertung bleiben erforderlich."
+      },
+      {
+        "question": "Was teste ich nach einer Änderung am Inhaltsverzeichnis?",
+        "answer": "Öffne den betroffenen Eintrag im Reader und prüfe, ob er zum beabsichtigten Abschnitt führt."
+      }
+    ],
+    "durationMinutes": 45,
+    "lessonCount": 22
+  },
+  "ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen": {
+    "seoTitle": "Ein KI-Audiomodell für die Geräuschprüfung einsetzen",
+    "intro": [
+      "Ein Modellwert kann bei der Vorauswahl helfen. Ob ein Abschnitt fachlich auffällig ist, beurteilst du zusätzlich am Ton, an der Messung und an einem vorher definierten Grenzwert.",
+      "Im Kurs arbeitest du mit synthetischen Hörbeispielen und einem lokalen YAMNet-Lauf. Du legst die Schwelle mit separaten Daten fest und prüfst sie an Fällen mit Treffern und Fehlalarmen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-aufnahmen-aufbereiten",
+        "title": "Aufnahmen aufbereiten",
+        "copy": "Halte Aufnahmebedingungen und die zu beurteilenden Fenster fest."
+      },
+      {
+        "anchor": "kursabschnitt-modellwert-und-messung-vergleichen",
+        "title": "Modellwert und Messung vergleichen",
+        "copy": "Lies Audiokategorie und Energieverteilung getrennt und lege den zu prüfenden Frequenzausschnitt fest."
+      },
+      {
+        "anchor": "kursabschnitt-schwelle-gegenprufen",
+        "title": "Schwelle gegenprüfen",
+        "copy": "Wähle die Grenze an Kalibrierdaten und zähle markierte und übersehene Prüffälle anhand getrennter Daten."
+      }
+    ],
+    "practice": {
+      "title": "Drei Audiofenster mit einer Prüfschwelle beurteilen",
+      "brief": "Markiere die fiktiven Fälle für eine zusätzliche Sichtung.",
+      "input": "F1 0,18, F2 0,87, F3 0,56. Ab einschließlich 0,75 markieren.",
+      "steps": [
+        "Vergleiche F1 bis F3 einzeln mit der Schwelle 0,75.",
+        "Markiere ausschließlich Werte an oder über der Schwelle.",
+        "Wiederhole den Vergleich mit dem ersetzten F2-Wert und zähle die Markierungen."
+      ],
+      "result": "Nur F2 liegt mit 0,87 an oder über der Schwelle.",
+      "extension": {
+        "task": "Ersetze F2 durch 0,74. Die übrigen Werte bleiben gleich.",
+        "check": "Es gibt kein markiertes Fenster."
+      }
+    },
+    "requirements": [
+      "Die Offline-Prüfmappe läuft im Browser. Der optionale eigene Modelllauf benötigt Python und das in der Startanleitung genannte YAMNet-Modell."
+    ],
+    "faq": [
+      {
+        "question": "Ist ein markiertes Geräusch ein bestätigter Defekt?",
+        "answer": "Es ist ein Hinweis für die fachliche Nachprüfung. Erst die Untersuchung am Hör- oder Messbeleg entscheidet über den Befund."
+      },
+      {
+        "question": "Brauche ich Python für die kostenlose Probe?",
+        "answer": "Die drei fiktiven Modellwerte kannst du direkt vergleichen. Python wird für einen eigenen optionalen Modelllauf im Kurs gebraucht."
+      }
+    ],
+    "durationMinutes": 51,
+    "lessonCount": 30
+  },
+  "n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen": {
+    "seoTitle": "n8n im Betrieb: Fehlgeschlagene Läufe wiederherstellen",
+    "intro": [
+      "Ein Abbruch im Protokoll bedeutet nicht automatisch, dass der Zielservice nichts gespeichert hat. Ein erneuter Lauf kann bereits bestätigte Vorgänge wiederholen oder eine bisher offene Speicherung auslösen.",
+      "Im Kurs vergleichst du Ausführung und Zielbestand mit einem fachlichen Schlüssel. Du prüfst Rückgaben, Wiederholung und abweichenden Inhalt getrennt."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-journal-und-ziel-abgleichen",
+        "title": "Journal und Ziel abgleichen",
+        "copy": "Lies Fehlermeldungen, Items und Zieleinträge. Bestimme, welche Fälle tatsächlich offen sind."
+      },
+      {
+        "anchor": "kursabschnitt-offene-falle-erneut-ausfuhren",
+        "title": "Offene Fälle erneut ausführen",
+        "copy": "Nutze denselben stabilen Schlüssel und unterscheide Neuanlage von der Bestätigung eines vorhandenen Eintrags."
+      },
+      {
+        "anchor": "kursabschnitt-wiederanlauf-dokumentieren",
+        "title": "Wiederanlauf dokumentieren",
+        "copy": "Wiederhole den Stapel in der Testumgebung und prüfe zusätzlich einen Inhaltskonflikt."
+      }
+    ],
+    "practice": {
+      "title": "Einen teilweise gespeicherten Auftragsstapel sicher wiederholen",
+      "brief": "Gleiche die Aufträge mit dem fiktiven Zielbestand ab. Ein Schlüssel soll höchstens einen Eintrag haben.",
+      "input": "Stapel R1, R2, R3. Im Ziel liegen R1 und R3 mit unverändertem Inhalt. R2 fehlt.",
+      "steps": [
+        "Vergleiche die erwarteten Schlüssel R1 bis R3 mit dem Zielbestand.",
+        "Wiederhole R2 gezielt und zähle danach die eindeutigen Zieleinträge.",
+        "Prüfe für den Konfliktfall den bestehenden Inhalt von R3 vor jeder Änderung."
+      ],
+      "result": "Nur R2 ist offen. Nach dem Wiederanlauf stehen drei eindeutige Einträge im Ziel.",
+      "extension": {
+        "task": "Der Stapel enthält R3 erneut, jetzt mit anderem Inhalt und demselben Schlüssel.",
+        "check": "R3 ist ein Konflikt zur Prüfung. Der vorhandene Eintrag wird nicht überschrieben."
+      }
+    },
+    "requirements": [
+      "Erste n8n-Erfahrung ist hilfreich. Eine lokale n8n-Testinstanz und Python 3 für die Übungen. Die Laufbelege werden mitgeliefert."
+    ],
+    "faq": [
+      {
+        "question": "Was passiert bei gleichem Schlüssel und anderem Inhalt?",
+        "answer": "Halte den Konflikt zur Klärung fest. Die Änderung gehört nicht zu einer unveränderten Wiederholung."
+      },
+      {
+        "question": "Welche Daten nutzt die Arbeitsprobe?",
+        "answer": "Drei fiktive Auftragskennungen und ein kleiner Zielbestand, den du direkt vergleichen kannst."
+      }
+    ],
+    "durationMinutes": 44,
+    "lessonCount": 25
+  },
+  "ki-modelle-lokal-mit-mlflow-verwalten": {
+    "seoTitle": "KI-Modelle lokal mit MLflow verwalten",
+    "intro": [
+      "Eine neuere Modellversion ist erst dann ein sinnvoller Kandidat, wenn sie die fachlichen Mindestwerte am gleichen eingefrorenen Testsatz erfüllt. Eine einzelne Kennzahl kann dabei einseitige Fehler verdecken.",
+      "Im Kurs führst du den Vergleich in MLflow nach, ordnest Messwerte der richtigen Version zu und testest den Rücksprung des Freigabealias."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-register-nachvollziehen",
+        "title": "Register nachvollziehen",
+        "copy": "Ordne Version, Artefakt und Messlauf in der lokalen MLflow-Umgebung eindeutig zu."
+      },
+      {
+        "anchor": "kursabschnitt-benchmark-wiederholen",
+        "title": "Benchmark wiederholen",
+        "copy": "Vergleiche dieselben Testfälle und bilde etwa Trefferquote und Präzision auf gleichbleibenden Bezugsgrößen ab."
+      },
+      {
+        "anchor": "kursabschnitt-freigabe-zurucksetzen",
+        "title": "Freigabe zurücksetzen",
+        "copy": "Verschiebe einen Alias nach der Prüfung und kontrolliere, ob der Rücksprung den vorherigen Stand lädt."
+      }
+    ],
+    "practice": {
+      "title": "Einen Modellwechsel anhand von zwei Mindestwerten entscheiden",
+      "brief": "Beurteile beide fiktiven Modelle am gleichen Benchmark. Mindestwerte: Recall 80 und Präzision 85 Prozent.",
+      "input": "V1 Recall 80, Präzision 90. V2 Recall 90, Präzision 80. V1 ist freigegeben.",
+      "steps": [
+        "Vergleiche je Version den Recall mit 80 Prozent und die Präzision mit 85 Prozent.",
+        "Gib den bestehenden Alias nur frei, wenn beide Grenzen erfüllt sind und die Änderung beschlossen wurde.",
+        "Bestimme nach Korrektur der Präzision den Kandidaten und notiere die Rückkehrversion."
+      ],
+      "result": "V1 erfüllt beide Grenzen. V2 scheitert an der Präzision. Der Alias bleibt bei V1.",
+      "extension": {
+        "task": "Setze bei V2 die überprüfte Präzision auf 86 Prozent und lasse den Recall unverändert.",
+        "check": "V2 erfüllt beide Grenzen und ist ein Freigabekandidat. V1 bleibt als belegte Rückkehrversion verfügbar."
+      }
+    },
+    "requirements": [
+      "Umgang mit Ordnern und Terminalbefehlen, Python 3.12 und eine lokal installierbare MLflow-Umgebung."
+    ],
+    "faq": [
+      {
+        "question": "Was bleibt beim Modellvergleich fest?",
+        "answer": "Der Testdatensatz, die Bewertungsregeln und die vorab festgelegten Mindestwerte."
+      },
+      {
+        "question": "Was bezeichnet der Freigabealias?",
+        "answer": "Er zeigt auf die aktuell freigegebene Version im Register. Die Version selbst bleibt im Verlauf referenzierbar."
+      }
+    ],
+    "durationMinutes": 44,
+    "lessonCount": 25
+  },
+  "comfyui-reproduzierbare-produktbilder-mit-vorlagen": {
+    "seoTitle": "ComfyUI: Reproduzierbare Produktbilder mit Vorlagen",
+    "intro": [
+      "Wer ein Katalogmotiv neu platziert, muss Produktdetails und Markierungen erhalten. Deshalb hältst du fest, welche Fläche geändert werden darf und welche Eingaben unverändert in den Workflow gehören.",
+      "Im Kurs führst du zwei kontrollierte Bildläufe aus, prüfst die Maskengrenze und sicherst Modellstand, Eingaben und Abnahmebogen für eine spätere Wiederholung."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-workflow-vorbereiten",
+        "title": "Workflow vorbereiten",
+        "copy": "Öffne die Vorlage und ordne Referenzbild, Zielmaske und Modell eindeutig zu."
+      },
+      {
+        "anchor": "kursabschnitt-varianten-vergleichbar-machen",
+        "title": "Varianten vergleichbar machen",
+        "copy": "Ändere gezielt nur einen vorgesehenen Parameter und sichere die übrigen Einstellungen."
+      },
+      {
+        "anchor": "kursabschnitt-produktbereich-abnehmen",
+        "title": "Produktbereich abnehmen",
+        "copy": "Kontrolliere Änderungen an der Maskenkante und protokolliere Bildfehler zusammen mit dem Workflow."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Produktbildvarianten mit einer Maskenregel abnehmen",
+      "brief": "Im fiktiven Auftrag darf sich nur der Hintergrund ändern. Prüfe zwei Ausgaben bei gleichem Ausgangsbild.",
+      "input": "Probe A zeigt 1.220 veränderte Hintergrundpixel und 0 veränderte Produktpixel. Probe B zeigt 1.210 Hintergrundpixel und 8 geänderte Produktpixel am Logo.",
+      "steps": [
+        "Prüfe jede Probe auf Veränderungen im Produktbereich.",
+        "Markiere die Probe mit geänderten Produktpixeln zur Nacharbeit.",
+        "Wiederhole nach der Korrektur die gleiche Maskenprüfung und halte andere Prüfkriterien separat fest."
+      ],
+      "result": "A erfüllt die Regel für den Produktbereich. B fällt wegen acht geänderter Produktpixel durch.",
+      "extension": {
+        "task": "Setze nach einer korrigierten Maske bei B die geänderten Produktpixel auf 0.",
+        "check": "B erfüllt jetzt diese Maskenregel. Andere Bildfehler prüfst du weiterhin einzeln."
+      }
+    },
+    "requirements": [
+      "Grundkenntnisse im Umgang mit Dateien. Für die eigenen Renderläufe sind ComfyUI und das im Kurs verlinkte lokale Modell nötig."
+    ],
+    "faq": [
+      {
+        "question": "Warum speichere ich Einstellungen und Modellstand?",
+        "answer": "Sie helfen, den geprüften Renderlauf später mit den gleichen Voraussetzungen zu wiederholen."
+      },
+      {
+        "question": "Was passiert, wenn sich das Logo im Produktbereich ändert?",
+        "answer": "Der betroffene Lauf wird zurückgestellt und die Maske an der Fundstelle überprüft."
+      }
+    ],
+    "durationMinutes": 42,
+    "lessonCount": 23
+  },
+  "ki-bildnachweise-mit-c2pa-lesen-und-prufen": {
+    "seoTitle": "KI-Bildnachweise mit C2PA lesen und prüfen",
+    "intro": [
+      "Ein Manifest kann zu einer konkreten Datei passen, ohne jede Aussage über das Bild zu belegen. Signatur, Bindung und Vertrauen in das verwendete Zertifikat beantworten jeweils eine andere Frage.",
+      "Im Kurs liest du eingebettete und externe Nachweise mit einem lokalen Python-Werkzeug. Für fehlende oder unpassende Belege schreibst du auf, welcher Prüfpunkt offen ist."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-nachweise-lesen",
+        "title": "Nachweise lesen",
+        "copy": "Untersuche die zur Datei verfügbare Manifestkette und ordne darin aufgeführte Bearbeitungsschritte ein."
+      },
+      {
+        "anchor": "kursabschnitt-integritat-und-vertrauen-prufen",
+        "title": "Integrität und Vertrauen prüfen",
+        "copy": "Halte Signatur, Dateibindung und den Zertifikatsbefund als getrennte Prüffelder fest."
+      },
+      {
+        "anchor": "kursabschnitt-befund-ubergeben",
+        "title": "Befund übergeben",
+        "copy": "Beschreibe offene Herkunftsfragen und unterscheide einen fehlenden Nachweis von einer ungültigen Zuordnung."
+      }
+    ],
+    "practice": {
+      "title": "Nachweisstatus und Bildinhalt getrennt einordnen",
+      "brief": "Arbeite mit drei ausdrücklich fiktiven Prüfergebnissen.",
+      "input": "A: Signatur und Dateibindung gültig. B: Bindung ungültig. C: kein Nachweis auffindbar.",
+      "steps": [
+        "Notiere zu jedem Bild den beobachteten technischen Status.",
+        "Trenne gültige Dateibindung, ungültige Zuordnung und fehlenden Nachweis.",
+        "Formuliere pro Fall, welche Frage zur Herkunft oder zur Aussage offen bleibt."
+      ],
+      "result": "A hat eine gültige Signatur und Bindung. B braucht Klärung. Bei C ist die Herkunft offen. Die Bildaussage ist in allen drei Fällen eine separate Prüfung.",
+      "extension": {
+        "task": "Für B werden nach erneuter Zuordnung gültige Signatur und Bindung nachgewiesen.",
+        "check": "Der technische Befund zu B ändert sich. Die inhaltliche Bildaussage bleibt gesondert zu prüfen."
+      }
+    },
+    "requirements": [
+      "Python 3.12 und einfache Kenntnisse der Kommandozeile. Internetzugang ist beim ersten Bezug der Übungsproben nötig."
+    ],
+    "faq": [
+      {
+        "question": "Beweist ein gültiger Nachweis jede Bildaussage?",
+        "answer": "Er dokumentiert die geprüften Angaben zur Datei. Ob die inhaltliche Aussage zutrifft, braucht eine eigene Quellenprüfung."
+      },
+      {
+        "question": "Wie behandle ich ein Bild ohne Nachweis?",
+        "answer": "Die Herkunft bleibt offen. Der fehlende Nachweis erlaubt für sich allein keine Aussage darüber, wie das Bild entstanden ist."
+      }
+    ],
+    "durationMinutes": 44,
+    "lessonCount": 21
+  },
+  "trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer": {
+    "seoTitle": "Trainiere mit Hugging Face einen kleinen Bildklassifizierer",
+    "intro": [
+      "Ein Materialstück aus zwei Blickwinkeln ergibt zwei Fotos, bleibt aber dieselbe Quelle. Gelangen diese Ansichten in unterschiedliche Datensätze, kann der Test eine zu gute Trefferquote vortäuschen.",
+      "Im Kurs gruppierst du Ansichten, trainierst eine Klassifikationsschicht auf einem versionierten Merkmalsextraktor und protokollierst Verwechslungen zwischen Holz, Karton und Stoff an neuen Bildern."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-materialstucke-sauber-trennen",
+        "title": "Materialstücke sauber trennen",
+        "copy": "Ordne mehrere Aufnahmen eines Stücks derselben Datenpartition zu und friere den Blindtest ein."
+      },
+      {
+        "anchor": "kursabschnitt-klassifikationskopf-trainieren",
+        "title": "Klassifikationskopf trainieren",
+        "copy": "Nutze die Modellmerkmale als Eingabe und bestimme eine Entscheidungsschwelle an den Validierungsdaten."
+      },
+      {
+        "anchor": "kursabschnitt-fehlzuordnungen-untersuchen",
+        "title": "Fehlzuordnungen untersuchen",
+        "copy": "Lies die Konfusionsmatrix und zeige anhand einzelner Testbilder, welche Klassen das Modell verwechselt."
+      }
+    ],
+    "practice": {
+      "title": "Einen Bildklassifizierer mit vier unabhängigen Bildern prüfen",
+      "brief": "Lies Soll- und Modellklasse für jede ID in derselben Reihenfolge.",
+      "input": "P1 Holz, P2 Holz, P3 Karton, P4 Karton. Vorhersagen in derselben Reihenfolge: Holz, Karton, Karton, Karton.",
+      "steps": [
+        "Vergleiche pro ID die Sollklasse mit der angegebenen Vorhersage.",
+        "Zähle richtige Klassen und notiere Soll- und Istklasse des Fehlers.",
+        "Berechne die Quote mit vier Bildern als Nenner und wiederhole den Vergleich mit der Änderung."
+      ],
+      "result": "Drei von vier stimmen. P2 ist die Verwechslung Holz → Karton.",
+      "extension": {
+        "task": "Ersetze bei P2 die Vorhersage durch Holz.",
+        "check": "Vier von vier sind korrekt. Das Ergebnis gilt für diese vier unabhängigen Bilder."
+      }
+    },
+    "requirements": [
+      "Python-Grundkenntnisse und Kommandozeile, Python 3.12 und Internet für den ersten Modell- und Paketbezug."
+    ],
+    "faq": [
+      {
+        "question": "Warum trenne ich nach Materialstück und nicht pro Foto?",
+        "answer": "Mehrere Blickwinkel würden sonst Informationen über dasselbe Stück vom Training in den Test tragen."
+      },
+      {
+        "question": "Was zeigt die kostenlose Arbeitsprobe?",
+        "answer": "Du prüfst vier fertige Vorhersagen gegen den Sollwert. Training und Schwellenwahl gehören zum vollständigen Kurs."
+      }
+    ],
+    "durationMinutes": 43,
+    "lessonCount": 21
+  },
+  "spring-ai-lokal-eine-robuste-java-app-anbinden": {
+    "seoTitle": "Spring AI lokal: Eine robuste Java-App anbinden",
+    "intro": [
+      "Eine Java-Anwendung kann auch bei einem erreichbaren Modelldienst ein unbrauchbares Ergebnis erhalten. Leerer Inhalt, fehlendes Modell und ein überschrittenes Zeitlimit brauchen getrennte Statusmeldungen.",
+      "Im Kurs prüfst du sowohl die Ausgabeform als auch den Rückbezug auf die ursprüngliche Meldung. Nach einer simulierten Störung spielst du denselben Fall erneut durch und dokumentierst die Wiederherstellung."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-lokalen-aufruf-anbinden",
+        "title": "Lokalen Aufruf anbinden",
+        "copy": "Richte in Spring AI den Modellaufruf ein und halte einen gültigen Referenzfall fest."
+      },
+      {
+        "anchor": "kursabschnitt-antwort-fachlich-abnehmen",
+        "title": "Antwort fachlich abnehmen",
+        "copy": "Prüfe das Format und die Fundstelle, bevor eine Empfehlung weiterverarbeitet wird."
+      },
+      {
+        "anchor": "kursabschnitt-storungen-unterscheiden",
+        "title": "Störungen unterscheiden",
+        "copy": "Teste Zeitlimit und Nichterreichbarkeit separat und wiederhole einen Fall nach der Wiederherstellung."
+      }
+    ],
+    "practice": {
+      "title": "Drei Zustände eines lokalen Modellaufrufs abgleichen",
+      "brief": "Ordne drei Antworten einer klaren Anwendungsreaktion zu.",
+      "input": "A liefert belegten Text. B meldet technisch Erfolg, enthält aber keinen Text. C läuft über das Zeitlimit.",
+      "steps": [
+        "Ordne A der fachlich verwendbaren Antwort zu.",
+        "Bestimme für B, warum trotz technischem Erfolg eine Rückfrage nötig ist.",
+        "Halte für C einen eigenen Fehlerstatus fest und prüfe die Reaktion bei Korrektur von B."
+      ],
+      "result": "A gibt den geprüften Text aus. B meldet eine leere Antwort zur Prüfung. C liefert einen Timeout-Hinweis.",
+      "extension": {
+        "task": "Gib B diesmal einen kurzen gültigen und belegten Text.",
+        "check": "B gibt den Text aus. C bleibt ein Timeout."
+      }
+    },
+    "requirements": [
+      "Java-Grundlagen, Java 21, Maven und Ollama. Python 3 kommt für die kontrollierten Fehlersituationen zum Einsatz."
+    ],
+    "faq": [
+      {
+        "question": "Wieso genügt ein erfolgreicher HTTP-Status nicht?",
+        "answer": "Er sagt, dass eine Antwort übertragen wurde. Ob sie verwendbaren Inhalt hat, muss die Anwendung eigens prüfen."
+      },
+      {
+        "question": "Muss für die Website-Probe Java laufen?",
+        "answer": "Die drei Zustände lassen sich auf Papier oder im Browser zuordnen. Der Kurs setzt die Fälle in Java um."
+      }
+    ],
+    "durationMinutes": 47,
+    "lessonCount": 21
+  },
+  "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten": {
+    "seoTitle": "KI für Scan-PDFs: Lesereihenfolge und Tabellen retten",
+    "intro": [
+      "Bei einem zweispaltigen Beleg kann eine OCR-Ausgabe die Zeilen in falscher Reihenfolge liefern. Einzelne Ziffern, Dezimaltrennzeichen oder Einheiten können trotz lesbarem Text abweichen.",
+      "Im Kurs führst du OCR lokal aus, ordnest die gefundenen Wörter nach Position und hältst jede Korrektur mit Seite und Feld fest. Du übergibst einen lesbaren Text und eine nachvollziehbare CSV."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-rohdaten-gewinnen",
+        "title": "Rohdaten gewinnen",
+        "copy": "Rastere den Scan und prüfe Text, Seite sowie Wortpositionen in der Ausgabe."
+      },
+      {
+        "anchor": "kursabschnitt-spalten-und-tabelle-ordnen",
+        "title": "Spalten und Tabelle ordnen",
+        "copy": "Rekonstruiere die Leserichtung anhand der Positionen. Gleiche die Tabellenwerte an den sichtbaren Feldern ab."
+      },
+      {
+        "anchor": "kursabschnitt-korrekturen-dokumentieren",
+        "title": "Korrekturen dokumentieren",
+        "copy": "Speichere Text, CSV und die konkret am Original kontrollierten Stellen."
+      }
+    ],
+    "practice": {
+      "title": "Aus einem Scan zwei Tabellenzeilen rekonstruieren",
+      "brief": "Nutze die fiktive visuelle Abschrift als Referenz für den OCR-Entwurf.",
+      "input": "Links steht „Anfrage“, rechts „Antwort“. Darunter stehen R-18 mit Menge 2 und R-19 mit Menge 5. Der OCR-Entwurf vertauscht Spalten und liest R-19 als R-191.",
+      "steps": [
+        "Schreibe die Spalten in der Leserichtung links nach rechts auf.",
+        "Korrigiere die zweite ID anhand der Vorlage und übernimm die Zahlen von derselben Zeile.",
+        "Addiere die Mengen und rechne nach der Änderung der zweiten Menge erneut."
+      ],
+      "result": "Die Leserichtung lautet Anfrage, Antwort, Tabelle. Die IDs sind R-18 und R-19. Die Mengen ergeben 7.",
+      "extension": {
+        "task": "Ändere im Original die sichtbare Menge für R-19 auf 6.",
+        "check": "Die neue Summe ist 8. Die korrigierte ID bleibt R-19."
+      }
+    },
+    "requirements": [
+      "Datei- und Terminalgrundlagen, Node.js, Python 3 und ein PDF-Rasterwerkzeug. Modell und benötigte Pakete einmalig laden."
+    ],
+    "faq": [
+      {
+        "question": "Welche Reihenfolge gilt bei zwei Spalten?",
+        "answer": "Bestimme sie anhand des sichtbaren Layouts. Die Reihenfolge der OCR-Zeilen ist ein eigener Prüfpunkt."
+      },
+      {
+        "question": "Warum soll ich IDs als Text behalten?",
+        "answer": "Eine Kennung bezeichnet einen Eintrag. Zahlenoperationen dürfen ihre Schreibweise nicht verändern."
+      }
+    ],
+    "durationMinutes": 53,
+    "lessonCount": 26
+  },
+  "qdrant-fur-katalogsuche-trefferqualitat-messen": {
+    "seoTitle": "Qdrant für Katalogsuche: Trefferqualität messen",
+    "intro": [
+      "Bei Ersatzteilen reicht eine ähnliche Produktbeschreibung oft nicht. Ein Treffer muss auch zum Auftrag passen, etwa genau die Modellnummer oder die verfügbare Ausführung enthalten.",
+      "Im Kurs indexierst du fiktive Katalogdaten lokal, kombinierst Suchsignale und legst pro Suchauftrag die richtigen Ergebnisse fest. Damit kannst du eine Änderung an Rangfolge oder Filtern mit konkreten Fehlertreffern beurteilen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-solltreffer-vorab-festlegen",
+        "title": "Solltreffer vorab festlegen",
+        "copy": "Definiere für jede Suchanfrage die gewünschten Artikel und trenne Modellnummer, Familie und Verfügbarkeit."
+      },
+      {
+        "anchor": "kursabschnitt-suchvarianten-vergleichen",
+        "title": "Suchvarianten vergleichen",
+        "copy": "Führe die dichte, lexikalische und kombinierte Suche gegen denselben Katalogstand aus."
+      },
+      {
+        "anchor": "kursabschnitt-rangqualitat-beurteilen",
+        "title": "Rangqualität beurteilen",
+        "copy": "Berechne eine Trefferkennzahl für dieselbe Ranggrenze und dokumentiere einen Negativfall."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Suchläufe anhand derselben Solltreffer vergleichen",
+      "brief": "Die beiden Läufe erhalten denselben Auftrag. Werte die ersten zwei Positionen aus.",
+      "input": "A und C sind relevant. Lauf 1 gibt A, B aus. Lauf 2 gibt C, A aus.",
+      "steps": [
+        "Schreibe die Sollmenge A und C auf.",
+        "Markiere in jeder Rangliste die Ergebnisse aus der Sollmenge.",
+        "Teile die Zahl markierter Treffer je Lauf durch die Zahl relevanter Artikel."
+      ],
+      "result": "Lauf 1 findet 1 von 2 relevanten Einträgen, also 50 Prozent. Lauf 2 findet 2 von 2, also 100 Prozent.",
+      "extension": {
+        "task": "Ersetze im zweiten Lauf A durch D.",
+        "check": "Beide Läufe finden jetzt 1 von 2 relevanten Einträgen, jeweils 50 Prozent."
+      }
+    },
+    "requirements": [
+      "Grundkenntnisse in Python und JSON, PC oder Mac und einmaliger Modellbezug. Die Übungen nutzen den lokalen Qdrant-Client."
+    ],
+    "faq": [
+      {
+        "question": "Was bedeutet Recall@2 in der Übung?",
+        "answer": "Der Anteil aller vorab als relevant festgelegten Einträge, der in den ersten zwei Ergebnissen vorkommt."
+      },
+      {
+        "question": "Brauche ich einen externen Suchserver?",
+        "answer": "Für den eigentlichen Kurs genügt der lokale Modus des Qdrant-Clients. Die Website-Probe vergleicht fertige Ranglisten."
+      }
+    ],
+    "durationMinutes": 68,
+    "lessonCount": 30
+  },
+  "lokale-ki-schreibt-untertitel-fur-deutsche-videos": {
+    "seoTitle": "Lokale KI schreibt Untertitel für deutsche Videos",
+    "intro": [
+      "Eine automatische Abschrift kann einen gut klingenden Satz liefern und dabei die falsche Uhrzeit einsetzen. Sobald Zahlen oder Fachbegriffe eine Entscheidung beeinflussen, brauchst du die zugehörige Stelle der Aufnahme.",
+      "Im Kurs transkribierst du mit Whisper.cpp und prüfst die Einblendungen im Player. Du übergibst dieselbe geprüfte Folge als SRT und WebVTT zusammen mit einem nachvollziehbaren Prüfprotokoll."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-ausgangston-vorbereiten",
+        "title": "Ausgangston vorbereiten",
+        "copy": "Verwende eine freigegebene Aufnahme und lege fest, welche Stellen fachlich geprüft werden."
+      },
+      {
+        "anchor": "kursabschnitt-text-und-zeit-abgleichen",
+        "title": "Text und Zeit abgleichen",
+        "copy": "Verifiziere Zahlen und Fachbegriffe am Ton und passe die Grenzen der Textblöcke an."
+      },
+      {
+        "anchor": "kursabschnitt-beide-dateien-abnehmen",
+        "title": "Beide Dateien abnehmen",
+        "copy": "Öffne SRT und WebVTT im vorgesehenen Ablauf und prüfe eine kritische Stelle bei normaler Wiedergabe."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Untertitel mit Zeitmarken und Originaltext prüfen",
+      "brief": "Vergleiche die Aussage und den Zeitpunkt getrennt.",
+      "input": "Fiktive Vorlage: 0–3 s „Treffen ist freitags.“ und 3–6 s „Beginn um zehn Uhr.“ Im Entwurf steht in der zweiten Zeile „zwölf Uhr“.",
+      "steps": [
+        "Gleiche bei beiden Zeitblöcken die Wörter mit der Vorlage ab.",
+        "Korrigiere im zweiten Block die Uhrzeit und lasse die erste Zeile unverändert.",
+        "Prüfe, ob die zweite Einblendung vor dem Ende der ersten beginnt."
+      ],
+      "result": "Der erste Untertitel bleibt erhalten. Der zweite nennt ab 3 s zehn Uhr.",
+      "extension": {
+        "task": "Setze den Beginn des zweiten Untertitels auf 2,5 s.",
+        "check": "Der zweite Untertitel überschneidet sich um 0,5 s mit dem ersten."
+      }
+    },
+    "requirements": [
+      "PC oder Mac, installierbares Whisper.cpp und ein einmalig heruntergeladenes Sprachmodell. Browser zum Prüfen, optional Python ab 3.10."
+    ],
+    "faq": [
+      {
+        "question": "Brauche ich für die Website-Probe ein installiertes Modell?",
+        "answer": "Die zwei fiktiven Transkriptzeilen stehen als Text bereit. Zum eigenen Transkribieren im Kurs richtest du Whisper.cpp ein."
+      },
+      {
+        "question": "Wie erkenne ich eine Überlappung?",
+        "answer": "Eine zweite Einblendung beginnt zu früh, wenn ihre Startzeit unter dem Ende der vorherigen Zeile liegt."
+      }
+    ],
+    "durationMinutes": 51,
+    "lessonCount": 22
+  },
+  "mit-codex-eine-excel-formelprufung-bauen": {
+    "seoTitle": "Mit Codex eine Excel-Formelprüfung bauen",
+    "intro": [
+      "Neue Mengen können eine größere Arbeitssumme erklären. Ein verschobener Zellbezug, ein fester Wert in einer Formelzelle oder eine fehlende Zeile im Summenbereich brauchen eigene Befunde.",
+      "Im Kurs vergleichst du die gespeicherten Arbeitsmappen und erzeugst einen Prüfbericht mit Zelladresse, erwarteter Rechnung und Gegenprobe. Die Korrektur öffnest du nach dem Speichern erneut."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-vergleichsstand-sichern",
+        "title": "Vergleichsstand sichern",
+        "copy": "Halte die beiden Fassungen und die vorgesehene Fachregel fest. Trenne Eingaben, Formeln und gespeicherte Ergebnisse."
+      },
+      {
+        "anchor": "kursabschnitt-zellabweichungen-belegen",
+        "title": "Zellabweichungen belegen",
+        "copy": "Errechne Sollwerte unabhängig von der auffälligen Formel und halte die betroffenen Zellbezüge fest."
+      },
+      {
+        "anchor": "kursabschnitt-auf-einer-kopie-testen",
+        "title": "Auf einer Kopie testen",
+        "copy": "Ändere eine Eingabe oder ergänze eine Zeile und prüfe nach dem Speichern, ob sich das Ergebnis korrekt aktualisiert."
+      }
+    ],
+    "practice": {
+      "title": "Formelabweichung an drei Sollwerten prüfen",
+      "brief": "Finde die fehlerhafte Zeile in einem fiktiven Blatt über eine unabhängige Rechnung.",
+      "input": "Mengen 3, 5 und 0. Sollregel: Menge mal 2. Die geprüfte Fassung liefert 6, 15 und 0.",
+      "steps": [
+        "Rechne jede Menge unabhängig mal 2 und schreibe die drei Sollwerte auf.",
+        "Subtrahiere in jeder Zeile den Sollwert vom angezeigten Istwert.",
+        "Bestimme die abweichende Zeile und wiederhole dort die Rechnung mit der neuen Menge."
+      ],
+      "result": "Nur die zweite Zeile weicht ab. Soll 10, Ist 15, Differenz 5.",
+      "extension": {
+        "task": "Setze in Zeile 2 die Menge auf 4. In der fehlerhaften Zelle wird weiterhin mit 3 multipliziert.",
+        "check": "Soll 8, Ist 12. Die Differenz sinkt von 5 auf 4."
+      }
+    },
+    "requirements": [
+      "Grundkenntnisse in Excel oder einer XLSX-kompatiblen Tabellenanwendung. Codex-Zugang für den eigenen KI-Lauf. Python ab 3.10 ist für den Prüfhelfer optional."
+    ],
+    "faq": [
+      {
+        "question": "Kann ich die Aufgabe ohne Python lösen?",
+        "answer": "Die drei Sollwerte lassen sich mit Papier, Taschenrechner oder Excel prüfen. Python ist im Kurs ein optionaler Prüfhelfer."
+      },
+      {
+        "question": "Reicht die sichtbare Ergebniszahl als Beleg?",
+        "answer": "Vergleiche zusätzlich den Zellbezug und wiederhole die Rechnung mit einer veränderten Eingabe."
+      }
+    ],
+    "durationMinutes": 44,
+    "lessonCount": 23
+  },
+  "llm-anwendungen-mit-opentelemetry-messen": {
+    "seoTitle": "LLM-Anwendungen mit OpenTelemetry messen",
+    "intro": [
+      "Eine lange Wartezeit kann vor dem Modellaufruf entstehen. Erst eine sauber zugeordnete Spur zeigt, ob die Warteschlange, der Modellstart oder die eigentliche Antwort Zeit gekostet hat.",
+      "Im Kurs instrumentierst du einen lokalen JavaScript-Aufruf und trennst belegte Zeitmessungen von Angaben, die der Export nicht enthält. Die Fehlerklasse bleibt auch im nächsten Test nachvollziehbar."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-referenz-erheben",
+        "title": "Referenz erheben",
+        "copy": "Erfasse denselben Modellaufruf zuerst unter kontrollierten Bedingungen und notiere die beobachtete Gesamtdauer."
+      },
+      {
+        "anchor": "kursabschnitt-spuren-verbinden",
+        "title": "Spuren verbinden",
+        "copy": "Ordne Root- und Client-Span über die Kennungen zu und trenne die Zeitanteile, die die Messdaten tatsächlich ausweisen."
+      },
+      {
+        "anchor": "kursabschnitt-fehler-reproduzieren",
+        "title": "Fehler reproduzieren",
+        "copy": "Teste die Wartezeit und das Zeitlimit getrennt und prüfe, ob der Export den erwarteten Fehlerstatus trägt."
+      }
+    ],
+    "practice": {
+      "title": "Laufzeit und Fehler in drei Testspuren unterscheiden",
+      "brief": "Bewerte drei fiktive Spuren nach Status und Zeitbudget.",
+      "input": "T-01 erfolgreich 320 ms. T-02 erfolgreich 710 ms. T-03 Timeout nach 1.500 ms. Ziel: erfolgreiche Aufrufe bis höchstens 800 ms.",
+      "steps": [
+        "Trenne erfolgreiche Spuren und Timeouts nach ihrem Status.",
+        "Vergleiche nur erfolgreiche Aufrufe mit dem vorgegebenen Zeitbudget.",
+        "Notiere Budgettreffer und Fehlermenge getrennt."
+      ],
+      "result": "Zwei von zwei erfolgreichen Aufrufen liegen im Budget. T-03 ist der einzige Timeout.",
+      "extension": {
+        "task": "Setze die Dauer von T-02 auf 900 ms. Belasse seinen Status als erfolgreich.",
+        "check": "Nur noch ein erfolgreicher Aufruf liegt im Budget. Die Anzahl der Timeouts bleibt eins."
+      }
+    },
+    "requirements": [
+      "Grundkenntnisse in JavaScript und im Terminal. Für den Nachbau Node.js und ein kleines lokales Ollama-Modell einrichten."
+    ],
+    "faq": [
+      {
+        "question": "Zählt ein Timeout als langsame erfolgreiche Antwort?",
+        "answer": "Er zählt im Beispiel als Fehler. Die Frist erfolgreicher Aufrufe wird separat ausgewertet."
+      },
+      {
+        "question": "Wie behandle ich fehlende Tokenwerte?",
+        "answer": "Kennzeichne den Wert als unbekannt. Die Zahl null würde eine tatsächlich gemessene Null behaupten."
+      }
+    ],
+    "durationMinutes": 52,
+    "lessonCount": 21
+  },
+  "mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen": {
+    "seoTitle": "Mit ChatGPT Anfragen sortieren und Fehlzuordnungen messen",
+    "intro": [
+      "Eine Anfrage kann ein Gerät erwähnen und trotzdem nur eine Bestandsauskunft verlangen. Für die Zuordnung zählt die erbetene Aktion. Eine Regel für Grenzfälle verhindert, dass ein Stichwort automatisch die Entscheidung bestimmt.",
+      "Im Kurs legst du die Sollklassen vor dem Modelllauf fest. Du vergleichst Ergebnisse über unveränderte Kennungen und prüfst einen separaten Testsatz erst nach der Überarbeitung des Prompts."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-prufsatz-vorbereiten",
+        "title": "Prüfsatz vorbereiten",
+        "copy": "Trenne Beispiele für den Auftrag von unabhängigen Fällen für die Abnahme."
+      },
+      {
+        "anchor": "kursabschnitt-fehler-einzeln-zuordnen",
+        "title": "Fehler einzeln zuordnen",
+        "copy": "Stelle Sollklasse und Modellklasse pro Kennung gegenüber und markiere fehlende oder doppelte Zeilen."
+      },
+      {
+        "anchor": "kursabschnitt-regeln-erproben",
+        "title": "Regeln erproben",
+        "copy": "Ändere eine missverständliche Regel und überprüfe die neue Ausgabe am noch ungesehenen Satz."
+      }
+    ],
+    "practice": {
+      "title": "Vier Anfragen am Soll prüfen",
+      "brief": "Prüfe eine fiktive Modellausgabe. Material bedeutet Nachbestellung, Bestand bedeutet Bestandsauskunft, Technik bedeutet Störung.",
+      "input": "A: Kabel nachbestellen; B: vorhandene Kartons zählen; C: Drucker meldet Fehler; D: „Bitte ansehen“ ohne weitere Angaben. Modell: A Material, B Material, C Technik, D Manuell.",
+      "steps": [
+        "Schreibe die Sollklasse für jede der vier Kennungen auf.",
+        "Vergleiche dieselben Kennungen mit der Modellliste und notiere die betroffene Zeile.",
+        "Berechne die Trefferquote mit vier Fällen als Bezugsmenge."
+      ],
+      "result": "Drei von vier Klassen stimmen. B gehört zu Bestand. D bleibt zur manuellen Prüfung.",
+      "extension": {
+        "task": "Ändere bei B die Anfrage in „Bitte zehn Kartons nachbestellen“ und lasse die Modellausgabe gleich.",
+        "check": "Alle vier Zuordnungen stimmen. B fordert jetzt Material an."
+      }
+    },
+    "requirements": [
+      "Browser, ChatGPT für einen eigenen Modelllauf und bei Bedarf Python ab 3.9 für die optionale Auswertung. Mit den enthaltenen Antworten lässt sich auch ohne Modell rechnen."
+    ],
+    "faq": [
+      {
+        "question": "Wann ist „manuell prüfen“ eine gute Klasse?",
+        "answer": "Wenn die erbetene Aktion fehlt oder zwei Regeln gleich plausibel sind, dokumentierst du die Unklarheit."
+      },
+      {
+        "question": "Wie bewerte ich fehlende IDs?",
+        "answer": "Halte sie separat fest. Die fehlenden Fälle bleiben Teil der vorab festgelegten Bezugsmenge."
+      }
+    ],
+    "durationMinutes": 37,
+    "lessonCount": 14
+  },
+  "mit-codex-einen-kalender-konfliktprufer-bauen": {
+    "seoTitle": "Mit Codex einen Kalender-Konfliktprüfer bauen",
+    "intro": [
+      "Zwei Termine für denselben Raum können auf den ersten Blick kollidieren. Ausschlaggebend ist, ob sich ihre Zeitintervalle tatsächlich schneiden. Start, Ende und der Zeitoffset müssen beim Import erhalten bleiben.",
+      "Im Kurs legst du Sollfälle vor der Änderung fest. Anschließend prüfst du die ausgegebene Paarung, Dauer und Fehlerbehandlung unabhängig an einer kleinen Testdatei."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-kalenderdaten-lesen",
+        "title": "Kalenderdaten lesen",
+        "copy": "Übernimm feste Termin-IDs, Ressourcennamen und explizite Zeitoffsets aus dem Export."
+      },
+      {
+        "anchor": "kursabschnitt-konflikte-berechnen",
+        "title": "Konflikte berechnen",
+        "copy": "Vergleiche den späteren Startzeitpunkt mit dem früheren Endzeitpunkt und trenne Grenzkontakt von Überschneidung."
+      },
+      {
+        "anchor": "kursabschnitt-ausgabe-abnehmen",
+        "title": "Ausgabe abnehmen",
+        "copy": "Prüfe den JSON-Befund und wiederhole einen eigens gewählten Grenzfall nach dem Codex-Lauf."
+      }
+    ],
+    "practice": {
+      "title": "Zwei Konfliktregeln für einen Raumbuchungskalender prüfen",
+      "brief": "Verwende für die vier Termine denselben Zeitoffset. Gesucht sind Konflikte je Raum, jeweils mit Dauer.",
+      "input": "A Raum R1 09:00–09:30; B R1 09:30–10:00; C R1 09:20–09:40; D R2 09:20–09:40. Zeiten jeweils UTC+01:00.",
+      "steps": [
+        "Vergleiche je Paar zuerst die Ressource und dann die Zeitintervalle.",
+        "Berechne für passende Räume das spätere Start- und das frühere Enddatum.",
+        "Notiere beide IDs und die Minuten für jedes Paar mit positiver Dauer."
+      ],
+      "result": "A/C überschneiden sich 10 Minuten, B/C ebenfalls 10 Minuten. A/B berühren sich nur. D liegt in einem anderen Raum.",
+      "extension": {
+        "task": "Verschiebe C auf 10:00–10:20 im Raum R1.",
+        "check": "Kein Paar überschneidet sich. C beginnt genau beim Ende von B."
+      }
+    },
+    "requirements": [
+      "Python ab 3.11 für die Kursbeispiele. Für einen eigenen KI-Lauf sind die Codex-CLI und ein eingerichteter Zugang nötig."
+    ],
+    "faq": [
+      {
+        "question": "Sind direkt aufeinanderfolgende Termine ein Konflikt?",
+        "answer": "Bei der geübten Regel zählen nur Überschneidungen mit positiver Dauer."
+      },
+      {
+        "question": "Brauche ich Codex für die kostenlose Probe?",
+        "answer": "Die vier Zeitangaben kannst du direkt im Browser abgleichen. Der Kurs zeigt den eigenen Codex-Lauf am Python-Werkzeug."
+      }
+    ],
+    "durationMinutes": 36,
+    "lessonCount": 14
   }
 }

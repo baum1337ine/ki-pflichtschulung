@@ -4,8 +4,160 @@
   <title>Neue KI-Kurse bei KI-Pflichtschulung</title>
   <link rel="self" href="https://ki-pflichtschulung.online/kurse.atom"/>
   <link href="https://ki-pflichtschulung.online/kurse/neu/"/>
-  <updated>2026-12-05T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-release-kommunikation-aus-git-wird-ein-anderungsblatt/</id>
+    <title>KI-Release-Kommunikation: Aus Git wird ein Änderungsblatt</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-release-kommunikation-aus-git-wird-ein-anderungsblatt/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Schreibe ein prüfbares Änderungsblatt aus Git und unterscheide belegte Änderungen vom tatsächlich getesteten Umfang.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/chatgpt-fur-umfragen-offene-antworten-sauber-codieren/</id>
+    <title>ChatGPT für Umfragen: Offene Antworten sauber codieren</title>
+    <link href="https://ki-pflichtschulung.online/kurse/chatgpt-fur-umfragen-offene-antworten-sauber-codieren/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Codiere offene Umfrageantworten mit einem klaren Codebuch und prüfe Themenhäufigkeiten anhand konkreter Belege.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-produktdaten-shoptexte-und-produktversprechen-belegen/</id>
+    <title>KI-Produktdaten: Shoptexte und Produktversprechen belegen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-produktdaten-shoptexte-und-produktversprechen-belegen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Prüfe Shoptexte an Varianten und Quellenrevisionen und markiere Produktversprechen, für die ein Beleg fehlt.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-lokaler-ki-flachen-in-fotos-messen/</id>
+    <title>Mit lokaler KI Flächen in Fotos messen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-lokaler-ki-flachen-in-fotos-messen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Berechne aus einer entzerrten Referenz und einer lokalen Pixelmaske eine Flächenschätzung mit prüfbarer Abweichung.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-codex-eine-wcag-konforme-epub-ausgabe-prufen/</id>
+    <title>Mit Codex eine WCAG-konforme EPUB-Ausgabe prüfen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-eine-wcag-konforme-epub-ausgabe-prufen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Prüfe ein EPUB auf Lesereihenfolge, Navigation und Alternativtexte. Belege die Korrekturen mit Codex und einer Reader-Probe.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen/</id>
+    <title>Ein KI-Audiomodell für die Geräuschprüfung einsetzen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Bewerte fiktive Geräuschfenster anhand einer Modellschwelle und prüfe auffällige Fälle mit akustischen Belegen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen/</id>
+    <title>n8n im Betrieb: Fehlgeschlagene Läufe wiederherstellen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Finde nach einem n8n-Teilausfall die tatsächlich offenen Vorgänge und wiederhole sie mit überprüfbarem Schlüssel.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-modelle-lokal-mit-mlflow-verwalten/</id>
+    <title>KI-Modelle lokal mit MLflow verwalten</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-modelle-lokal-mit-mlflow-verwalten/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Vergleiche Modellstände in einem lokalen MLflow-Register und belege Freigabe und Rückkehr mit demselben Benchmark.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/comfyui-reproduzierbare-produktbilder-mit-vorlagen/</id>
+    <title>ComfyUI: Reproduzierbare Produktbilder mit Vorlagen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/comfyui-reproduzierbare-produktbilder-mit-vorlagen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Erzeuge kontrollierte Produktbildvarianten in ComfyUI und prüfe, welche Pixel bei einem Hintergrundwechsel verändert wurden.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-bildnachweise-mit-c2pa-lesen-und-prufen/</id>
+    <title>KI-Bildnachweise mit C2PA lesen und prüfen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-bildnachweise-mit-c2pa-lesen-und-prufen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Lies C2PA-Nachweise zu Bildern und dokumentiere Integrität, Vertrauen und ungeklärte Herkunft getrennt.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer/</id>
+    <title>Trainiere mit Hugging Face einen kleinen Bildklassifizierer</title>
+    <link href="https://ki-pflichtschulung.online/kurse/trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Trainiere einen kleinen Bildklassifizierer mit Hugging Face und prüfe unbekannte Materialbilder in einem getrennten Blindtest.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/spring-ai-lokal-eine-robuste-java-app-anbinden/</id>
+    <title>Spring AI lokal: Eine robuste Java-App anbinden</title>
+    <link href="https://ki-pflichtschulung.online/kurse/spring-ai-lokal-eine-robuste-java-app-anbinden/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Binde ein lokales Ollama-Modell mit Spring AI an und trenne gültige Antworten, fachliche Rückfragen und technische Störungen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten/</id>
+    <title>KI für Scan-PDFs: Lesereihenfolge und Tabellen retten</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Rekonstruiere Spalten und Tabellen eines Scan-PDFs aus OCR-Positionen und prüfe Werte am fiktiven Original.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/qdrant-fur-katalogsuche-trefferqualitat-messen/</id>
+    <title>Qdrant für Katalogsuche: Trefferqualität messen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/qdrant-fur-katalogsuche-trefferqualitat-messen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Vergleiche dichte, lexikalische und kombinierte Katalogsuche in Qdrant mit dokumentierten Solltreffern.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/lokale-ki-schreibt-untertitel-fur-deutsche-videos/</id>
+    <title>Lokale KI schreibt Untertitel für deutsche Videos</title>
+    <link href="https://ki-pflichtschulung.online/kurse/lokale-ki-schreibt-untertitel-fur-deutsche-videos/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Erzeuge deutsche Untertitel lokal und prüfe Wörter, Zeitmarken und Lesbarkeit an der Originalaufnahme.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-codex-eine-excel-formelprufung-bauen/</id>
+    <title>Mit Codex eine Excel-Formelprüfung bauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-eine-excel-formelprufung-bauen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Vergleiche zwei XLSX-Versionen, rechne die Sollwerte separat nach und teste auffällige Formeln auf einer Kopie.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/llm-anwendungen-mit-opentelemetry-messen/</id>
+    <title>LLM-Anwendungen mit OpenTelemetry messen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/llm-anwendungen-mit-opentelemetry-messen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Miss einen lokalen Modellaufruf mit OpenTelemetry und trenne erfolgreiche Laufzeiten, Warteschlangen und Zeitlimits.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen/</id>
+    <title>Mit ChatGPT Anfragen sortieren und Fehlzuordnungen messen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Sortiere fiktive Anfragen mit eindeutigen Klassen, miss die Abweichungen und kläre unsichere Fälle manuell.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-codex-einen-kalender-konfliktprufer-bauen/</id>
+    <title>Mit Codex einen Kalender-Konfliktprüfer bauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-einen-kalender-konfliktprufer-bauen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Berechne echte Überschneidungen in einem Kalenderexport und belege das Verhalten eines lokalen Python-Prüfers mit Codex.</summary>
+  </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/kurse/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/</id>
     <title>n8n: Einen KI-Freigabe-Workflow mit Testdaten bauen</title>
@@ -173,37 +325,5 @@
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-04T00:00:00Z</updated>
     <summary>Prüfe fiktive Rollenprofile, Ausschreibungen, aggregierte Teamdaten und Feedback-Entwürfe aus ChatGPT anhand freigegebener Quellen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/</id>
-    <title>Softwaretests mit Codex: Vom Fehler zum Regressionstest</title>
-    <link href="https://ki-pflichtschulung.online/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/"/>
-    <published>2026-12-02T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Reproduziere einen Buchungsfehler, schreibe einen Python-Regressionstest und prüfe den Fix mit Datenvertrag und Browserprobe.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/</id>
-    <title>Ollama im Büro: Dokumente lokal prüfen und belegen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ollama-im-buro-dokumente-lokal-prufen-und-belegen/"/>
-    <published>2026-12-02T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Wähle die gültige Dokumentfassung, teste ein lokales Ollama-Modell und prüfe Antworten an exakten Zitaten.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ki-fur-customer-success-abwanderung-fruh-erkennen/</id>
-    <title>KI für Customer Success: Abwanderung früh erkennen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ki-fur-customer-success-abwanderung-fruh-erkennen/"/>
-    <published>2026-12-02T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Werte Nutzungsrückgänge und Beschwerden mit ChatGPT aus und entwirf ein geprüftes Playbook für die Kundenbindung.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/</id>
-    <title>ChatGPT für Weiterbildung: Lernpfade und Assessments</title>
-    <link href="https://ki-pflichtschulung.online/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/"/>
-    <published>2026-12-02T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Entwickle mit ChatGPT drei adaptive Lernpfade, prüfe die Lernaufgaben und werte den Transfer anhand fiktiver Übungsdaten aus.</summary>
   </entry>
 </feed>
