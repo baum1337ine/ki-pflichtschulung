@@ -40,6 +40,7 @@ CATALOG_PAGE_SIZE = 24
 CATALOG_INDEX = "/kurse/suchindex.json"
 COMPARISON_INDEX = "/kurse/vergleichsdaten.json"
 SITE_STRUCTURE_UPDATED = "2026-12-02"
+HOME_UPDATED = "2026-12-04"
 COURSE_PRESENTATION_UPDATED = "2026-12-05"
 TOPIC_PRESENTATION_UPDATED = "2026-12-05"
 VIDEO_SITEMAP_PATH = "/sitemap-videos.xml"
@@ -3075,10 +3076,16 @@ def generate(courses, topics, portrait):
             [case for case in cases if case["guide"] == guide_path]
         )
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    top_paths = ["/kurse/", "/themen/", "/dozent/", *(topic_path(topic) for topic in topics.values())]
     latest = max(LEARNING_UPDATED, SITE_STRUCTURE_UPDATED, *(course["updated"] for course in courses))
-    urls = [f"  <url><loc>{ORIGIN}/kurse/</loc><lastmod>{latest}</lastmod></url>"]
     newest = max((course["listedOn"] for course in recently_listed(courses)), default=SITE_STRUCTURE_UPDATED)
+    last_course_video_change = max(
+        (course["video"].get("updatedOn", course["video"]["uploadedOn"]) for course in videos),
+        default=WATCH_UPDATED,
+    )
+    urls = [
+        f"  <url><loc>{ORIGIN}/</loc><lastmod>{max(HOME_UPDATED, newest)}</lastmod></url>",
+        f"  <url><loc>{ORIGIN}/kurse/</loc><lastmod>{max(latest, newest)}</lastmod></url>",
+    ]
     urls.append(f"  <url><loc>{ORIGIN}{NEW_COURSES}</loc><lastmod>{newest}</lastmod></url>")
     last_listing_date = max(course.get("listedOn") or SITE_STRUCTURE_UPDATED for course in courses[:CATALOG_PAGE_SIZE])
     for number, start in enumerate(range(CATALOG_PAGE_SIZE, len(courses), CATALOG_PAGE_SIZE), 2):
@@ -3096,13 +3103,15 @@ def generate(courses, topics, portrait):
         ))
         for key, topic in topics.items()
     }
-    last_topic_change["/themen/"] = max(last_topic_change.values())
-    last_topic_change["/dozent/"] = max((
-        PRACTICE_PUBLISHED, *(course["video"].get("updatedOn", course["video"]["uploadedOn"]) for course in videos)
-    ))
-    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{last_topic_change[path]}</lastmod></url>"
-                for path in top_paths[1:])
-    urls.append(f"  <url><loc>{ORIGIN}{COMPARISON}</loc><lastmod>{max(LEARNING_UPDATED, COURSE_PRESENTATION_UPDATED)}</lastmod></url>")
+    instructor_updated = max(PRACTICE_PUBLISHED, newest, last_course_video_change)
+    comparison_updated = max(latest, newest, COURSE_PRESENTATION_UPDATED)
+    urls.extend([
+        f"  <url><loc>{ORIGIN}/themen/</loc><lastmod>{max(last_topic_change.values())}</lastmod></url>",
+        f"  <url><loc>{ORIGIN}/dozent/</loc><lastmod>{instructor_updated}</lastmod></url>",
+    ])
+    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
+                for path, updated in last_topic_change.items())
+    urls.append(f"  <url><loc>{ORIGIN}{COMPARISON}</loc><lastmod>{comparison_updated}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for path in (LEARNING, HELP, *(learning_path(way) for way in ways)))
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
@@ -3132,10 +3141,13 @@ def generate(courses, topics, portrait):
         f'  <url><loc>{ORIGIN}{watch_path(course)}</loc><lastmod>{max(course["video"].get("updatedOn", course["video"]["uploadedOn"]), WATCH_UPDATED)}</lastmod></url>'
         for course in videos
     )
-    urls.extend(f'  <url><loc>{ORIGIN}{article_video_path(video)}</loc><lastmod>{video.get("updated", SITE_STRUCTURE_UPDATED)}</lastmod></url>'
-                for video in article_videos)
-    urls.append(f'  <url><loc>{ORIGIN}/vorschauen/</loc><lastmod>{last_topic_change["/dozent/"]}</lastmod></url>')
-    urls.extend(f'  <url><loc>{ORIGIN}{demo_path(video)}</loc><lastmod>{video["uploadedOn"]}</lastmod></url>' for video in demos)
+    article_video_dates = {article_video_path(video): max(video["uploadedOn"], video.get("updated", SITE_STRUCTURE_UPDATED))
+                           for video in article_videos}
+    demo_dates = {demo_path(video): video["uploadedOn"] for video in demos}
+    video_index_updated = max(WATCH_UPDATED, last_course_video_change, *article_video_dates.values(), *demo_dates.values())
+    urls.append(f'  <url><loc>{ORIGIN}/vorschauen/</loc><lastmod>{video_index_updated}</lastmod></url>')
+    urls.extend(f'  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>'
+                for path, updated in (*article_video_dates.items(), *demo_dates.items()))
     outputs["sitemap.xml"] = replace_generated(
         sitemap, "  <!-- Kurskatalog Start -->", "  <!-- Kurskatalog Ende -->", "\n".join(urls)
     )
