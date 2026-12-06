@@ -7,6 +7,22 @@
   <updated>2026-12-06T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
   <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen/</id>
+    <title>KI-Modelle paketieren: Modellkarten, Lizenzen und Prüfsummen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Mit Python ein lokales Modellpaket bauen, Dateien am Manifest prüfen und offene Lizenznachweise in der Modellkarte festhalten.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/lokale-ki-mit-open-webui-ein-schulungslabor-einrichten/</id>
+    <title>Lokale KI mit Open WebUI: Ein Schulungslabor einrichten</title>
+    <link href="https://ki-pflichtschulung.online/kurse/lokale-ki-mit-open-webui-ein-schulungslabor-einrichten/"/>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary>Ein lokales Open-WebUI-Labor mit Ollama vorbereiten, den Modellzugriff aus der Lernrolle testen und Antworten an fiktiven Originalquellen prüfen.</summary>
+  </entry>
+  <entry>
     <id>https://ki-pflichtschulung.online/kurse/ki-release-kommunikation-aus-git-wird-ein-anderungsblatt/</id>
     <title>KI-Release-Kommunikation: Aus Git wird ein Änderungsblatt</title>
     <link href="https://ki-pflichtschulung.online/kurse/ki-release-kommunikation-aus-git-wird-ein-anderungsblatt/"/>
@@ -309,21 +325,5 @@
     <published>2026-12-03T00:00:00Z</published>
     <updated>2026-12-04T00:00:00Z</updated>
     <summary>Leite Lernplätze aus bestätigten Rollenbelegen ab, rechne Gruppenkosten und Kapazitäten nach und prüfe Vorschläge von ChatGPT.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ki-im-finanzteam-plan-ist-forecast-und-anomalien/</id>
-    <title>KI im Finanzteam: Plan-Ist, Forecast und Anomalien</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ki-im-finanzteam-plan-ist-forecast-und-anomalien/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Prüfe einen fiktiven Monatsabschluss mit ChatGPT, rechne Plan-Ist-Abweichung und Forecast nach und dokumentiere offene Nachmeldungen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ki-im-personalwesen-kompetenzen-und-feedback-prufen/</id>
-    <title>KI im Personalwesen: Kompetenzen und Feedback prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ki-im-personalwesen-kompetenzen-und-feedback-prufen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Prüfe fiktive Rollenprofile, Ausschreibungen, aggregierte Teamdaten und Feedback-Entwürfe aus ChatGPT anhand freigegebener Quellen.</summary>
   </entry>
 </feed>

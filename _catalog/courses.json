@@ -1,5 +1,37 @@
 [
   {
+    "id": 7483937,
+    "slug": "ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen",
+    "topic": "entwicklung",
+    "title": "KI-Modelle paketieren: Modellkarten, Lizenzen und Prüfsummen",
+    "referralCode": "85B782CF134111DFFF8A",
+    "description": "Mit Python ein lokales Modellpaket bauen, Dateien am Manifest prüfen und offene Lizenznachweise in der Modellkarte festhalten.",
+    "audience": "Entwickler:innen und technische Projektverantwortliche, die kleine Modelle nachvollziehbar bereitstellen oder abnehmen möchten",
+    "goals": [
+      "Zwei lokale Python-Builds erzeugen und Modellartefakt, Quellcode, Trainingsbeispiele und Prüfsätze getrennt übergeben.",
+      "Eine veränderte oder fehlende Datei am Manifest erkennen und Ausgaben mit bekannten und neuen Prüfsätzen vergleichen.",
+      "Eine beobachtete Modellgrenze belegen, Herkunft und Nutzung dokumentieren und offene Nachweise für die Übergabe kennzeichnen."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7483741,
+    "slug": "lokale-ki-mit-open-webui-ein-schulungslabor-einrichten",
+    "topic": "entwicklung",
+    "title": "Lokale KI mit Open WebUI: Ein Schulungslabor einrichten",
+    "referralCode": "50E06747EB3D1D56A638",
+    "description": "Ein lokales Open-WebUI-Labor mit Ollama vorbereiten, den Modellzugriff aus der Lernrolle testen und Antworten an fiktiven Originalquellen prüfen.",
+    "audience": "Technisch orientierte Trainer:innen, IT-Verantwortliche und Lernende, die mit Ollama eine lokale Übungsumgebung nachvollziehbar einrichten wollen",
+    "goals": [
+      "Open WebUI mit eigener Datenablage und einem lokal verfügbaren Ollama-Modell auf dem Unterrichtsrechner vorbereiten.",
+      "Mit denselben Testschritten überprüfen, ob der passende Unterrichtseintrag sichtbar und sein Basismodell nutzbar ist.",
+      "Eine sichtbare Modellantwort mit der Quelle vergleichen und Erreichbarkeit, Modellzugriff und fachlichen Befund getrennt dokumentieren."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
     "id": 7483037,
     "slug": "ki-release-kommunikation-aus-git-wird-ein-anderungsblatt",
     "topic": "entwicklung",
