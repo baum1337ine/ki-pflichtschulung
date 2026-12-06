@@ -1,5 +1,309 @@
 [
   {
+    "id": 7483037,
+    "slug": "ki-release-kommunikation-aus-git-wird-ein-anderungsblatt",
+    "topic": "entwicklung",
+    "title": "KI-Release-Kommunikation: Aus Git wird ein Änderungsblatt",
+    "referralCode": "1D8A1A2889E2793CAE37",
+    "description": "Schreibe ein prüfbares Änderungsblatt aus Git und unterscheide belegte Änderungen vom tatsächlich getesteten Umfang.",
+    "audience": "Produktteams, Entwickler und technische Redaktionen, die verständliche Freigabetexte aus überprüfbaren Softwareänderungen ableiten.",
+    "goals": [
+      "Wähle Anfangs- und Zieltag und vergleiche Commit-Historie mit dem endgültigen Dateibaum.",
+      "Erzeuge den Export beider Stände und halte pro sichtbarer Änderung eine Fundstelle fest.",
+      "Korrigiere zu breite Aussagen und trenne Kundentext und interne Prüfinformation."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7482929,
+    "slug": "chatgpt-fur-umfragen-offene-antworten-sauber-codieren",
+    "topic": "chatgpt",
+    "title": "ChatGPT für Umfragen: Offene Antworten sauber codieren",
+    "referralCode": "28C9547D525D0E048575",
+    "description": "Codiere offene Umfrageantworten mit einem klaren Codebuch und prüfe Themenhäufigkeiten anhand konkreter Belege.",
+    "audience": "Workshop-Leitungen und Projektteams, die kleine Bestände offener Rückmeldungen mit Beleg und Bezugsmenge auswerten.",
+    "goals": [
+      "Lege Analyseeinheit, Einschluss und Ausschluss sowie Regeln für Mehrfachcodierung fest.",
+      "Vergleiche Codesätze pro ID und markiere zusätzliche oder fehlende Zuordnungen mit einem Textbeleg.",
+      "Nenne für jede Kategorie die Bezugsmenge und führe offene Grenzfälle eigens auf."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7482679,
+    "slug": "ki-produktdaten-shoptexte-und-produktversprechen-belegen",
+    "topic": "teams",
+    "title": "KI-Produktdaten: Shoptexte und Produktversprechen belegen",
+    "referralCode": "9C9A545023FAA06F4842",
+    "description": "Prüfe Shoptexte an Varianten und Quellenrevisionen und markiere Produktversprechen, für die ein Beleg fehlt.",
+    "audience": "Shopredaktionen und Produktdaten-Teams, die jede überprüfbare Aussage eines KI-Entwurfs gegen die richtige Produktvariante halten wollen.",
+    "goals": [
+      "Ermittle die genaue Artikelkennung und die Gültigkeit der jeweiligen Produktquelle.",
+      "Fordere zu überprüfbaren Entwurfsangaben jeweils eine Belegzeile.",
+      "Halte falsche Werte, veraltete Hinweise und offene Freigaben separat fest."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7482413,
+    "slug": "mit-lokaler-ki-flachen-in-fotos-messen",
+    "topic": "daten",
+    "title": "Mit lokaler KI Flächen in Fotos messen",
+    "referralCode": "3BDEB33D1F8E2CFCFB87",
+    "description": "Berechne aus einer entzerrten Referenz und einer lokalen Pixelmaske eine Flächenschätzung mit prüfbarer Abweichung.",
+    "audience": "Technische Teams und Lernende, die eine lokale Bildmessung gegen bekannte Referenzflächen prüfen wollen.",
+    "goals": [
+      "Verwende die vier Referenzecken und rechne die bekannte Referenzfläche auf die entzerrte Pixelzahl um.",
+      "Ordne Objekt- und Hintergrundpixel zu und kontrolliere die Maskengrenze an einem unabhängigen Foto.",
+      "Vergleiche geschätzte und bekannte Fläche und protokolliere, wann der Messwert zurückgestellt werden muss."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7482237,
+    "slug": "mit-codex-eine-wcag-konforme-epub-ausgabe-prufen",
+    "topic": "entwicklung",
+    "title": "Mit Codex eine WCAG-konforme EPUB-Ausgabe prüfen",
+    "referralCode": "18C0EC3B67DA44F3D643",
+    "description": "Prüfe ein EPUB auf Lesereihenfolge, Navigation und Alternativtexte. Belege die Korrekturen mit Codex und einer Reader-Probe.",
+    "audience": "Technische Redaktionen, kleine Verlage und Teams, die Korrekturen an digitalen Publikationen prüfen oder koordinieren.",
+    "goals": [
+      "Vergleiche Inhaltsverzeichnis, Lesereihenfolge und tatsächliche XHTML-Ziele.",
+      "Ordne Meldungen dem betroffenen Element oder Metadateneintrag zu und begrenze den Korrekturauftrag.",
+      "Öffne die verlinkte Stelle und prüfe Alternativtext sowie die verbleibenden Kriterien."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7481167,
+    "slug": "ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen",
+    "topic": "daten",
+    "title": "Ein KI-Audiomodell für die Geräuschprüfung einsetzen",
+    "referralCode": "89A184874E888D998BFA",
+    "description": "Bewerte fiktive Geräuschfenster anhand einer Modellschwelle und prüfe auffällige Fälle mit akustischen Belegen.",
+    "audience": "Fachkräfte für Qualitätssicherung und technische Abläufe, die eine akustische Modellbewertung fachlich nachprüfen wollen.",
+    "goals": [
+      "Halte Aufnahmebedingungen und die zu beurteilenden Fenster fest.",
+      "Lies Audiokategorie und Energieverteilung getrennt und lege den zu prüfenden Frequenzausschnitt fest.",
+      "Wähle die Grenze an Kalibrierdaten und zähle markierte und übersehene Prüffälle anhand getrennter Daten."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7481017,
+    "slug": "n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen",
+    "topic": "entwicklung",
+    "title": "n8n im Betrieb: Fehlgeschlagene Läufe wiederherstellen",
+    "referralCode": "6FE8A299C3D32C43A754",
+    "description": "Finde nach einem n8n-Teilausfall die tatsächlich offenen Vorgänge und wiederhole sie mit überprüfbarem Schlüssel.",
+    "audience": "Betreiber von n8n-Workflows, die nach einem Teilausfall sicher zwischen bereits gespeicherten und offenen Fällen unterscheiden wollen.",
+    "goals": [
+      "Lies Fehlermeldungen, Items und Zieleinträge. Bestimme, welche Fälle tatsächlich offen sind.",
+      "Nutze denselben stabilen Schlüssel und unterscheide Neuanlage von der Bestätigung eines vorhandenen Eintrags.",
+      "Wiederhole den Stapel in der Testumgebung und prüfe zusätzlich einen Inhaltskonflikt."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7480927,
+    "slug": "ki-modelle-lokal-mit-mlflow-verwalten",
+    "topic": "entwicklung",
+    "title": "KI-Modelle lokal mit MLflow verwalten",
+    "referralCode": "A856A7EB44906A837929",
+    "description": "Vergleiche Modellstände in einem lokalen MLflow-Register und belege Freigabe und Rückkehr mit demselben Benchmark.",
+    "audience": "Technische Fachteams und Entwickler, die Modellstände am gleichen Benchmark beurteilen und eine Freigabe zurücksetzen.",
+    "goals": [
+      "Ordne Version, Artefakt und Messlauf in der lokalen MLflow-Umgebung eindeutig zu.",
+      "Vergleiche dieselben Testfälle und bilde etwa Trefferquote und Präzision auf gleichbleibenden Bezugsgrößen ab.",
+      "Verschiebe einen Alias nach der Prüfung und kontrolliere, ob der Rücksprung den vorherigen Stand lädt."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7480839,
+    "slug": "comfyui-reproduzierbare-produktbilder-mit-vorlagen",
+    "topic": "teams",
+    "title": "ComfyUI: Reproduzierbare Produktbilder mit Vorlagen",
+    "referralCode": "CBA362C9B216AF657F74",
+    "description": "Erzeuge kontrollierte Produktbildvarianten in ComfyUI und prüfe, welche Pixel bei einem Hintergrundwechsel verändert wurden.",
+    "audience": "Produktmarketing, Katalogpflege und Designteams, die Bildvarianten reproduzieren und veränderte Produktbereiche erkennen wollen.",
+    "goals": [
+      "Öffne die Vorlage und ordne Referenzbild, Zielmaske und Modell eindeutig zu.",
+      "Ändere gezielt nur einen vorgesehenen Parameter und sichere die übrigen Einstellungen.",
+      "Kontrolliere Änderungen an der Maskenkante und protokolliere Bildfehler zusammen mit dem Workflow."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7480597,
+    "slug": "ki-bildnachweise-mit-c2pa-lesen-und-prufen",
+    "topic": "compliance",
+    "title": "KI-Bildnachweise mit C2PA lesen und prüfen",
+    "referralCode": "306317D28E01F43F92CA",
+    "description": "Lies C2PA-Nachweise zu Bildern und dokumentiere Integrität, Vertrauen und ungeklärte Herkunft getrennt.",
+    "audience": "Redaktionen und technische Prüfer, die Angaben zur Herkunft und Integrität von Bildern dokumentieren.",
+    "goals": [
+      "Untersuche die zur Datei verfügbare Manifestkette und ordne darin aufgeführte Bearbeitungsschritte ein.",
+      "Halte Signatur, Dateibindung und den Zertifikatsbefund als getrennte Prüffelder fest.",
+      "Beschreibe offene Herkunftsfragen und unterscheide einen fehlenden Nachweis von einer ungültigen Zuordnung."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7480387,
+    "slug": "trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer",
+    "topic": "entwicklung",
+    "title": "Trainiere mit Hugging Face einen kleinen Bildklassifizierer",
+    "referralCode": "4EDAED1C8C241B636761",
+    "description": "Trainiere einen kleinen Bildklassifizierer mit Hugging Face und prüfe unbekannte Materialbilder in einem getrennten Blindtest.",
+    "audience": "Python-Anwender und Data-Science-Einsteiger, die einen Klassifizierer mit getrennten Materialstücken trainieren und testen.",
+    "goals": [
+      "Ordne mehrere Aufnahmen eines Stücks derselben Datenpartition zu und friere den Blindtest ein.",
+      "Nutze die Modellmerkmale als Eingabe und bestimme eine Entscheidungsschwelle an den Validierungsdaten.",
+      "Lies die Konfusionsmatrix und zeige anhand einzelner Testbilder, welche Klassen das Modell verwechselt."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7480181,
+    "slug": "spring-ai-lokal-eine-robuste-java-app-anbinden",
+    "topic": "entwicklung",
+    "title": "Spring AI lokal: Eine robuste Java-App anbinden",
+    "referralCode": "4B00AF89FBA216D3005F",
+    "description": "Binde ein lokales Ollama-Modell mit Spring AI an und trenne gültige Antworten, fachliche Rückfragen und technische Störungen.",
+    "audience": "Java-Entwickler, die einen lokalen Modellaufruf in eine Anwendung einbauen und bei Störungen auf manuelle Prüfung umschalten.",
+    "goals": [
+      "Richte in Spring AI den Modellaufruf ein und halte einen gültigen Referenzfall fest.",
+      "Prüfe das Format und die Fundstelle, bevor eine Empfehlung weiterverarbeitet wird.",
+      "Teste Zeitlimit und Nichterreichbarkeit separat und wiederhole einen Fall nach der Wiederherstellung."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7479923,
+    "slug": "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten",
+    "topic": "daten",
+    "title": "KI für Scan-PDFs: Lesereihenfolge und Tabellen retten",
+    "referralCode": "5C5BF63642EE6078A2D2",
+    "description": "Rekonstruiere Spalten und Tabellen eines Scan-PDFs aus OCR-Positionen und prüfe Werte am fiktiven Original.",
+    "audience": "Fachkräfte, die mehrseitige Belege aus Scans aufbereiten und Zahlen, Einheiten und Tabellen am Original prüfen.",
+    "goals": [
+      "Rastere den Scan und prüfe Text, Seite sowie Wortpositionen in der Ausgabe.",
+      "Rekonstruiere die Leserichtung anhand der Positionen. Gleiche die Tabellenwerte an den sichtbaren Feldern ab.",
+      "Speichere Text, CSV und die konkret am Original kontrollierten Stellen."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7479801,
+    "slug": "qdrant-fur-katalogsuche-trefferqualitat-messen",
+    "topic": "daten",
+    "title": "Qdrant für Katalogsuche: Trefferqualität messen",
+    "referralCode": "A4850C03D9F5E58B4024",
+    "description": "Vergleiche dichte, lexikalische und kombinierte Katalogsuche in Qdrant mit dokumentierten Solltreffern.",
+    "audience": "Entwickler und technisch arbeitende Fachteams, die eine Produkt- oder Ersatzteilsuche mit definierten Solltreffern abnehmen wollen.",
+    "goals": [
+      "Definiere für jede Suchanfrage die gewünschten Artikel und trenne Modellnummer, Familie und Verfügbarkeit.",
+      "Führe die dichte, lexikalische und kombinierte Suche gegen denselben Katalogstand aus.",
+      "Berechne eine Trefferkennzahl für dieselbe Ranggrenze und dokumentiere einen Negativfall."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7479725,
+    "slug": "lokale-ki-schreibt-untertitel-fur-deutsche-videos",
+    "topic": "daten",
+    "title": "Lokale KI schreibt Untertitel für deutsche Videos",
+    "referralCode": "EFB1F57C8F74B65D37F2",
+    "description": "Erzeuge deutsche Untertitel lokal und prüfe Wörter, Zeitmarken und Lesbarkeit an der Originalaufnahme.",
+    "audience": "Personen, die deutschsprachige Schulungs- oder Erklärvideos mit überprüfbaren Untertiteln ausstatten.",
+    "goals": [
+      "Verwende eine freigegebene Aufnahme und lege fest, welche Stellen fachlich geprüft werden.",
+      "Verifiziere Zahlen und Fachbegriffe am Ton und passe die Grenzen der Textblöcke an.",
+      "Öffne SRT und WebVTT im vorgesehenen Ablauf und prüfe eine kritische Stelle bei normaler Wiedergabe."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7479571,
+    "slug": "mit-codex-eine-excel-formelprufung-bauen",
+    "topic": "entwicklung",
+    "title": "Mit Codex eine Excel-Formelprüfung bauen",
+    "referralCode": "6345161944100EA31B93",
+    "description": "Vergleiche zwei XLSX-Versionen, rechne die Sollwerte separat nach und teste auffällige Formeln auf einer Kopie.",
+    "audience": "Excel-Anwender in Operations, Controlling und Teamorganisation, die Änderungen an Arbeitsmappen mit unabhängigen Rechenproben belegen wollen.",
+    "goals": [
+      "Halte die beiden Fassungen und die vorgesehene Fachregel fest. Trenne Eingaben, Formeln und gespeicherte Ergebnisse.",
+      "Errechne Sollwerte unabhängig von der auffälligen Formel und halte die betroffenen Zellbezüge fest.",
+      "Ändere eine Eingabe oder ergänze eine Zeile und prüfe nach dem Speichern, ob sich das Ergebnis korrekt aktualisiert."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7478705,
+    "slug": "llm-anwendungen-mit-opentelemetry-messen",
+    "topic": "entwicklung",
+    "title": "LLM-Anwendungen mit OpenTelemetry messen",
+    "referralCode": "4FBBC5C29C49E92342A4",
+    "description": "Miss einen lokalen Modellaufruf mit OpenTelemetry und trenne erfolgreiche Laufzeiten, Warteschlangen und Zeitlimits.",
+    "audience": "JavaScript-Entwickler und technische Teams, die lange oder abgebrochene lokale Modellaufrufe anhand von Spuren erklären wollen.",
+    "goals": [
+      "Erfasse denselben Modellaufruf zuerst unter kontrollierten Bedingungen und notiere die beobachtete Gesamtdauer.",
+      "Ordne Root- und Client-Span über die Kennungen zu und trenne die Zeitanteile, die die Messdaten tatsächlich ausweisen.",
+      "Teste die Wartezeit und das Zeitlimit getrennt und prüfe, ob der Export den erwarteten Fehlerstatus trägt."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7471483,
+    "slug": "mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen",
+    "topic": "teams",
+    "title": "Mit ChatGPT Anfragen sortieren und Fehlzuordnungen messen",
+    "referralCode": "843184B064B09A6F1E7C",
+    "description": "Sortiere fiktive Anfragen mit eindeutigen Klassen, miss die Abweichungen und kläre unsichere Fälle manuell.",
+    "audience": "Interne Service-, Material- und Betriebsteams, die wiederkehrende Anfragen nach festen Regeln vorsortieren.",
+    "goals": [
+      "Trenne Beispiele für den Auftrag von unabhängigen Fällen für die Abnahme.",
+      "Stelle Sollklasse und Modellklasse pro Kennung gegenüber und markiere fehlende oder doppelte Zeilen.",
+      "Ändere eine missverständliche Regel und überprüfe die neue Ausgabe am noch ungesehenen Satz."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
+    "id": 7470747,
+    "slug": "mit-codex-einen-kalender-konfliktprufer-bauen",
+    "topic": "entwicklung",
+    "title": "Mit Codex einen Kalender-Konfliktprüfer bauen",
+    "referralCode": "1FAACB406130A5B62CE6",
+    "description": "Berechne echte Überschneidungen in einem Kalenderexport und belege das Verhalten eines lokalen Python-Prüfers mit Codex.",
+    "audience": "Codex-Einsteiger, die einen lokalen Kalenderexport prüfen und das Verhalten eines kleinen Python-Werkzeugs selbst abnehmen wollen.",
+    "goals": [
+      "Übernimm feste Termin-IDs, Ressourcennamen und explizite Zeitoffsets aus dem Export.",
+      "Vergleiche den späteren Startzeitpunkt mit dem früheren Endzeitpunkt und trenne Grenzkontakt von Überschneidung.",
+      "Prüfe den JSON-Befund und wiederhole einen eigens gewählten Grenzfall nach dem Codex-Lauf."
+    ],
+    "updated": "2026-12-06",
+    "listedOn": "2026-12-06"
+  },
+  {
     "id": 7267219,
     "slug": "eu-ai-act-ki-schulung-pflichtwissen-praxis",
     "topic": "compliance",

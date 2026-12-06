@@ -1,47 +1,319 @@
 {
-  "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {"level": "praxis"},
-  "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {"level": "praxis", "setup": "browser"},
-  "openai-codex-python-praxisprojekt-von-null-bis-release": {"level": "praxis"},
-  "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {"level": "praxis", "tools": ["chatgpt"]},
-  "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {"level": "praxis"},
-  "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {"level": "praxis"},
-  "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {"level": "praxis"},
-  "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {"level": "praxis"},
-  "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {"level": "praxis"},
-  "ki-fur-customer-success-abwanderung-fruh-erkennen": {"tools": ["chatgpt"]},
-  "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {"tools": ["chatgpt"], "setup": "browser"},
-  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {"tools": ["codex"]},
-  "lokale-ki-mit-ollama-modelle-fair-vergleichen": {"level": "praxis"},
-  "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {"level": "praxis"},
-  "mit-codex-eine-web-app-mehrsprachig-machen": {"level": "praxis"},
-  "mit-codex-eine-api-dokumentation-bauen-und-testen": {"level": "praxis"},
-  "mit-codex-eine-browser-app-offline-bereitstellen": {"level": "praxis"},
-  "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {"level": "praxis"},
-  "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {"level": "einstieg", "tools": ["chatgpt"]},
-  "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {"level": "einstieg", "tools": ["chatgpt"]},
-  "personalplanung-mit-ki-skills-und-lernbudget-prufen": {"level": "einstieg", "tools": ["chatgpt"]},
-  "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {"level": "einstieg", "tools": ["chatgpt"]},
-  "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {"level": "einstieg", "tools": ["chatgpt"]},
-  "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {"setup": "dateien", "tools": ["chatgpt"]},
-  "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {"setup": "browser"},
-  "mit-chatgpt-fachbegriffe-konsistent-verwenden": {"setup": "browser"},
-  "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {"setup": "browser"},
-  "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {"setup": "dateien"},
-  "mit-codex-eine-webseite-auf-barrieren-prufen": {"setup": "browser"},
-  "produktfeedback-mit-chatgpt-priorisieren-und-belegen": {"setup": "dateien"},
-  "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {"setup": "dateien"},
-  "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {"setup": "dateien"},
-  "einen-ki-pilotversuch-im-team-auswerten": {"setup": "dateien"},
-  "mit-chatgpt-zwei-datenlisten-abgleichen": {"setup": "dateien"},
-  "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {"setup": "dateien"},
-  "ki-im-team-einfuhren-kommunikation-mit-chatgpt": {"setup": "dateien"},
-  "interne-schulungen-mit-chatgpt-erstellen": {"setup": "dateien"},
-  "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {"setup": "dateien"},
-  "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {"setup": "browser"},
-  "digitaler-selbstschutz-konten-geld-identitat-sichern": {"setup": "geraet"},
-  "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {"level": "praxis", "setup": "lokal", "tools": ["andere"]},
-  "claude-code-eine-web-app-mit-regressionstests-umbauen": {"level": "praxis", "setup": "lokal", "tools": ["andere"]},
-  "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {"level": "praxis", "setup": "lokal", "tools": ["andere"]},
-  "mit-ki-einen-stockenden-veranderungsprozess-prufen": {"level": "praxis", "setup": "browser", "tools": ["chatgpt"]},
-  "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {"level": "praxis", "setup": "browser", "tools": ["chatgpt"]}
+  "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {
+    "level": "praxis"
+  },
+  "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {
+    "level": "praxis",
+    "setup": "browser"
+  },
+  "openai-codex-python-praxisprojekt-von-null-bis-release": {
+    "level": "praxis"
+  },
+  "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {
+    "level": "praxis",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "mit-codex-sql-abfragen-an-einer-sqlite-datenbank-prufen": {
+    "level": "praxis"
+  },
+  "einen-lokalen-mcp-server-mit-openai-codex-verbinden": {
+    "level": "praxis"
+  },
+  "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
+    "level": "praxis"
+  },
+  "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
+    "level": "praxis"
+  },
+  "mit-codex-und-git-ki-anderungen-prufen-und-zurucknehmen": {
+    "level": "praxis"
+  },
+  "ki-fur-customer-success-abwanderung-fruh-erkennen": {
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung": {
+    "tools": [
+      "chatgpt"
+    ],
+    "setup": "browser"
+  },
+  "ki-agenten-im-buro-mit-freigabepunkten-steuern": {
+    "tools": [
+      "codex"
+    ]
+  },
+  "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
+    "level": "praxis"
+  },
+  "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
+    "level": "praxis"
+  },
+  "mit-codex-eine-web-app-mehrsprachig-machen": {
+    "level": "praxis"
+  },
+  "mit-codex-eine-api-dokumentation-bauen-und-testen": {
+    "level": "praxis"
+  },
+  "mit-codex-eine-browser-app-offline-bereitstellen": {
+    "level": "praxis"
+  },
+  "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
+    "level": "praxis"
+  },
+  "ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen": {
+    "level": "einstieg",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben": {
+    "level": "einstieg",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "personalplanung-mit-ki-skills-und-lernbudget-prufen": {
+    "level": "einstieg",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
+    "level": "einstieg",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-im-personalwesen-kompetenzen-und-feedback-prufen": {
+    "level": "einstieg",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {
+    "setup": "dateien",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {
+    "setup": "browser"
+  },
+  "mit-chatgpt-fachbegriffe-konsistent-verwenden": {
+    "setup": "browser"
+  },
+  "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {
+    "setup": "browser"
+  },
+  "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {
+    "setup": "dateien"
+  },
+  "mit-codex-eine-webseite-auf-barrieren-prufen": {
+    "setup": "browser"
+  },
+  "produktfeedback-mit-chatgpt-priorisieren-und-belegen": {
+    "setup": "dateien"
+  },
+  "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
+    "setup": "dateien"
+  },
+  "mit-chatgpt-einen-30-tage-onboardingplan-erstellen": {
+    "setup": "dateien"
+  },
+  "einen-ki-pilotversuch-im-team-auswerten": {
+    "setup": "dateien"
+  },
+  "mit-chatgpt-zwei-datenlisten-abgleichen": {
+    "setup": "dateien"
+  },
+  "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
+    "setup": "dateien"
+  },
+  "ki-im-team-einfuhren-kommunikation-mit-chatgpt": {
+    "setup": "dateien"
+  },
+  "interne-schulungen-mit-chatgpt-erstellen": {
+    "setup": "dateien"
+  },
+  "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
+    "setup": "dateien"
+  },
+  "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {
+    "setup": "browser"
+  },
+  "digitaler-selbstschutz-konten-geld-identitat-sichern": {
+    "setup": "geraet"
+  },
+  "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "claude-code-eine-web-app-mit-regressionstests-umbauen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "mit-chatgpt-entscheidungen-und-annahmen-dokumentieren": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-release-kommunikation-aus-git-wird-ein-anderungsblatt": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "chatgpt-fur-umfragen-offene-antworten-sauber-codieren": {
+    "level": "einstieg",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-produktdaten-shoptexte-und-produktversprechen-belegen": {
+    "level": "einstieg",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "mit-lokaler-ki-flachen-in-fotos-messen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "mit-codex-eine-wcag-konforme-epub-ausgabe-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
+  },
+  "n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ki-modelle-lokal-mit-mlflow-verwalten": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "comfyui-reproduzierbare-produktbilder-mit-vorlagen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ki-bildnachweise-mit-c2pa-lesen-und-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "spring-ai-lokal-eine-robuste-java-app-anbinden": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "qdrant-fur-katalogsuche-trefferqualitat-messen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "lokale-ki-schreibt-untertitel-fur-deutsche-videos": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "mit-codex-eine-excel-formelprufung-bauen": {
+    "level": "praxis",
+    "setup": "dateien",
+    "tools": [
+      "codex"
+    ]
+  },
+  "llm-anwendungen-mit-opentelemetry-messen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen": {
+    "level": "einstieg",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "mit-codex-einen-kalender-konfliktprufer-bauen": {
+    "level": "einstieg",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  }
 }

@@ -23,6 +23,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7455315_fe3c_2.jpg",
     "width": 750
   },
+  "chatgpt-fur-umfragen-offene-antworten-sauber-codieren": {
+    "file": "chatgpt-fur-umfragen-offene-antworten-sauber-codieren.jpg",
+    "height": 422,
+    "small": "chatgpt-fur-umfragen-offene-antworten-sauber-codieren-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7482929_3074.jpg",
+    "width": 750
+  },
   "chatgpt-fur-weiterbildung-lernpfade-und-assessments": {
     "file": "chatgpt-fur-weiterbildung-lernpfade-und-assessments.jpg",
     "height": 422,
@@ -55,6 +63,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7467633_df73.jpg",
     "width": 750
   },
+  "comfyui-reproduzierbare-produktbilder-mit-vorlagen": {
+    "file": "comfyui-reproduzierbare-produktbilder-mit-vorlagen.jpg",
+    "height": 422,
+    "small": "comfyui-reproduzierbare-produktbilder-mit-vorlagen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7480839_c61c.jpg",
+    "width": 750
+  },
   "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht": {
     "file": "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht.jpg",
     "height": 422,
@@ -85,6 +101,14 @@
     "small": "ein-bestehendes-python-projekt-mit-codex-ubernehmen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7470097_45b3.jpg",
+    "width": 750
+  },
+  "ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen": {
+    "file": "ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen.jpg",
+    "height": 422,
+    "small": "ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7481167_ade5_2.jpg",
     "width": 750
   },
   "einen-ki-pilotversuch-im-team-auswerten": {
@@ -151,6 +175,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7475007_2390.jpg",
     "width": 750
   },
+  "ki-bildnachweise-mit-c2pa-lesen-und-prufen": {
+    "file": "ki-bildnachweise-mit-c2pa-lesen-und-prufen.jpg",
+    "height": 422,
+    "small": "ki-bildnachweise-mit-c2pa-lesen-und-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7480597_0e7b_2.jpg",
+    "width": 750
+  },
   "ki-dokumente-pseudonymisieren-und-restdaten-prufen": {
     "file": "ki-dokumente-pseudonymisieren-und-restdaten-prufen.jpg",
     "height": 422,
@@ -165,6 +197,14 @@
     "small": "ki-fur-customer-success-abwanderung-fruh-erkennen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7472947_8b19.jpg",
+    "width": 750
+  },
+  "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten": {
+    "file": "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten.jpg",
+    "height": 422,
+    "small": "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7479923_fa85.jpg",
     "width": 750
   },
   "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
@@ -199,12 +239,52 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7475273_1382.jpg",
     "width": 750
   },
+  "ki-modelle-lokal-mit-mlflow-verwalten": {
+    "file": "ki-modelle-lokal-mit-mlflow-verwalten.jpg",
+    "height": 422,
+    "small": "ki-modelle-lokal-mit-mlflow-verwalten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7480927_5421.jpg",
+    "width": 750
+  },
+  "ki-produktdaten-shoptexte-und-produktversprechen-belegen": {
+    "file": "ki-produktdaten-shoptexte-und-produktversprechen-belegen.jpg",
+    "height": 422,
+    "small": "ki-produktdaten-shoptexte-und-produktversprechen-belegen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7482679_25b8_2.jpg",
+    "width": 750
+  },
+  "ki-release-kommunikation-aus-git-wird-ein-anderungsblatt": {
+    "file": "ki-release-kommunikation-aus-git-wird-ein-anderungsblatt.jpg",
+    "height": 422,
+    "small": "ki-release-kommunikation-aus-git-wird-ein-anderungsblatt-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7483037_a0d2.jpg",
+    "width": 750
+  },
+  "llm-anwendungen-mit-opentelemetry-messen": {
+    "file": "llm-anwendungen-mit-opentelemetry-messen.jpg",
+    "height": 422,
+    "small": "llm-anwendungen-mit-opentelemetry-messen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7478705_048d.jpg",
+    "width": 750
+  },
   "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
     "file": "lokale-ki-mit-ollama-modelle-fair-vergleichen.jpg",
     "height": 422,
     "small": "lokale-ki-mit-ollama-modelle-fair-vergleichen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7476737_0661.jpg",
+    "width": 750
+  },
+  "lokale-ki-schreibt-untertitel-fur-deutsche-videos": {
+    "file": "lokale-ki-schreibt-untertitel-fur-deutsche-videos.jpg",
+    "height": 422,
+    "small": "lokale-ki-schreibt-untertitel-fur-deutsche-videos-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7479725_b730.jpg",
     "width": 750
   },
   "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
@@ -221,6 +301,14 @@
     "small": "mit-agents-dateien-verlassliche-codex-auftrage-bauen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7469445_e7ff.jpg",
+    "width": 750
+  },
+  "mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen": {
+    "file": "mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7471483_e8e7_3.jpg",
     "width": 750
   },
   "mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten": {
@@ -295,6 +383,22 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7476343_bbfd_2.jpg",
     "width": 750
   },
+  "mit-codex-eine-excel-formelprufung-bauen": {
+    "file": "mit-codex-eine-excel-formelprufung-bauen.jpg",
+    "height": 422,
+    "small": "mit-codex-eine-excel-formelprufung-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7479571_52b8.jpg",
+    "width": 750
+  },
+  "mit-codex-eine-wcag-konforme-epub-ausgabe-prufen": {
+    "file": "mit-codex-eine-wcag-konforme-epub-ausgabe-prufen.jpg",
+    "height": 422,
+    "small": "mit-codex-eine-wcag-konforme-epub-ausgabe-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7482237_72a4.jpg",
+    "width": 750
+  },
   "mit-codex-eine-web-app-mehrsprachig-machen": {
     "file": "mit-codex-eine-web-app-mehrsprachig-machen.jpg",
     "height": 422,
@@ -309,6 +413,14 @@
     "small": "mit-codex-eine-webseite-auf-barrieren-prufen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7470585_53f0.jpg",
+    "width": 750
+  },
+  "mit-codex-einen-kalender-konfliktprufer-bauen": {
+    "file": "mit-codex-einen-kalender-konfliktprufer-bauen.jpg",
+    "height": 422,
+    "small": "mit-codex-einen-kalender-konfliktprufer-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7470747_112f.jpg",
     "width": 750
   },
   "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen": {
@@ -351,6 +463,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7477847_a83a_2.jpg",
     "width": 750
   },
+  "mit-lokaler-ki-flachen-in-fotos-messen": {
+    "file": "mit-lokaler-ki-flachen-in-fotos-messen.jpg",
+    "height": 422,
+    "small": "mit-lokaler-ki-flachen-in-fotos-messen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7482413_81dc_2.jpg",
+    "width": 750
+  },
   "mit-openai-codex-ein-gepruftes-webformular-bauen": {
     "file": "mit-openai-codex-ein-gepruftes-webformular-bauen.jpg",
     "height": 422,
@@ -365,6 +485,14 @@
     "small": "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7478119_7e35.jpg",
+    "width": 750
+  },
+  "n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen": {
+    "file": "n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen.jpg",
+    "height": 422,
+    "small": "n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7481017_0b94.jpg",
     "width": 750
   },
   "neuronale-netze-verstehen-und-im-browser-trainieren": {
@@ -415,6 +543,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7470543_bbf9.jpg",
     "width": 750
   },
+  "qdrant-fur-katalogsuche-trefferqualitat-messen": {
+    "file": "qdrant-fur-katalogsuche-trefferqualitat-messen.jpg",
+    "height": 422,
+    "small": "qdrant-fur-katalogsuche-trefferqualitat-messen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7479801_61f2.jpg",
+    "width": 750
+  },
   "rag-zum-nachbauen-mit-einem-lokalen-handbuch": {
     "file": "rag-zum-nachbauen-mit-einem-lokalen-handbuch.jpg",
     "height": 422,
@@ -429,6 +565,22 @@
     "small": "softwaretests-mit-codex-vom-fehler-zum-regressionstest-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7473287_3319.jpg",
+    "width": 750
+  },
+  "spring-ai-lokal-eine-robuste-java-app-anbinden": {
+    "file": "spring-ai-lokal-eine-robuste-java-app-anbinden.jpg",
+    "height": 422,
+    "small": "spring-ai-lokal-eine-robuste-java-app-anbinden-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7480181_d429_2.jpg",
+    "width": 750
+  },
+  "trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer": {
+    "file": "trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer.jpg",
+    "height": 422,
+    "small": "trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7480387_0f9e_2.jpg",
     "width": 750
   },
   "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
