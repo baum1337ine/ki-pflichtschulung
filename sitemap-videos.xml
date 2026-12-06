@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/modellpaket-manifest-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Modellpaket prüfen: Datei, Lizenz und Modellprobe</video:title>
+      <video:description>Eine veränderte Datei am Manifest erkennen und getrennt prüfen, ob der Lizenznachweis vorliegt und die Modellprobe stimmt.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/modellpaket-manifest-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>38</video:duration>
+      <video:publication_date>2026-12-06</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/lokale-ki-mit-open-webui-ein-schulungslabor-einrichten/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/open-webui-labor-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Open WebUI im Schulungslabor: Modellzugriff und Antwort prüfen</video:title>
+      <video:description>Aus einem fiktiven Laborprotokoll ablesen, wann der Modellzugriff im Lernkonto funktioniert und welche Angabe von der Originalquelle abweicht.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/open-webui-labor-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>38</video:duration>
+      <video:publication_date>2026-12-06</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/eu-ai-act-ki-schulung-pflichtwissen-praxis/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/ki-freigabe-arbeitsprobe.jpg</video:thumbnail_loc>
