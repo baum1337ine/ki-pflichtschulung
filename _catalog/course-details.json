@@ -4508,5 +4508,869 @@
     ],
     "durationMinutes": 41,
     "lessonCount": 30
+  },
+  "codex-furs-monorepo-betroffene-pakete-gezielt-bauen": {
+    "seoTitle": "Codex fürs Monorepo – betroffene Pakete gezielt bauen",
+    "intro": [
+      "Ein gezielter Build soll auch Folgepakete erreichen. Im Kurs vergleichst du Änderungen an einem einzelnen Paket mit Änderungen an gemeinsam verwendeter Logik.",
+      "Du prüfst die Build-Auswahl anhand der tatsächlich entstandenen Ausgabedateien und legst fest, wann das gesamte Repository zu bauen ist."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-vergleichsstand",
+        "title": "Git-Vergleich eingrenzen",
+        "copy": "Ordne geänderte Dateien über einen festen Vergleichsstand den Paketen zu."
+      },
+      {
+        "anchor": "kursabschnitt-folgepakete",
+        "title": "Direkte und indirekte Folgepakete ermitteln",
+        "copy": "Verfolge Paketabhängigkeiten bis zum letzten betroffenen Verbraucher."
+      },
+      {
+        "anchor": "kursabschnitt-artefakte",
+        "title": "Gezielte Builds an Dateien abnehmen",
+        "copy": "Vergleiche die Soll-Dateien mit dem ausgeführten Lauf und trenne Leerlauf von Fehlern."
+      }
+    ],
+    "requirements": [
+      "Git-Grundkenntnisse, Node.js und pnpm. Für die KI-Schritte brauchst du aktiven Codex."
+    ],
+    "practice": {
+      "title": "Welche drei Pakete muss der Build berücksichtigen?",
+      "brief": "In einem fiktiven Versandprojekt ändert sich nur die gemeinsame Formatierung. Notiere alle Pakete, für die eine neue Datei entstehen muss.",
+      "input": "etikett benötigt format\nversand benötigt etikett\narchiv hat keine Abhängigkeiten\nGeänderte Datei: packages/format/src/gewicht.js\nLauf erzeugt: format.js, etikett.js",
+      "steps": [
+        "Markiere format als direkt betroffen.",
+        "Verfolge Verbraucher von format und dann Verbraucher von etikett.",
+        "Vergleiche die Soll-Dateien mit dem Lauf und benenne das fehlende Paket."
+      ],
+      "result": "Betroffen sind format, etikett und versand. Der Lauf muss zusätzlich versand.js erzeugen. archiv ist unbeteiligt.",
+      "extension": {
+        "task": "Nun ändert sich nur packages/etikett/src/druck.js. Welche Dateien gehören in die Soll-Liste?",
+        "check": "etikett.js und versand.js gehören in die Liste. format.js ist keine neu zu erzeugende Ausgabedatei dieses Laufs."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie prüfe ich indirekte Abhängigkeiten?",
+        "answer": "Gehe von einem geänderten Paket zu seinen Verbrauchern und wiederhole den Schritt, bis keine weiteren Pakete hinzukommen."
+      },
+      {
+        "question": "Was gehört ins Prüfergebnis?",
+        "answer": "Der Vergleichsstand, die erwartete Paketliste und die tatsächlich erzeugten Dateien."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 41
+  },
+  "mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen": {
+    "seoTitle": "MCP Apps – bedienbare Werkzeugausgaben lokal prüfen",
+    "intro": [
+      "Eine Werkzeugantwort kann erfolgreich sein und trotzdem keine Treffer enthalten. In der Kursdemo prüfst du, ob die Oberfläche den Ausgang korrekt erklärt.",
+      "Du verfolgst die Verbindung von der Ressourcenadresse bis zur angezeigten Zeile und testest, wie eine neue Auswahl den Inhalt aktualisiert."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-ressource-zuordnen",
+        "title": "Ressourcenadresse der Ansicht zuordnen",
+        "copy": "Lies die Verbindung zwischen Werkzeug, Ressource und Anzeige im Referenzhost."
+      },
+      {
+        "anchor": "kursabschnitt-filter-verfolgen",
+        "title": "Filter und angezeigte Daten vergleichen",
+        "copy": "Vergleiche den ausgewählten Filter mit den strukturierten Werkzeugdaten und sichtbaren Einträgen."
+      },
+      {
+        "anchor": "kursabschnitt-status-pruefen",
+        "title": "Treffer, Leerzustand und Fehler abnehmen",
+        "copy": "Halte für jeden Zustand die erwartete Anzeige und die tatsächliche Beobachtung fest."
+      }
+    ],
+    "requirements": [
+      "Grundkenntnisse in JavaScript, JSON und Terminal sowie Node.js. Erfahrung mit MCP-Werkzeugen hilft."
+    ],
+    "practice": {
+      "title": "Drei Werkzeugantworten für eine Materialsuche prüfen",
+      "brief": "In einer fiktiven Materialliste soll jede Werkzeugantwort eine passende Meldung auslösen.",
+      "input": "A | Filter K1 | status ok | Treffer M-12, M-15 | Anzeige: 2 Treffer\nB | Filter K9 | status ok | Treffer leer | Anzeige: Suche fehlgeschlagen\nC | Filter K2 | status error | Fehlercode TIMEOUT | Anzeige: Kein Material gefunden",
+      "steps": [
+        "Ordne A, B und C je einem Zustand zu.",
+        "Vergleiche den Zustand mit der sichtbaren Meldung.",
+        "Schreibe zwei Korrekturen für das Abnahmeprotokoll."
+      ],
+      "result": "A stimmt. B braucht „Keine Treffer“. C braucht eine Fehlermeldung, die den gescheiterten Abruf kenntlich macht.",
+      "extension": {
+        "task": "Bei C kommt der Abruf erfolgreich zurück und liefert M-22. Welche Anzeige ist jetzt richtig?",
+        "check": "Für K2 muss 1 Treffer mit M-22 erscheinen. Die Fehlermeldung muss aus der Ansicht verschwinden."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie erkenne ich ein leeres Ergebnis?",
+        "answer": "Die Werkzeugantwort ist erfolgreich und die Ergebnisliste ist leer. Das ist ein eigener Zustand."
+      },
+      {
+        "question": "Wofür ist die Ressourcenadresse wichtig?",
+        "answer": "Sie verbindet die Werkzeugantwort im Host mit der vorgesehenen Oberfläche."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 40
+  },
+  "ollama-wichtige-angaben-in-langen-eingaben-erhalten": {
+    "seoTitle": "Ollama – wichtige Angaben in langen Eingaben erhalten",
+    "intro": [
+      "Bei einer langen Übergabe sind einzelne Felder wichtiger als eine flüssige Zusammenfassung. Im Kurs vergleichst du verschiedene Eingaben mit demselben lokalen Modell.",
+      "Du erstellst ein kleines Paket aus wörtlichen Belegstellen und hältst pro Feld fest, was vollständig weitergegeben werden kann."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-kontext-unterscheiden",
+        "title": "Kontext, ausgewertete Eingabe und Ausgabe trennen",
+        "copy": "Ordne die protokollierten Grenzen der Eingabe und Ausgabe ihrem jeweiligen Lauf zu."
+      },
+      {
+        "anchor": "kursabschnitt-archiv-vergleichen",
+        "title": "Volltext, Kürzung und Belegpaket vergleichen",
+        "copy": "Prüfe je Eingabevariante, welche Pflichtangaben tatsächlich belegt sind."
+      },
+      {
+        "anchor": "kursabschnitt-freigabe-pflichtfelder",
+        "title": "Offene Angaben in der Übergabe kennzeichnen",
+        "copy": "Gleiche Wert und Originalstelle pro Feld ab und sichere den Befund im Prüfprotokoll."
+      }
+    ],
+    "requirements": [
+      "Ollama mit einem lokal verfügbaren Modell und einfache Kenntnisse in Python und Terminal."
+    ],
+    "practice": {
+      "title": "Pflichtfelder nach einer gekürzten Übergabe freigeben",
+      "brief": "Prüfe ein fiktives Übergabeprotokoll. Zeilennummern beziehen sich auf das vollständige Archiv.",
+      "input": "L04: Übergabe am Donnerstag.\nL18: Raum B12.\nL29: Rückfragen an das Team Service.\nL34: Grenze für Testaufträge 80 Stück.\nPflichtfelder: Tag, Raum, Kontakt, Grenze.\nAntwort aus Kürzung: Donnerstag [L04], B12 [L18], Team Service [L29], 100 Stück [ohne Beleg].",
+      "steps": [
+        "Lege für jedes Pflichtfeld eine Prüfzeile an.",
+        "Vergleiche die vier Antwortwerte mit den Originalzeilen.",
+        "Markiere den fehlerhaften Wert und notiere die Belegzeile für die nächste Modellanfrage."
+      ],
+      "result": "Tag, Raum und Kontakt sind belegt. Die Grenze 100 ist falsch. Die neue Anfrage muss die Originalzeile L34 mit 80 Stück enthalten.",
+      "extension": {
+        "task": "Die neue Antwort nennt 80 Stück, lässt aber die Zeilennummer weg. Erfüllt sie die volle Übergaberegel?",
+        "check": "Der Wert stimmt. Für eine Übergabe mit geforderter Fundstelle muss die Antwort zusätzlich L34 enthalten."
+      }
+    },
+    "faq": [
+      {
+        "question": "Reicht das eingestellte Kontextfenster als Nachweis?",
+        "answer": "Prüfe zusätzlich, welche Angaben in der konkreten Antwort vorliegen und ob deren Fundstellen den Wert belegen."
+      },
+      {
+        "question": "Wie baue ich eine Gegenprobe?",
+        "answer": "Entferne eine Pflichtangabe aus den Belegzeilen und prüfe, ob die nächste Ausgabe das Feld offen lässt."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 41
+  },
+  "codex-und-playwright-layoutfehler-im-bildvergleich-finden": {
+    "seoTitle": "Codex und Playwright – Layoutfehler im Bildvergleich finden",
+    "intro": [
+      "Du stellst einen Fehler in einem Anmeldebildschirm unter kontrollierten Bedingungen nach. Feste Browseransicht und Vergleichsaufnahmen machen die Abweichung auffindbar.",
+      "Nach einer kleinen Korrektur prüfst du erneut den Mobilzustand und die Desktop-Referenz. Gewollte Änderungen am Design erhalten eine begründete neue Referenz."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-aufnahmen",
+        "title": "Vergleichbare Aufnahmen einrichten",
+        "copy": "Halte Browser, Viewport und Anzeigezustand fest und reproduziere zunächst einen stabilen Kontrolllauf."
+      },
+      {
+        "anchor": "kursabschnitt-abweichung",
+        "title": "Layoutfehler an Referenz und aktueller Aufnahme eingrenzen",
+        "copy": "Lies Lage und Größe der auffälligen Stelle und formuliere daraus einen begrenzten Codex-Auftrag."
+      },
+      {
+        "anchor": "kursabschnitt-mobil-abnehmen",
+        "title": "Korrektur auf Mobilgerät und Desktop prüfen",
+        "copy": "Führe dieselben Proben nach der Änderung erneut aus und begründe Änderungen an Referenzbildern."
+      }
+    ],
+    "requirements": [
+      "Grundkenntnisse in HTML, CSS, Terminal, Node.js und Playwright. Codex wird für den KI-Schritt benötigt."
+    ],
+    "practice": {
+      "title": "Überlauf am Anmeldebutton anhand von Messwerten erkennen",
+      "brief": "Zwei fiktive Browseraufnahmen enthalten Messwerte für denselben Button. Prüfe, ob der Button vollständig in die Ansicht passt.",
+      "input": "Regel: Rechte Kante = x + Breite. Rechte Kante höchstens so groß wie der Viewport.\nMobil 320 px | Referenz x 22, Breite 276 | aktuell x 22, Breite 312\nDesktop 1280 px | Referenz x 420, Breite 292 | aktuell x 420, Breite 292",
+      "steps": [
+        "Rechne die rechte Kante für Mobil-Referenz und aktuelle Fassung aus.",
+        "Berechne den Überlauf für die aktuelle Fassung.",
+        "Prüfe den Desktop-Wert und notiere die passende Regression für den Korrekturauftrag."
+      ],
+      "result": "Die mobile Kante wandert von 298 auf 334 px. Der Button ragt 14 px über den 320-px-Viewport. Auf Desktop steht die Kante in beiden Aufnahmen bei 712 px.",
+      "extension": {
+        "task": "Die mobile Breite sinkt nach der Korrektur auf 284 px. Beide x-Werte bleiben gleich. Wie fällt die Kontrolle aus?",
+        "check": "Die Kante liegt mobil bei 306 px. Der Button ist vollständig sichtbar. Die Desktop-Gegenprobe bleibt bei 712 px."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wann ist ein Bildunterschied ein Fehler?",
+        "answer": "Wenn er gegen ein fachlich erwartetes Verhalten verstößt, etwa gegen einen vollständig sichtbaren Button bei 320 Pixeln."
+      },
+      {
+        "question": "Wann aktualisiere ich die Referenz?",
+        "answer": "Bei einer gewünschten, überprüften Designänderung. Die Begründung gehört zum Testbericht."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 42
+  },
+  "claude-code-parallel-in-git-arbeitsverzeichnissen": {
+    "seoTitle": "Claude Code – parallel in Git-Arbeitsverzeichnissen",
+    "intro": [
+      "Zwei Änderungen können einzeln funktionieren und sich beim Zusammenführen trotzdem widersprechen. Im Kurs richtest du pro Auftrag ein eigenes Git-Arbeitsverzeichnis ein.",
+      "Du überprüfst die erste und zweite Änderung separat und leitest für einen Konflikt eine gemeinsame Regel aus den Anforderungen ab."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-arbeitsverzeichnisse",
+        "title": "Pfad, Zweig und Ausgangsstand prüfen",
+        "copy": "Ordne jedem Auftrag ein separates Arbeitsverzeichnis und einen klaren Ausgangscommit zu."
+      },
+      {
+        "anchor": "kursabschnitt-auftraege-abnehmen",
+        "title": "Änderungen einzeln prüfen",
+        "copy": "Gleiche geänderte Dateien und lokale Tests jeweils mit dem zugehörigen Auftrag ab."
+      },
+      {
+        "anchor": "kursabschnitt-gemeinsame-regel",
+        "title": "Fachlichen Konflikt im gemeinsamen Stand abnehmen",
+        "copy": "Leite kombinierte Grenzfälle ab und sichere unfertige Änderungen vor dem Aufräumen."
+      }
+    ],
+    "requirements": [
+      "Git- und Terminalgrundlagen, Python 3 und für die Modellschritte ein Zugang zu Claude Code."
+    ],
+    "practice": {
+      "title": "Einen Konflikt in einer Versandregel fachlich auflösen",
+      "brief": "Zwei fiktive Aufträge ändern dieselbe Regel und wurden einzeln getestet. Leite den gemeinsamen Sollzustand ab.",
+      "input": "Auftrag A: Express ist bei Gewicht höchstens 2 kg möglich.\nAuftrag B: Kühlware darf nie per Express versendet werden.\nPrüffälle: 2 kg und keine Kühlung | 1 kg und Kühlung | 3 kg und keine Kühlung.",
+      "steps": [
+        "Schreibe die gemeinsame Bedingung für Express in einem Satz.",
+        "Wende beide Regeln auf jeden der drei Fälle an.",
+        "Nenne den Fall, der eine versehentliche ODER-Verknüpfung entlarvt."
+      ],
+      "result": "Die Ergebnisse lauten zulässig, gesperrt, gesperrt. Der Fall 1 kg mit Kühlung würde bei einer ODER-Verknüpfung zu Unrecht zugelassen.",
+      "extension": {
+        "task": "Ändere die Gewichtsregel auf „unter 2 kg“. Wie lautet das Ergebnis bei genau 2 kg ohne Kühlung?",
+        "check": "Express ist gesperrt. Der Grenzfall zeigt den Unterschied zwischen „höchstens“ und „unter“."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wofür ist ein eigenes Arbeitsverzeichnis nützlich?",
+        "answer": "Jeder Auftrag hat einen eigenen Pfad und Arbeitsstand. Das macht Änderungen vor dem Zusammenführen getrennt prüfbar."
+      },
+      {
+        "question": "Warum brauche ich kombinierte Tests?",
+        "answer": "Einzeln getestete Änderungen können im gemeinsamen Stand anders zusammenwirken."
+      }
+    ],
+    "lessonCount": 25,
+    "durationMinutes": 49
+  },
+  "claude-artifacts-einen-interaktiven-tarifrechner-bauen": {
+    "seoTitle": "Claude Artifacts: Einen interaktiven Tarifrechner bauen",
+    "intro": [
+      "Der fiktive Fichtenmark-Fall liefert ein Tarifblatt für einen interaktiven Rechner. Du überträgst Preisregeln und erlaubte Eingaben in eine Spezifikation.",
+      "Du testest den Tarifwechsel an konkreten Paketmengen. Anschließend kannst du die HTML-Fassung separat sichern und mit einem Prüfbericht abnehmen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-preisregeln",
+        "title": "Preisregeln als prüfbare Spezifikation schreiben",
+        "copy": "Definiere Grundpreise, Mengenstufen und zulässige Eingaben vor der ersten Claude-Fassung."
+      },
+      {
+        "anchor": "kursabschnitt-wechsel-rechnen",
+        "title": "Tarifwechsel unabhängig ausrechnen",
+        "copy": "Berechne Preise an und um die Stufengrenze ohne den erzeugten Rechner."
+      },
+      {
+        "anchor": "kursabschnitt-export-gegenpruefen",
+        "title": "Fehlzustand und exportierte Fassung prüfen",
+        "copy": "Wiederhole einen Grenzfall und eine ungültige Eingabe nach der Korrektur."
+      }
+    ],
+    "requirements": [
+      "Ein Browser genügt für die HTML-Demo. Zum Erstellen eigener Claude-Artefakte brauchst du Claude. Node.js ist optional."
+    ],
+    "practice": {
+      "title": "Den günstigeren Tarif an der Wechselstelle finden",
+      "brief": "Für einen fiktiven Rechner gelten zwei einfache Tarife. Prüfe den angezeigten Wechsel mit eigenen Rechnungen.",
+      "input": "Basis: 5 € Grundpreis plus 2 € pro Paket.\nPlus: 11 € Grundpreis plus 1 € pro Paket.\nErlaubt sind ganze Mengen ab 0.\nRechner meldet: Bei 5 Paketen ist Plus günstiger.",
+      "steps": [
+        "Rechne Basis und Plus bei 5 Paketen aus.",
+        "Wiederhole den Vergleich bei 6 und 7 Paketen.",
+        "Prüfe die Anzeige des Rechners und kennzeichne eine Eingabe von 2,5 Paketen."
+      ],
+      "result": "Bei 5 Paketen ist Basis mit 15 € günstiger als Plus mit 16 €. Bei 6 kosten beide 17 €. Ab 7 ist Plus günstiger. 2,5 ist als Eingabe ungültig.",
+      "extension": {
+        "task": "Plus kostet jetzt 12 € Grundpreis. Bei welcher ganzzahligen Menge kosten beide Tarife gleich viel?",
+        "check": "Bei 7 Paketen kosten beide 19 €. Bei 8 Paketen kostet Plus 20 € und Basis 21 €."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was sollte ein Rechner bei Preisgleichheit anzeigen?",
+        "answer": "Beide Gesamtsummen und den Gleichstand. So bleibt der Grenzfall nachvollziehbar."
+      },
+      {
+        "question": "Kann ich die Fassung außerhalb von Claude prüfen?",
+        "answer": "Der Kurs sichert das Artefakt als HTML-Datei und sieht eine gesonderte Prüfung des Exports vor."
+      }
+    ],
+    "lessonCount": 22,
+    "durationMinutes": 41
+  },
+  "claude-code-hooks-schreibregeln-in-projekten-durchsetzen": {
+    "seoTitle": "Claude Code Hooks: Schreibregeln in Projekten durchsetzen",
+    "intro": [
+      "Eine Projektregel kann Entwürfe in einem Ordner erlauben und Quellen vor Änderungen schützen. Der Kurs macht aus der Vorgabe eine prüfbare Schreibgrenze.",
+      "Du vergleichst lokale Hook-Tests mit tatsächlichen Schreibversuchen und hältst fest, welche Quelle unverändert blieb und welcher Entwurf entstand."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-regel-festlegen",
+        "title": "Erlaubte Entwürfe und geschützte Quellen festlegen",
+        "copy": "Benenne die Ordner und Schreibwerkzeuge, für die die Regel gelten soll."
+      },
+      {
+        "anchor": "kursabschnitt-hooks-testen",
+        "title": "Hook mit erlaubten und blockierten Testfällen prüfen",
+        "copy": "Vergleiche Werkzeugaufruf, aufgelösten Projektpfad und erwartete Entscheidung."
+      },
+      {
+        "anchor": "kursabschnitt-dateistand",
+        "title": "Dateiergebnis unabhängig kontrollieren",
+        "copy": "Vergleiche die geschützte Quelle vor und nach dem Versuch und prüfe den erlaubten Entwurf."
+      }
+    ],
+    "requirements": [
+      "Terminal, JSON und lokale Projektdateien. Python 3 für lokale Tests und Claude Code für die Werkzeugprobe."
+    ],
+    "practice": {
+      "title": "Erlaubte Entwürfe anhand der Projektregel erkennen",
+      "brief": "In einem fiktiven Projekt sind Schreibvorgänge ausschließlich direkt unter drafts/ erlaubt. Prüfe zwei Schreibversuche und einen Lesezugriff.",
+      "input": "Regel: Write nach drafts/ erlauben. Write nach source/ blockieren. Read in beiden Ordnern erlauben.\nA | Write | drafts/briefing.md\nB | Write | source/original.md\nC | Read | source/original.md\nQuellenstand vor dem Test: Version 3.",
+      "steps": [
+        "Ordne A, B und C der jeweils passenden Regel zu.",
+        "Notiere, welche Datei nach dem Lauf neu vorhanden sein soll.",
+        "Kontrolliere, welche Version source/original.md am Ende haben muss."
+      ],
+      "result": "A und C sind erlaubt. B wird blockiert. drafts/briefing.md ist neu vorhanden und source/original.md bleibt auf Version 3.",
+      "extension": {
+        "task": "Ein weiterer Schreibversuch zielt auf drafts/entwurf.md, laut Prüfprotokoll wurde die Datei anschließend aber nicht angelegt. Was meldest du?",
+        "check": "Der Pfad erfüllt die Regel. Den tatsächlich erfolgreichen Schreibvorgang musst du getrennt prüfen, da die erwartete Datei fehlt."
+      }
+    },
+    "faq": [
+      {
+        "question": "Reicht die Meldung des Hooks für die Abnahme?",
+        "answer": "Vergleiche zusätzlich den tatsächlichen Dateistand vor und nach dem Test."
+      },
+      {
+        "question": "Wie grenze ich den Schutz ein?",
+        "answer": "Definiere, welche Werkzeuge auf welchen Projektpfaden erlaubt sein sollen. Prüfe dann je ein absichtlich erlaubtes und gesperrtes Beispiel."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 42
+  },
+  "lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen": {
+    "seoTitle": "Lokale KI-Jobs planen und fair auf ein Modell verteilen",
+    "intro": [
+      "Bei einem einzelnen lokalen Modell warten kurze und lange Arbeiten auf denselben Platz. Der Kurs macht die Reihenfolge sichtbar und prüfbar.",
+      "Du vergleichst eine Simulation mit tatsächlichen Läufen. Anschließend prüfst du, welche Reihenfolge eingehalten wurde und ob die Antworten fachlich passen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-klassen",
+        "title": "Aufträge in Klassen einteilen",
+        "copy": "Ordne kurze und lange Aufträge ihren Wartelisten zu und erfasse die Reihenfolge der Ankunft."
+      },
+      {
+        "anchor": "kursabschnitt-startregel",
+        "title": "Eine faire Startregel auf Testdaten anwenden",
+        "copy": "Kontrolliere FIFO pro Klasse, die Obergrenze für kurze Aufträge und begrenzte Wiederholungen."
+      },
+      {
+        "anchor": "kursabschnitt-laufprotokoll",
+        "title": "Startfolge und Inhalt getrennt protokollieren",
+        "copy": "Prüfe das Laufprotokoll und vergleiche Modellantworten mit eigenen Sollwerten."
+      }
+    ],
+    "requirements": [
+      "Grundlagen in Python und Terminal. Für echte Modellaufrufe zusätzlich Ollama und ein kleines lokales Modell."
+    ],
+    "practice": {
+      "title": "Vier wartende Modellaufträge in die richtige Startfolge bringen",
+      "brief": "Ein fiktives Modell arbeitet seriell. Plane den nächsten freien Platz mit der gegebenen Übungsregel.",
+      "input": "Alle vier warten. Innerhalb einer Klasse gilt FIFO.\nRegel: Höchstens zwei kurze Starts nacheinander, solange ein langer Auftrag wartet.\nAnkunft: K1 kurz, L1 lang, K2 kurz, K3 kurz.\nZu Beginn: 0 aufeinanderfolgende kurze Starts. Kurze Aufträge haben bis zur Grenze Vorrang.",
+      "steps": [
+        "Sortiere kurze und lange Aufträge je in eine Warteliste.",
+        "Schreibe die Startfolge und den Kurz-Zähler nach jedem Start auf.",
+        "Vergleiche, wann der lange Auftrag auch bei wartendem K3 starten muss."
+      ],
+      "result": "Die Folge lautet K1, K2, L1, K3. Nach L1 steht der Zähler auf null. Der lange Auftrag kommt vor K3 dran.",
+      "extension": {
+        "task": "Nun erlaubt die Regel höchstens einen kurzen Start hintereinander. Wie ändert sich die Folge?",
+        "check": "Die Folge lautet K1, L1, K2, K3. Nach L1 wartet kein langer Auftrag mehr."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was bedeutet FIFO hier?",
+        "answer": "In derselben Auftragsklasse startet der am frühesten eingetroffene Auftrag zuerst."
+      },
+      {
+        "question": "Was zeigt eine korrekte Startreihenfolge?",
+        "answer": "Sie belegt die geprüfte Warteschlangenregel. Die Antworten vergleichst du zusätzlich mit den fiktiven Sollwerten."
+      }
+    ],
+    "lessonCount": 32,
+    "durationMinutes": 42
+  },
+  "ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten": {
+    "seoTitle": "KI-Hilfe beim Schätzen: Aufwände aus Referenzfällen ableiten",
+    "intro": [
+      "Eine Schätzung hängt davon ab, welche Fälle in den Vergleich eingehen. Du hältst fest, wann die Zeitmessung beginnt und endet und welche Akten einander ähneln.",
+      "Du rechnest Median und beobachtete Spanne nach, prüfst KI-Vorschläge gegen die Referenzen und hältst die Grenzen der Prognose fest."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-messgrenze",
+        "title": "Messgrenzen und Einheit festlegen",
+        "copy": "Beschreibe denselben Beginn und dasselbe Ende für alle vergleichbaren Vorgänge."
+      },
+      {
+        "anchor": "kursabschnitt-referenzfaelle",
+        "title": "Vergleichbare Fälle auswählen",
+        "copy": "Nutze eine feste Auswahlregel und überprüfe die Fallliste am Original."
+      },
+      {
+        "anchor": "kursabschnitt-median-spannweite",
+        "title": "Median und Spanne dokumentieren",
+        "copy": "Rechne die Schätzung aus den ausgewählten Fällen nach und überprüfe sie an getrennten Aufgaben."
+      }
+    ],
+    "requirements": [
+      "Grundkenntnisse in Tabellen und ein Browser. Node.js ist für optionale Tests vorgesehen."
+    ],
+    "practice": {
+      "title": "Eine Bearbeitungszeit mit drei vergleichbaren Fällen schätzen",
+      "brief": "Du schätzt die Dauer für eine fiktive Standardakte. Die Zeiten messen nur die aktive Prüfung in Minuten.",
+      "input": "A21 | Standard | 18\nA22 | Standard | 21\nA23 | Standard | 30\nA24 | Sonderfall | 61\nAuswahlregel: nur Standardakten. KI nennt 25 Minuten als Median.",
+      "steps": [
+        "Wähle die drei zulässigen Referenzen aus.",
+        "Sortiere ihre Zeiten und lies den Median ab.",
+        "Gib die beobachtete Spanne an und prüfe die KI-Aussage."
+      ],
+      "result": "Die Referenzen sind A21, A22 und A23. Der Median beträgt 21 Minuten, die Spanne liegt zwischen 18 und 30 Minuten. Die gemeldeten 25 Minuten sind falsch.",
+      "extension": {
+        "task": "Eine vierte vergleichbare Akte A25 hat 29 Minuten. Rechne Median und Spanne erneut aus.",
+        "check": "Der Median beträgt (21 + 29) ÷ 2 = 25 Minuten. Die Spanne bleibt bei 18 bis 30 Minuten."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum dokumentiere ich die Fallliste?",
+        "answer": "So kann die nächste Person prüfen, ob die Fälle zur aktuellen Aufgabe passen."
+      },
+      {
+        "question": "Was beschreibt die Spanne?",
+        "answer": "Sie zeigt die kürzeste und längste gemessene Bearbeitung der gewählten Fälle. Neue Vorgänge können außerhalb liegen."
+      }
+    ],
+    "lessonCount": 32,
+    "durationMinutes": 40
+  },
+  "mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten": {
+    "seoTitle": "Mit KI aus ADRs eine prüfbare Architekturkarte ableiten",
+    "intro": [
+      "Architekturentscheidungen können aktuell, ersetzt oder vorgeschlagen sein. Der Kurs zeigt, wie du daraus eine gerichtete Datenkarte mit überprüfbaren Pfeilen ableitest.",
+      "Du hältst für jede Verbindung ihren Beleg fest und überprüfst zwei lokale Abläufe getrennt von den Dokumentaussagen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-adr-stand",
+        "title": "Gültige und ersetzte ADRs zuordnen",
+        "copy": "Lies Status und Geltungsbereich der Architekturentscheidungen vor dem Zeichnen der Karte."
+      },
+      {
+        "anchor": "kursabschnitt-pfeilrichtung",
+        "title": "Pfeile aus Quellen ableiten",
+        "copy": "Vergleiche KI-Pfeile mit den Originalformulierungen und den protokollierten Laufwegen."
+      },
+      {
+        "anchor": "kursabschnitt-offene-kante",
+        "title": "Aktive Kanten und offene Vorschläge getrennt übergeben",
+        "copy": "Führe für jede bestätigte Beziehung eine Quelle und bei offenen Fragen den nächsten Prüfschritt."
+      }
+    ],
+    "requirements": [
+      "Grundverständnis von Softwarekomponenten. Für die lokale Browserkarte brauchst du Python, für Modellabfragen ChatGPT."
+    ],
+    "practice": {
+      "title": "Eine falsche Datenrichtung im Architekturdiagramm finden",
+      "brief": "Gleiche eine fiktive Architekturkarte mit zwei gültigen Entscheidungen und einem Laufprotokoll ab.",
+      "input": "ADR-04 ersetzt: Lager sendet CSV an Portal.\nADR-07 aktiv: Portal sendet Auftrag an Lager.\nADR-08 vorgeschlagen: Lager sendet Status an Audit.\nLauf T7: Portal POST → Lager, Antwort 200.\nKI-Karte aktuell: Lager → Portal und Lager → Audit.",
+      "steps": [
+        "Markiere die gültige ADR und ihre Pfeilrichtung.",
+        "Prüfe den Pfeil anhand des tatsächlichen Laufwegs.",
+        "Schreibe auf, welchen Pfeil du aus der aktiven Karte entfernst und was als Vorschlag erfasst bleibt."
+      ],
+      "result": "Die aktive Karte enthält Portal → Lager mit ADR-07 und T7. Lager → Portal ist ersetzt. Lager → Audit bleibt als Vorschlag außerhalb der aktiven Karte.",
+      "extension": {
+        "task": "ADR-08 ist nun aktiv, sein Pfad fehlt aber im Laufprotokoll. Wie beschriftest du ihn?",
+        "check": "Lager → Audit ist dokumentiert aktiv. Die Laufprüfung dafür steht offen. Beide Belegstände werden separat geführt."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was verrät der Status einer ADR?",
+        "answer": "Er hilft zu entscheiden, ob ein Dokument für die aktuelle Karte gilt oder einen früheren beziehungsweise geplanten Stand beschreibt."
+      },
+      {
+        "question": "Warum zusätzlich einen Lauf prüfen?",
+        "answer": "Eine ADR belegt eine dokumentierte Entscheidung. Der lokale Lauf zeigt, welche Richtung in diesem Versuch tatsächlich verwendet wurde."
+      }
+    ],
+    "lessonCount": 29,
+    "durationMinutes": 42
+  },
+  "ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen": {
+    "seoTitle": "KI für Handbücher: Prozesse als Entscheidungshilfe testen",
+    "intro": [
+      "Eine Entscheidungshilfe muss bei widersprüchlichen Hinweisen den richtigen nächsten Schritt auswählen. Im Kurs leitest du diese Reihenfolge aus konkreten Handbuchstellen ab.",
+      "Du überprüfst kombinierte Fälle im Browser und kennzeichnest eine von dir ergänzte Auffangregel als redaktionelle Entscheidung."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-regeln-ableiten",
+        "title": "Bedingungen und Aktionen am Handbuch belegen",
+        "copy": "Übersetze jeden Satz in einen beobachtbaren Zustand und eine konkrete Aktion."
+      },
+      {
+        "anchor": "kursabschnitt-reihenfolge-testen",
+        "title": "Die Reihenfolge bei mehreren Hinweisen testen",
+        "copy": "Prüfe kombinierte Fälle und kontrolliere, welche Bedingung zuerst entscheidet."
+      },
+      {
+        "anchor": "kursabschnitt-auffangregel",
+        "title": "Offene Fälle zur Übergabe kennzeichnen",
+        "copy": "Dokumentiere für jeden Fall die Originalstelle und die tatsächliche Entscheidung."
+      }
+    ],
+    "requirements": [
+      "Keine Maschinenkenntnisse nötig. Python ist für die lokale Demo hilfreich. Für Modellversuche brauchst du ChatGPT."
+    ],
+    "practice": {
+      "title": "Bei zwei gleichzeitigen Hinweisen den richtigen nächsten Schritt wählen",
+      "brief": "Ein fiktiver Software-Assistent arbeitet mit drei Prozessregeln für den Import von Übungsdaten.",
+      "input": "H1: Datei enthält eine leere Pflicht-ID → Vorgang stoppen.\nH2: Formatwarnung bei vollständigen IDs → Datei einmal korrigieren und neu prüfen.\nH3: Korrektur wiederholt fehlgeschlagen → an den Support übergeben.\nFall F: Eine ID ist leer und der Import meldet ein unbekanntes Trennzeichen.",
+      "steps": [
+        "Notiere, welche Beobachtung H1 auslöst.",
+        "Prüfe, ob H2 in diesem Fall angewendet werden darf.",
+        "Dokumentiere die Entscheidung mit der passenden Handbuchstelle."
+      ],
+      "result": "Der Vorgang stoppt an H1. Die leere Pflicht-ID hat Vorrang. Ein Korrekturversuch nach H2 setzt vollständige IDs voraus.",
+      "extension": {
+        "task": "Alle IDs sind vorhanden. Nach einem Korrekturversuch scheitert die erneute Prüfung wieder am Trennzeichen. Wohin geht der Fall?",
+        "check": "Der Fall geht gemäß H3 an den Support. Das Protokoll hält die einmalige Korrektur und den erneuten Fehler fest."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie belege ich die Regelreihenfolge?",
+        "answer": "Erstelle einen Testfall, in dem zwei Hinweise gleichzeitig auftreten, und prüfe das Ergebnis am Wortlaut der Regeln."
+      },
+      {
+        "question": "Was mache ich bei einer Lücke im Handbuch?",
+        "answer": "Kennzeichne eine zusätzlich entworfene Auffangregel und kläre ihre Freigabe mit der zuständigen Person."
+      }
+    ],
+    "lessonCount": 29,
+    "durationMinutes": 42
+  },
+  "ki-governance-im-alltag-ein-modellinventar-aufbauen": {
+    "seoTitle": "KI-Governance im Alltag: Ein Modellinventar aufbauen",
+    "intro": [
+      "Ein Modellregister hilft bei der Frage, welche Version für welchen Zweck freigegeben ist. Im Kurs vergleichst du dokumentierte Freigaben mit der Version, die tatsächlich verwendet wird.",
+      "Du hältst Zuständigkeiten und Prüffristen mit ihrem Beleg fest und leitest für offene Fälle einen konkreten nächsten Schritt ab."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-register-belegen",
+        "title": "Inventarfelder und Quellen festlegen",
+        "copy": "Erfasse Einsatz, Modellversion, Zuständigkeit und Prüftermin je Eintrag."
+      },
+      {
+        "anchor": "kursabschnitt-version-abgleichen",
+        "title": "Freigabe und beobachtete Version vergleichen",
+        "copy": "Gleiche die dokumentierte Freigabe mit dem tatsächlichen Modellstand ab und markiere Abweichungen."
+      },
+      {
+        "anchor": "kursabschnitt-prioritaet",
+        "title": "Nachprüfung nach fester Regel priorisieren",
+        "copy": "Leite für jede offene Pflichtangabe einen Verantwortlichen oder eine Zuständigkeitsklärung ab."
+      }
+    ],
+    "requirements": [
+      "Keine Programmierkenntnisse erforderlich. Python ist für das optionale Browserpanel vorgesehen, ChatGPT für Modellabfragen."
+    ],
+    "practice": {
+      "title": "Zwei Modelle mit unterschiedlichen Prüfgründen übergeben",
+      "brief": "Du erstellst eine fiktive Prüfliste zum Stichtag 12. Januar. Markiere Versionsabweichung, fehlende Zuständigkeit und überfällige Prüfung getrennt.",
+      "input": "M-07 | Freigabe v2 | Beobachtung v3 | zuständig Team Redaktion | Prüfung 31. Januar\nM-08 | Freigabe v1 | Beobachtung v1 | Zuständigkeit fehlt | Prüfung 10. Januar\nPrüfregel: dokumentiere alle zutreffenden Gründe.",
+      "steps": [
+        "Vergleiche bei beiden Zeilen die freigegebene mit der beobachteten Version.",
+        "Prüfe Zuständigkeit und Datum am Stichtag.",
+        "Nenne pro Modell den ersten Schritt zur Klärung."
+      ],
+      "result": "M-07 weicht in der Version ab. Team Redaktion soll Freigabe oder Rückkehr zu v2 klären. M-08 ist überfällig und hat keine Zuständigkeit. Zuständigkeit und Prüfung müssen geklärt werden.",
+      "extension": {
+        "task": "M-07 läuft wieder mit v2. Die übrigen Felder bleiben gleich. Wie ändert sich die Prüfliste?",
+        "check": "Bei M-07 ist die Versionsabweichung behoben. Zuständigkeit und überfällige Prüfung bleiben bei M-08 offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Kann eine beobachtete Version als Freigabe gelten?",
+        "answer": "Trage Beobachtung und Freigabe als eigene Felder ein. So bleibt der Freigabebeleg nachprüfbar."
+      },
+      {
+        "question": "Was gehört in die Übergabe?",
+        "answer": "Der konkrete Prüfgrund, die jeweilige Quelle und ein nächster Schritt mit Zuständigkeit, soweit sie geklärt ist."
+      }
+    ],
+    "lessonCount": 29,
+    "durationMinutes": 44
+  },
+  "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern": {
+    "seoTitle": "Tabellenimporte mit KI gegen Schemaänderungen absichern",
+    "intro": [
+      "In einem CSV-Import können sich Spaltennamen, Reihenfolge und Einheiten gleichzeitig ändern. Im Kurs beschreibst du erst die Zielfelder und prüfst dann den Import an Versionen der Eingabe.",
+      "Du testest neben gültigen Dateien auch Fehler am Beginn und kurz vor Ende. Bei einem Abbruch vergleichst du die bestehende Zieldatei bytegenau."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-zielvertrag",
+        "title": "Feldnamen, Einheiten und Pflichtfelder definieren",
+        "copy": "Beschreibe die feste Zielstruktur und ordne das ältere und neue Eingabeformat zu."
+      },
+      {
+        "anchor": "kursabschnitt-testmatrix",
+        "title": "Sollwerte für beide CSV-Versionen berechnen",
+        "copy": "Prüfe Einheitenwechsel, neue Reihenfolge und falsche Modellannahmen unabhängig voneinander."
+      },
+      {
+        "anchor": "kursabschnitt-abbruch-belegen",
+        "title": "Bestehende Zieldatei nach Importfehler prüfen",
+        "copy": "Vergleiche den früheren und späteren Dateistand auch bei einer fehlerhaften letzten Zeile."
+      }
+    ],
+    "requirements": [
+      "Python 3.10 oder höher, etwas CSV-Erfahrung und grundlegende Terminalkenntnisse."
+    ],
+    "practice": {
+      "title": "Kilogramm und Gramm aus zwei Exportversionen vereinheitlichen",
+      "brief": "Bringe zwei fiktive Tabellenzeilen in das Zielformat id,gewicht_g. Die zweite Version ordnet die Spalten anders.",
+      "input": "Version 1 | id;gewicht_kg | A-12;1,25\nVersion 2 | gewicht_g,id | 900,A-13\nRegeln: kg mit 1000 multiplizieren. Leere ID macht die ganze Datei ungültig.\nBei Fehler bleibt die vorherige Zieldatei unverändert.",
+      "steps": [
+        "Rechne das Gewicht von A-12 in Gramm um.",
+        "Lies die vertauschte Spaltenreihenfolge von A-13 richtig.",
+        "Schreibe die zwei Zielzeilen in der Reihenfolge id,gewicht_g."
+      ],
+      "result": "Die Zielzeilen lauten A-12,1250 und A-13,900.",
+      "extension": {
+        "task": "Die letzte Zeile der zweiten Datei lautet „875,“ und hat keine ID. Ist eine Teilausgabe erlaubt?",
+        "check": "Der Import muss abbrechen. Die frühere Zieldatei muss bytegleich erhalten bleiben, auch wenn die vorherigen Zeilen gültig waren."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum genügt die Spaltenreihenfolge als Zuordnung nicht?",
+        "answer": "Eine neue Exportversion kann Felder umsortieren. Die eindeutigen Feldnamen und Einheiten sind die Grundlage der Zuordnung."
+      },
+      {
+        "question": "Wozu dient ein Fehler in der letzten Zeile?",
+        "answer": "Er prüft, ob der Import bereits gültige Zeilen vorzeitig in die Zieldatei geschrieben hat."
+      }
+    ],
+    "lessonCount": 30,
+    "durationMinutes": 42
+  },
+  "ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen": {
+    "seoTitle": "KI-Bilder für Ersatzteilkataloge beschreiben und prüfen",
+    "intro": [
+      "Eine Aufnahme zeigt oft nur einen Teil des Ersatzteils. Im Kurs hältst du sichtbare Merkmale, Bildorientierung und Maßreferenz getrennt fest.",
+      "Du vergleichst Modellvorschläge mit dem Bild und dem geprüften Artikelregister. Für offene Angaben legst du fest, welcher zusätzliche Beleg nötig ist."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-sichtbare-angaben",
+        "title": "Bildmerkmale und Artikelangaben trennen",
+        "copy": "Beschreibe, was in der Aufnahme zu sehen ist, und halte die Ansichtsrichtung fest."
+      },
+      {
+        "anchor": "kursabschnitt-massreferenz",
+        "title": "Referenz und Maßableitung prüfen",
+        "copy": "Kläre, ob eine verlässliche Maßangabe aus Bild, Maßstab oder Register vorliegt."
+      },
+      {
+        "anchor": "kursabschnitt-katalogzeile",
+        "title": "Prüfbare Katalogzeilen und Nachforderungen erstellen",
+        "copy": "Entscheide pro Feld, welche Angabe übernommen werden kann und welcher Beleg fehlt."
+      }
+    ],
+    "requirements": [
+      "Ein Browser genügt für die Übungsansicht. Eigene Modellabfragen nutzen ChatGPT mit Bildfunktion."
+    ],
+    "practice": {
+      "title": "Sichtbare Bohrungen von der unbekannten Gesamtzahl trennen",
+      "brief": "Eine fiktive Aufnahme zeigt nur die rechte Hälfte einer Halteplatte. Prüfe die Modellangaben für einen Katalogeintrag.",
+      "input": "Bild B-12 | rechte Hälfte sichtbar | 2 runde Bohrungen | kein Maßstab\nRegister R-12 | Halteplatte | Werkstoff Aluminium | keine Maße\nKI-Ausgabe: Aluminium, 4 Bohrungen insgesamt, Durchmesser 8 mm.",
+      "steps": [
+        "Schreib auf, welche Angabe R-12 belegt.",
+        "Nenne genau, wie viele Bohrungen du aus der sichtbaren Hälfte übernehmen kannst.",
+        "Lege für Gesamtzahl und Durchmesser die fehlenden Belege fest."
+      ],
+      "result": "Aluminium ist aus R-12 belegt. B-12 belegt zwei sichtbare Bohrungen. Gesamtzahl und Durchmesser bleiben offen.",
+      "extension": {
+        "task": "Eine zweite Aufnahme zeigt die komplette Platte mit vier sichtbaren Bohrungen, weiterhin ohne Maßreferenz. Was kannst du ergänzen?",
+        "check": "Die Gesamtzahl vier ist aus der vollständigen Ansicht belegbar. Der Durchmesser bleibt offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum sollte ich die Ansicht angeben?",
+        "answer": "Dann ist nachvollziehbar, für welchen Bildausschnitt eine Aussage wie „zwei sichtbare Bohrungen“ gilt."
+      },
+      {
+        "question": "Wie kann ich eine Maßangabe nachprüfen?",
+        "answer": "Verwende eine verlässliche Maßreferenz oder eine passende technische Unterlage und halte ihre Fundstelle fest."
+      }
+    ],
+    "lessonCount": 34,
+    "durationMinutes": 43
+  },
+  "ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen": {
+    "seoTitle": "KI-gestützte Lernvideos mit HeyGen redaktionell abnehmen",
+    "intro": [
+      "Bei einem technischen Lernvideo kann derselbe Wert in mehreren Formen vorkommen. Im Kurs prüfst du den gesprochenen Text, die Anzeige und den Untertitel mit derselben Quelle.",
+      "Du vergleichst zwei HeyGen-Fassungen, dokumentierst eine Abweichung mit Zeitmarke und kontrollierst nach der Korrektur die exportierte Version."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-fachwerte",
+        "title": "Fachwert und Quelle für den Videoausschnitt festlegen",
+        "copy": "Leite aus einem fiktiven Produktblatt verständliche und prüfbare Abnahmepunkte ab."
+      },
+      {
+        "anchor": "kursabschnitt-ton-und-bild",
+        "title": "Sprechertext, Bild und Untertitel einzeln prüfen",
+        "copy": "Notiere die Zeitmarke und halte je Spur fest, welcher Wert zu sehen oder zu hören ist."
+      },
+      {
+        "anchor": "kursabschnitt-export-abnehmen",
+        "title": "Korrektur in der exportierten Fassung nachprüfen",
+        "copy": "Vergleiche die neue Medienfassung erneut am Produktblatt und dokumentiere die Entscheidung."
+      }
+    ],
+    "requirements": [
+      "Ein Browser genügt für die Prüfaufgaben. Für eine eigene Produktion brauchst du einen HeyGen-Zugang."
+    ],
+    "practice": {
+      "title": "Einen Zahlenfehler auf der richtigen Videospur lokalisieren",
+      "brief": "Vergleiche drei Beobachtungen aus einer fiktiven Lernszene mit dem angegebenen Produktblatt.",
+      "input": "Produktblatt P-14 | Wartezeit vor Öffnen der Vorschau | 25 Sekunden\nFassung A bei 00:17 | Sprecher: 52 Sekunden | Anzeige: 25 Sekunden | Untertitel: 25 Sekunden\nPrüfregel: Alle drei Spuren müssen die Dauer aus P-14 korrekt wiedergeben.",
+      "steps": [
+        "Vergleiche Anzeige, Sprechertext und Untertitel einzeln.",
+        "Halte Zeitpunkt und Abweichung fest.",
+        "Schreibe, welche Spuren nach dem erneuten Export kontrolliert werden."
+      ],
+      "result": "Bei 00:17 weicht nur der Sprechertext ab. Er muss 25 statt 52 Sekunden sagen. Nach dem Export werden alle drei Spuren erneut mit P-14 verglichen.",
+      "extension": {
+        "task": "Fassung B spricht nun 25 Sekunden. Der Untertitel lautet dort 52 Sekunden. Ist B vollständig freigabefähig?",
+        "check": "Der Ton ist korrigiert. Die Untertitelspur weicht weiterhin von P-14 ab und muss vor der Freigabe geprüft und korrigiert werden."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was gehört zu einer nachvollziehbaren Abnahme?",
+        "answer": "Die Medienfassung, der Zeitcode, die geprüfte Spur, der Sollwert und die Originalstelle."
+      },
+      {
+        "question": "Welche Teile prüfe ich nach einer Korrektur?",
+        "answer": "Kontrolliere dieselbe Zeitstelle in der tatsächlich exportierten Version und prüfe Ton, Bild und Untertitel erneut."
+      }
+    ],
+    "lessonCount": 35,
+    "durationMinutes": 41
+  },
+  "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme": {
+    "seoTitle": "Leistungsverzeichnisse mit KI prüfen: Von Soll zu Abnahme",
+    "intro": [
+      "Ein Nachtrag kann aus einer früheren Sollmenge eine neue Verpflichtung machen. Der Kurs führt Sollwert, Quelle und beobachtete Lieferung in einem Abnahmeprotokoll zusammen.",
+      "Du vergleichst reguläre Importfälle mit einer fehlenden Kennung und einer Dublette. Danach prüfst du die konkrete fachliche Abweichung am aktuellen Quellenstand."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-geltungsstand",
+        "title": "Leistungspflichten und Nachträge zuordnen",
+        "copy": "Ermittle je Position die gültige Menge und die Quelle, die den Stand belegt."
+      },
+      {
+        "anchor": "kursabschnitt-pruefmatrix",
+        "title": "Soll, Beobachtung und Prüfentscheidung getrennt erfassen",
+        "copy": "Vergleiche die Modellmatrix mit den Dokumenten und dem tatsächlich geprüften Datensatz."
+      },
+      {
+        "anchor": "kursabschnitt-abnahmebefund",
+        "title": "Importfehler und Leistungsabweichungen getrennt protokollieren",
+        "copy": "Halte eine fehlende ID oder Dublette getrennt vom fachlichen Soll-Ist-Befund fest."
+      }
+    ],
+    "requirements": [
+      "Grundlegender Umgang mit Dateien. Python dient für lokale Importproben, ChatGPT für Modellabfragen."
+    ],
+    "practice": {
+      "title": "Eine Liefermenge gegen den bestätigten Nachtrag prüfen",
+      "brief": "In einem fiktiven Abnahmefall ändern sich einzelne Positionen. Entscheide, welche Werte und Belege ins Protokoll gehören.",
+      "input": "LV-01 | P-12 | 18 Stück ursprünglich vereinbart\nN-02 | P-12 | Nachtrag bestätigt 20 Stück\nBeobachtung E-04 | P-12 | 18 Stück gezählt\nImportzeile E-05 | keine Positions-ID | 2 Stück gezählt",
+      "steps": [
+        "Wähle die gültige Quelle für das Soll von P-12.",
+        "Vergleiche die eindeutig zugeordneten 18 Stück mit dem Sollwert.",
+        "Begründe, warum E-05 bis zur Klärung getrennt bleibt."
+      ],
+      "result": "Für P-12 sind 20 Stück aus N-02 vereinbart. E-04 weist 18 zugeordnete Stück aus. Es fehlen zwei Stück. E-05 bleibt ohne Positions-ID offen.",
+      "extension": {
+        "task": "Die Quelle belegt nachträglich eindeutig, dass E-05 zu P-12 gehört und keine Dublette ist. Wie ändert sich die Abnahme?",
+        "check": "Die zugeordnete Gesamtmenge beträgt 20 Stück. Der Mengenbefund ist erfüllt. Vermerke den nachgereichten Beleg für E-05."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wann ändert ein Nachtrag den Sollwert?",
+        "answer": "Sobald er für die konkrete Position bestätigt und gültig ist. Notiere seine Kennung in der Prüfzeile."
+      },
+      {
+        "question": "Was mache ich mit einer Zeile ohne Kennung?",
+        "answer": "Halte sie zunächst getrennt und ordne sie erst mit einer nachvollziehbaren Quelle einer Position zu."
+      }
+    ],
+    "lessonCount": 34,
+    "durationMinutes": 41
   }
 }

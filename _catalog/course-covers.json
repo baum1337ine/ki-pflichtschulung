@@ -47,6 +47,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7466313_b6fe_2.jpg",
     "width": 750
   },
+  "claude-artifacts-einen-interaktiven-tarifrechner-bauen": {
+    "file": "claude-artifacts-einen-interaktiven-tarifrechner-bauen.jpg",
+    "height": 422,
+    "small": "claude-artifacts-einen-interaktiven-tarifrechner-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7485593_f15b_2.jpg",
+    "width": 750
+  },
   "claude-code-eine-web-app-mit-regressionstests-umbauen": {
     "file": "claude-code-eine-web-app-mit-regressionstests-umbauen.jpg",
     "height": 422,
@@ -55,12 +63,44 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7478021_7642_2.jpg",
     "width": 750
   },
+  "claude-code-hooks-schreibregeln-in-projekten-durchsetzen": {
+    "file": "claude-code-hooks-schreibregeln-in-projekten-durchsetzen.jpg",
+    "height": 422,
+    "small": "claude-code-hooks-schreibregeln-in-projekten-durchsetzen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7485459_4ca4.jpg",
+    "width": 750
+  },
+  "claude-code-parallel-in-git-arbeitsverzeichnissen": {
+    "file": "claude-code-parallel-in-git-arbeitsverzeichnissen.jpg",
+    "height": 422,
+    "small": "claude-code-parallel-in-git-arbeitsverzeichnissen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7486105_f747.jpg",
+    "width": 750
+  },
   "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen": {
     "file": "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen.jpg",
     "height": 422,
     "small": "codex-furs-buro-dateien-prufen-und-auftragsmappen-erstellen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7467633_df73.jpg",
+    "width": 750
+  },
+  "codex-furs-monorepo-betroffene-pakete-gezielt-bauen": {
+    "file": "codex-furs-monorepo-betroffene-pakete-gezielt-bauen.jpg",
+    "height": 422,
+    "small": "codex-furs-monorepo-betroffene-pakete-gezielt-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7488313_1a35.jpg",
+    "width": 750
+  },
+  "codex-und-playwright-layoutfehler-im-bildvergleich-finden": {
+    "file": "codex-und-playwright-layoutfehler-im-bildvergleich-finden.jpg",
+    "height": 422,
+    "small": "codex-und-playwright-layoutfehler-im-bildvergleich-finden-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7487787_b393.jpg",
     "width": 750
   },
   "comfyui-reproduzierbare-produktbilder-mit-vorlagen": {
@@ -175,6 +215,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7475007_2390.jpg",
     "width": 750
   },
+  "ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen": {
+    "file": "ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen.jpg",
+    "height": 422,
+    "small": "ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7484233_7833.jpg",
+    "width": 750
+  },
   "ki-bildnachweise-mit-c2pa-lesen-und-prufen": {
     "file": "ki-bildnachweise-mit-c2pa-lesen-und-prufen.jpg",
     "height": 422,
@@ -199,12 +247,44 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7472947_8b19.jpg",
     "width": 750
   },
+  "ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen": {
+    "file": "ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen.jpg",
+    "height": 422,
+    "small": "ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7484611_c6e0.jpg",
+    "width": 750
+  },
   "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten": {
     "file": "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten.jpg",
     "height": 422,
     "small": "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7479923_fa85.jpg",
+    "width": 750
+  },
+  "ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen": {
+    "file": "ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen.jpg",
+    "height": 422,
+    "small": "ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7484133_ed28.jpg",
+    "width": 750
+  },
+  "ki-governance-im-alltag-ein-modellinventar-aufbauen": {
+    "file": "ki-governance-im-alltag-ein-modellinventar-aufbauen.jpg",
+    "height": 422,
+    "small": "ki-governance-im-alltag-ein-modellinventar-aufbauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7484451_222b.jpg",
+    "width": 750
+  },
+  "ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten": {
+    "file": "ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten.jpg",
+    "height": 422,
+    "small": "ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7485053_d4c0.jpg",
     "width": 750
   },
   "ki-im-finanzteam-plan-ist-forecast-und-anomalien": {
@@ -271,12 +351,28 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7483037_a0d2.jpg",
     "width": 750
   },
+  "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme": {
+    "file": "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme.jpg",
+    "height": 422,
+    "small": "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7484013_86de.jpg",
+    "width": 750
+  },
   "llm-anwendungen-mit-opentelemetry-messen": {
     "file": "llm-anwendungen-mit-opentelemetry-messen.jpg",
     "height": 422,
     "small": "llm-anwendungen-mit-opentelemetry-messen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7478705_048d.jpg",
+    "width": 750
+  },
+  "lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen": {
+    "file": "lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen.jpg",
+    "height": 422,
+    "small": "lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7485193_d6e1.jpg",
     "width": 750
   },
   "lokale-ki-mit-ollama-modelle-fair-vergleichen": {
@@ -301,6 +397,14 @@
     "small": "lokale-ki-schreibt-untertitel-fur-deutsche-videos-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7479725_b730.jpg",
+    "width": 750
+  },
+  "mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen": {
+    "file": "mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen.jpg",
+    "height": 422,
+    "small": "mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7488153_7fe8.jpg",
     "width": 750
   },
   "mcp-werkzeuge-mit-codex-und-vertragstests-prufen": {
@@ -463,6 +567,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7469273_0b99.jpg",
     "width": 750
   },
+  "mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten": {
+    "file": "mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten.jpg",
+    "height": 422,
+    "small": "mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7484729_a6c7.jpg",
+    "width": 750
+  },
   "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
     "file": "mit-ki-einen-stockenden-veranderungsprozess-prufen.jpg",
     "height": 422,
@@ -535,6 +647,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7473155_ae6f.jpg",
     "width": 750
   },
+  "ollama-wichtige-angaben-in-langen-eingaben-erhalten": {
+    "file": "ollama-wichtige-angaben-in-langen-eingaben-erhalten.jpg",
+    "height": 422,
+    "small": "ollama-wichtige-angaben-in-langen-eingaben-erhalten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7487897_aa75.jpg",
+    "width": 750
+  },
   "openai-codex-python-praxisprojekt-von-null-bis-release": {
     "file": "openai-codex-python-praxisprojekt-von-null-bis-release.jpg",
     "height": 422,
@@ -589,6 +709,14 @@
     "small": "spring-ai-lokal-eine-robuste-java-app-anbinden-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7480181_d429_2.jpg",
+    "width": 750
+  },
+  "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern": {
+    "file": "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern.jpg",
+    "height": 422,
+    "small": "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7484307_70e0.jpg",
     "width": 750
   },
   "trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer": {
