@@ -43,6 +43,7 @@ SITE_STRUCTURE_UPDATED = "2026-12-02"
 HOME_UPDATED = "2026-12-04"
 COURSE_PRESENTATION_UPDATED = "2026-12-05"
 TOPIC_PRESENTATION_UPDATED = "2026-12-05"
+AREA_PRESENTATION_UPDATED = "2026-12-07"
 VIDEO_SITEMAP_PATH = "/sitemap-videos.xml"
 LEARNING = "/lernwege/"
 HELP = "/hilfe/"
@@ -1014,6 +1015,11 @@ def render_area(slug, area, by_slug):
     ], css="course-grid")
     related = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in area["related"]], css="text-links")
     follow_up = area["followUp"]
+    course_next_step = ""
+    if selected:
+        preferred = selected[0]
+        course_next_step = (f'<p><a class="action-link" href="{course_path(preferred)}">'
+                            f'Mit „{escape(preferred["title"])}“ weiterüben</a></p>')
 
     def exercise_table(columns, rows, caption, *, arrival_status=None):
         head = "".join(f'<th scope="col">{escape(label)}</th>' for label in columns)
@@ -1031,9 +1037,10 @@ def render_area(slug, area, by_slug):
                 f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
     body = f"""<section class="page-hero topic-heading"><div class="wrap">{breadcrumb(ancestors, area["label"])}
-      <h1>{escape(title)}</h1><p>{escape(description)}</p>
+      <h1>{escape(title)}</h1><p>{escape(area.get("scenario", area["task"]))}</p>
       <nav class="hero-links topic-actions" aria-label="Aufgaben und Kurse">
-        <a class="button" href="#aufgabe">Arbeitsprobe starten</a>
+        <a class="button" href="#aufgabe">Kostenlose Arbeitsprobe starten</a>
+        <a class="action-link" href="#loesung">Musterlösung ansehen</a>
         <a class="action-link" href="#kurse">Passende Kurse ansehen</a></nav>
     </div></section>
     <article class="wrap section prose learning-prose" id="artikel">
@@ -1049,6 +1056,7 @@ def render_area(slug, area, by_slug):
       <section class="topic-solution" id="loesung"><h2>Musterlösung</h2>
         {exercise_table(area["solutionColumns"], area["results"], "Erwartetes Ergebnis", arrival_status=area.get("arrivalStatus"))}
         <h3 id="gegenprobe">Gegenprobe</h3><p>{escape(area["check"])}</p>
+        {course_next_step}
         <p><a class="action-link" href="#zweite-aufgabe">Zweite Arbeitsprobe öffnen</a></p>
       </section>
       <section id="zweite-aufgabe" class="exercise topic-task"><h2>{escape(follow_up["title"])}</h2>
@@ -1066,11 +1074,11 @@ def render_area(slug, area, by_slug):
          "name": area["taskTitle"], "description": area["task"], "inLanguage": "de",
          "isAccessibleForFree": True, "learningResourceType": "Übungsaufgabe",
          "author": {"@type": "Organization", "@id": ORG, "name": BRAND},
-         "datePublished": PRACTICE_PUBLISHED, "dateModified": TOPIC_PRESENTATION_UPDATED,
+         "datePublished": PRACTICE_PUBLISHED, "dateModified": AREA_PRESENTATION_UPDATED,
          "associatedMedia": {"@type": "MediaObject", "contentUrl": ORIGIN + data_file, "encodingFormat": "text/csv"}},
         item_list(selected), crumb_data([*ancestors, (area["label"], path)]),
     ], image=area["image"], styles=("/assets/arbeitsbereiche.css", "/assets/themen.css"), script="/assets/uebung.js",
-        article_dates=(PRACTICE_PUBLISHED, TOPIC_PRESENTATION_UPDATED))
+        article_dates=(PRACTICE_PUBLISHED, AREA_PRESENTATION_UPDATED))
 
 
 def render_topic(key, topic, courses, topics):
@@ -3137,7 +3145,7 @@ def generate(courses, topics, portrait):
                 for path in (LEARNING, HELP, *(learning_path(way) for way in ways)))
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
                 for path in (GLOSSARY, EDITORIAL, MATERIALS, COMPETENCE_PLAN))
-    urls.extend(f"  <url><loc>{ORIGIN}{area_path(slug)}</loc><lastmod>{TOPIC_PRESENTATION_UPDATED}</lastmod></url>"
+    urls.extend(f"  <url><loc>{ORIGIN}{area_path(slug)}</loc><lastmod>{AREA_PRESENTATION_UPDATED}</lastmod></url>"
                 for slug in areas)
     urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{latest}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{CSV_TOOL}</loc><lastmod>{CSV_TOOL_UPDATED}</lastmod></url>")
