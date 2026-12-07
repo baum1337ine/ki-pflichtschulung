@@ -484,17 +484,19 @@ async function initializeCatalog() {
       const item = document.createElement('li');
       const link = element.querySelector('h2 a').cloneNode(true);
       const reason = document.createElement('p');
+      const practice = element.querySelector('[data-catalog-practice]').cloneNode();
+      practice.textContent = 'Kostenlose Arbeitsprobe starten';
+      practice.setAttribute('aria-label', practice.textContent + ': ' + link.textContent);
       const level = element.dataset.level === 'praxis' ? 'Mit Vorkenntnissen' : 'Einstieg';
       const duration = Number(element.dataset.minutes);
-      const rationale = task.courses[element.dataset.course];
-      reason.textContent = duration ? level + ' · ' + duration + ' Minuten Video. ' + rationale : level + '. ' + rationale;
-      item.append(link, reason);
+      reason.textContent = (duration ? level + ' · ' + duration + ' Minuten Video. ' : level + '. ') + task.courses[element.dataset.course];
+      item.append(link, reason, practice);
       return item;
     });
     finderList.replaceChildren(...suggestions);
     finderStatus.textContent = suggestions.length
       ? hitLabel(matching.length) + ' passend zu deiner Auswahl.'
-      : 'Für diese Kombination gibt es keinen Kurs. Wähle eine flexiblere Videozeit oder ein anderes Niveau.';
+      : 'Kein Kurs für diese Auswahl. Ändere die Videozeit oder das Niveau.';
     finderFilter.hidden = matching.length <= suggestions.length;
     finderResults.hidden = false;
     document.dispatchEvent(new CustomEvent('site_journey', {detail: {action: 'finder_result', value: matching.length ? 'match' : 'empty'}}));
@@ -510,7 +512,9 @@ async function initializeCatalog() {
     count.focus();
   });
   for (const event of ['click', 'auxclick']) {
-    finderList.addEventListener(event, clickEvent => reportResult(clickEvent, 'finder'));
+    finderList.addEventListener(event, clickEvent => {
+      if (!clickEvent.target.closest('[data-catalog-practice]')) reportResult(clickEvent, 'finder');
+    });
   }
   for (const event of ['click', 'auxclick']) {
     suggestedCourses.addEventListener(event, clickEvent => reportResult(clickEvent, 'search'));

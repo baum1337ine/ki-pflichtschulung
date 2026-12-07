@@ -1,3 +1,15 @@
+.course-finder select { overflow: hidden; text-overflow: ellipsis; }
+.course-finder [data-catalog-practice] {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: .75rem;
+  border: 1px solid currentColor;
+  border-radius: .48rem;
+  text-decoration: none;
+}
+.course-finder [data-catalog-practice]:hover { text-decoration: underline; }
+
 @media (max-width: 650px) {
   .catalog-hero { padding-block: 1.2rem; }
   .catalog-hero .crumbs { margin-bottom: .65rem; }

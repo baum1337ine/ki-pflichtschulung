@@ -336,9 +336,15 @@ async function checkWorkAreas(context, page) {
   for (const [slug, area] of Object.entries(areas)) {
     await page.goto(origin + '/themen/' + slug + '/');
     assert.equal(await page.getByRole('heading', {name: area.title, exact: true}).count(), 1);
+    assert.equal(await page.locator('.page-hero .wrap > p').innerText(), area.scenario);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, slug);
     const first = Object.keys(area.courses)[0];
     assert.equal(await page.locator('#kurse h3 a').first().getAttribute('href'), '/kurse/' + first + '/');
+    const solutionLink = page.getByRole('link', {name: 'Musterlösung ansehen', exact: true});
+    await solutionLink.press('Enter');
+    await page.waitForURL(origin + '/themen/' + slug + '/#loesung');
+    assert.equal(await page.locator('#loesung').getByRole('link', {name: /^Mit „.*“ weiterüben$/}).getAttribute('href'),
+      '/kurse/' + first + '/');
     assert.match(await page.locator('#loesung').innerText(), /Musterlösung/);
     const data = await context.request.get(preview + '/assets/uebungen/' + area.file);
     assert.ok(data.ok());
@@ -359,6 +365,18 @@ async function checkWorkAreas(context, page) {
     assert.equal(booking?.course_slug, 'mit-chatgpt-lieferantenangebote-vergleichbar-machen');
   } finally {
     await trip.close();
+  }
+}
+
+async function checkFinderPracticeLinks(page) {
+  const practiceByCourse = new Map(require('../kurse/suchindex.json').map(course => [course.path, course.practiceHref]));
+  const recommendations = page.locator('#kurswahl-vorschlaege li');
+  assert.ok(await recommendations.count() > 0);
+  for (const recommendation of await recommendations.all()) {
+    const course = await recommendation.locator('a').first().getAttribute('href');
+    const practice = recommendation.getByRole('link', {name: /^Kostenlose Arbeitsprobe starten/});
+    assert.ok(await practice.isVisible());
+    assert.equal(await practice.getAttribute('href'), practiceByCourse.get(course), course);
   }
 }
 
@@ -949,7 +967,7 @@ async function checkTopicDesign(context) {
 
     for (const slug of Object.keys(areas)) {
       await page.goto(origin + '/themen/' + slug + '/');
-      const start = page.getByRole('link', {name: 'Arbeitsprobe starten', exact: true});
+      const start = page.getByRole('link', {name: 'Kostenlose Arbeitsprobe starten', exact: true});
       assert.equal(await page.locator('.topic-actions .button').count(), 1);
       assert.equal(await start.getAttribute('href'), '#aufgabe');
       assert.ok(await textContrast(start) >= 4.5, slug);
@@ -1086,11 +1104,19 @@ async function checkBrowser() {
     assert.match(await page.locator('#kurswahl-vorschlaege li').first().innerText(), /zwei Inventurlisten/);
     assert.match(await page.locator('#kurswahl-vorschlaege li a').first().getAttribute('href'), /mit-chatgpt-zwei-datenlisten-abgleichen/);
     assert.equal(await page.locator('#kurswahl-ergebnis').evaluate(node => node === document.activeElement), true);
+    await checkFinderPracticeLinks(page);
 
     await page.locator('#kurswahl-aufgabe').selectOption('angebote-vergleichen');
     await page.getByRole('button', {name: 'Kurse vorschlagen'}).click();
     assert.match(await page.locator('#kurswahl-vorschlaege a').first().getAttribute('href'),
       /mit-chatgpt-lieferantenangebote-vergleichbar-machen/);
+    await checkFinderPracticeLinks(page);
+    await page.setViewportSize({width: 320, height: 720});
+    await page.locator('#kurswahl-aufgabe').selectOption('schulung-erstellen');
+    await page.getByRole('button', {name: 'Kurse vorschlagen'}).click();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await checkFinderPracticeLinks(page);
+    await page.setViewportSize({width: 360, height: 800});
 
     const search = page.getByLabel('Kurse und Materialien suchen');
     await checkSearchCoverage(page);
