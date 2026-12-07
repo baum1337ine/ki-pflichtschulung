@@ -1876,10 +1876,13 @@ def render_excel_import_demo(quick_check):
       </section>"""
 
 
-def practice_course_format(course):
+def practice_course_format(course, *, include_tools=False):
     duration = course["detail"].get("durationMinutes")
     level = escape(LEVELS[course["level"]])
-    return f'<p>{duration_text(duration)} Video · {level}</p>' if duration else f"<p>{level}</p>"
+    length = f"{duration_text(duration)} Video · " if duration else ""
+    tools = course["detail"].get("requirementSummary") if include_tools else ""
+    requirements = f' · {escape(tools.rstrip("."))}' if tools else ""
+    return f"<p>{length}{level}{requirements}</p>"
 
 
 def render_practice_case(case, course, start=None):
@@ -1958,7 +1961,7 @@ def render_practice_case(case, course, start=None):
         course_heading = journey["outcome"]
     if excel_demo or journey:
         solution_next = ' · <a class="action-link" href="#weiterlernen">Im passenden Kurs weiterüben</a>'
-        course_time = practice_course_format(course)
+        course_time = practice_course_format(course, include_tools=bool(quick_check))
     package_link = (
         f'<p><a class="button button-dark" href="/assets/uebungen/{PACKAGE}" download>Excel-Paket herunterladen (ZIP)</a></p>'
         if excel_demo else ""

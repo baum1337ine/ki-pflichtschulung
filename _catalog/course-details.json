@@ -762,6 +762,7 @@
     "seoTitle": "Widersprüchliche Dokumente mit ChatGPT prüfen",
     "purchaseLead": "Wenn jemand nachfragt, kannst du den gültigen Originalabsatz zeigen.",
     "instructorNote": "Ich baue mit dir ein Belegregister, damit du bei jeder wichtigen Aussage zeigen kannst, welcher Originalsatz sie trägt.",
+    "requirementSummary": "ChatGPT für eigene Abgleiche sowie eine Tabelle oder ein Textdokument.",
     "intro": [
       "Drei interne Anleitungen nennen unterschiedliche Fristen und Rückgaberegeln. Welche Information gilt, hängt im Übungsfall von Fassung, Raum und Anwendungsbereich ab. Du lässt ChatGPT die Dokumente vergleichen und kontrollierst jede wichtige Aussage am Original.",
       "Mit einem Belegregister hältst du Absatz, Dokumentversion und Geltungsbereich zusammen. Bei einer offenen Rückgabe oder einem unklaren Eingangsdatum trainierst du, eine Rückfrage begründet offen zu lassen. So entsteht ein Prüfergebnis, das andere Personen auch ohne deinen Chat nachvollziehen können."
@@ -1085,6 +1086,7 @@
     "seoTitle": "Excel- und CSV-Listen mit ChatGPT abgleichen",
     "purchaseLead": "Wenn jemand nach der Abweichung fragt, kannst du die Originalzeile zeigen.",
     "instructorNote": "Ich lege die Originalzeilen neben das Ergebnis, damit du auch bei Dubletten zeigen kannst, woher jede Zahl kommt.",
+    "requirementSummary": "ChatGPT mit Dateiupload und Datenanalyse.",
     "intro": [
       "Der gleiche Gegenstand kann in zwei Inventarlisten verschieden heißen. Umgekehrt können ähnlich geschriebene Namen auf unterschiedliche Gegenstände verweisen. Im Kurs übst du an zwei kleinen CSV-Dateien, wie du sichere Zuordnungen belegst und ungeklärte Fälle sichtbar hältst.",
       "Du prüfst die von ChatGPT erzeugte Abgleichstabelle an den Originalzeilen. Die Übung deckt unter anderem einen doppelten Eintrag, eine fehlende Zuordnung und eine Artikel-ID mit führenden Nullen ab. Das Ergebnis ist ein Prüfprotokoll, das auch eine zweite Person nachvollziehen kann."
@@ -1130,7 +1132,8 @@
       }
     },
     "requirements": [
-      "Zugang zu ChatGPT und ein Tabellenprogramm oder ein Texteditor für die CSV-Gegenprobe."
+      "ChatGPT mit Dateiupload und Datenanalyse für die Hauptübung.",
+      "Ein Tabellenprogramm oder Texteditor zum Lesen der CSV-Dateien. Python ist für die optionale technische Gegenprobe vorgesehen."
     ],
     "faq": [
       {
