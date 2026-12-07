@@ -15,9 +15,10 @@ sys.dont_write_bytecode = True
 
 from build import (
     CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX, COURSE_FEED,
-    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, NEW_COURSES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT,
-    VIDEO_SITEMAP_PATH, article_video_path, course_booking_positions, course_path, demo_path, generate,
-    learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
+    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, MATERIALS, MATERIAL_UPDATED,
+    NEW_COURSES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT, VIDEO_SITEMAP_PATH,
+    article_video_path, course_booking_positions, course_path, demo_path, generate,
+    guide_package_updated, learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
     render_course_feed, render_practice_feed, site_header, versioned_generated_asset, watch_path,
 )
 from practice_checks import check_area_material, check_practice_material
@@ -381,6 +382,13 @@ def main():
     check_practice_material(ROOT / "assets" / "uebungen", cases)
     check_area_material(ROOT / "assets" / "uebungen", read_json("arbeitsbereiche.json"))
     practice_routes = [practice_path(case) for case in cases]
+    assert all(lastmod_by_url[ORIGIN + PRACTICE] >= lastmod_by_url[ORIGIN + route] for route in practice_routes), (
+        "Die Praxisübersicht ist älter datiert als ein verlinkter Praxisfall."
+    )
+    package_dates = [guide_package_updated(guide) for guide in read_json("guides.json") if guide.get("package")]
+    assert lastmod_by_url[ORIGIN + MATERIALS] == max([MATERIAL_UPDATED, *package_dates]), (
+        "Das Änderungsdatum der Materialübersicht weicht von ihren Übungspaketen ab."
+    )
     practice_copy = {item["url"]: (item["headline"], item["description"])
                      for route in practice_routes for item in pages[route].structured_data if item["@type"] == "Article"}
     course_copy = {item["url"]: (item["name"], item["description"])
