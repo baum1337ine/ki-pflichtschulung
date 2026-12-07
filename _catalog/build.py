@@ -2601,6 +2601,25 @@ def render_instructor(portrait, courses, topics):
     path = "/dozent/"
     ancestors = [("Startseite", "/")]
     description = "Dominik Schuller entwickelt deutschsprachige Udemy-Praxiskurse zu KI, ChatGPT, NotebookLM und OpenAI Codex."
+    recent = recently_listed(courses)
+    newest_jump = ""
+    newest_section = ""
+    if recent:
+        newest_date = recent[0]["listedOn"]
+        newest = [course for course in recent if course["listedOn"] == newest_date]
+        newest_jump = '<div class="hero-links"><a class="action-link" href="#neue-kurse">Neueste Kurse ansehen</a></div>'
+        further = newest[4:]
+        further_courses = ""
+        if further:
+            label = "Weiteren Kurs anzeigen" if len(further) == 1 else f"{len(further)} weitere Kurse anzeigen"
+            further_courses = f'<details><summary>{label}</summary>{course_list(further)}</details>'
+        newest_section = f'''<section id="neue-kurse" class="recent" aria-labelledby="neue-kurse-titel">
+          <h2 id="neue-kurse-titel">Neueste Kurse</h2>
+          <p>In den Katalog aufgenommen am {visible_date(newest_date, include_year=True)}.</p>
+          {course_list(newest[:4])}
+          {further_courses}
+          <p><a href="{NEW_COURSES}">Alle Neuheiten im Katalog</a></p>
+        </section>'''
     demos = [course for course in courses if course["video"]]
     sample_groups = []
     for key, topic in topics.items():
@@ -2612,6 +2631,7 @@ def render_instructor(portrait, courses, topics):
     samples = "".join(sample_groups)
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Dozent")}<h1>{INSTRUCTOR}</h1><p>{description}</p>
+      {newest_jump}
     </div></section>
     <div class="wrap section instructor">
       <figure>{picture(portrait, priority=True)}<figcaption>{escape(portrait["caption"])}</figcaption></figure>
@@ -2622,6 +2642,7 @@ def render_instructor(portrait, courses, topics):
           <a class="button button-dark" href="/kurse/">Alle Kurse entdecken</a>
           <p><a href="{PROFILE}">Dozentenprofil auf Udemy</a> · <a href="{YOUTUBE_CHANNEL}">Kursdemos auf YouTube</a></p>
         </section>
+        {newest_section}
         <section><h2>So sehen die Kursaufgaben aus</h2>
           <ul class="text-links">
             <li><a href="{PRACTICE}excel-listen-fuehrende-nullen-abgleichen/#loesung">Excel-Abgleich</a> · Prüftabelle gegen fiktive Einzelzeilen abgleichen.</li>
