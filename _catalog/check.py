@@ -377,6 +377,14 @@ def main():
     video_descriptions = [record.description.strip() for route, record in pages.items() if ORIGIN + route in videos]
     assert all(video_descriptions) and len(set(video_descriptions)) == len(video_descriptions), "Mehrdeutige Video-Beschreibungen"
     check_sitemap_reachability(pages, locations)
+    instructor_page = pages["/dozent/"]
+    recent = recently_listed(courses)
+    if recent:
+        newest_day = recent[0]["listedOn"]
+        newest_paths = {course_path(course) for course in recent if course["listedOn"] == newest_day}
+        assert "#neue-kurse" in instructor_page.content_links and "neue-kurse" in instructor_page.ids
+        assert newest_paths <= set(instructor_page.content_links), "Neueste Kursseiten fehlen auf der Dozentenseite."
+        assert NEW_COURSES in instructor_page.content_links
     cases = read_json("praxisfaelle.json")
     check_practice_material(ROOT / "assets" / "uebungen", cases)
     check_area_material(ROOT / "assets" / "uebungen", read_json("arbeitsbereiche.json"))
