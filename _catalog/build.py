@@ -1598,10 +1598,14 @@ def guide_package_path(guide):
     return f'/assets/uebungen/{guide["slug"]}-uebungspaket.zip'
 
 
+def guide_package_updated(guide):
+    return guide.get("packageUpdated", guide["updated"])
+
+
 def guide_package(guide):
     buffer = BytesIO()
     url = f'{ORIGIN}/artikel/{guide["slug"]}/'
-    updated = guide.get("packageUpdated", guide["updated"])
+    updated = guide_package_updated(guide)
     stamp = (*date.fromisoformat(updated).timetuple()[:3], 0, 0, 0)
     with ZipFile(buffer, "w") as archive:
         files = {
@@ -1643,7 +1647,7 @@ def render_materials(guides):
       <h1>{title}</h1><p>{description}</p></div></section>
     <article class="wrap section prose learning-prose">
       <p><a class="button button-dark" href="{MATERIAL_DOWNLOAD}" download>Alle vier Materialien als ZIP laden</a></p>
-      <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Stand {visible_date(MATERIAL_UPDATED, include_year=True)}</p>
+      <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Sammelpaket vom {visible_date(MATERIAL_UPDATED, include_year=True)}</p>
       {"".join(sections)}
       <section id="uebungspakete"><h2>Übungspakete nach Thema</h2>
         <p>Jedes Paket enthält Aufgabenblatt, Testdaten, Musterlösung und den passenden Kurslink.</p>
@@ -3189,7 +3193,8 @@ def generate(courses, topics, portrait):
             [case for case in cases if case["guide"] == guide_path]
         )
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    latest = max(LEARNING_UPDATED, SITE_STRUCTURE_UPDATED, *(course["updated"] for course in courses))
+    latest_course = max((course["updated"] for course in courses), default=SITE_STRUCTURE_UPDATED)
+    latest = max(LEARNING_UPDATED, SITE_STRUCTURE_UPDATED, latest_course)
     newest = max((course["listedOn"] for course in recently_listed(courses)), default=SITE_STRUCTURE_UPDATED)
     last_course_video_change = max(
         (course["video"].get("updatedOn", course["video"]["uploadedOn"]) for course in videos),
@@ -3228,14 +3233,20 @@ def generate(courses, topics, portrait):
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for path in (LEARNING, HELP, *(learning_path(way) for way in ways)))
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
-                for path in (GLOSSARY, EDITORIAL, MATERIALS, COMPETENCE_PLAN))
+                for path in (GLOSSARY, EDITORIAL, COMPETENCE_PLAN))
+    package_dates = [guide_package_updated(guide) for guide in guides if guide.get("package")]
+    materials_updated = max([MATERIAL_UPDATED, *package_dates])
+    urls.append(f"  <url><loc>{ORIGIN}{MATERIALS}</loc><lastmod>{materials_updated}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{area_path(slug)}</loc><lastmod>{AREA_PRESENTATION_UPDATED}</lastmod></url>"
                 for slug in areas)
-    urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{latest}</lastmod></url>")
+    practice_dates = {practice_path(case): case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
+                      for case in cases}
+    practice_updated = max(PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,
+                           newest, *practice_dates.values())
+    urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{practice_updated}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{CSV_TOOL}</loc><lastmod>{CSV_TOOL_UPDATED}</lastmod></url>")
-    for case in cases:
-        modified = case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
-        urls.append(f"  <url><loc>{ORIGIN}{practice_path(case)}</loc><lastmod>{modified}</lastmod></url>")
+    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
+                for path, updated in practice_dates.items())
     for course in courses:
         updated = max(course["updated"], COURSE_PRESENTATION_UPDATED)
         if course["rating"]:
