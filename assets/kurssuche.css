@@ -1,4 +1,12 @@
+.course-finder .compare-fields {
+  overflow: clip;
+  overflow-clip-margin: .5rem;
+}
 .course-finder select { overflow: hidden; text-overflow: ellipsis; }
+.course-finder #kurswahl-vorschlaege {
+  padding-inline-start: 1.25rem;
+  overflow-wrap: anywhere;
+}
 .course-finder [data-catalog-practice] {
   display: inline-flex;
   align-items: center;

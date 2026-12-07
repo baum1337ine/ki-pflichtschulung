@@ -1114,7 +1114,14 @@ async function checkBrowser() {
     await page.setViewportSize({width: 320, height: 720});
     await page.locator('#kurswahl-aufgabe').selectOption('schulung-erstellen');
     await page.getByRole('button', {name: 'Kurse vorschlagen'}).click();
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const finderLayout = await page.evaluate(() => ({
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth,
+      overflow: [...document.querySelectorAll('main *')]
+        .filter(node => node.clientWidth && node.scrollWidth > node.clientWidth + 1)
+        .slice(0, 10).map(node => [node.id || node.tagName, node.clientWidth, node.scrollWidth]),
+    }));
+    assert.equal(finderLayout.document, finderLayout.viewport, 'Kurswahl bei 320 Pixeln · ' + JSON.stringify(finderLayout));
     await checkFinderPracticeLinks(page);
     await page.setViewportSize({width: 360, height: 800});
 
