@@ -62,11 +62,19 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/kip-browser/node_modules"
           node _catalog/test-browser.cjs
           node _catalog/test-browser.cjs --webkit
-      - name: Veröffentlichte Website kontrollieren
+      - name: Veröffentlichte Website und mobile Buchungswege kontrollieren
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          KIP_RELEASE_BASE: ${{ github.event.before }}
         run: |
+          if [ "$KIP_RELEASE_BASE" = "0000000000000000000000000000000000000000" ]; then
+            unset KIP_RELEASE_BASE
+          elif [ -n "$KIP_RELEASE_BASE" ] && ! git cat-file -e "$KIP_RELEASE_BASE^{commit}"; then
+            git fetch --no-tags --depth=1 origin "$KIP_RELEASE_BASE"
+          fi
+          export NODE_PATH="$RUNNER_TEMP/kip-browser/node_modules"
           for attempt in 1 2 3 4 5; do
-            if python3 _catalog/live.py --smoke; then exit 0; fi
+            if python3 _catalog/live.py --smoke && node _catalog/test-browser.cjs --live-booking; then exit 0; fi
             if [ "$attempt" -lt 5 ]; then sleep 30; fi
           done
           exit 1
