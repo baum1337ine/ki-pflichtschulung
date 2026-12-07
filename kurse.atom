@@ -4,8 +4,136 @@
   <title>Neue KI-Kurse bei KI-Pflichtschulung</title>
   <link rel="self" href="https://ki-pflichtschulung.online/kurse.atom"/>
   <link href="https://ki-pflichtschulung.online/kurse/neu/"/>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/codex-furs-monorepo-betroffene-pakete-gezielt-bauen/</id>
+    <title>Codex fürs Monorepo – betroffene Pakete gezielt bauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/codex-furs-monorepo-betroffene-pakete-gezielt-bauen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Ermittle betroffene Monorepo-Pakete aus Git-Änderungen und prüfe die gezielte Build-Auswahl an erwarteten Dateien.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen/</id>
+    <title>MCP Apps – bedienbare Werkzeugausgaben lokal prüfen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Verknüpfe eine lokale MCP-Werkzeugausgabe mit einer Oberfläche und prüfe Treffer, leere Ergebnisse und Fehler getrennt.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ollama-wichtige-angaben-in-langen-eingaben-erhalten/</id>
+    <title>Ollama – wichtige Angaben in langen Eingaben erhalten</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ollama-wichtige-angaben-in-langen-eingaben-erhalten/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Vergleiche lange Ollama-Eingaben und prüfe, welche Pflichtangaben mit ihrer Originalstelle erhalten bleiben.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/codex-und-playwright-layoutfehler-im-bildvergleich-finden/</id>
+    <title>Codex und Playwright – Layoutfehler im Bildvergleich finden</title>
+    <link href="https://ki-pflichtschulung.online/kurse/codex-und-playwright-layoutfehler-im-bildvergleich-finden/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Reproduziere Layoutfehler mit Playwright, begrenze die Korrektur mit Codex und prüfe Mobil- und Desktop-Referenzen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/claude-code-parallel-in-git-arbeitsverzeichnissen/</id>
+    <title>Claude Code – parallel in Git-Arbeitsverzeichnissen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/claude-code-parallel-in-git-arbeitsverzeichnissen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Bearbeite zwei Claude-Code-Aufträge in separaten Git-Arbeitsverzeichnissen und prüfe ihren gemeinsamen Integrationsstand.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/claude-artifacts-einen-interaktiven-tarifrechner-bauen/</id>
+    <title>Claude Artifacts: Einen interaktiven Tarifrechner bauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/claude-artifacts-einen-interaktiven-tarifrechner-bauen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Baue mit Claude Artifacts einen interaktiven Tarifrechner und prüfe Preisstufen und Eingabefehler an unabhängigen Sollwerten.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/claude-code-hooks-schreibregeln-in-projekten-durchsetzen/</id>
+    <title>Claude Code Hooks: Schreibregeln in Projekten durchsetzen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/claude-code-hooks-schreibregeln-in-projekten-durchsetzen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Lege eine projektlokale Schreibregel für Claude Code fest und belege erlaubte und gesperrte Werkzeugaufrufe.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen/</id>
+    <title>Lokale KI-Jobs planen und fair auf ein Modell verteilen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Plane kurze und lange Ollama-Aufträge auf einem Modell und prüfe Startreihenfolge sowie Antwortqualität separat.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten/</id>
+    <title>KI-Hilfe beim Schätzen: Aufwände aus Referenzfällen ableiten</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Berechne eine Aufwandsschätzung aus vergleichbaren Referenzfällen und prüfe Median, Spanne und Modellannahmen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten/</id>
+    <title>Mit KI aus ADRs eine prüfbare Architekturkarte ableiten</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Leite mit ChatGPT eine Architekturkarte aus ADRs ab und überprüfe Pfeilrichtung und Gültigkeit an lokalen Laufbelegen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen/</id>
+    <title>KI für Handbücher: Prozesse als Entscheidungshilfe testen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Übersetze Handbuchregeln in beobachtbare Bedingungen und teste Stopp, Korrektur und Übergabe an konkreten Browserfällen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-governance-im-alltag-ein-modellinventar-aufbauen/</id>
+    <title>KI-Governance im Alltag: Ein Modellinventar aufbauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-governance-im-alltag-ein-modellinventar-aufbauen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Dokumentiere Modelle, Einsatzfälle und Freigaben in einem Inventar und priorisiere offene Zuständigkeiten und Termine.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/tabellenimporte-mit-ki-gegen-schemaanderungen-absichern/</id>
+    <title>Tabellenimporte mit KI gegen Schemaänderungen absichern</title>
+    <link href="https://ki-pflichtschulung.online/kurse/tabellenimporte-mit-ki-gegen-schemaanderungen-absichern/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Teste CSV-Formatwechsel mit festen Zielwerten und prüfe, dass ein abgebrochener Import die bisherige Datei erhält.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen/</id>
+    <title>KI-Bilder für Ersatzteilkataloge beschreiben und prüfen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Beschreibe sichtbare Merkmale aus Ersatzteilbildern und kennzeichne Maßangaben ohne verlässliche Referenz als offen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen/</id>
+    <title>KI-gestützte Lernvideos mit HeyGen redaktionell abnehmen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Prüfe in KI-Lernvideos von HeyGen Fachwert, Sprechertext, Anzeige und Untertitel einzeln anhand einer Originalquelle.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme/</id>
+    <title>Leistungsverzeichnisse mit KI prüfen: Von Soll zu Abnahme</title>
+    <link href="https://ki-pflichtschulung.online/kurse/leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme/"/>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Belege Soll-Ist-Abweichungen bei Leistungsverzeichnissen und prüfe, welche Nachträge und Prüfdaten für die Abnahme gelten.</summary>
+  </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/kurse/ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen/</id>
     <title>KI-Modelle paketieren: Modellkarten, Lizenzen und Prüfsummen</title>
@@ -197,133 +325,5 @@
     <published>2026-12-05T00:00:00Z</published>
     <updated>2026-12-05T00:00:00Z</updated>
     <summary>Baue einen lokalen Zustandsgraphen mit Quellenprüfung, menschlicher Freigabe und Tests für Wiederholungen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-ki-einen-stockenden-veranderungsprozess-prufen/</id>
-    <title>Mit KI einen stockenden Veränderungsprozess prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-ki-einen-stockenden-veranderungsprozess-prufen/"/>
-    <published>2026-12-05T00:00:00Z</published>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Prüfe widersprüchliche Kennzahlen einer laufenden Umstellung und plane einen begrenzten Test mit nachvollziehbarem Ergebnis.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-chatgpt-entscheidungen-und-annahmen-dokumentieren/</id>
-    <title>Mit ChatGPT Entscheidungen und Annahmen dokumentieren</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-chatgpt-entscheidungen-und-annahmen-dokumentieren/"/>
-    <published>2026-12-05T00:00:00Z</published>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Rechne eine gewichtete Bewertung nach und dokumentiere, wann ein neuer Beleg eine Entscheidung verändert.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ki-dokumente-pseudonymisieren-und-restdaten-prufen/</id>
-    <title>KI-Dokumente pseudonymisieren und Restdaten prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ki-dokumente-pseudonymisieren-und-restdaten-prufen/"/>
-    <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Prüfe Word-Dateien lokal auf Restdaten und erstelle eine fiktive Arbeitskopie für eine nachvollziehbare ChatGPT-Übung.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten/</id>
-    <title>Mit ChatGPT Beschlüsse über mehrere Meetings nachhalten</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-chatgpt-beschlusse-uber-mehrere-meetings-nachhalten/"/>
-    <published>2026-12-04T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Führe drei fiktive Sitzungsprotokolle zu einem belegten Beschlussregister mit aktuellen Terminen und offenen Zuständigkeiten zusammen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-chatgpt-fachbegriffe-konsistent-verwenden/</id>
-    <title>Mit ChatGPT Fachbegriffe konsistent verwenden</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-chatgpt-fachbegriffe-konsistent-verwenden/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Baue mit ChatGPT ein deutsch-englisches Fachglossar und prüfe zwölf Stellen in drei Fassungen fiktiver Werkstattunterlagen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-chatgpt-lieferantenangebote-vergleichbar-machen/</id>
-    <title>Mit ChatGPT Lieferantenangebote vergleichbar machen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-chatgpt-lieferantenangebote-vergleichbar-machen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Vergleiche drei Lieferantenangebote mit ChatGPT, prüfe Nettopreise und Lieferfristen und erstelle eine belegte Einkaufsentscheidung.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/lokale-ki-mit-ollama-modelle-fair-vergleichen/</id>
-    <title>Lokale KI mit Ollama: Modelle fair vergleichen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/lokale-ki-mit-ollama-modelle-fair-vergleichen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Vergleiche zwei lokale KI-Modelle mit Ollama anhand gleicher Aufgaben, fachlicher Sollwerte und gemessener Kalt- und Warmstarts.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/</id>
-    <title>MCP-Werkzeuge mit Codex und Vertragstests prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mcp-werkzeuge-mit-codex-und-vertragstests-prufen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Prüfe mit Codex an einem lokalen MCP-Beispieldienst, ob Werkzeugschema, strukturierte Rückgabe und bestehende Clients zusammenpassen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-codex-eine-web-app-mehrsprachig-machen/</id>
-    <title>Mit Codex eine Web-App mehrsprachig machen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-eine-web-app-mehrsprachig-machen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Lokalisiere eine Web-App mit Codex auf Deutsch und Englisch und teste UTC-Termine, Eurobeträge, Platzanzahl und mobile Darstellung.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-codex-eine-api-dokumentation-bauen-und-testen/</id>
-    <title>Mit Codex eine API-Dokumentation bauen und testen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-eine-api-dokumentation-bauen-und-testen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Dokumentiere eine lokale API mit OpenAPI und prüfe mit Codex, ob Beispiele, Feldtypen und bestehende Clients zu echten Antworten passen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-codex-eine-browser-app-offline-bereitstellen/</id>
-    <title>Mit Codex eine Browser-App offline bereitstellen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-eine-browser-app-offline-bereitstellen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Mache eine Wartungsliste mit Service Worker und IndexedDB offline verfügbar und teste einen Versionswechsel mit gespeicherten Aufgaben.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/</id>
-    <title>Mit Codex PDF-Berichte aus Tabellen bauen und prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Erzeuge aus einer CSV einen mehrseitigen A4-Bericht und kontrolliere Positionen, Eurobeträge und Seitenumbrüche unabhängig.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/gemini-notebook-forschungsstand-mit-quellen-prufen/</id>
-    <title>Gemini Notebook: Forschungsstand mit Quellen prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/gemini-notebook-forschungsstand-mit-quellen-prufen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Vergleiche vier Originalstudien mit Gemini Notebook, kontrolliere Zitate und erstelle eine belegte Vorlage für einen begrenzten KI-Pilot.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen/</id>
-    <title>KI-Kompetenz im Job: Ausgaben und Datennutzung prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ki-kompetenz-im-job-ausgaben-und-datennutzung-prufen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Prüfe KI-Entwürfe am Original und entscheide anhand von Belegen, welche Informationen intern, extern oder öffentlich weitergegeben werden dürfen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben/</id>
-    <title>KI-Agenten im Schichtbetrieb: Rückstände und Übergaben</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ki-agenten-im-schichtbetrieb-ruckstande-und-ubergaben/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Prüfe Vorschläge von KI-Agenten, plane qualifizierte Bearbeitungszeit und dokumentiere die bestätigte Übernahme im Schichtbuch.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/personalplanung-mit-ki-skills-und-lernbudget-prufen/</id>
-    <title>Personalplanung mit KI: Skills und Lernbudget prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/personalplanung-mit-ki-skills-und-lernbudget-prufen/"/>
-    <published>2026-12-03T00:00:00Z</published>
-    <updated>2026-12-04T00:00:00Z</updated>
-    <summary>Leite Lernplätze aus bestätigten Rollenbelegen ab, rechne Gruppenkosten und Kapazitäten nach und prüfe Vorschläge von ChatGPT.</summary>
   </entry>
 </feed>

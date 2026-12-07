@@ -330,5 +330,117 @@
       "ollama",
       "andere"
     ]
+  },
+  "codex-furs-monorepo-betroffene-pakete-gezielt-bauen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ollama-wichtige-angaben-in-langen-eingaben-erhalten": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "codex-und-playwright-layoutfehler-im-bildvergleich-finden": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "claude-code-parallel-in-git-arbeitsverzeichnissen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "claude-artifacts-einen-interaktiven-tarifrechner-bauen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
+  },
+  "claude-code-hooks-schreibregeln-in-projekten-durchsetzen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-governance-im-alltag-ein-modellinventar-aufbauen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
+  },
+  "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "chatgpt"
+    ]
   }
 }

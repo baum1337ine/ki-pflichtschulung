@@ -1,5 +1,261 @@
 [
   {
+    "id": 7488313,
+    "slug": "codex-furs-monorepo-betroffene-pakete-gezielt-bauen",
+    "topic": "entwicklung",
+    "title": "Codex fürs Monorepo – betroffene Pakete gezielt bauen",
+    "referralCode": "B735052B4759F710BB04",
+    "description": "Ermittle betroffene Monorepo-Pakete aus Git-Änderungen und prüfe die gezielte Build-Auswahl an erwarteten Dateien.",
+    "audience": "Entwickler:innen mit mehreren Paketen im gleichen Git-Repository",
+    "goals": [
+      "Ordne geänderte Dateien über einen festen Vergleichsstand den Paketen zu.",
+      "Verfolge Paketabhängigkeiten bis zum letzten betroffenen Verbraucher.",
+      "Vergleiche die Soll-Dateien mit dem ausgeführten Lauf und trenne Leerlauf von Fehlern."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7488153,
+    "slug": "mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen",
+    "topic": "entwicklung",
+    "title": "MCP Apps – bedienbare Werkzeugausgaben lokal prüfen",
+    "referralCode": "50DD175EA4CA08103C2A",
+    "description": "Verknüpfe eine lokale MCP-Werkzeugausgabe mit einer Oberfläche und prüfe Treffer, leere Ergebnisse und Fehler getrennt.",
+    "audience": "Entwickler:innen, die eine lokale Werkzeugausgabe in einem Referenzhost sichtbar prüfen möchten",
+    "goals": [
+      "Lies die Verbindung zwischen Werkzeug, Ressource und Anzeige im Referenzhost.",
+      "Vergleiche den ausgewählten Filter mit den strukturierten Werkzeugdaten und sichtbaren Einträgen.",
+      "Halte für jeden Zustand die erwartete Anzeige und die tatsächliche Beobachtung fest."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7487897,
+    "slug": "ollama-wichtige-angaben-in-langen-eingaben-erhalten",
+    "topic": "entwicklung",
+    "title": "Ollama – wichtige Angaben in langen Eingaben erhalten",
+    "referralCode": "348B204FE01BD0BD0094",
+    "description": "Vergleiche lange Ollama-Eingaben und prüfe, welche Pflichtangaben mit ihrer Originalstelle erhalten bleiben.",
+    "audience": "Projekt- und Dokumentationsteams, die lange Übergaben mit einem lokalen Modell prüfen",
+    "goals": [
+      "Ordne die protokollierten Grenzen der Eingabe und Ausgabe ihrem jeweiligen Lauf zu.",
+      "Prüfe je Eingabevariante, welche Pflichtangaben tatsächlich belegt sind.",
+      "Gleiche Wert und Originalstelle pro Feld ab und sichere den Befund im Prüfprotokoll."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7487787,
+    "slug": "codex-und-playwright-layoutfehler-im-bildvergleich-finden",
+    "topic": "entwicklung",
+    "title": "Codex und Playwright – Layoutfehler im Bildvergleich finden",
+    "referralCode": "3E80325D58A973F57CD8",
+    "description": "Reproduziere Layoutfehler mit Playwright, begrenze die Korrektur mit Codex und prüfe Mobil- und Desktop-Referenzen.",
+    "audience": "Webentwickler:innen und Tester:innen, die visuelle Regressionen nachvollziehbar abnehmen wollen",
+    "goals": [
+      "Halte Browser, Viewport und Anzeigezustand fest und reproduziere zunächst einen stabilen Kontrolllauf.",
+      "Lies Lage und Größe der auffälligen Stelle und formuliere daraus einen begrenzten Codex-Auftrag.",
+      "Führe dieselben Proben nach der Änderung erneut aus und begründe Änderungen an Referenzbildern."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7486105,
+    "slug": "claude-code-parallel-in-git-arbeitsverzeichnissen",
+    "topic": "entwicklung",
+    "title": "Claude Code – parallel in Git-Arbeitsverzeichnissen",
+    "referralCode": "8ACCC483084423C04A4B",
+    "description": "Bearbeite zwei Claude-Code-Aufträge in separaten Git-Arbeitsverzeichnissen und prüfe ihren gemeinsamen Integrationsstand.",
+    "audience": "Entwickler:innen, die mehrere Änderungen im selben Projekt getrennt prüfen und zusammenführen",
+    "goals": [
+      "Ordne jedem Auftrag ein separates Arbeitsverzeichnis und einen klaren Ausgangscommit zu.",
+      "Gleiche geänderte Dateien und lokale Tests jeweils mit dem zugehörigen Auftrag ab.",
+      "Leite kombinierte Grenzfälle ab und sichere unfertige Änderungen vor dem Aufräumen."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7485593,
+    "slug": "claude-artifacts-einen-interaktiven-tarifrechner-bauen",
+    "topic": "entwicklung",
+    "title": "Claude Artifacts: Einen interaktiven Tarifrechner bauen",
+    "referralCode": "0302BC5A0A7BF1E7999D",
+    "description": "Baue mit Claude Artifacts einen interaktiven Tarifrechner und prüfe Preisstufen und Eingabefehler an unabhängigen Sollwerten.",
+    "audience": "Anwender:innen, die mit Claude einen kleinen Rechner mit klaren Preisregeln erstellen möchten",
+    "goals": [
+      "Definiere Grundpreise, Mengenstufen und zulässige Eingaben vor der ersten Claude-Fassung.",
+      "Berechne Preise an und um die Stufengrenze ohne den erzeugten Rechner.",
+      "Wiederhole einen Grenzfall und eine ungültige Eingabe nach der Korrektur."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7485459,
+    "slug": "claude-code-hooks-schreibregeln-in-projekten-durchsetzen",
+    "topic": "entwicklung",
+    "title": "Claude Code Hooks: Schreibregeln in Projekten durchsetzen",
+    "referralCode": "DF3793E4DFB495CAE8A7",
+    "description": "Lege eine projektlokale Schreibregel für Claude Code fest und belege erlaubte und gesperrte Werkzeugaufrufe.",
+    "audience": "Entwickler:innen, die KI-Schreibzugriffe auf ein eigenes Projekt kontrolliert testen",
+    "goals": [
+      "Benenne die Ordner und Schreibwerkzeuge, für die die Regel gelten soll.",
+      "Vergleiche Werkzeugaufruf, aufgelösten Projektpfad und erwartete Entscheidung.",
+      "Vergleiche die geschützte Quelle vor und nach dem Versuch und prüfe den erlaubten Entwurf."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7485193,
+    "slug": "lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen",
+    "topic": "entwicklung",
+    "title": "Lokale KI-Jobs planen und fair auf ein Modell verteilen",
+    "referralCode": "58A5B86D4A2F3E6E1EF6",
+    "description": "Plane kurze und lange Ollama-Aufträge auf einem Modell und prüfe Startreihenfolge sowie Antwortqualität separat.",
+    "audience": "Technisch interessierte Anwender:innen, die mehrere Aufträge an einem lokalen Modelldienst nachvollziehen möchten",
+    "goals": [
+      "Ordne kurze und lange Aufträge ihren Wartelisten zu und erfasse die Reihenfolge der Ankunft.",
+      "Kontrolliere FIFO pro Klasse, die Obergrenze für kurze Aufträge und begrenzte Wiederholungen.",
+      "Prüfe das Laufprotokoll und vergleiche Modellantworten mit eigenen Sollwerten."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7485053,
+    "slug": "ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten",
+    "topic": "daten",
+    "title": "KI-Hilfe beim Schätzen: Aufwände aus Referenzfällen ableiten",
+    "referralCode": "152216EC2885C106F849",
+    "description": "Berechne eine Aufwandsschätzung aus vergleichbaren Referenzfällen und prüfe Median, Spanne und Modellannahmen.",
+    "audience": "Projektteams und Fachkräfte, die wiederkehrende Bearbeitungszeiten nachvollziehbar abschätzen wollen",
+    "goals": [
+      "Beschreibe denselben Beginn und dasselbe Ende für alle vergleichbaren Vorgänge.",
+      "Nutze eine feste Auswahlregel und überprüfe die Fallliste am Original.",
+      "Rechne die Schätzung aus den ausgewählten Fällen nach und überprüfe sie an getrennten Aufgaben."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7484729,
+    "slug": "mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten",
+    "topic": "entwicklung",
+    "title": "Mit KI aus ADRs eine prüfbare Architekturkarte ableiten",
+    "referralCode": "9F8763A93DC565FFBE65",
+    "description": "Leite mit ChatGPT eine Architekturkarte aus ADRs ab und überprüfe Pfeilrichtung und Gültigkeit an lokalen Laufbelegen.",
+    "audience": "Entwickler:innen und Architekturteams, die Entscheidungen und Datenflüsse nachvollziehbar darstellen",
+    "goals": [
+      "Lies Status und Geltungsbereich der Architekturentscheidungen vor dem Zeichnen der Karte.",
+      "Vergleiche KI-Pfeile mit den Originalformulierungen und den protokollierten Laufwegen.",
+      "Führe für jede bestätigte Beziehung eine Quelle und bei offenen Fragen den nächsten Prüfschritt."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7484611,
+    "slug": "ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen",
+    "topic": "chatgpt",
+    "title": "KI für Handbücher: Prozesse als Entscheidungshilfe testen",
+    "referralCode": "1C5880ED1CDE3193B4B7",
+    "description": "Übersetze Handbuchregeln in beobachtbare Bedingungen und teste Stopp, Korrektur und Übergabe an konkreten Browserfällen.",
+    "audience": "Fachkräfte und technische Redaktionen, die aus Anleitungen eine prüfbare Entscheidungshilfe machen",
+    "goals": [
+      "Übersetze jeden Satz in einen beobachtbaren Zustand und eine konkrete Aktion.",
+      "Prüfe kombinierte Fälle und kontrolliere, welche Bedingung zuerst entscheidet.",
+      "Dokumentiere für jeden Fall die Originalstelle und die tatsächliche Entscheidung."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7484451,
+    "slug": "ki-governance-im-alltag-ein-modellinventar-aufbauen",
+    "topic": "compliance",
+    "title": "KI-Governance im Alltag: Ein Modellinventar aufbauen",
+    "referralCode": "210481FFFDE06F7E1A4D",
+    "description": "Dokumentiere Modelle, Einsatzfälle und Freigaben in einem Inventar und priorisiere offene Zuständigkeiten und Termine.",
+    "audience": "Teamleitungen und Fachkräfte, die KI-Einsätze im Arbeitsalltag mit Belegen nachhalten",
+    "goals": [
+      "Erfasse Einsatz, Modellversion, Zuständigkeit und Prüftermin je Eintrag.",
+      "Gleiche die dokumentierte Freigabe mit dem tatsächlichen Modellstand ab und markiere Abweichungen.",
+      "Leite für jede offene Pflichtangabe einen Verantwortlichen oder eine Zuständigkeitsklärung ab."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7484307,
+    "slug": "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern",
+    "topic": "daten",
+    "title": "Tabellenimporte mit KI gegen Schemaänderungen absichern",
+    "referralCode": "0A12C712C686D9367A54",
+    "description": "Teste CSV-Formatwechsel mit festen Zielwerten und prüfe, dass ein abgebrochener Import die bisherige Datei erhält.",
+    "audience": "Fachkräfte und Entwickler:innen, die regelmäßige Tabellenimporte gegen Formatänderungen absichern",
+    "goals": [
+      "Beschreibe die feste Zielstruktur und ordne das ältere und neue Eingabeformat zu.",
+      "Prüfe Einheitenwechsel, neue Reihenfolge und falsche Modellannahmen unabhängig voneinander.",
+      "Vergleiche den früheren und späteren Dateistand auch bei einer fehlerhaften letzten Zeile."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7484233,
+    "slug": "ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen",
+    "topic": "daten",
+    "title": "KI-Bilder für Ersatzteilkataloge beschreiben und prüfen",
+    "referralCode": "A417A94B6BF88D3544DE",
+    "description": "Beschreibe sichtbare Merkmale aus Ersatzteilbildern und kennzeichne Maßangaben ohne verlässliche Referenz als offen.",
+    "audience": "Katalogredaktionen und Produktdaten-Teams, die Bildbefunde in nachvollziehbare Stammdaten übersetzen",
+    "goals": [
+      "Beschreibe, was in der Aufnahme zu sehen ist, und halte die Ansichtsrichtung fest.",
+      "Kläre, ob eine verlässliche Maßangabe aus Bild, Maßstab oder Register vorliegt.",
+      "Entscheide pro Feld, welche Angabe übernommen werden kann und welcher Beleg fehlt."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7484133,
+    "slug": "ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen",
+    "topic": "chatgpt",
+    "title": "KI-gestützte Lernvideos mit HeyGen redaktionell abnehmen",
+    "referralCode": "765EA6D64307EB0BF125",
+    "description": "Prüfe in KI-Lernvideos von HeyGen Fachwert, Sprechertext, Anzeige und Untertitel einzeln anhand einer Originalquelle.",
+    "audience": "Trainer:innen und technische Redaktionen, die ein KI-Lernvideo fachlich abnehmen möchten",
+    "goals": [
+      "Leite aus einem fiktiven Produktblatt verständliche und prüfbare Abnahmepunkte ab.",
+      "Notiere die Zeitmarke und halte je Spur fest, welcher Wert zu sehen oder zu hören ist.",
+      "Vergleiche die neue Medienfassung erneut am Produktblatt und dokumentiere die Entscheidung."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
+    "id": 7484013,
+    "slug": "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme",
+    "topic": "daten",
+    "title": "Leistungsverzeichnisse mit KI prüfen: Von Soll zu Abnahme",
+    "referralCode": "7B9FD2496537CF388AEC",
+    "description": "Belege Soll-Ist-Abweichungen bei Leistungsverzeichnissen und prüfe, welche Nachträge und Prüfdaten für die Abnahme gelten.",
+    "audience": "Projekt- und Einkaufsteams, die vereinbarte Leistungen aus mehreren Dokumenten nachvollziehbar prüfen",
+    "goals": [
+      "Ermittle je Position die gültige Menge und die Quelle, die den Stand belegt.",
+      "Vergleiche die Modellmatrix mit den Dokumenten und dem tatsächlich geprüften Datensatz.",
+      "Halte eine fehlende ID oder Dublette getrennt vom fachlichen Soll-Ist-Befund fest."
+    ],
+    "updated": "2026-12-07",
+    "listedOn": "2026-12-07"
+  },
+  {
     "id": 7483937,
     "slug": "ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen",
     "topic": "entwicklung",

@@ -409,5 +409,133 @@
     "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
     "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
     "url": "#mitmachbeispiel"
+  },
+  "codex-furs-monorepo-betroffene-pakete-gezielt-bauen": {
+    "label": "Welche drei Pakete muss der Build berücksichtigen?",
+    "result": "Betroffen sind format, etikett und versand. Der Lauf muss zusätzlich versand.js erzeugen. archiv ist unbeteiligt.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen": {
+    "label": "Drei Werkzeugantworten für eine Materialsuche prüfen",
+    "result": "A stimmt. B braucht „Keine Treffer“. C braucht eine Fehlermeldung, die den gescheiterten Abruf kenntlich macht.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ollama-wichtige-angaben-in-langen-eingaben-erhalten": {
+    "label": "Pflichtfelder nach einer gekürzten Übergabe freigeben",
+    "result": "Tag, Raum und Kontakt sind belegt. Die Grenze 100 ist falsch. Die neue Anfrage muss die Originalzeile L34 mit 80 Stück enthalten.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "codex-und-playwright-layoutfehler-im-bildvergleich-finden": {
+    "label": "Überlauf am Anmeldebutton anhand von Messwerten erkennen",
+    "result": "Die mobile Kante wandert von 298 auf 334 px. Der Button ragt 14 px über den 320-px-Viewport. Auf Desktop steht die Kante in beiden Aufnahmen bei 712 px.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "claude-code-parallel-in-git-arbeitsverzeichnissen": {
+    "label": "Einen Konflikt in einer Versandregel fachlich auflösen",
+    "result": "Die Ergebnisse lauten zulässig, gesperrt, gesperrt. Der Fall 1 kg mit Kühlung würde bei einer ODER-Verknüpfung zu Unrecht zugelassen.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "claude-artifacts-einen-interaktiven-tarifrechner-bauen": {
+    "label": "Den günstigeren Tarif an der Wechselstelle finden",
+    "result": "Bei 5 Paketen ist Basis mit 15 € günstiger als Plus mit 16 €. Bei 6 kosten beide 17 €. Ab 7 ist Plus günstiger. 2,5 ist als Eingabe ungültig.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "claude-code-hooks-schreibregeln-in-projekten-durchsetzen": {
+    "label": "Erlaubte Entwürfe anhand der Projektregel erkennen",
+    "result": "A und C sind erlaubt. B wird blockiert. drafts/briefing.md ist neu vorhanden und source/original.md bleibt auf Version 3.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "lokale-ki-jobs-planen-und-fair-auf-ein-modell-verteilen": {
+    "label": "Vier wartende Modellaufträge in die richtige Startfolge bringen",
+    "result": "Die Folge lautet K1, K2, L1, K3. Nach L1 steht der Zähler auf null. Der lange Auftrag kommt vor K3 dran.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-hilfe-beim-schatzen-aufwande-aus-referenzfallen-ableiten": {
+    "label": "Eine Bearbeitungszeit mit drei vergleichbaren Fällen schätzen",
+    "result": "Die Referenzen sind A21, A22 und A23. Der Median beträgt 21 Minuten, die Spanne liegt zwischen 18 und 30 Minuten. Die gemeldeten 25 Minuten sind falsch.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "mit-ki-aus-adrs-eine-prufbare-architekturkarte-ableiten": {
+    "label": "Eine falsche Datenrichtung im Architekturdiagramm finden",
+    "result": "Die aktive Karte enthält Portal → Lager mit ADR-07 und T7. Lager → Portal ist ersetzt. Lager → Audit bleibt als Vorschlag außerhalb der aktiven Karte.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-fur-handbucher-prozesse-als-entscheidungshilfe-testen": {
+    "label": "Bei zwei gleichzeitigen Hinweisen den richtigen nächsten Schritt wählen",
+    "result": "Der Vorgang stoppt an H1. Die leere Pflicht-ID hat Vorrang. Ein Korrekturversuch nach H2 setzt vollständige IDs voraus.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-governance-im-alltag-ein-modellinventar-aufbauen": {
+    "label": "Zwei Modelle mit unterschiedlichen Prüfgründen übergeben",
+    "result": "M-07 weicht in der Version ab. Team Redaktion soll Freigabe oder Rückkehr zu v2 klären. M-08 ist überfällig und hat keine Zuständigkeit. Zuständigkeit und Prüfung müssen geklärt werden.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern": {
+    "label": "Kilogramm und Gramm aus zwei Exportversionen vereinheitlichen",
+    "result": "Die Zielzeilen lauten A-12,1250 und A-13,900.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-bilder-fur-ersatzteilkataloge-beschreiben-und-prufen": {
+    "label": "Sichtbare Bohrungen von der unbekannten Gesamtzahl trennen",
+    "result": "Aluminium ist aus R-12 belegt. B-12 belegt zwei sichtbare Bohrungen. Gesamtzahl und Durchmesser bleiben offen.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen": {
+    "label": "Einen Zahlenfehler auf der richtigen Videospur lokalisieren",
+    "result": "Bei 00:17 weicht nur der Sprechertext ab. Er muss 25 statt 52 Sekunden sagen. Nach dem Export werden alle drei Spuren erneut mit P-14 verglichen.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme": {
+    "label": "Eine Liefermenge gegen den bestätigten Nachtrag prüfen",
+    "result": "Für P-12 sind 20 Stück aus N-02 vereinbart. E-04 weist 18 zugeordnete Stück aus. Es fehlen zwei Stück. E-05 bleibt ohne Positions-ID offen.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
   }
 }
