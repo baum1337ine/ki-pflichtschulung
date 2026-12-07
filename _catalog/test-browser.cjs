@@ -590,6 +590,59 @@ async function checkExcelBookingJourney(context) {
   }
 }
 
+async function checkPurchaseDecisionJourneys(context) {
+  const examples = [
+    ['Zwei Listen stimmen nicht überein', '#import-test', /0042 und 42/, /zwei verschiedene Artikel/, /in beiden Listen Menge 8/,
+      'mit-chatgpt-zwei-datenlisten-abgleichen', /Prüfprotokoll/],
+    ['Zwei Dokumente widersprechen sich', '#aufgabe', /Fünf Leute\. Falscher Raum\./, /Die Freigabe fehlt/, /B2 bestätigt Freitag, 15:30 Uhr und Raum A/,
+      'widerspruchliche-dokumente-mit-chatgpt-am-original-prufen', /Belegregister/],
+  ];
+  const page = await context.newPage();
+  const courses = require('./courses.json');
+  try {
+    await page.setViewportSize({width: 320, height: 640});
+    for (const [label, fragment, title, wrongAnswer, rightAnswer, slug, outcome] of examples) {
+      await page.goto(origin + '/?analytics_test=1');
+      assert.match(await page.locator('.hero-benefit').innerText(), /Woher kommt diese Zahl/);
+      const action = page.locator('.course-shortcuts').getByRole('link', {name: label});
+      const practice = await action.getAttribute('href');
+      await action.press('Enter');
+      await page.waitForURL(origin + practice);
+      const quiz = page.locator(fragment + ' [data-quick-check]');
+      assert.match(await quiz.innerText(), title);
+      assert.equal(await quiz.locator('details[open]').count(), 0);
+      const answers = quiz.locator('details');
+      await answers.first().locator('summary').press('Enter');
+      assert.match(await answers.first().locator('p').innerText(), wrongAnswer);
+      await answers.last().locator('summary').press('Enter');
+      assert.match(await answers.last().locator('p').innerText(), rightAnswer);
+      await page.getByRole('link', {name: 'Im passenden Kurs weiterüben', exact: true}).press('Enter');
+      await page.waitForURL(/#weiterlernen$/);
+      const section = page.locator('#weiterlernen');
+      assert.match(await section.innerText(), outcome);
+      assert.equal(await section.locator('[data-instructor-note] a').getAttribute('href'), '/dozent/');
+      assert.ok(await section.locator('figure img').getAttribute('alt'));
+      const course = courses.find(item => item.slug === slug);
+      const target = `https://www.udemy.com/course/${course.udemySlug || slug}/?referralCode=${course.referralCode}`;
+      assert.equal(await section.locator('[data-cta-position="practice_end"]').getAttribute('href'), target);
+      await section.getByRole('link', {name: 'Kursinhalt und Voraussetzungen'}).press('Enter');
+      await page.waitForURL(origin + '/kurse/' + slug + '/');
+      assert.ok(await page.locator('[data-purchase-lead]').isVisible());
+      assert.equal(await page.locator('[data-cta-position="hero"]').getAttribute('href'), target);
+      for (const selector of ['[data-practice-position="hero"]', '[data-cta-position="hero"]']) {
+        const bounds = await page.locator(selector).boundingBox();
+        assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 640, slug + ' · ' + selector);
+      }
+      await page.getByRole('link', {name: 'Ergebnisansicht ansehen', exact: true}).press('Enter');
+      await page.waitForURL(/#arbeitsprobe$/);
+      assert.ok(await page.locator('#arbeitsprobe figure img').getAttribute('alt'));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkPracticeBookingJourneys(context) {
   const cases = [
     ['NotebookLM Quellen prüfen', 'artikel/notebooklm-quellen-pruefen',
@@ -1033,6 +1086,7 @@ async function checkBrowser() {
     await checkMobileTextZoom(context);
     await checkCourseHero(context);
     await checkExcelBookingJourney(context);
+    await checkPurchaseDecisionJourneys(context);
     await checkPracticeBookingJourneys(context);
     await checkInlinePracticeBookingJourneys(context);
     await checkPrioritySearchAndPracticeLinks(context);

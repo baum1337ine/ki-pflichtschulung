@@ -43,6 +43,7 @@
         <div class="course-hero-grid">
           <div class="course-hero-copy">
             <h1>Mit ChatGPT zwei Datenlisten abgleichen</h1>
+            <p class="hero-prerequisites" data-purchase-lead>Wenn jemand nach der Abweichung fragt, kannst du die Originalzeile zeigen.</p>
             <div class="hero-booking" data-inline-booking>
               <a class="button button-outline" data-practice-course="mit-chatgpt-zwei-datenlisten-abgleichen" data-practice-position="hero" href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test">Arbeitsprobe starten</a>
               <a class="button buy" href="https://www.udemy.com/course/mit-chatgpt-zwei-datenlisten-abgleichen/?referralCode=D2F90E251A61D5318162" rel="sponsored" data-udemy-course="mit-chatgpt-zwei-datenlisten-abgleichen" data-cta-position="hero">Kurs &amp; Preis auf Udemy</a>
@@ -51,9 +52,11 @@
             <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> 0042 bleibt eine eigene Artikelnummer und hat in beiden Listen Menge 8. Bei 42 meldest du ein Stück mehr in der Lieferung. Die zwei Zeilen für 7A bleiben zur Prüfung offen.</p>
 
             <ul class="facts"><li>Deutsch</li><li>Einstieg</li><li>Udemy</li><li>54 Min. Video</li><li>18 Lektionen</li></ul>
-            <p class="hero-prerequisites"><strong>Was du brauchst.</strong> Zugang zu ChatGPT und ein Tabellenprogramm oder ein Texteditor für die CSV-Gegenprobe.</p>
+            <p class="hero-prerequisites"><strong>Was du brauchst.</strong> ChatGPT mit Dateiupload und Datenanalyse. <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+            <p class="hero-prerequisites" data-instructor-note>„Ich lege die Originalzeilen neben das Ergebnis, damit du auch bei Dubletten zeigen kannst, woher jede Zahl kommt.“ <a class="hero-text-link" href="/dozent/">Dominik Schuller</a></p>
             <div class="course-jump">
               <a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a>
+              <a class="hero-text-link" href="#arbeitsprobe">Ergebnisansicht ansehen</a>
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>
@@ -76,7 +79,7 @@
           </dl>
           <p><a class="action-link" href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test" data-journey="resource_open"
              data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Excel-Arbeitsprobe mit Testdaten öffnen</a></p>
-          <p><a class="action-link" href="/vorschauen/excel-listen-import-demo/">Ausführliche Video-Demo ansehen</a></p>
+          <p><a class="action-link" href="/vorschauen/excel-listen-import-demo/">Ausführliche Video-Demo ansehen</a></p><figure class="exercise-figure"><img src="/assets/listenabgleich-prueftabelle.png" width="1645" height="706" srcset="/assets/listenabgleich-prueftabelle-480.png 480w, /assets/listenabgleich-prueftabelle.png 1645w" sizes="(max-width: 700px) 90vw, 650px" alt="Fiktive Inventur-Prüftabelle mit Dubletten, Mengenabweichungen, fehlenden IDs und offenen Rückfragen" loading="lazy" decoding="async"><figcaption>Aus dem Kurs. Mit der Prüftabelle hältst du pro Abweichung die Fundstelle fest und formulierst eine konkrete Rückfrage.</figcaption></figure>
         </section>
         <section class="exercise" id="mitmachbeispiel">
           <span id="praxisbeispiel"></span>
@@ -87,7 +90,7 @@ Tabellenvorschau: 3;Inventarbox;8
 Regel: Inventar-ID immer als Text behandeln.</pre><button type="button" class="reset-button copy-data" data-copy="kurs-ausgangsdaten" hidden>Ausgangsdaten kopieren</button><span id="kurs-ausgangsdaten-status" class="data-status" role="status"></span>
           <h3>Aufgabe</h3><ol class="goals"><li>Öffne die CSV im Texteditor und prüfe den tatsächlich gespeicherten Wert.</li><li>Importiere die ID-Spalte als Text und kontrolliere, ob die vier Stellen beim Abgleich erhalten bleiben.</li><li>Markiere einen nur ähnlich benannten Treffer als offen und notiere daneben die beiden Originalzeilen.</li></ol>
           <p><a class="action-link" href="#praxis-ergebnis">Zur Musterlösung</a></p>
-          <figure class="exercise-figure"><img src="/assets/listenabgleich-prueftabelle.png" width="1645" height="706" srcset="/assets/listenabgleich-prueftabelle-480.png 480w, /assets/listenabgleich-prueftabelle.png 1645w" sizes="(max-width: 700px) 90vw, 650px" alt="Fiktive Inventur-Prüftabelle mit Dubletten, Mengenabweichungen, fehlenden IDs und offenen Rückfragen" loading="lazy" decoding="async"><figcaption>Aus dem Kurs. Mit der Prüftabelle hältst du pro Abweichung die Fundstelle fest und formulierst eine konkrete Rückfrage.</figcaption></figure><span id="mitmach-ergebnis"></span>
+          <span id="mitmach-ergebnis"></span>
           <details id="praxis-ergebnis"><summary>Eigenes Ergebnis mit der Musterlösung abgleichen</summary>
             <p>0003 bleibt im Abgleich unverändert. Eine unsichere Zuordnung über die Vorschau erzeugt eine Rückfrage anstelle einer stillen Änderung.</p>
             <p><a class="action-link" href="#nach-arbeitsprobe">Im passenden Kurs weiterüben</a></p>
@@ -107,7 +110,7 @@ Regel: Inventar-ID immer als Text behandeln.</pre><button type="button" class="r
 <p>Du prüfst die von ChatGPT erzeugte Abgleichstabelle an den Originalzeilen. Die Übung deckt unter anderem einen doppelten Eintrag, eine fehlende Zuordnung und eine Artikel-ID mit führenden Nullen ab. Das Ergebnis ist ein Prüfprotokoll, das auch eine zweite Person nachvollziehen kann.</p><ul class="goals"><li>Widersprüchliche IDs, Dubletten und ähnliche Namen erkennen</li><li>Eindeutige Zuordnungen anhand der Originalzeilen belegen</li><li>Offene Fälle in einem Prüfprotokoll dokumentieren</li></ul></section>
         <section><h2>Für wen sich der Kurs eignet</h2><p>Verwaltung und Operations mit Inventar- oder Stammdatenlisten.</p>
           <p><strong>Der Kurs passt zu dir, wenn du diese Aufgabe selbst lösen willst.</strong> Widersprüchliche IDs, Dubletten und ähnliche Namen erkennen</p></section>
-        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Zugang zu ChatGPT und ein Tabellenprogramm oder ein Texteditor für die CSV-Gegenprobe.</li></ul></section>
+        <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>ChatGPT mit Dateiupload und Datenanalyse für die Hauptübung.</li><li>Ein Tabellenprogramm oder Texteditor zum Lesen der CSV-Dateien. Python ist für die optionale technische Gegenprobe vorgesehen.</li></ul></section>
         <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-dateien-und-zuordnungsregeln-pruefen"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-dateien-und-zuordnungsregeln-pruefen">Dateien und Zuordnungsregeln prüfen</a></h3><p>Du legst fest, welche Spalten als Schlüssel dienen und wo eine Ähnlichkeit nur Anlass zur Rückfrage gibt.</p></li><li><h3 id="kursabschnitt-chatgpt-den-abgleich-vorschlagen-lassen"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-chatgpt-den-abgleich-vorschlagen-lassen">ChatGPT den Abgleich vorschlagen lassen</a></h3><p>Du forderst je Zuordnung einen Status und Verweise auf die Zeilen der beiden Quellen.</p></li><li><h3 id="kursabschnitt-dubletten-und-auslassungen-finden"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-dubletten-und-auslassungen-finden">Dubletten und Auslassungen finden</a></h3><p>Du zählst die berücksichtigten Quellzeilen nach und vergleichst fragliche IDs mit dem CSV-Original.</p></li><li><h3 id="kursabschnitt-das-ergebnis-austauschbar-machen"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-das-ergebnis-austauschbar-machen">Das Ergebnis austauschbar machen</a></h3><p>Du kontrollierst die exportierte Datei und dokumentierst offen, welche Zuordnungen noch geklärt werden müssen.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Warum sollte ich eine Inventar-ID als Text importieren?</summary><p>Sie dient als Kennung und kann führende Nullen enthalten. Beim automatischen Zahlenimport können diese Nullen in der Anzeige oder beim nächsten Export verloren gehen.</p></details>
 <details><summary>Wie erkenne ich, ob der Abgleich alle Zeilen berücksichtigt?</summary><p>Du vergleichst die eindeutigen Quellzeilen und ihre Verweise mit dem Ergebnis. Eine fehlende und eine doppelt zugeordnete Zeile können sich in der bloßen Gesamtzahl gegenseitig verdecken.</p></details></section>

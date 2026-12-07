@@ -621,12 +621,10 @@ def faq_block(faq):
 def render_home(courses, topics, portrait, starts, areas):
     by_slug = {course["slug"]: course for course in courses}
     start_cards = []
-    shortcuts = []
     for start in sorted(starts, key=lambda item: item["order"]):
         course = by_slug[start["course"]]
         exercise = PRACTICE + start["case"] + "/#aufgabe"
         label = escape(start["label"])
-        shortcuts.append(f'<a href="{exercise}" data-journey="resource_open" data-journey-course="{course["slug"]}">{label}</a>')
         start_cards.append(
             '<div class="resource-card">'
             f'<h3>{escape(start["entry"])}</h3><p>{escape(start["outcome"])}</p>'
@@ -648,10 +646,20 @@ def render_home(courses, topics, portrait, starts, areas):
         "Deutschsprachige Udemy-Kurse zu ChatGPT, NotebookLM, OpenAI Codex und KI-Kompetenz. "
         "Finde den Kurs für deine Aufgabe und probiere ein Praxisbeispiel aus."
     )
+    shortcuts = "".join(
+        f'<a href="{path}" data-journey="resource_open" data-journey-course="{slug}">{label}</a>'
+        for label, path, slug in (
+            ("Zwei Listen stimmen nicht überein", EXCEL_PRACTICE_PATH + "#import-test", EXCEL_COURSE),
+            ("Zwei Dokumente widersprechen sich", PRACTICE + "ki-antworten-mit-fundstellen-pruefen/#aufgabe",
+             "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen"),
+            ("Eine KI-Änderung prüfen", PRACTICE + "ki-generierten-python-csv-import-pruefen/#aufgabe", FEATURED[1]),
+        )
+    )
     body = f"""    <section class="home-hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1>KI-Kurse auf Deutsch <em>für deinen Berufsalltag</em></h1>
+          <p class="hero-benefit"><strong>„Woher kommt diese Zahl?“</strong> Übe, KI-Ergebnisse zu prüfen und deine Entscheidung zu erklären.</p>
           <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get">
             <label class="sr-only" for="startsuche">Kurs oder Thema suchen</label>
             <input id="startsuche" name="q" type="search" placeholder="Kurs oder Aufgabe" maxlength="160">
@@ -661,10 +669,10 @@ def render_home(courses, topics, portrait, starts, areas):
             <a class="hero-link" data-journey="finder_open" href="/kurse/#kurswahl">Passenden Kurs finden</a>
             <a class="hero-link" href="/kurse/">Alle {len(courses)} Kurse ansehen</a>
           </div>
-          <p class="hero-buying-note">Aufgaben, Testdaten und Musterlösungen sind frei zugänglich. Preis, Buchung und Kurszugang findest du bei Udemy.</p>
           <nav class="course-shortcuts" aria-label="Kurse nach Aufgabe">
-            {"".join(shortcuts)}
+            {shortcuts}
           </nav>
+          <p class="hero-buying-note">Arbeitsproben sind kostenlos. Kurse buchst du auf Udemy.</p>
         </div>
         <figure class="hero-portrait">
           {picture(portrait, priority=True, sizes="(max-width: 560px) 72px, (max-width: 650px) 56px, 360px")}
@@ -1820,7 +1828,14 @@ def render_excel_methods():
       </section>"""
 
 
-def render_excel_import_demo():
+def render_quick_check(check):
+    if not check:
+        return ""
+    return (f'<div class="exercise" data-quick-check><p><strong>{escape(check["title"])}</strong></p>'
+            f'<p>{escape(check["prompt"])}</p>{faq_block(check["choices"])}</div>')
+
+
+def render_excel_import_demo(quick_check):
     rows = csv_rows(ROOT / "assets" / "uebungen", "excel-schluesselvergleich.csv")
     labels = {"bestand": "Bestand", "lieferung": "Lieferung"}
     input_rows = "".join(
@@ -1831,7 +1846,8 @@ def render_excel_import_demo():
     )
     return f"""<section id="import-test" class="excel-import" data-excel-import>
         <h2>Führende Nullen im Browser testen</h2>
-        <p>Vergleiche dieselben neun Zeilen mit zwei Importregeln. Als Text bleiben 0042 und 42 getrennt. Bei der Zahlenerkennung fallen beide unter den Schlüssel 42. Die Übung läuft mit fiktiven Daten im Browser.</p>
+        {quick_check}
+        <p>Teste jetzt mit denselben neun fiktiven Zeilen, wie die Importregel das Ergebnis verändert.</p>
         <fieldset data-import-options hidden>
           <legend>Artikelnummern importieren</legend>
           <label><input type="radio" name="excel-import-mode" value="text" checked> Als Text</label>
@@ -1860,10 +1876,13 @@ def render_excel_import_demo():
       </section>"""
 
 
-def practice_course_format(course):
+def practice_course_format(course, *, include_tools=False):
     duration = course["detail"].get("durationMinutes")
     level = escape(LEVELS[course["level"]])
-    return f'<p>{duration_text(duration)} Video · {level}</p>' if duration else f"<p>{level}</p>"
+    length = f"{duration_text(duration)} Video · " if duration else ""
+    tools = course["detail"].get("requirementSummary") if include_tools else ""
+    requirements = f' · {escape(tools.rstrip("."))}' if tools else ""
+    return f"<p>{length}{level}{requirements}</p>"
 
 
 def render_practice_case(case, course, start=None):
@@ -1920,20 +1939,29 @@ def render_practice_case(case, course, start=None):
     video_step = f'<p><a href="{watch_path(course)}">Video-Arbeitsprobe zum Kurs ansehen</a></p>' if course["video"] else ""
     protocol = ""
     excel_demo = case["slug"] == EXCEL_PRACTICE
+    quick_check = render_quick_check(case.get("quickCheck"))
+    summary = f'<section id="kurzantwort"><h2>Kurzantwort</h2><p>{escape(case["answer"])}</p></section>'
+    solution_summary = ""
+    course_proof = ""
+    if quick_check:
+        summary = ""
+        solution_summary = f'<p id="kurzantwort"><strong>Kurzantwort</strong> {escape(case["answer"])}</p>'
+        course_proof = (render_udemy_rating(course["rating"]) + render_instructor_note(course)
+                        + (render_course_figure(course["media"]) if course["media"] else ""))
     journey = case.get("journey")
     intro_link, task_link, solution_next, course_time = "", "", "", ""
     course_heading = "Mit dem passenden Kurs weiterüben"
     if excel_demo:
         intro_link = '<p><a class="button button-dark" href="#import-test">Excel-Arbeitsprobe im Browser starten</a></p>'
         task_link = '<p><a class="action-link" href="#import-test">Mit den Testdaten direkt im Browser üben</a></p>'
-        course_heading = "Mit ChatGPT ein Prüfblatt erstellen"
+        course_heading = "Eigene Listen mit einem Prüfprotokoll abgleichen"
     elif journey:
         intro_link = '<p><a class="button button-dark" href="#aufgabe">Zur kostenlosen Arbeitsprobe</a></p>'
         task_link = '<p><a class="action-link" href="#loesung">Ergebnis mit der Musterlösung vergleichen</a></p>'
         course_heading = journey["outcome"]
     if excel_demo or journey:
         solution_next = ' · <a class="action-link" href="#weiterlernen">Im passenden Kurs weiterüben</a>'
-        course_time = practice_course_format(course)
+        course_time = practice_course_format(course, include_tools=bool(quick_check))
     package_link = (
         f'<p><a class="button button-dark" href="/assets/uebungen/{PACKAGE}" download>Excel-Paket herunterladen (ZIP)</a></p>'
         if excel_demo else ""
@@ -1942,7 +1970,8 @@ def render_practice_case(case, course, start=None):
     if demo := case.get("demo"):
         task_actions += f'<p><a class="action-link" href="{demo_path(demo)}">Schritt-für-Schritt-Demo ansehen</a></p>'
     methods = "\n      " + render_excel_methods() if excel_demo else ""
-    demo = "\n      " + render_excel_import_demo() if excel_demo else ""
+    demo = "\n      " + render_excel_import_demo(quick_check) if excel_demo else ""
+    task_check = "" if excel_demo else quick_check
     if case.get("protocol"):
         content = case["protocol"]
         protocol = (
@@ -1955,16 +1984,16 @@ def render_practice_case(case, course, start=None):
       <h1>{escape(title)}</h1><p>{escape(case["description"])}</p>{intro_link}</div></section>
     <article class="wrap section prose learning-prose practice-case" id="artikel">
       <p class="guide-byline">{authorship}</p>
-      <section id="kurzantwort"><h2>Kurzantwort</h2><p>{escape(case["answer"])}</p></section>
+      {summary}
       <p><a href="#aufgabe">Zur Aufgabe und den Testdaten</a> · <a href="#loesung">Zur Musterlösung</a></p>
-      <section id="aufgabe"><h2>Deine Aufgabe</h2><p>{escape(case["task"])}</p>
+      <section id="aufgabe"><h2>Deine Aufgabe</h2>{task_check}<p>{escape(case["task"])}</p>
         <p class="sample-access">{escape(course["sample_access"])}</p>{task_actions}{share}</section>{demo}{methods}
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
-        <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
+        <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>{solution_summary}
         <p><a href="{path}#loesung">Direktlink zu dieser Musterlösung</a> · <a href="#pruefweg">Ergebnis selbst nachprüfen</a>{solution_next}</p>
       </section>
-      <section id="weiterlernen"><h2>{escape(course_heading)}</h2><p>{escape(case["related"])}</p>{course_time}{booking}
+      <section id="weiterlernen"><h2>{escape(course_heading)}</h2><p>{escape(case["related"])}</p>{course_time}{booking}{course_proof}
       {comparison_links(course["comparison_questions"])}
         <p><a href="{escape(case["guide"])}">Zur passenden Praxisanleitung</a></p>{video_step}{next_step}
       </section>
@@ -2126,6 +2155,8 @@ def render_course_evidence(course, evidence):
         items = "".join(f"<dt>{escape(label)}</dt><dd>{escape(value)}</dd>" for label, value in result["rows"])
         result_figure = (render_course_figure(course["media"])
                          + f'<details><summary>Ergebnis als Text lesen</summary><dl>{items}</dl></details>')
+    elif course["detail"].get("purchaseLead") and course["media"]:
+        result_figure = render_course_figure(course["media"])
     return f"""<section class="exercise" id="arbeitsprobe">
           <h2>Die kostenlose Arbeitsprobe</h2>
           <dl class="course-decision-facts">
@@ -2157,16 +2188,29 @@ def render_udemy_rating(rating):
             f'<a class="hero-text-link" href="{escape(rating["source"])}">Quelle auf Udemy</a></p>')
 
 
+def render_instructor_note(course):
+    note = course["detail"].get("instructorNote")
+    if not note:
+        return ""
+    return (f'<p class="hero-prerequisites" data-instructor-note>„{escape(note)}“'
+            f' <a class="hero-text-link" href="/dozent/">{INSTRUCTOR}</a></p>')
+
+
 def render_course(course, courses, topics, guides, ways, cases, evidence=None):
     path = course_path(course)
     title = escape(course["title"])
     topic = topics[course["topic"]]
     detail = course["detail"]
+    purchase_lead = detail.get("purchaseLead")
+    lead = f'\n            <p class="hero-prerequisites" data-purchase-lead>{escape(purchase_lead)}</p>' if purchase_lead else ""
+    proof_link = '\n              <a class="hero-text-link" href="#arbeitsprobe">Ergebnisansicht ansehen</a>' if purchase_lead else ""
+    instructor_note = render_instructor_note(course)
+    note_line = "\n            " + instructor_note if instructor_note else ""
     photo_url = ""
     example_image = ""
     if course["media"]:
         photo_url = "/assets/" + course["media"]["file"]
-        if not course["media"].get("practiceResult"):
+        if not course["media"].get("practiceResult") and not purchase_lead:
             example_image = render_course_figure(course["media"])
     facts = ["Deutsch", LEVELS[course["level"]], "Udemy"]
     if detail.get("durationMinutes"):
@@ -2279,7 +2323,7 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
         {breadcrumb(ancestors, course["title"])}
         <div class="course-hero-grid">
           <div class="course-hero-copy">
-            <h1>{title}</h1>
+            <h1>{title}</h1>{lead}
             <div class="hero-booking" data-inline-booking>
               <a class="button button-outline" data-practice-course="{course["slug"]}" data-practice-position="hero" href="{sample_path}">Arbeitsprobe starten</a>
               {booking_link(course, "hero", label="Kurs & Preis auf Udemy")}
@@ -2288,9 +2332,9 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
             <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> {escape(evidence["result"])}</p>
             {render_udemy_rating(course["rating"])}
             {facts_list}
-            {short_prerequisite}
+            {short_prerequisite}{note_line}
             <div class="course-jump">
-              <a class="topic-label {course["topic"]}" href="{topic_path(topic)}">{escape(topic["label"])}</a>
+              <a class="topic-label {course["topic"]}" href="{topic_path(topic)}">{escape(topic["label"])}</a>{proof_link}
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>

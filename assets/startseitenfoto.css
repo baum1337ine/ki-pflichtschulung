@@ -7,6 +7,8 @@
   font-size: .925rem;
 }
 
+.hero-copy .hero-benefit { margin-block: .65rem 0; }
+
 .hero-portrait .portrait-proof {
   display: inline-flex;
   align-items: center;
