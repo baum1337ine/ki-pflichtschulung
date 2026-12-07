@@ -1495,6 +1495,24 @@ async function checkBrowser() {
     await guideNav.getByRole('link', {name: 'Prüfweg'}).click();
     assert.equal(new URL(withoutScripts.url()).hash, '#durchfuehrung');
     assert.ok(await withoutScripts.locator('#durchfuehrung').isVisible());
+    const checklistLink = withoutScripts.getByRole('link', {name: 'Checkliste zum Prüfen von KI-Antworten anhand der Originalquelle'});
+    await checklistLink.click();
+    await withoutScripts.waitForURL('**/praxis/ki-antworten-mit-fundstellen-pruefen/#checkliste');
+    const checklist = withoutScripts.locator('#checkliste');
+    assert.equal(await checklist.locator('ol li').count(), 5);
+    const checklistFile = await checklist.getByRole('link', {name: /Checkliste zur Quellenprüfung herunterladen/}).getAttribute('href');
+    const checklistResponse = await context.request.get(preview + checklistFile);
+    assert.ok(checklistResponse.ok());
+    assert.match(await checklistResponse.text(), /Fundstelle und Originalsatz/);
+    assert.match(await withoutScripts.locator('#weiterlernen a[href*="udemy.com"]').getAttribute('href'), /[?&]referralCode=/);
+
+    await withoutScripts.goto(preview + '/artikel/kundendaten-in-chatgpt/');
+    await withoutScripts.getByRole('link', {name: 'Reklamation mit fiktiven Daten üben'}).click();
+    assert.equal(new URL(withoutScripts.url()).hash, '#uebung-fiktive-daten');
+    assert.match(await withoutScripts.locator('section[aria-labelledby="uebung-fiktive-daten"]').innerText(), /Soll-Ergebnis/);
+    assert.equal(await withoutScripts.getByRole('link', {name: 'Sicheren KI-Einsatz im passenden Kurs vertiefen', exact: true}).count(), 1);
+    assert.equal(await withoutScripts.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
     await withoutScripts.goto(preview + '/kurse/vergleichen/');
     assert.match(await withoutScripts.locator('.compare-requirements').first().innerText(), /Google-Konto mit Zugriff/);
     assert.ok(await withoutScripts.getByRole('link', {name: 'Mit einem Einstiegskurs beginnen'}).isHidden());
@@ -1517,6 +1535,9 @@ async function checkBrowser() {
     await withoutScripts.goto(preview + '/praxis/excel-listen-fuehrende-nullen-abgleichen/');
     assert.equal(await withoutScripts.locator('[data-import-options]').isVisible(), false);
     assert.match(await withoutScripts.locator('#loesung').innerText(), /jeweils 8/);
+    await withoutScripts.getByRole('link', {name: 'Excel-Datei mit fünf Soll-Ergebnissen'}).click();
+    assert.equal(new URL(withoutScripts.url()).hash, '#uebungsdateien');
+    assert.equal(await withoutScripts.locator('#uebungsdateien a[href$=".xlsx"][download]').count(), 1);
     assert.equal(await withoutScripts.getByText('Neun Originalzeilen ansehen').isVisible(), true);
     console.log('Kurssuche, Excel-Test, Unterrichtsdownload, Empfehlungslink, Einwilligung und mobile Ansichten geprüft.');
   } finally {

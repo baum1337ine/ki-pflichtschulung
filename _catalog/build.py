@@ -1885,6 +1885,25 @@ def practice_course_format(course, *, include_tools=False):
     return f"<p>{length}{level}{requirements}</p>"
 
 
+def checklist_path(case):
+    return f"/assets/uebungen/{case['slug']}-checkliste.txt"
+
+
+def render_practice_checklist(case):
+    checklist = case.get("checklist")
+    if not checklist:
+        return ""
+    return (
+        f'<section id="checkliste"><h2>{escape(checklist["title"])}</h2>'
+        f'<p>{escape(checklist["intro"])}</p>{plain_list(checklist["steps"], "ol", "goals")}'
+        f'<p><strong>Zeile für das Prüfprotokoll</strong><br>{escape(checklist["fields"])}</p>'
+        f'<p><a class="action-link" href="{checklist_path(case)}" download>'
+        'Checkliste zur Quellenprüfung herunterladen (TXT)</a></p>'
+        '<p>Für eigene Prüfungen und den Unterricht kopierbar. Bei der Weitergabe bitte '
+        f'<a href="{practice_path(case)}#checkliste">die Originalfassung</a> nennen.</p></section>'
+    )
+
+
 def render_practice_case(case, course, start=None):
     path = practice_path(case)
     canonical = ORIGIN + path
@@ -1952,7 +1971,11 @@ def render_practice_case(case, course, start=None):
     intro_link, task_link, solution_next, course_time = "", "", "", ""
     course_heading = "Mit dem passenden Kurs weiterüben"
     if excel_demo:
-        intro_link = '<p><a class="button button-dark" href="#import-test">Excel-Arbeitsprobe im Browser starten</a></p>'
+        intro_link = (
+            '<p><a class="button button-dark" href="#import-test">Excel-Arbeitsprobe im Browser starten</a></p>'
+            '<p><a href="#uebungsdateien">Excel-Datei mit fünf Soll-Ergebnissen</a> · '
+            '<a href="#loesung">Musterlösung ansehen</a></p>'
+        )
         task_link = '<p><a class="action-link" href="#import-test">Mit den Testdaten direkt im Browser üben</a></p>'
         course_heading = "Eigene Listen mit einem Prüfprotokoll abgleichen"
     elif journey:
@@ -1966,7 +1989,10 @@ def render_practice_case(case, course, start=None):
         f'<p><a class="button button-dark" href="/assets/uebungen/{PACKAGE}" download>Excel-Paket herunterladen (ZIP)</a></p>'
         if excel_demo else ""
     )
-    task_actions = f"{task_link}{package_link}{downloads}" if excel_demo else downloads + task_link
+    task_actions = f'{task_link}<div id="uebungsdateien">{downloads}{package_link}</div>' if excel_demo else downloads + task_link
+    checklist = render_practice_checklist(case)
+    if checklist:
+        intro_link += '<p><a href="#checkliste">Zur Checkliste für die Quellenprüfung</a></p>'
     if demo := case.get("demo"):
         task_actions += f'<p><a class="action-link" href="{demo_path(demo)}">Schritt-für-Schritt-Demo ansehen</a></p>'
     methods = "\n      " + render_excel_methods() if excel_demo else ""
@@ -1987,7 +2013,7 @@ def render_practice_case(case, course, start=None):
       {summary}
       <p><a href="#aufgabe">Zur Aufgabe und den Testdaten</a> · <a href="#loesung">Zur Musterlösung</a></p>
       <section id="aufgabe"><h2>Deine Aufgabe</h2>{task_check}<p>{escape(case["task"])}</p>
-        <p class="sample-access">{escape(course["sample_access"])}</p>{task_actions}{share}</section>{demo}{methods}
+        <p class="sample-access">{escape(course["sample_access"])}</p>{task_actions}{share}</section>{demo}{methods}{checklist}
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
         <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>{solution_summary}
@@ -2878,8 +2904,13 @@ def render_guide(guide, course, topic, cases):
     version_note = f'<p class="guide-byline">{escape(guide["versionNote"])}</p>' if guide.get("versionNote") else ""
     alternate_task = ""
     if guide["slug"] == "datenlisten-mit-chatgpt-abgleichen":
-        alternate_task = (f'<p>Du arbeitest in Excel? <a href="{PRACTICE}{EXCEL_PRACTICE}/#methoden">'
-                          'Vergleiche dieselben Listen mit XVERWEIS, Power Query und dem lokalen CSV-Werkzeug</a>.</p>')
+        alternate_task = (f'<p>Du arbeitest in Excel? <a href="{EXCEL_PRACTICE_PATH}#uebungsdateien">'
+                          'Lade die Excel-Arbeitsmappe und prüfe, ob führende Nullen erhalten bleiben</a>.</p>')
+    if guide["slug"] == "notebooklm-quellen-pruefen":
+        alternate_task = (
+            f'<p><a href="{PRACTICE}ki-antworten-mit-fundstellen-pruefen/#checkliste">'
+            'Checkliste zum Prüfen von KI-Antworten anhand der Originalquelle</a></p>'
+        )
     preview = (
         f'<p><a class="action-link" href="{watch_path(course)}">Passende Videovorschau mit Transkript</a></p>'
         if course["video"] else ""
@@ -3132,6 +3163,15 @@ def generate(courses, topics, portrait):
         )
         for case in cases
     })
+    for case in cases:
+        if checklist := case.get("checklist"):
+            steps = [f"{number}. {step}" for number, step in enumerate(checklist["steps"], 1)]
+            outputs[checklist_path(case).lstrip("/")] = "\n".join([
+                checklist["title"], "", checklist["intro"], "", *steps, "",
+                checklist["fields"], "", "Für eigene Prüfungen und den Unterricht kopierbar.",
+                "Bei der Weitergabe bitte die Originalfassung nennen:",
+                ORIGIN + practice_path(case) + "#checkliste", "",
+            ])
     videos = [course for course in courses if course["video"]]
     outputs.update({watch_path(course).lstrip("/") + "index.html": render_watch(course, evidence.get(course["slug"])) for course in videos})
     outputs.update({demo_path(video).lstrip("/") + "index.html": render_watch(by_slug[video["course"]], demo=video)
