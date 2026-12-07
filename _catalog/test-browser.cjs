@@ -192,8 +192,18 @@ async function checkCatalogNavigation(context, page) {
   const search = page.getByLabel('Kurse und Materialien suchen');
   await search.fill('Datenlisten');
   const result = page.locator('#kursliste a[href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/"]');
-  await result.click();
+  await page.waitForURL(url =>
+    url.searchParams.get('q') === 'Datenlisten'
+    && url.searchParams.get('werkzeug') === 'chatgpt'
+    && url.searchParams.get('sort') === 'kurz');
+  const searchUrl = page.url();
+  await Promise.all([
+    page.waitForURL(origin + '/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/'),
+    result.click(),
+  ]);
   await page.goBack();
+  await page.waitForURL(searchUrl);
+  await page.evaluate(() => catalogReady);
   await result.waitFor();
   assert.equal(await search.inputValue(), 'Datenlisten');
   assert.equal(await page.locator('#werkzeug').inputValue(), 'chatgpt');
