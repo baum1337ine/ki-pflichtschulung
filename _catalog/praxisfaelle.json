@@ -1,9 +1,9 @@
 [
   {
     "slug": "excel-listen-fuehrende-nullen-abgleichen",
-    "title": "Zwei Excel-Listen abgleichen mit XVERWEIS und Power Query",
+    "title": "Zwei Excel-Listen abgleichen und führende Nullen erhalten",
     "short": "Zwei Excel-Listen mit uneinheitlichen IDs abgleichen",
-    "description": "Vergleiche zwei Excel-Listen mit XVERWEIS, Power Query und im Browser. Lade dieselben Testdaten und die Excel-Arbeitsmappe mit fünf Prüffällen als Paket.",
+    "description": "Lerne, wie du 0042 und 42 in Excel getrennt hältst. Kostenlose Excel-Datei mit fünf Prüffällen, Musterlösung und Beispielen für XVERWEIS und Power Query.",
     "updated": "2026-12-07",
     "answer": "Importiere Artikelnummern in beiden Listen als Text. Prüfe doppelte Schlüssel vor dem Abgleich und halte Mehrfachtreffer sowie fehlende Artikel getrennt fest.",
     "task": "Eine Werkstatt vergleicht ihren Bestand mit einer Lieferung. Im Bestand gibt es Artikel 0042 und 42. Beide sind laut Stammdaten verschieden. Erstelle eine Liste mit gleichen Mengen, Abweichungen und Fällen, die du zuerst klären musst.",
@@ -220,7 +220,7 @@
     "slug": "ki-antworten-mit-fundstellen-pruefen",
     "title": "KI-Antworten an Originalquellen prüfen",
     "short": "Den gültigen Werkstatttermin anhand dreier Quellen belegen",
-    "description": "Prüfe mit drei fiktiven Originaldokumenten, was eine KI-Antwort zum Termin wirklich belegt. Unterscheide freigegebene Änderungen und offene Anfragen.",
+    "description": "Prüfe eine KI-Antwort mit drei Originaldokumenten aus einem fiktiven Fall. Mit kostenloser Checkliste, um Belege, Freigaben und offene Aussagen zu prüfen.",
     "answer": "Der Werkstatttermin bleibt am Freitag um 15:30 Uhr in Raum A. Der freigegebene Änderungsvermerk B2 belegt Zeit und Raum. C3 ist eine Anfrage zum Raumwechsel, deren Bestätigung noch aussteht.",
     "task": "Ein neuer Aushang muss Tag, Uhrzeit und Raum nennen. Die drei Quellen enthalten einen früheren Aushang, eine Änderung und eine spätere Rückfrage. Prüfe jede einzelne Angabe und verlinke im Ergebnis die dafür gültige Fundstelle.",
     "topic": "chatgpt",
@@ -235,6 +235,18 @@
         {"question": "Raum C aus der letzten Nachricht übernehmen", "answer": "C3 fragt nach einem Wechsel. Die Freigabe fehlt. Wenn du Raum C in den Aushang schreibst, landet das Team vor der falschen Tür."},
         {"question": "Raum A aus der Freigabe übernehmen", "answer": "Richtig. B2 bestätigt Freitag, 15:30 Uhr und Raum A. Den Wechsel nach Raum C hältst du separat als offene Rückfrage fest."}
       ]
+    },
+    "checklist": {
+      "title": "Checkliste zur Quellenprüfung von KI-Antworten",
+      "intro": "Prüfe jede wichtige Aussage einzeln. Im Werkstattfall betrifft das den Tag, die Uhrzeit und den Raum. Dieselbe Checkliste kannst du für Berichte, E-Mails und Zusammenfassungen verwenden.",
+      "steps": [
+        "Schreibe die Aussage der KI als einen überprüfbaren Satz auf.",
+        "Öffne das Original und notiere Dokumenttitel, Datum oder Version und die genaue Fundstelle.",
+        "Lies den Originalsatz im Kontext. Markiere Einschränkungen und prüfe, für welchen Zeitraum und Fall er gilt.",
+        "Vergleiche widersprüchliche Angaben. Unterscheide Freigabe, Entwurf und offene Anfrage.",
+        "Halte das Ergebnis als bestätigt, widersprochen oder offen fest. Schreibe bei offenen Angaben dazu, welcher Beleg fehlt."
+      ],
+      "fields": "Aussage | Dokument und Version | Fundstelle und Originalsatz | Prüfergebnis | Offene Rückfrage"
     },
     "image": "/assets/notebooklm-quellen-reihenfolge.png",
     "terms": [
