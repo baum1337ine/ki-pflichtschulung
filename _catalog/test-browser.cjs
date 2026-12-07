@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
 const {readFile} = require('node:fs/promises');
 const {chromium, webkit} = require('playwright');
 const csvTool = require('../assets/csv-abgleich-core.js');
@@ -544,7 +545,7 @@ async function checkCourseHero(context) {
   }
 }
 
-async function checkExcelBookingJourney(context) {
+async function checkExcelBookingJourney(context, viewport = {width: 320, height: 640}) {
   const page = await context.newPage();
   const practice = origin + '/praxis/excel-listen-fuehrende-nullen-abgleichen/';
   const slug = 'mit-chatgpt-zwei-datenlisten-abgleichen';
@@ -556,7 +557,7 @@ async function checkExcelBookingJourney(context) {
     return route.fulfill({contentType: 'text/html', body: '<h1>Udemy-Testziel</h1>'});
   });
   try {
-    await page.setViewportSize({width: 320, height: 640});
+    await page.setViewportSize(viewport);
     await page.goto(origin + '/?analytics_test=1');
     const search = page.getByRole('searchbox', {name: 'Kurs oder Thema suchen'});
     await search.fill('Zwei Excel-Listen mit Artikelnummern vergleichen');
@@ -643,7 +644,7 @@ async function checkPurchaseDecisionJourneys(context) {
   }
 }
 
-async function checkPracticeBookingJourneys(context) {
+async function checkPracticeBookingJourneys(context, viewport = {width: 320, height: 640}) {
   const cases = [
     ['NotebookLM Quellen prüfen', 'artikel/notebooklm-quellen-pruefen',
       'notebooklm-fur-einsteiger-quellen-prufen-und-auswerten', /Runde zwei.*Werkraum B/s],
@@ -663,7 +664,7 @@ async function checkPracticeBookingJourneys(context) {
       'daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht', /260,00 €/],
   ];
   const page = await context.newPage();
-  await page.setViewportSize({width: 320, height: 640});
+  await page.setViewportSize(viewport);
   const handoffs = [];
   await page.route('https://www.udemy.com/**', route => {
     handoffs.push(route.request().url());
@@ -722,13 +723,13 @@ async function checkPracticeBookingJourneys(context) {
   }
 }
 
-async function checkInlinePracticeBookingJourneys(context) {
-  const examples = [
+async function checkInlinePracticeBookingJourneys(context, viewport = {width: 320, height: 640}, newCourses) {
+  const examples = newCourses ?? [
     ['n8n Freigabe Workflow Testdaten', 'n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen', /30 Minuten/],
     ['Digitaler Selbstschutz', 'digitaler-selbstschutz-konten-geld-identitat-sichern', /pausieren/i],
   ];
   const page = await context.newPage();
-  await page.setViewportSize({width: 320, height: 640});
+  await page.setViewportSize(viewport);
   const handoffs = [];
   await page.route('https://www.udemy.com/**', route => {
     handoffs.push(route.request().url());
@@ -739,6 +740,15 @@ async function checkInlinePracticeBookingJourneys(context) {
       const course = require('./courses.json').find(record => record.slug === slug);
       const destination = 'https://www.udemy.com/course/' + (course.udemySlug || slug) + '/?referralCode=' + course.referralCode;
       const path = '/kurse/' + slug + '/';
+      if (newCourses) {
+        await page.goto(origin + path + '?analytics_test=1');
+        assert.equal(await page.locator('[data-cta-position="hero"]').getAttribute('href'), destination, slug);
+        for (const selector of ['[data-practice-position="hero"]', '[data-cta-position="hero"]']) {
+          const bounds = await page.locator(selector).boundingBox();
+          assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= viewport.height,
+            slug + ' · ' + selector + ' beim ersten Aufruf · ' + JSON.stringify(bounds));
+        }
+      }
       await page.goto(origin + '/kurse/?' + new URLSearchParams({q: query}));
       const result = page.locator('#kursliste [data-course="' + slug + '"]');
       const taskLink = result.locator('[data-catalog-practice]');
@@ -754,7 +764,11 @@ async function checkInlinePracticeBookingJourneys(context) {
       if (await solution.getAttribute('open') === null) {
         await solution.locator('summary').press('Enter');
       }
-      assert.match(await solution.innerText(), expected, query);
+      if (typeof expected === 'string') {
+        assert.equal(await solution.locator('p').first().innerText(), expected, query);
+      } else {
+        assert.match(await solution.innerText(), expected, query);
+      }
       await solution.getByRole('link', {name: 'Im passenden Kurs weiterüben'}).press('Enter');
       await page.waitForURL(origin + path + '#nach-arbeitsprobe');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, query);
@@ -764,10 +778,12 @@ async function checkInlinePracticeBookingJourneys(context) {
     }
     assert.equal(handoffs.length, examples.length);
 
-    await page.goto(origin + '/kurse/');
-    await page.getByLabel('Kurse und Materialien suchen').fill('Python CSV Spalten Prüfklops');
-    await page.locator('#suchvorschlaege [data-catalog-practice]').first().waitFor();
-    assert.ok(await page.locator('#suchvorschlaege [data-suggested-courses] li').count() <= 2);
+    if (!newCourses) {
+      await page.goto(origin + '/kurse/');
+      await page.getByLabel('Kurse und Materialien suchen').fill('Python CSV Spalten Prüfklops');
+      await page.locator('#suchvorschlaege [data-catalog-practice]').first().waitFor();
+      assert.ok(await page.locator('#suchvorschlaege [data-suggested-courses] li').count() <= 2);
+    }
   } finally {
     await page.close();
   }
@@ -1546,4 +1562,47 @@ async function checkBrowser() {
   }
 }
 
-checkBrowser().catch(error => { console.error(error); process.exitCode = 1; });
+async function checkLiveBookingJourneys() {
+  const base = process.env.KIP_RELEASE_BASE;
+  const details = require('./course-details.json');
+  const previousIds = base
+    ? new Set(JSON.parse(execFileSync('git', ['show', base + ':_catalog/courses.json'], {encoding: 'utf8'}))
+      .map(course => String(course.id)))
+    : null;
+  const newCourses = previousIds ? require('./courses.json').filter(course => !previousIds.has(String(course.id))) : [];
+  const newExamples = newCourses.map(course => {
+    const result = details[course.slug]?.practice?.result;
+    assert.ok(result, course.slug + ' · Neue Kursseite braucht eine überprüfbare Arbeitsprobe');
+    return [course.title, course.slug, result];
+  });
+
+  const browser = await runtime.launch();
+  try {
+    for (const viewport of [{width: 320, height: 640}, {width: 390, height: 844}]) {
+      const context = await browser.newContext({viewport, isMobile: true, hasTouch: true});
+      context.setDefaultTimeout(15000);
+      try {
+        // Real site only. Page-specific Udemy routes intercept the final click.
+        await context.route('**/*', async route => {
+          const url = new URL(route.request().url());
+          if (url.origin !== origin) return route.abort();
+          if (!process.env.KIP_PREVIEW) return route.continue();
+          const response = await route.fetch({url: preview + url.pathname + url.search});
+          await route.fulfill({response});
+        });
+        await checkExcelBookingJourney(context, viewport);
+        await checkPracticeBookingJourneys(context, viewport);
+        await checkInlinePracticeBookingJourneys(context, viewport);
+        if (newExamples.length) await checkInlinePracticeBookingJourneys(context, viewport, newExamples);
+        console.log(`Mobiler Buchungsweg · ${viewport.width} × ${viewport.height} · 11 Referenzwege und ${newExamples.length} neue Kurse geprüft`);
+      } finally {
+        await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+const run = process.argv.includes('--live-booking') ? checkLiveBookingJourneys : checkBrowser;
+run().catch(error => { console.error(error); process.exitCode = 1; });
