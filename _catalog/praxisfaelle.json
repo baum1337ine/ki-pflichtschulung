@@ -4,14 +4,22 @@
     "title": "Zwei Excel-Listen abgleichen mit XVERWEIS und Power Query",
     "short": "Zwei Excel-Listen mit uneinheitlichen IDs abgleichen",
     "description": "Vergleiche zwei Excel-Listen mit XVERWEIS, Power Query und im Browser. Lade dieselben Testdaten und die Excel-Arbeitsmappe mit fünf Prüffällen als Paket.",
-    "updated": "2026-12-05",
+    "updated": "2026-12-07",
     "answer": "Importiere Artikelnummern in beiden Listen als Text. Prüfe doppelte Schlüssel vor dem Abgleich und halte Mehrfachtreffer sowie fehlende Artikel getrennt fest.",
     "task": "Eine Werkstatt vergleicht ihren Bestand mit einer Lieferung. Im Bestand gibt es Artikel 0042 und 42. Beide sind laut Stammdaten verschieden. Erstelle eine Liste mit gleichen Mengen, Abweichungen und Fällen, die du zuerst klären musst.",
     "topic": "daten",
     "course": "mit-chatgpt-zwei-datenlisten-abgleichen",
     "guide": "/artikel/datenlisten-mit-chatgpt-abgleichen/",
     "learning": "daten-pruefen",
-    "related": "Im Udemy-Kurs nutzt du ChatGPT am Beispiel zweier Inventurlisten. Du belegst eindeutige Treffer an den Originalzeilen und hältst Mehrfachtreffer und offene Fälle in einem Prüfprotokoll fest.",
+    "related": "Wenn du bald selbst eine Lieferung mit dem Bestand abgleichen musst, übst du im Kurs den ganzen Ablauf mit ChatGPT. Am Ende hältst du Mengenabweichungen, Dubletten und Rückfragen in einem Prüfprotokoll fest, das jemand anders anhand der Originalzeilen nachvollziehen kann.",
+    "quickCheck": {
+      "title": "Sind 0042 und 42 derselbe Artikel?",
+      "prompt": "Die Liste enthält beide Kennungen. Beim Import mit Zahlenerkennung erscheinen beide als 42. Wie gehst du beim Abgleich vor?",
+      "choices": [
+        {"question": "Als dieselbe Artikelnummer abgleichen", "answer": "Damit fallen zwei verschiedene Artikel unter denselben Schlüssel. Die Stückdifferenz bei Artikel 42 lässt sich so nicht mehr eindeutig zuordnen."},
+        {"question": "Als Text getrennt prüfen", "answer": "Richtig. 0042 hat in beiden Listen Menge 8. Bei Artikel 42 enthält die Lieferung ein Stück mehr. Prüfe beides unten mit den Originaldaten."}
+      ]
+    },
     "image": "/assets/listenabgleich-prueftabelle.png",
     "terms": [
       "schluessel",
@@ -219,7 +227,15 @@
     "course": "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen",
     "guide": "/artikel/notebooklm-quellen-pruefen/",
     "learning": "quellen-pruefen",
-    "related": "Im Kurs legst du ein Belegregister an und kontrollierst widersprüchliche Dokumentversionen am Original.",
+    "related": "Im Kurs überträgst du den Prüfschritt auf widersprüchliche Dokumentversionen. Du baust ein Belegregister, in dem zu jeder wichtigen Aussage der Originalabsatz und die gültige Fassung stehen. Für fehlende Freigaben hältst du eine konkrete Rückfrage fest.",
+    "quickCheck": {
+      "title": "Fünf Leute. Falscher Raum.",
+      "prompt": "Im fiktiven KI-Aushang steht Freitag, 15:30 Uhr, Raum C. Die neueste Nachricht C3 fragt „Könnten wir nach Raum C wechseln?“ Der freigegebene Änderungsvermerk B2 sagt „Raum A bleibt.“ Welchen Raum schreibst du in den Aushang?",
+      "choices": [
+        {"question": "Raum C aus der letzten Nachricht übernehmen", "answer": "C3 fragt nach einem Wechsel. Die Freigabe fehlt. Wenn du Raum C in den Aushang schreibst, landet das Team vor der falschen Tür."},
+        {"question": "Raum A aus der Freigabe übernehmen", "answer": "Richtig. B2 bestätigt Freitag, 15:30 Uhr und Raum A. Den Wechsel nach Raum C hältst du separat als offene Rückfrage fest."}
+      ]
+    },
     "image": "/assets/notebooklm-quellen-reihenfolge.png",
     "terms": [
       "fundstelle",
@@ -288,7 +304,7 @@
       "summary": "Klär mit drei fiktiven Quellen, welcher Termin und welcher Raum bestätigt sind.",
       "outcome": "Mit ChatGPT ein Belegregister anlegen"
     },
-    "updated": "2026-12-05"
+    "updated": "2026-12-07"
   },
   {
     "slug": "ki-generierten-python-csv-import-pruefen",
