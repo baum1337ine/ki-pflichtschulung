@@ -537,5 +537,61 @@
     "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
     "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
     "url": "#mitmachbeispiel"
+  },
+  "obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen": {
+    "label": "Welcher Verweis gehört auf die Startkarte der Spätschicht?",
+    "result": "Freigegeben werden [[Material/Lagerbestand#Prüffrist]] und [[Schicht/Übergabe]]. Einlass bleibt offen.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-trainingsbilder-beschriften-und-markierungen-abnehmen": {
+    "label": "Drei Rechteckbefunde vor dem COCO-Export lösen",
+    "result": "A erhält die Klasse Clip. B erhält bei unverändertem x = 86 die Breite 12. C bleibt als Bild ohne Annotation im Export.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "sprachmodelle-verkleinern-und-antwortqualitat-prufen": {
+    "label": "Welche Modellfassung erfüllt Speicherbudget und Mindestqualität?",
+    "result": "8 Bit erfüllt beide Vorgaben. Die Basis überschreitet das Speicherbudget. 4 Bit verfehlt mit 2/5 die Qualitätsgrenze für fehlende Angaben.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-dokumentensuche-bei-versionswechseln-aktuell-halten": {
+    "label": "Welche Suchtreffer dürfen nach einem Versionswechsel erscheinen?",
+    "result": "Bei der Auflösung muss 400 dpi aus V2 erscheinen. PNG (V2) und K4 (L1) bleiben korrekt. V1 gehört in die Versionshistorie.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "kleine-sprachmodelle-mit-lora-lokal-feinabstimmen": {
+    "label": "Welche Antwort zählt als korrektes Routing?",
+    "result": "Die Basis liefert 2/3 formatgültige und 2/3 vollständig korrekte Antworten. Der Adapter liefert 3/3 formatgültige und 2/3 vollständig korrekte Antworten. B ist korrigiert, C neu falsch.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "mit-codex-eine-eigene-mac-menuleisten-app-bauen": {
+    "label": "Wann wechselt die Menüleiste wieder auf Ansprechbar?",
+    "result": "10:14:59 zeigt Fokus, 10:15:00 zeigt Ansprechbar. Nach Neustart um 10:12:00 bleibt Fokus bis 10:15:00 mit drei Minuten Restzeit.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "n8n-verspatete-daten-in-tagesabschlusse-einarbeiten": {
+    "label": "Welcher Tagesabschluss ändert sich durch einen späten Eingang?",
+    "result": "Der 7.12. steigt von 12 auf 15 Stück durch E-12. Der 8.12. steht um 08:00 bei 5 Stück.",
+    "tools": "Für diese Arbeitsprobe reichen die Beispieldaten und ein Browser.",
+    "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
   }
 }

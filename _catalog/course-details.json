@@ -5379,5 +5379,383 @@
     ],
     "lessonCount": 34,
     "durationMinutes": 41
+  },
+  "obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen": {
+    "seoTitle": "Obsidian mit KI aufräumen – Notizlinks wiederherstellen",
+    "intro": [
+      "Die Startkarte der Spätschicht soll weiterhin auf gültige Übergaben führen. Im Beispiel fehlen einzelne Nachweise, während andere Ziele umbenannt wurden oder eine neue Überschrift haben.",
+      "Du prüfst den lokalen KI-Vorschlag mit den ursprünglichen Belegen, reparierst freigegebene Verweise in einer Kopie und hältst offene Ziele für die Übergabe fest."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-verweise-inventarisieren",
+        "title": "Verweise und Änderungsbelege erfassen",
+        "copy": "Unterscheide fehlende Dateien, geänderte Überschriften und mehrdeutige Ziele."
+      },
+      {
+        "anchor": "kursabschnitt-vorschlag-pruefen",
+        "title": "Ollama-Vorschlag am Archiv prüfen",
+        "copy": "Gleiche jede Änderung mit dem Originalpfad und der Kennung des freigegebenen Dokuments ab."
+      },
+      {
+        "anchor": "kursabschnitt-reparatur-abnehmen",
+        "title": "Reparatur und offene Ziele abnehmen",
+        "copy": "Öffne die korrigierten Ziele, dokumentiere ungeklärte Fälle und sichere einen Rückweg."
+      }
+    ],
+    "requirements": [
+      "Obsidian und Markdown-Grundkenntnisse. Für die automatisierten Prüfungen Python ab 3.9. Ein lokales Ollama-Modell ist für eigene KI-Vorschläge hilfreich."
+    ],
+    "practice": {
+      "title": "Welcher Verweis gehört auf die Startkarte der Spätschicht?",
+      "brief": "Entscheide drei Verweise anhand fiktiver Notizen und eines Freigabebelegs.",
+      "input": "Startkarte: [[Lagerliste#Freigabe]], [[Übergabe]], [[Einlass]]\nBeleg A14: Lagerliste → Material/Lagerbestand; neue Überschrift Prüffrist.\nBeleg B08: Schicht/Übergabe [S-17] gilt heute. Archiv/Übergabe [S-12] ist die alte Fassung.\nFür Einlass gibt es keinen Beleg. Der KI-Vorschlag öffnet Archiv/Übergabe und behält #Freigabe.",
+      "steps": [
+        "Gleiche den Zielordner und die Überschrift der Lagerliste mit A14 ab.",
+        "Wähle den Übergabeverweis über die freigegebene Kennung S-17.",
+        "Notiere fehlende Belege als offenen Prüfpunkt und halte sie aus der Freigabe heraus."
+      ],
+      "result": "Freigegeben werden [[Material/Lagerbestand#Prüffrist]] und [[Schicht/Übergabe]]. Einlass bleibt offen.",
+      "extension": {
+        "task": "Archiv/Übergabe lässt sich öffnen und trägt weiterhin S-12. Ist es damit als aktuelles Ziel geeignet?",
+        "check": "Es bleibt ein Archivziel. Die freigegebene Übergabe trägt S-17."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie prüfe ich zwei gleichnamige Notizen?",
+        "answer": "Vergleiche Ordner und Dokumentkennung mit dem Freigabebeleg und öffne die passende Fassung."
+      },
+      {
+        "question": "Was bedeutet ein offener Verweis bei der Übergabe?",
+        "answer": "Halte den ursprünglichen Verweis und den fehlenden Nachweis fest. Die nächste Person weiß dann, was sie noch prüfen muss."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 41
+  },
+  "ki-trainingsbilder-beschriften-und-markierungen-abnehmen": {
+    "seoTitle": "KI-Trainingsbilder beschriften und Markierungen abnehmen",
+    "intro": [
+      "Ein Rechteck kann sauber aussehen und trotzdem die falsche Klasse tragen oder über den Bildrand ragen. Im Kurs legst du zuerst fest, welche Teile beschriftet werden und wann ein Bild leer bleibt.",
+      "An zwei vorbereiteten Markierungsrunden prüfst du die Abweichungen am Original. Anschließend kontrollierst du, ob der tatsächlich gespeicherte COCO-Datensatz zum abgenommenen Stand passt."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-regeln-festlegen",
+        "title": "Klassen und Regeln für Leerbilder festhalten",
+        "copy": "Lege fest, welche sichtbaren Objekte eine Klasse erhalten und wie bestätigte Leerbilder erfasst werden."
+      },
+      {
+        "anchor": "kursabschnitt-rechtecke-vergleichen",
+        "title": "Markierungen am Original abgleichen",
+        "copy": "Prüfe abweichende Rechtecke, Klassen, fehlende Beschriftungen und zusätzliche Beschriftungen getrennt."
+      },
+      {
+        "anchor": "kursabschnitt-coco-export-pruefen",
+        "title": "Gespeicherte COCO-Datei erneut einlesen",
+        "copy": "Vergleiche Bildkennungen, Klassen, Rechtecke und Leerstatus mit dem Abnahmeblatt."
+      }
+    ],
+    "requirements": [
+      "Browser für den lokalen VGG Image Annotator, eine Python-Umgebung und für die unabhängige COCO-Prüfung pycocotools."
+    ],
+    "practice": {
+      "title": "Drei Rechteckbefunde vor dem COCO-Export lösen",
+      "brief": "Prüfe drei fiktive Standbilder aus einer Sortierstation. Koordinaten sind x, y, Breite und Höhe in Pixeln.",
+      "input": "Regel: Der Kasten bleibt vollständig im Bild und die Referenzklasse folgt dem Original.\nA, Bildbreite 100: Original zeigt einen Clip bei (72, 14, 20, 16). Runde 1 meldet Clip, Runde 2 meldet Scheibe.\nB, Bildbreite 100: Vorgeschlagener Kasten (86, 10, 20, 15). Am Original liegt die rechte Kante bei x = 98.\nC: Im Original und im Prüfprotokoll als Leerbild bestätigt. Export enthält trotzdem einen Kasten.",
+      "steps": [
+        "Vergleiche für A beide Klassen mit dem sichtbaren Teil.",
+        "Berechne die rechte Kante in B und leite die Breite aus dem Original ab.",
+        "Entferne in C den falschen Kasten aus dem abgenommenen Stand und kontrolliere den erneuten Export."
+      ],
+      "result": "A erhält die Klasse Clip. B erhält bei unverändertem x = 86 die Breite 12. C bleibt als Bild ohne Annotation im Export.",
+      "extension": {
+        "task": "Im neuen Export fehlt Bild C vollständig. Was ist zu korrigieren?",
+        "check": "Bild C muss im Bildbestand enthalten sein. Seine Annotationsliste bleibt leer."
+      }
+    },
+    "faq": [
+      {
+        "question": "Welche Rechteckwerte sind am Bildrand entscheidend?",
+        "answer": "Prüfe Startkoordinaten und die Summen aus Startkoordinate und Ausdehnung gegen die Bildmaße."
+      },
+      {
+        "question": "Wofür dient der erneute COCO-Import?",
+        "answer": "Er prüft die wirklich gespeicherte Datei mit einem zweiten Werkzeug unabhängig von der Anzeige in VIA."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 46
+  },
+  "sprachmodelle-verkleinern-und-antwortqualitat-prufen": {
+    "seoTitle": "Sprachmodelle verkleinern und Antwortqualität prüfen",
+    "intro": [
+      "Eine kleinere Modellfassung spart Speicher. Für die Entscheidung zählt außerdem, mit welchen fachlichen Anforderungen die Fassung unter dem verfügbaren Budget zurechtkommt.",
+      "Du vergleichst dieselbe Modellbasis in drei Fassungen, misst die Zeit bis zur ersten Ausgabe und wertest die Antwortqualität mit einem festen deutschsprachigen Prüfsatz aus."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-basis-fixieren",
+        "title": "Gemeinsame Modellbasis und Prüfsatz vorbereiten",
+        "copy": "Halte Ausgangsgewichte, Eingaben und Auswertungsregeln für alle Varianten gleich."
+      },
+      {
+        "anchor": "kursabschnitt-ressourcen-messen",
+        "title": "Speicher und Zeit bis zur ersten Ausgabe messen",
+        "copy": "Unterscheide die Dateigröße vom Speicherbedarf und wiederhole dieselben Messläufe."
+      },
+      {
+        "anchor": "kursabschnitt-grenzwert-anwenden",
+        "title": "Antwortqualität nach Aufgabenart abnehmen",
+        "copy": "Vergleiche Gesamtergebnis und kritische Prüfgruppe mit den Grenzwerten für den Einsatz."
+      }
+    ],
+    "requirements": [
+      "Mac mit Apple-Chip, Python 3.12 und einmaliger Internetzugang. Erste Terminal- und JSON-Kenntnisse helfen."
+    ],
+    "practice": {
+      "title": "Welche Modellfassung erfüllt Speicherbudget und Mindestqualität?",
+      "brief": "Triff eine Entscheidung für ein fiktives Versandteam. Die Beispielwerte dienen nur der Übung.",
+      "input": "Vorgabe: Speicherspitze höchstens 3,0 GB und mindestens 4 von 5 korrekte Antworten bei fehlenden Angaben.\nBasis: 4,6 GB | 18/20 insgesamt | 5/5 bei fehlenden Angaben\n8 Bit: 2,8 GB | 17/20 insgesamt | 4/5 bei fehlenden Angaben\n4 Bit: 1,9 GB | 17/20 insgesamt | 2/5 bei fehlenden Angaben",
+      "steps": [
+        "Streiche alle Fassungen, die das Speicherbudget überschreiten.",
+        "Prüfe den Mindestwert der kritischen Antwortgruppe einzeln.",
+        "Notiere die Entscheidung und die Bedingung, an der jede ausgeschlossene Variante scheitert."
+      ],
+      "result": "8 Bit erfüllt beide Vorgaben. Die Basis überschreitet das Speicherbudget. 4 Bit verfehlt mit 2/5 die Qualitätsgrenze für fehlende Angaben.",
+      "extension": {
+        "task": "Das Budget sinkt auf 2,5 GB. Welche Fassung kann nach denselben Qualitätsregeln freigegeben werden?",
+        "check": "Keine der drei Fassungen erfüllt beide Vorgaben. Für 4 Bit müssten zuerst die Antworten auf fehlende Angaben verbessert und erneut geprüft werden."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum reicht die Gesamtsumme nicht aus?",
+        "answer": "Bei gleicher Punktzahl können unterschiedliche Aufgabengruppen Fehler enthalten. Kritische Gruppen brauchen einen eigenen Grenzwert."
+      },
+      {
+        "question": "Wie bleibt der Vergleich fair?",
+        "answer": "Nutze dieselben Prüffragen, dieselbe Hardware und vergleichbare Ausgabeeinstellungen."
+      }
+    ],
+    "lessonCount": 28,
+    "durationMinutes": 54
+  },
+  "ki-dokumentensuche-bei-versionswechseln-aktuell-halten": {
+    "seoTitle": "KI-Dokumentensuche bei Versionswechseln aktuell halten",
+    "intro": [
+      "Eine Suchantwort kann fachlich falsch sein, obwohl sie wörtlich aus einem echten Dokument stammt. Das passiert, wenn der Index eine alte Fassung als aktuellen Treffer ausgibt.",
+      "Im Kurs baust du einen gemeinsamen Prüfablauf für reguläre Versionswechsel und fehlerhafte Importe. Du kontrollierst aktiven Stand, Herkunftsbeleg und den Bestand unabhängiger Dokumente."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-quellenstand-fixieren",
+        "title": "Alten Suchstand und seine Fundstellen sichern",
+        "copy": "Halte aktive Fassung und Originalbeleg für einen festen Satz von Suchfragen fest."
+      },
+      {
+        "anchor": "kursabschnitt-wechsel-uebernehmen",
+        "title": "Neue Fassung vollständig aktivieren",
+        "copy": "Ordne Abschnitte und Einbettungen ihrer Version zu und aktiviere die Fassung nach vollständiger Verarbeitung."
+      },
+      {
+        "anchor": "kursabschnitt-fehlerfall-abnehmen",
+        "title": "Treffer, Fehlerfall und Historie kontrollieren",
+        "copy": "Prüfe den Versionswechsel, eine abgebrochene Übernahme und eine unveränderte Kontrollquelle."
+      }
+    ],
+    "requirements": [
+      "Python-Grundkenntnisse, Python ab 3.10 und Ollama. Für den einmaligen Abruf des Einbettungsmodells wird Internet benötigt."
+    ],
+    "practice": {
+      "title": "Welche Suchtreffer dürfen nach einem Versionswechsel erscheinen?",
+      "brief": "Prüfe einen fiktiven Index für ein Bildarchiv. Die normale Suche zeigt jeweils die aktive Dokumentfassung.",
+      "input": "Scanleitfaden V1: Arbeitskopie als TIFF, Auflösung 300 dpi.\nScanleitfaden V2: Arbeitskopie als PNG, Auflösung 400 dpi. Vollständig importiert und aktiv.\nLagerhinweis L1: Raum K4. Unabhängige Quelle, weiterhin aktiv.\nTesttreffer für Auflösung: 300 dpi (V1). Arbeitskopie: PNG (V2). Lagerraum: K4 (L1).",
+      "steps": [
+        "Gleiche für jede Antwort den Wert und die angegebene Fassung ab.",
+        "Markiere den Treffer, der aus der regulären Suche entfernt werden muss.",
+        "Prüfe, ob die unabhängige Quelle ihre bisherige Antwort behält."
+      ],
+      "result": "Bei der Auflösung muss 400 dpi aus V2 erscheinen. PNG (V2) und K4 (L1) bleiben korrekt. V1 gehört in die Versionshistorie.",
+      "extension": {
+        "task": "V3 meldet 600 dpi. Beim Erzeugen der Einbettungen bricht der Import ab. Was muss die normale Suche liefern?",
+        "check": "Die Suche bleibt bei 400 dpi aus V2. V3 kann erst nach einem vollständigen Import aktiviert werden."
+      }
+    },
+    "faq": [
+      {
+        "question": "Welcher Nachweis zeigt, dass die Suche aktuell ist?",
+        "answer": "Der Treffer nennt die aktive Fassung und stimmt mit dem Originalabschnitt in dieser Fassung überein."
+      },
+      {
+        "question": "Warum gehört eine andere Quelle in den Testsatz?",
+        "answer": "Sie zeigt, ob der Wechsel versehentlich unabhängige Dokumente aus der normalen Suche entfernt."
+      }
+    ],
+    "lessonCount": 28,
+    "durationMinutes": 54
+  },
+  "kleine-sprachmodelle-mit-lora-lokal-feinabstimmen": {
+    "seoTitle": "Kleine Sprachmodelle mit LoRA lokal feinabstimmen",
+    "intro": [
+      "An der fiktiven Probebühne sollen kurze Arbeitsanfragen zur zuständigen Station gelangen. Jede Modellantwort erhält deshalb eine eindeutige, im Test überprüfbare Stationskennung.",
+      "Du führst die Ausgangsmessung durch, trainierst einen ersten Adapter mit MLX LM und prüfst getrennt, ob sich Zuordnung, Ausgabeformat und Ergebnis auf ungesehenen Fällen verbessern."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-testdaten-trennen",
+        "title": "Trainings-, Validierungs- und Testdaten abgrenzen",
+        "copy": "Prüfe Anfragen und Labels auf Überschneidungen, bevor du vergleichbare Messungen startest."
+      },
+      {
+        "anchor": "kursabschnitt-adapter-lokal-trainieren",
+        "title": "Basis messen und LoRA-Adapter trainieren",
+        "copy": "Halte die Basisausgaben fest und prüfe die erzeugten Adapterdateien am Trainingslauf."
+      },
+      {
+        "anchor": "kursabschnitt-format-und-zuordnung",
+        "title": "Format und fachliche Zuordnung getrennt abnehmen",
+        "copy": "Wende dieselben Regeln und Eingaben auf Basismodell und Adapter an."
+      }
+    ],
+    "requirements": [
+      "Mac mit Apple-Chip, Python 3.12 und Internet für den einmaligen Modell- und Paketabruf. Erste Kenntnisse in Python und JSON helfen."
+    ],
+    "practice": {
+      "title": "Welche Antwort zählt als korrektes Routing?",
+      "brief": "Die fiktive Probebühne erwartet pro Anfrage ausschließlich ein JSON-Objekt mit dem Feld station.",
+      "input": "Soll A: TON. Basismodell A: {\"station\":\"TON\"}. Adapter A: {\"station\":\"TON\"}.\nSoll B: LICHT. Basismodell B: LICHT. Adapter B: {\"station\":\"LICHT\"}.\nSoll C: BUEHNE. Basismodell C: {\"station\":\"BUEHNE\"}. Adapter C: {\"station\":\"LICHT\"}.",
+      "steps": [
+        "Prüfe pro Fassung zunächst, welche Antworten das vereinbarte JSON-Format erfüllen.",
+        "Werte danach getrennt, welche formatgültigen Antworten auch der Sollstation entsprechen.",
+        "Vergleiche die fachlich verwendbaren Antworten und halte fest, welcher Fall sich verändert hat."
+      ],
+      "result": "Die Basis liefert 2/3 formatgültige und 2/3 vollständig korrekte Antworten. Der Adapter liefert 3/3 formatgültige und 2/3 vollständig korrekte Antworten. B ist korrigiert, C neu falsch.",
+      "extension": {
+        "task": "Fall B stand bereits wortgleich in den Trainingsdaten. Was änderst du am Vergleich?",
+        "check": "Tausche B gegen einen unabhängigen Prüffall aus und lasse beide Varianten daran erneut laufen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wozu dient das unveränderte Modell?",
+        "answer": "Seine Antworten bilden die Referenz für dieselben unabhängigen Fälle und dieselben Abnahmeregeln."
+      },
+      {
+        "question": "Wann ist eine formal gültige Antwort brauchbar?",
+        "answer": "Wenn die Stationskennung zusätzlich dem Sollwert entspricht und im festgelegten Begriffssatz vorkommt."
+      }
+    ],
+    "lessonCount": 32,
+    "durationMinutes": 88
+  },
+  "mit-codex-eine-eigene-mac-menuleisten-app-bauen": {
+    "seoTitle": "Mit Codex eine eigene Mac-Menüleisten-App bauen",
+    "intro": [
+      "Mit der App Sprechfenster wechselst du in der macOS-Menüleiste zwischen ansprechbar, Fokus und Pause. Fokus und Pause laufen zu einer vereinbarten Uhrzeit aus.",
+      "Der Kurs trennt die Zeitlogik von der SwiftUI-Anzeige. Mit vorgegebenen Zeiten prüfst du die Umschaltung und das Verhalten bei einem Neustart während einer laufenden Pause."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-zustaende-entwerfen",
+        "title": "Zustände und Zeitgrenze präzise beschreiben",
+        "copy": "Definiere gültige Zustände, die genaue Ablaufgrenze und die erwartete Anzeige."
+      },
+      {
+        "anchor": "kursabschnitt-zeitlogik-testen",
+        "title": "Zeitlogik mit einer kontrollierten Uhr prüfen",
+        "copy": "Teste die letzte Sekunde vor Ablauf, den Ablaufzeitpunkt und das Laden eines gespeicherten Zustands."
+      },
+      {
+        "anchor": "kursabschnitt-menueleiste-abnehmen",
+        "title": "SwiftUI-Ansicht und App-Paket abnehmen",
+        "copy": "Verbinde Modell und Menü, prüfe die Aktionen und starte das gebaute Paket lokal."
+      }
+    ],
+    "requirements": [
+      "Mac ab macOS 13, Swift ab 5.9 aus Xcode und Zugang zu OpenAI Codex. Erste Terminal- und Projektordner-Erfahrung hilft."
+    ],
+    "practice": {
+      "title": "Wann wechselt die Menüleiste wieder auf Ansprechbar?",
+      "brief": "Prüfe an fiktiven Testzeiten, wie dein Mac-Helfer den Status anzeigt.",
+      "input": "Fokus beginnt um 10:00:00 und endet um 10:15:00.\nFokus gilt für Zeiten vor dem gespeicherten Ende. Ab der Endzeit gilt Ansprechbar.\nPrüfzeitpunkte: 10:14:59, 10:15:00 und Neustart um 10:12:00 bei gespeichertem Fokusende 10:15:00.",
+      "steps": [
+        "Wende die Ablaufregel auf die letzte Sekunde vor Ende und den exakten Endzeitpunkt an.",
+        "Leite den Status und die Anzeige der Restzeit nach dem Neustart ab.",
+        "Wiederhole die drei Fälle in einem Test mit einer kontrollierbaren Uhr."
+      ],
+      "result": "10:14:59 zeigt Fokus, 10:15:00 zeigt Ansprechbar. Nach Neustart um 10:12:00 bleibt Fokus bis 10:15:00 mit drei Minuten Restzeit.",
+      "extension": {
+        "task": "Der Mac startet erst um 10:18:00 neu. Welchen Zustand zeigt die Menüleiste?",
+        "check": "Die Menüleiste zeigt Ansprechbar. Das gespeicherte Fenster ist bereits abgelaufen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum teste ich exakt die Endsekunde?",
+        "answer": "Der Grenzfall zeigt, ob der Vergleich zum Ablaufzeitpunkt rechtzeitig auf Ansprechbar umschaltet."
+      },
+      {
+        "question": "Wozu trenne ich Modell und SwiftUI?",
+        "answer": "Die Statuslogik lässt sich mit einer fest vorgegebenen Zeit prüfen und kann danach an dieselbe Menüanzeige angeschlossen werden."
+      }
+    ],
+    "lessonCount": 32,
+    "durationMinutes": 87
+  },
+  "n8n-verspatete-daten-in-tagesabschlusse-einarbeiten": {
+    "seoTitle": "n8n – verspätete Daten in Tagesabschlüsse einarbeiten",
+    "intro": [
+      "Eine Stückmeldung kann pünktlich zum Ereignis gehören und trotzdem erst nach dem Tagesabschluss eintreffen. Der Workflow muss den fachlichen Tag kennen und den früheren Kenntnisstand rekonstruieren können.",
+      "Du führst Erstabschluss und Nachlauf mit denselben Quelldaten aus, kontrollierst die betroffenen Tageswerte und prüfst doppelte oder widersprüchliche Kennungen im Journal."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-zeitpunkte-trennen",
+        "title": "Ereigniszeit, Eingang und Tagesgrenze festlegen",
+        "copy": "Leite den fachlichen Tag aus dem Ereignis in der vereinbarten Zeitzone ab."
+      },
+      {
+        "anchor": "kursabschnitt-nachlauf-rechnen",
+        "title": "Erstabschluss und Nachlauf vergleichen",
+        "copy": "Berechne je Stichtag denselben Tageswert auf Basis der bis dahin eingegangenen Meldungen."
+      },
+      {
+        "anchor": "kursabschnitt-duplikate-klaeren",
+        "title": "Wiederholungen und abweichende Wiederholungen erkennen",
+        "copy": "Belege den Nachtrag anhand der Kennung und trenne bestätigte Duplikate von offenen Widersprüchen."
+      }
+    ],
+    "requirements": [
+      "Eine eigene n8n-Instanz und Grundlagen in JSON und Workflow-Knoten. Die Übung braucht keine externen API-Schlüssel."
+    ],
+    "practice": {
+      "title": "Welcher Tagesabschluss ändert sich durch einen späten Eingang?",
+      "brief": "Gleiche den Erstabschluss einer fiktiven Werkstatt mit dem nächsten Nachlauf ab. Alle Zeiten sind Ortszeiten im selben Dezember-Zeitraum.",
+      "input": "Fachliche Tagesgrenze: Mitternacht in Europe/Berlin.\nE-11: Ereignis 7.12., 16:00 | Eingang 7.12., 16:10 | 12 Stück.\nE-12: Ereignis 7.12., 22:00 | Eingang 8.12., 07:10 | 3 Stück.\nE-13: Ereignis 8.12., 06:40 | Eingang 8.12., 07:00 | 5 Stück.\nErstabschluss 8.12., 00:10. Nachlauf 8.12., 08:00.",
+      "steps": [
+        "Ordne jede Meldung dem Datum ihres Ereignisses zu.",
+        "Berechne den Wert für den 7.12. mit den Eingängen bis zum Erstabschluss und danach bis zum Nachlauf.",
+        "Halte die auslösende Kennung fest und prüfe separat den Wert des 8.12. zum Nachlauf."
+      ],
+      "result": "Der 7.12. steigt von 12 auf 15 Stück durch E-12. Der 8.12. steht um 08:00 bei 5 Stück.",
+      "extension": {
+        "task": "E-12 trifft um 08:15 noch einmal mit denselben Daten ein. Welcher Wert gilt im nächsten Nachlauf?",
+        "check": "Für den 7.12. bleiben es 15 Stück. Die identische Meldung steht als Wiederholung im Journal."
+      }
+    },
+    "faq": [
+      {
+        "question": "Welche Zeit entscheidet über den fachlichen Tag?",
+        "answer": "Die Ereigniszeit in der vereinbarten Zeitzone bestimmt den Tag. Die Eingangszeit bestimmt, ab wann die Meldung im Bericht bekannt ist."
+      },
+      {
+        "question": "Wie behandle ich dieselbe Kennung mit anderer Menge?",
+        "answer": "Halte den Widerspruch als offenen Fall fest und kläre ihn anhand der Originalmeldung vor einer Korrektur."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 47
   }
 }
