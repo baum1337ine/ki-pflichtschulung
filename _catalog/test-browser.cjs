@@ -1470,6 +1470,7 @@ async function checkBrowser() {
       ]);
       assert.equal(handoff.at(-1), expected);
     }
+    await mobileContext.unrouteAll({behavior: 'wait'});
     await mobileContext.close();
 
     await page.setViewportSize({width: 320, height: 720});
