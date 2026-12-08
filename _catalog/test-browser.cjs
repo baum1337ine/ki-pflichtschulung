@@ -163,6 +163,10 @@ async function checkPublicFallbacks(context, page) {
   await backToCatalog.waitFor();
   assert.equal(await backToCatalog.getAttribute('href'), '/kurse/');
   await page.goto(origin + '/selbsttest/');
+  const breadcrumbs = page.getByRole('navigation', {name: 'Seitenpfad'});
+  assert.equal(await breadcrumbs.getByRole('link', {name: 'Startseite'}).getAttribute('href'), '/');
+  assert.equal(await breadcrumbs.getByRole('link', {name: 'Wissen'}).getAttribute('href'), '/artikel/');
+  assert.equal(await breadcrumbs.locator('[aria-current="page"]').innerText(), 'Selbsttest');
   for (const answer of ['unklar', 'nein', 'ja', 'ja', 'ja', 'nein', 'nein', 'nichts']) {
     await page.locator('.opt[data-v="' + answer + '"]').click();
   }
