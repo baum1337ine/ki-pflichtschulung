@@ -1,5 +1,117 @@
 [
   {
+    "id": 7491525,
+    "slug": "obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen",
+    "topic": "entwicklung",
+    "title": "Obsidian mit KI aufräumen – Notizlinks wiederherstellen",
+    "referralCode": "07BF22BFA72AC7A1DDEE",
+    "description": "Repariere Obsidian-Verweise nach Umbenennungen und prüfe KI-Vorschläge anhand freigegebener Änderungsbelege.",
+    "audience": "Teams mit gewachsenen Obsidian-Archiven und redaktionellen oder technischen Übergaben",
+    "goals": [
+      "Unterscheide fehlende Dateien, geänderte Überschriften und mehrdeutige Ziele.",
+      "Gleiche jede Änderung mit dem Originalpfad und der Kennung des freigegebenen Dokuments ab.",
+      "Öffne die korrigierten Ziele, dokumentiere ungeklärte Fälle und sichere einen Rückweg."
+    ],
+    "updated": "2026-12-08",
+    "listedOn": "2026-12-08"
+  },
+  {
+    "id": 7491151,
+    "slug": "ki-trainingsbilder-beschriften-und-markierungen-abnehmen",
+    "topic": "daten",
+    "title": "KI-Trainingsbilder beschriften und Markierungen abnehmen",
+    "referralCode": "CA21DE2DEF3CECAAE07E",
+    "description": "Prüfe Rechteckmarkierungen in VIA, entscheide Konflikte am Bild und kontrolliere den gespeicherten COCO-Export.",
+    "audience": "Teams, die Trainingsbilder beschriften und Bilddatensätze nachvollziehbar abnehmen möchten",
+    "goals": [
+      "Lege fest, welche sichtbaren Objekte eine Klasse erhalten und wie bestätigte Leerbilder erfasst werden.",
+      "Prüfe abweichende Rechtecke, Klassen, fehlende Beschriftungen und zusätzliche Beschriftungen getrennt.",
+      "Vergleiche Bildkennungen, Klassen, Rechtecke und Leerstatus mit dem Abnahmeblatt."
+    ],
+    "updated": "2026-12-08",
+    "listedOn": "2026-12-08"
+  },
+  {
+    "id": 7489583,
+    "slug": "sprachmodelle-verkleinern-und-antwortqualitat-prufen",
+    "topic": "entwicklung",
+    "title": "Sprachmodelle verkleinern und Antwortqualität prüfen",
+    "referralCode": "BF8166BF7B94EC335681",
+    "description": "Vergleiche ein lokales Sprachmodell in Basis-, 8-Bit- und 4-Bit-Fassung anhand von Speicher, Laufzeit und Antwortqualität.",
+    "audience": "Technisch interessierte KI-Anwender:innen, die auf einem Mac eine kleinere Modellvariante auswählen",
+    "goals": [
+      "Halte Ausgangsgewichte, Eingaben und Auswertungsregeln für alle Varianten gleich.",
+      "Unterscheide die Dateigröße vom Speicherbedarf und wiederhole dieselben Messläufe.",
+      "Vergleiche Gesamtergebnis und kritische Prüfgruppe mit den Grenzwerten für den Einsatz."
+    ],
+    "updated": "2026-12-08",
+    "listedOn": "2026-12-08"
+  },
+  {
+    "id": 7489349,
+    "slug": "ki-dokumentensuche-bei-versionswechseln-aktuell-halten",
+    "topic": "entwicklung",
+    "title": "KI-Dokumentensuche bei Versionswechseln aktuell halten",
+    "referralCode": "6D40A4DB52DF365935B1",
+    "description": "Aktiviere neue Dokumentfassungen in einer lokalen Suche mit Ollama und SQLite und prüfe Treffer am Original.",
+    "audience": "Entwickler:innen und Betreiber:innen lokaler Dokumentensuchen mit wechselnden Quellfassungen",
+    "goals": [
+      "Halte aktive Fassung und Originalbeleg für einen festen Satz von Suchfragen fest.",
+      "Ordne Abschnitte und Einbettungen ihrer Version zu und aktiviere die Fassung nach vollständiger Verarbeitung.",
+      "Prüfe den Versionswechsel, eine abgebrochene Übernahme und eine unveränderte Kontrollquelle."
+    ],
+    "updated": "2026-12-08",
+    "listedOn": "2026-12-08"
+  },
+  {
+    "id": 7488793,
+    "slug": "kleine-sprachmodelle-mit-lora-lokal-feinabstimmen",
+    "topic": "entwicklung",
+    "title": "Kleine Sprachmodelle mit LoRA lokal feinabstimmen",
+    "referralCode": "2EB767C261EE40E6D4D9",
+    "description": "Trainiere lokal einen LoRA-Adapter und prüfe seine Zuordnungen und JSON-Ausgaben auf unabhängigen Beispielen.",
+    "audience": "Entwickler:innen und KI-Interessierte, die eine begrenzte Aufgabe mit einem lokalen Kleinmodell verbessern möchten",
+    "goals": [
+      "Prüfe Anfragen und Labels auf Überschneidungen, bevor du vergleichbare Messungen startest.",
+      "Halte die Basisausgaben fest und prüfe die erzeugten Adapterdateien am Trainingslauf.",
+      "Wende dieselben Regeln und Eingaben auf Basismodell und Adapter an."
+    ],
+    "updated": "2026-12-08",
+    "listedOn": "2026-12-08"
+  },
+  {
+    "id": 7488617,
+    "slug": "mit-codex-eine-eigene-mac-menuleisten-app-bauen",
+    "topic": "entwicklung",
+    "title": "Mit Codex eine eigene Mac-Menüleisten-App bauen",
+    "referralCode": "870A6A3378BC22797422",
+    "description": "Baue mit Codex eine SwiftUI-Menüleisten-App und prüfe Fokus, Pause und Neustart mit fest vorgegebenen Zeiten.",
+    "audience": "Menschen, die mit Codex einen kleinen nativen Mac-Helfer in Swift entwickeln und selbst testen möchten",
+    "goals": [
+      "Definiere gültige Zustände, die genaue Ablaufgrenze und die erwartete Anzeige.",
+      "Teste die letzte Sekunde vor Ablauf, den Ablaufzeitpunkt und das Laden eines gespeicherten Zustands.",
+      "Verbinde Modell und Menü, prüfe die Aktionen und starte das gebaute Paket lokal."
+    ],
+    "updated": "2026-12-08",
+    "listedOn": "2026-12-08"
+  },
+  {
+    "id": 7488465,
+    "slug": "n8n-verspatete-daten-in-tagesabschlusse-einarbeiten",
+    "topic": "entwicklung",
+    "title": "n8n – verspätete Daten in Tagesabschlüsse einarbeiten",
+    "referralCode": "5AA4BDB8B0094D6CB4C5",
+    "description": "Berichtige Tagesabschlüsse in n8n anhand von Ereigniszeit, Eingangszeit und eindeutigem Prüfjournal.",
+    "audience": "Menschen, die Tagesberichte in n8n erstellen und verspätete oder widersprüchliche Meldungen einarbeiten",
+    "goals": [
+      "Leite den fachlichen Tag aus dem Ereignis in der vereinbarten Zeitzone ab.",
+      "Berechne je Stichtag denselben Tageswert auf Basis der bis dahin eingegangenen Meldungen.",
+      "Belege den Nachtrag anhand der Kennung und trenne bestätigte Duplikate von offenen Widersprüchen."
+    ],
+    "updated": "2026-12-08",
+    "listedOn": "2026-12-08"
+  },
+  {
     "id": 7488313,
     "slug": "codex-furs-monorepo-betroffene-pakete-gezielt-bauen",
     "topic": "entwicklung",

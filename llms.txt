@@ -37,6 +37,13 @@
 
 ### Kurse und Praxisbeispiele
 
+- [Obsidian mit KI aufräumen – Notizlinks wiederherstellen](https://ki-pflichtschulung.online/kurse/obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen/): Repariere Obsidian-Verweise nach Umbenennungen und prüfe KI-Vorschläge anhand freigegebener Änderungsbelege.
+- [KI-Trainingsbilder beschriften und Markierungen abnehmen](https://ki-pflichtschulung.online/kurse/ki-trainingsbilder-beschriften-und-markierungen-abnehmen/): Prüfe Rechteckmarkierungen in VIA, entscheide Konflikte am Bild und kontrolliere den gespeicherten COCO-Export.
+- [Sprachmodelle verkleinern und Antwortqualität prüfen](https://ki-pflichtschulung.online/kurse/sprachmodelle-verkleinern-und-antwortqualitat-prufen/): Vergleiche ein lokales Sprachmodell in Basis-, 8-Bit- und 4-Bit-Fassung anhand von Speicher, Laufzeit und Antwortqualität.
+- [KI-Dokumentensuche bei Versionswechseln aktuell halten](https://ki-pflichtschulung.online/kurse/ki-dokumentensuche-bei-versionswechseln-aktuell-halten/): Aktiviere neue Dokumentfassungen in einer lokalen Suche mit Ollama und SQLite und prüfe Treffer am Original.
+- [Kleine Sprachmodelle mit LoRA lokal feinabstimmen](https://ki-pflichtschulung.online/kurse/kleine-sprachmodelle-mit-lora-lokal-feinabstimmen/): Trainiere lokal einen LoRA-Adapter und prüfe seine Zuordnungen und JSON-Ausgaben auf unabhängigen Beispielen.
+- [Mit Codex eine eigene Mac-Menüleisten-App bauen](https://ki-pflichtschulung.online/kurse/mit-codex-eine-eigene-mac-menuleisten-app-bauen/): Baue mit Codex eine SwiftUI-Menüleisten-App und prüfe Fokus, Pause und Neustart mit fest vorgegebenen Zeiten.
+- [n8n – verspätete Daten in Tagesabschlüsse einarbeiten](https://ki-pflichtschulung.online/kurse/n8n-verspatete-daten-in-tagesabschlusse-einarbeiten/): Berichtige Tagesabschlüsse in n8n anhand von Ereigniszeit, Eingangszeit und eindeutigem Prüfjournal.
 - [Codex fürs Monorepo – betroffene Pakete gezielt bauen](https://ki-pflichtschulung.online/kurse/codex-furs-monorepo-betroffene-pakete-gezielt-bauen/): Ermittle betroffene Monorepo-Pakete aus Git-Änderungen und prüfe die gezielte Build-Auswahl an erwarteten Dateien.
 - [MCP Apps – bedienbare Werkzeugausgaben lokal prüfen](https://ki-pflichtschulung.online/kurse/mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen/): Verknüpfe eine lokale MCP-Werkzeugausgabe mit einer Oberfläche und prüfe Treffer, leere Ergebnisse und Fehler getrennt.
 - [Ollama – wichtige Angaben in langen Eingaben erhalten](https://ki-pflichtschulung.online/kurse/ollama-wichtige-angaben-in-langen-eingaben-erhalten/): Vergleiche lange Ollama-Eingaben und prüfe, welche Pflichtangaben mit ihrer Originalstelle erhalten bleiben.

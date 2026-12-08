@@ -442,5 +442,54 @@
     "tools": [
       "chatgpt"
     ]
+  },
+  "obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "ki-trainingsbilder-beschriften-und-markierungen-abnehmen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "sprachmodelle-verkleinern-und-antwortqualitat-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ki-dokumentensuche-bei-versionswechseln-aktuell-halten": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "kleine-sprachmodelle-mit-lora-lokal-feinabstimmen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "mit-codex-eine-eigene-mac-menuleisten-app-bauen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "n8n-verspatete-daten-in-tagesabschlusse-einarbeiten": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
   }
 }

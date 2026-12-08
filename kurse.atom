@@ -4,8 +4,64 @@
   <title>Neue KI-Kurse bei KI-Pflichtschulung</title>
   <link rel="self" href="https://ki-pflichtschulung.online/kurse.atom"/>
   <link href="https://ki-pflichtschulung.online/kurse/neu/"/>
-  <updated>2026-12-07T00:00:00Z</updated>
+  <updated>2026-12-08T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen/</id>
+    <title>Obsidian mit KI aufräumen – Notizlinks wiederherstellen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen/"/>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Repariere Obsidian-Verweise nach Umbenennungen und prüfe KI-Vorschläge anhand freigegebener Änderungsbelege.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-trainingsbilder-beschriften-und-markierungen-abnehmen/</id>
+    <title>KI-Trainingsbilder beschriften und Markierungen abnehmen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-trainingsbilder-beschriften-und-markierungen-abnehmen/"/>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Prüfe Rechteckmarkierungen in VIA, entscheide Konflikte am Bild und kontrolliere den gespeicherten COCO-Export.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/sprachmodelle-verkleinern-und-antwortqualitat-prufen/</id>
+    <title>Sprachmodelle verkleinern und Antwortqualität prüfen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/sprachmodelle-verkleinern-und-antwortqualitat-prufen/"/>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Vergleiche ein lokales Sprachmodell in Basis-, 8-Bit- und 4-Bit-Fassung anhand von Speicher, Laufzeit und Antwortqualität.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/ki-dokumentensuche-bei-versionswechseln-aktuell-halten/</id>
+    <title>KI-Dokumentensuche bei Versionswechseln aktuell halten</title>
+    <link href="https://ki-pflichtschulung.online/kurse/ki-dokumentensuche-bei-versionswechseln-aktuell-halten/"/>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Aktiviere neue Dokumentfassungen in einer lokalen Suche mit Ollama und SQLite und prüfe Treffer am Original.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/kleine-sprachmodelle-mit-lora-lokal-feinabstimmen/</id>
+    <title>Kleine Sprachmodelle mit LoRA lokal feinabstimmen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/kleine-sprachmodelle-mit-lora-lokal-feinabstimmen/"/>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Trainiere lokal einen LoRA-Adapter und prüfe seine Zuordnungen und JSON-Ausgaben auf unabhängigen Beispielen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/mit-codex-eine-eigene-mac-menuleisten-app-bauen/</id>
+    <title>Mit Codex eine eigene Mac-Menüleisten-App bauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-eine-eigene-mac-menuleisten-app-bauen/"/>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Baue mit Codex eine SwiftUI-Menüleisten-App und prüfe Fokus, Pause und Neustart mit fest vorgegebenen Zeiten.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/n8n-verspatete-daten-in-tagesabschlusse-einarbeiten/</id>
+    <title>n8n – verspätete Daten in Tagesabschlüsse einarbeiten</title>
+    <link href="https://ki-pflichtschulung.online/kurse/n8n-verspatete-daten-in-tagesabschlusse-einarbeiten/"/>
+    <published>2026-12-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>Berichtige Tagesabschlüsse in n8n anhand von Ereigniszeit, Eingangszeit und eindeutigem Prüfjournal.</summary>
+  </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/kurse/codex-furs-monorepo-betroffene-pakete-gezielt-bauen/</id>
     <title>Codex fürs Monorepo – betroffene Pakete gezielt bauen</title>
@@ -269,61 +325,5 @@
     <published>2026-12-06T00:00:00Z</published>
     <updated>2026-12-06T00:00:00Z</updated>
     <summary>Erzeuge deutsche Untertitel lokal und prüfe Wörter, Zeitmarken und Lesbarkeit an der Originalaufnahme.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-codex-eine-excel-formelprufung-bauen/</id>
-    <title>Mit Codex eine Excel-Formelprüfung bauen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-eine-excel-formelprufung-bauen/"/>
-    <published>2026-12-06T00:00:00Z</published>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <summary>Vergleiche zwei XLSX-Versionen, rechne die Sollwerte separat nach und teste auffällige Formeln auf einer Kopie.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/llm-anwendungen-mit-opentelemetry-messen/</id>
-    <title>LLM-Anwendungen mit OpenTelemetry messen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/llm-anwendungen-mit-opentelemetry-messen/"/>
-    <published>2026-12-06T00:00:00Z</published>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <summary>Miss einen lokalen Modellaufruf mit OpenTelemetry und trenne erfolgreiche Laufzeiten, Warteschlangen und Zeitlimits.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen/</id>
-    <title>Mit ChatGPT Anfragen sortieren und Fehlzuordnungen messen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen/"/>
-    <published>2026-12-06T00:00:00Z</published>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <summary>Sortiere fiktive Anfragen mit eindeutigen Klassen, miss die Abweichungen und kläre unsichere Fälle manuell.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-codex-einen-kalender-konfliktprufer-bauen/</id>
-    <title>Mit Codex einen Kalender-Konfliktprüfer bauen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-einen-kalender-konfliktprufer-bauen/"/>
-    <published>2026-12-06T00:00:00Z</published>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <summary>Berechne echte Überschneidungen in einem Kalenderexport und belege das Verhalten eines lokalen Python-Prüfers mit Codex.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/</id>
-    <title>n8n: Einen KI-Freigabe-Workflow mit Testdaten bauen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen/"/>
-    <published>2026-12-05T00:00:00Z</published>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Setze einen lokalen n8n-Ablauf für Vorschläge, Belegprüfung und protokollierte Freigaben mit Testdaten um.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/claude-code-eine-web-app-mit-regressionstests-umbauen/</id>
-    <title>Claude Code: Eine Web-App mit Regressionstests umbauen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/claude-code-eine-web-app-mit-regressionstests-umbauen/"/>
-    <published>2026-12-05T00:00:00Z</published>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Sichere Filterergebnisse mit Regressionstests und prüfe einen kleinen Python-Umbau unabhängig im Browser.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen/</id>
-    <title>Mit LangGraph einen KI-Ablauf als Zustandsgraph testen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-langgraph-einen-ki-ablauf-als-zustandsgraph-testen/"/>
-    <published>2026-12-05T00:00:00Z</published>
-    <updated>2026-12-05T00:00:00Z</updated>
-    <summary>Baue einen lokalen Zustandsgraphen mit Quellenprüfung, menschlicher Freigabe und Tests für Wiederholungen.</summary>
   </entry>
 </feed>
