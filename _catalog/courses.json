@@ -1,5 +1,501 @@
 [
   {
+    "id": 7493817,
+    "slug": "bankumsatze-mit-offenen-posten-abgleichen",
+    "topic": "daten",
+    "title": "Bankumsätze mit offenen Posten abgleichen",
+    "referralCode": "B0BF75255116E75112E1",
+    "description": "Ordne Teil- und Sammelzahlungen den offenen Posten zu und übergib fehlende Zahlungsbelege zur Klärung.",
+    "audience": "Buchhaltung und kaufmännische Teams mit offenen Forderungen",
+    "goals": [
+      "Vergleiche Kennungen und Fundstellen in Bankzeile, Rechnung und Avis.",
+      "Zerlege Sammelbeträge anhand belegter Positionen und führe verbleibende Forderungen fort.",
+      "Dokumentiere mögliche Zuordnungen und den nächsten Prüfschritt ohne vorzeitige Buchung."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7493209,
+    "slug": "rechnungen-prufen-bestellung-und-wareneingang-abgleichen",
+    "topic": "daten",
+    "title": "Rechnungen prüfen: Bestellung und Wareneingang abgleichen",
+    "referralCode": "E5721D9A56A5CCAFB790",
+    "description": "Prüfe Rechnungspositionen gegen Bestellung und Wareneingang und trenne Mengenabweichungen von Preisabweichungen.",
+    "audience": "Einkauf, Rechnungsprüfung und Buchhaltung",
+    "goals": [
+      "Ordne Bestellung, Wareneingang und Rechnung je Position einander zu.",
+      "Zähle bestätigte Eingänge und markiere Duplikate.",
+      "Berechne Abweichungen beim Stückpreis und dokumentiere die ursprünglichen Belegzeilen."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7492717,
+    "slug": "wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben",
+    "topic": "compliance",
+    "title": "Wenn die KI ausfällt – einen manuellen Ersatzweg erproben",
+    "referralCode": "E1ACD9D3EA288E18C977",
+    "description": "Lege fest, wann ein Team bei KI-Ausfall auf einen manuellen Ablauf wechselt, und prüfe die Rückkehr anhand eindeutiger Vorgänge.",
+    "audience": "Prozessverantwortliche, Teamleitungen und Mitarbeitende im operativen Betrieb",
+    "goals": [
+      "Definiere eine messbare Ausfallgrenze und wer das Umschalten bestätigt.",
+      "Erfasse jeden Vorgang mit eindeutiger Kennung und markiere ungelöste Ausnahmen.",
+      "Gleiche Eingänge und Status ab und prüfe die vereinbarten Kriterien separat."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7492691,
+    "slug": "mit-ki-den-kritischen-pfad-und-projektpuffer-prufen",
+    "topic": "daten",
+    "title": "Mit KI den kritischen Pfad und Projektpuffer prüfen",
+    "referralCode": "8C4019019CD77D5B2D89",
+    "description": "Rechne den kritischen Pfad und den Puffer eines Projektnetzplans nach und prüfe, wann eine Verzögerung den Endtermin verschiebt.",
+    "audience": "Projektleitungen und Teams, die Terminpläne nachrechnen wollen",
+    "goals": [
+      "Lege für jeden Vorgang Dauer, Vorgänger und Abschlussbedingung fest.",
+      "Rechne einmal vom Start und einmal vom verbindlichen Abschluss zurück.",
+      "Prüfe einen Pfadgleichstand und eine tatsächliche Verschiebung des Endtermins getrennt."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7492563,
+    "slug": "chatgpt-im-qualitatsmanagement-8d-berichte-erstellen",
+    "topic": "compliance",
+    "title": "ChatGPT im Qualitätsmanagement – 8D-Berichte erstellen",
+    "referralCode": "41FAAAD2A156D5C64018",
+    "description": "Prüfe einen mit ChatGPT erstellten 8D-Bericht gegen die Belege und unterscheide Ursachen, Sofortmaßnahmen und nachgewiesene Wirksamkeit.",
+    "audience": "Qualitätsmanagement, Produktion und Reklamationsbearbeitung",
+    "goals": [
+      "Ordne Fehlerbild, betroffene Charge und Zeitfenster den Originalbelegen zu.",
+      "Prüfe für beide Ursachen die jeweils passenden Vergleichsbelege.",
+      "Vergleiche die vereinbarte Prüffrist und Stichprobe mit dem tatsächlichen Verlauf."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7492535,
+    "slug": "chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren",
+    "topic": "chatgpt",
+    "title": "ChatGPT für Anleitungen – klar schreiben, Schritte bewahren",
+    "referralCode": "20DB206E50EF0D64134B",
+    "description": "Kürze Anleitungen mit ChatGPT, ohne notwendige Schritte, Dateipfade oder Abbruchregeln zu verlieren.",
+    "audience": "Teams, die Arbeitsanleitungen schreiben, überarbeiten oder abnehmen",
+    "goals": [
+      "Erfasse Pfade, Reihenfolge und Bedingungen für jeden Schritt.",
+      "Prüfe die kürzere Fassung anhand konkreter Fundstellen und markiere fehlende Angaben.",
+      "Gib einer zweiten Person eine Aufgabe und dokumentiere, welche Entscheidung sie aus dem Text ableitet."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7492467,
+    "slug": "mit-chatgpt-eine-kennzahl-auf-drei-folien-erklaren",
+    "topic": "daten",
+    "title": "Mit ChatGPT eine Kennzahl auf drei Folien erklären",
+    "referralCode": "407585AD535B6143DD5C",
+    "description": "Bereite eine Kennzahl auf drei Folien auf und prüfe Zahlen, Vergleichsskala und Handlungsvorschlag am Original.",
+    "audience": "Fachkräfte und Teamleitungen, die Kennzahlen präsentieren",
+    "goals": [
+      "Ermittle für beide Gruppen Zähler, Nenner und gemeinsamen Vergleichsrahmen.",
+      "Zeige Kennzahl, nachvollziehbaren Vergleich und vereinbarten nächsten Schritt.",
+      "Formuliere eine Beobachtung, die die Zahlen tragen, und lege die nächste Datenerhebung fest."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7492393,
+    "slug": "chatgpt-fur-suchanzeigen-suchbegriffe-gruppieren",
+    "topic": "chatgpt",
+    "title": "ChatGPT für Suchanzeigen – Suchbegriffe gruppieren",
+    "referralCode": "F22A341490655700FD96",
+    "description": "Gruppiere Suchanfragen mit ChatGPT und überprüfe Ausschlussideen an passenden Gegenbeispielen.",
+    "audience": "Marketingteams, Selbstständige und Verantwortliche für Suchanzeigen",
+    "goals": [
+      "Unterscheide Reparatur, Wartung, Klärfall und unpassende Suche.",
+      "Gleiche Entscheidung, Kennung und Begründung mit den Originalzeilen ab.",
+      "Suche eine passende Anfrage, die dieselbe Wortform enthält und erreichbar bleiben muss."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7492195,
+    "slug": "ki-fur-seo-verwaiste-seiten-finden-und-verlinken",
+    "topic": "entwicklung",
+    "title": "KI für SEO – verwaiste Seiten finden und verlinken",
+    "referralCode": "3D298B2B7A97AE909AD9",
+    "description": "Vergleiche Sitemap und tatsächlich erreichbare Seiten, prüfe den Statuscode und setze einen fachlich passenden internen Link.",
+    "audience": "Website-Betreiber:innen, technische Redaktionen und SEO-Verantwortliche",
+    "goals": [
+      "Erfasse gemeldete URLs und die vom gewählten Einstieg aus erreichbaren HTML-Links.",
+      "Trenne erreichbare Dokumente, 404-Adressen und bewusst isolierte Bereiche.",
+      "Wähle eine inhaltlich passende Seite und belege den neuen Weg bis zum Ziel."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491643,
+    "slug": "englisch-im-beruf-uben-rollenspiele-mit-chatgpt",
+    "topic": "chatgpt",
+    "title": "Englisch im Beruf üben – Rollenspiele mit ChatGPT",
+    "referralCode": "1C543F0C8A3C1CD25195",
+    "description": "Übe ein englisches Gespräch mit ChatGPT und prüfe, ob Termin, Rückfrage und nächster Schritt in der Antwort stimmen.",
+    "audience": "Berufstätige, die kurze Absprachen auf Englisch üben möchten",
+    "goals": [
+      "Definiere Anlass, Gesprächspartner und das gewünschte Ergebnis.",
+      "Verbinde eine höfliche Frage mit genauer Uhrzeit und eindeutiger Bestätigungsfrist.",
+      "Vergleiche Datum, Uhrzeit und nächsten Schritt mit den vereinbarten Fakten."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491447,
+    "slug": "ki-dokumentensuche-zugriffsrechte-pro-team-testen",
+    "topic": "entwicklung",
+    "title": "KI-Dokumentensuche – Zugriffsrechte pro Team testen",
+    "referralCode": "526F970C10A9CD09238C",
+    "description": "Prüfe in einem lokalen Labor, welche fiktiven Quellen einer Suchrolle zugänglich sind und welche Texte das System an das Modell weitergibt.",
+    "audience": "Teams mit einer lokalen Dokumentensuche und unterschiedlichen Leserechten",
+    "goals": [
+      "Erfasse eigene, gemeinsame und gesperrte Dokumente mit eindeutiger Kennung.",
+      "Leite die erlaubte Menge aus der bestätigten Prüfidentität ab.",
+      "Vergleiche dieselbe Anfrage für beide Teams und einen abgewiesenen Fall in einem fiktiven Labor."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491341,
+    "slug": "pydanticai-eingabefehler-mit-ruckfragen-losen",
+    "topic": "entwicklung",
+    "title": "PydanticAI – Eingabefehler mit Rückfragen lösen",
+    "referralCode": "08D9F8B880F5DDD05C64",
+    "description": "Unterscheide ungültige, fehlende und bestätigte Felder und prüfe eine PydanticAI-Rückfrage anhand fester Regeln.",
+    "audience": "Python-Entwickler:innen mit strukturierten Formularen und KI-Rückfragen",
+    "goals": [
+      "Leite aus den Eingaben ab, welche Angaben fehlen, ungültig oder gültig sind.",
+      "Formuliere für Teildaten und bestätigte Ausgabe passende Prüfregeln.",
+      "Gleiche die vorgeschlagene Frage mit den offenen Feldern ab und prüfe den Rückfalltext."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491317,
+    "slug": "objekte-in-videos-verfolgen-stabile-kennungen-mit-opencv",
+    "topic": "daten",
+    "title": "Objekte in Videos verfolgen – stabile Kennungen mit OpenCV",
+    "referralCode": "E30004036C70F358E2C3",
+    "description": "Verfolge Werkstücke über mehrere Bilder und prüfe Kennungswechsel, wenn ein Objekt kurz verdeckt ist.",
+    "audience": "Teams, die Videoauswertungen mit OpenCV lokal nachvollziehen möchten",
+    "goals": [
+      "Lies fiktive Standbilder und ordne jedem sichtbaren Werkstück einen Mittelpunkt zu.",
+      "Vergleiche bekannte Positionen, neue Funde und die Reihenfolge der Ausgabeliste.",
+      "Prüfe, wie lange eine Spur ohne neuen Fund erhalten bleibt und wann eine neue Kennung nötig ist."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491287,
+    "slug": "ki-modelle-kombinieren-wann-sich-ein-verbund-lohnt",
+    "topic": "entwicklung",
+    "title": "KI-Modelle kombinieren – Wann sich ein Verbund lohnt",
+    "referralCode": "8072A5387725FFCD4360",
+    "description": "Entscheide anhand eines unabhängigen Tests, ob ein Modellverbund genug Qualitätsgewinn für den zusätzlichen Aufwand bringt.",
+    "audience": "Data-Science-Teams, die zwei Klassifikatoren fair vergleichen möchten",
+    "goals": [
+      "Halte Prüfsatz, führendes Einzelmodell und Erfolgsschwelle vorab fest.",
+      "Ordne Fälle danach ein, welche Modelle sie richtig lösen.",
+      "Vergleiche unabhängige Trefferquote, Aufwand und Antwort bei einem fehlenden Messkanal."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491261,
+    "slug": "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen",
+    "topic": "entwicklung",
+    "title": "DVC und Git – Trainingsdaten reproduzierbar zurückholen",
+    "referralCode": "48FEA3405205A32BBE71",
+    "description": "Hole eine konkrete Trainingsdatei mit Git und DVC in einem frischen Arbeitsordner zurück und belege ihre Identität per Prüfsumme.",
+    "audience": "Entwickler:innen und Datenteams mit versionierten Trainingsdateien",
+    "goals": [
+      "Halte Versionsname, Datenobjekt und erwartete Dateiprüfsumme zusammen fest.",
+      "Prüfe die Datenablage unabhängig von einem schon vorhandenen lokalen Cache.",
+      "Vergleiche die gezogene Datei mit dem Referenzwert und führe den vorgesehenen Datencheck aus."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491225,
+    "slug": "ki-wahrscheinlichkeiten-kalibrieren-und-zweifel-anzeigen",
+    "topic": "daten",
+    "title": "KI-Wahrscheinlichkeiten kalibrieren und Zweifel anzeigen",
+    "referralCode": "78885963B16242B048DA",
+    "description": "Vergleiche Modellwahrscheinlichkeiten mit beobachteten Anteilen und prüfe, wann das System eine Entscheidung zurückstellen soll.",
+    "audience": "ML-Teams, die Konfidenzwerte und Rückfrageregeln abnehmen",
+    "goals": [
+      "Vergleiche Vorhersagegruppen mit beobachteten Anteilen und ihren Fallzahlen.",
+      "Beurteile Kalibrierung und Güte auf geeigneten getrennten Beständen.",
+      "Berechne Abdeckung und Fehler unter den weitergegebenen Fällen."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491197,
+    "slug": "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen",
+    "topic": "daten",
+    "title": "Datenverschiebungen erkennen und KI-Modelle neu prüfen",
+    "referralCode": "8D2ED84C249C8CE6163A",
+    "description": "Vergleiche Eingabeverteilungen und fachliche Befunde in neuen Zeitfenstern und unterscheide Datenalarm von messbarem Leistungsabfall.",
+    "audience": "Data-Science- und Betriebsteams mit laufenden Modellen",
+    "goals": [
+      "Halte Referenzbestand, Folgefenster und Modellstand nachvollziehbar fest.",
+      "Beurteile Verschiebungen anhand von Messwerten, Fallzahl und möglicher Datenerhebung.",
+      "Trenne beobachtete Leistung, offene Rückmeldungen und nachweisliche Modelländerung."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491171,
+    "slug": "ki-entscheidungen-erklaren-merkmalswichtigkeit-prufen",
+    "topic": "daten",
+    "title": "KI-Entscheidungen erklären – Merkmalswichtigkeit prüfen",
+    "referralCode": "9495491A146DDC801998",
+    "description": "Prüfe Merkmalswichtigkeit mit Wiederholungen und erkenne Eingaben, die beim tatsächlichen Entscheidungszeitpunkt noch fehlen.",
+    "audience": "Data-Science- und Fachteams, die auffällige Modellmerkmale prüfen",
+    "goals": [
+      "Dokumentiere für jedes Merkmal, wann und durch welche Rolle es entsteht.",
+      "Vergleiche wiederholte Änderungen der Prüfleistung und halte Streuung sowie Vergleichsstand fest.",
+      "Vergleiche eine neue Modellfassung und einen fachlichen Einzelfall auf demselben Testbestand."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491123,
+    "slug": "yolo-lokal-objekte-finden-und-fehlalarme-prufen",
+    "topic": "daten",
+    "title": "YOLO lokal – Objekte finden und Fehlalarme prüfen",
+    "referralCode": "F3D8581188C46240CD95",
+    "description": "Ordne YOLO-Funde Referenzkästen zu und prüfe, wie die gewählte Schwelle Treffer, Fehlalarme und übersehene Objekte verändert.",
+    "audience": "Teams, die lokale Bilderkennung an einfachen Fotomotiven prüfen",
+    "goals": [
+      "Lege die Referenzklasse und Lage jedes relevanten Gegenstands fest.",
+      "Unterscheide bestätigte Treffer, zusätzliche Kästen und fehlende Gegenstände.",
+      "Wähle eine Schwelle auf vorbereiteten Motiven und prüfe sie auf einem getrennten Beispiel."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491095,
+    "slug": "ki-modelle-mit-onnx-in-zwei-laufzeitumgebungen-prufen",
+    "topic": "entwicklung",
+    "title": "KI-Modelle mit ONNX in zwei Laufzeitumgebungen prüfen",
+    "referralCode": "68E1F9775F0BD27AEBCF",
+    "description": "Prüfe mit denselben Float32-Eingaben, ob ONNX-Ausgaben in zwei Laufzeitumgebungen numerisch und fachlich übereinstimmen.",
+    "audience": "Entwickler:innen, die ein gespeichertes Modell in zwei Laufzeiten abnehmen",
+    "goals": [
+      "Halte Modellstand, Datentyp und Merkmalsreihenfolge fest.",
+      "Führe dieselbe exportierte Datei in beiden Laufzeiten mit demselben Eingabebestand aus.",
+      "Vergleiche absolute Toleranz und exakte Übereinstimmung der abgegebenen Klasse."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491069,
+    "slug": "mit-codex-alte-app-einstellungen-sicher-ubernehmen",
+    "topic": "entwicklung",
+    "title": "Mit Codex alte App-Einstellungen sicher übernehmen",
+    "referralCode": "5258E7FFB6C71662D5A9",
+    "description": "Migriere alte JSON-Einstellungen in eine getrennte Version und prüfe Neustarts, Schreibstörungen und beschädigte Dateien.",
+    "audience": "Entwickler:innen, die ältere Anwendungseinstellungen übernehmen",
+    "goals": [
+      "Bestimme gültige Werte, Vorgaben und zusätzliche Felder, die erhalten bleiben müssen.",
+      "Übernimm bestätigte Angaben in eine versionierte Datei und bewahre die Quelle.",
+      "Vergleiche das tatsächlich gespeicherte Ziel nach erneutem Start und kontrolliertem Schreibfehler."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7491025,
+    "slug": "codex-und-sqlite-sicherungen-prufen-und-daten-zuruckholen",
+    "topic": "entwicklung",
+    "title": "Codex und SQLite – Sicherungen prüfen und Daten zurückholen",
+    "referralCode": "B98E4B6EAA0DBDDA88B5",
+    "description": "Stelle eine SQLite-Sicherung getrennt wieder her und prüfe Dateiprüfsumme, Beziehungen und fachliche Sollwerte.",
+    "audience": "Entwickler:innen und Verantwortliche für lokale SQLite-Daten",
+    "goals": [
+      "Erfasse Prüfsumme, Sollsummen und ausgewählte Datensätze für den gewünschten Zeitpunkt.",
+      "Halte Testziel, Betriebsdatei und Quelle klar unterscheidbar.",
+      "Prüfe Integrität, Fremdschlüssel und fachliche Sollwerte getrennt."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7490977,
+    "slug": "codex-software-stucklisten-aus-abhangigkeiten-bauen",
+    "topic": "entwicklung",
+    "title": "Codex – Software-Stücklisten aus Abhängigkeiten bauen",
+    "referralCode": "3B80149042116F44833D",
+    "description": "Erzeuge eine Software-Stückliste aus tatsächlich aufgelösten npm-Abhängigkeiten und vergleiche sie mit dem Produktivgraphen.",
+    "audience": "Softwareteams, die eine CycloneDX-Stückliste für ein npm-Projekt prüfen",
+    "goals": [
+      "Unterscheide direkte Komponenten, transitive Pakete und reine Entwicklungswerkzeuge.",
+      "Leite CycloneDX-Einträge aus den tatsächlich installierten Paketpfaden ab.",
+      "Vergleiche die fertige Liste mit einem unabhängig festgehaltenen Produktivgraphen."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7490933,
+    "slug": "langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen",
+    "topic": "entwicklung",
+    "title": "LangGraph – KI-Rollen parallel ausführen und abgleichen",
+    "referralCode": "03482BFAD90986926134",
+    "description": "Führe zwei Rollen parallel aus und prüfe, wann ihre Ergebnisse eine Entscheidung erlauben oder zur Klärung führen.",
+    "audience": "Python-Teams, die zwei fachliche KI-Rollen mit LangGraph zusammenführen",
+    "goals": [
+      "Bestimme je Rolle Eingaben, Ausgabefelder und fachlich zulässige Werte.",
+      "Vergleiche die Laufzeiten und verarbeite eine Entscheidung erst nach beiden Befunden.",
+      "Leite einen eindeutigen Status für Freigabe, Klärung und fehlende Ergebnisse ab."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7490841,
+    "slug": "codex-unzuverlassige-browsertests-eingrenzen-und-beheben",
+    "topic": "entwicklung",
+    "title": "Codex – unzuverlässige Browsertests eingrenzen und beheben",
+    "referralCode": "E4558A91891A384FB92A",
+    "description": "Reproduziere wechselnde Testbefunde mit kontrollierten Antwortzeiten und prüfe den sichtbaren Zustand statt eines festen Messzeitpunkts.",
+    "audience": "Entwickler:innen, die unzuverlässige Playwright-Tests untersuchen",
+    "goals": [
+      "Halte Eingabe und Solltext gleich und variiere ausschließlich die Antwortzeit.",
+      "Prüfe auf den vereinbarten Text, soweit die abgemachte Zeitgrenze noch nicht erreicht ist.",
+      "Teste mit einer kontrollierten Uhr kurz vor und genau auf der Grenze."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7490209,
+    "slug": "ollama-im-browser-antworten-anzeigen-und-abbrechen",
+    "topic": "entwicklung",
+    "title": "Ollama im Browser – Antworten anzeigen und abbrechen",
+    "referralCode": "5BC0DC020C386BA0FC86",
+    "description": "Lies Modellantworten stückweise, brich laufende Anfragen ab und halte verspätete Meldungen von der nächsten Anfrage fern.",
+    "audience": "Webentwickler:innen, die lokale Ollama-Antworten im Browser anzeigen",
+    "goals": [
+      "Verarbeite geteilte Zeichen und JSON-Zeilen erst mit vollständig gelesenen Daten.",
+      "Erhalte den bereits bestätigten Teiltext und kennzeichne den Abbruch sichtbar.",
+      "Ordne jeden Block einer Kennung zu und prüfe einen verspäteten Block nach dem Neustart."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7490079,
+    "slug": "codex-neue-funktionen-schrittweise-einschalten",
+    "topic": "entwicklung",
+    "title": "Codex – neue Funktionen schrittweise einschalten",
+    "referralCode": "9BEFE9029424A3346FF9",
+    "description": "Schalte eine Funktion für interne und prozentuale Gruppen frei und prüfe, ob Erweiterung und Rücknahme stabil wirken.",
+    "audience": "Entwicklungsteams, die neue Funktionen stufenweise freigeben",
+    "goals": [
+      "Lege interne Gruppe, Prozentzuordnung und sicheren Ausgang fest.",
+      "Ordne identische Kennungen wiederholt zu und vergleiche die Gruppenmengen.",
+      "Prüfe in einem Teststand, wie sich die Ansicht bei ungültigem Stand und Deaktivierung verhält."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7489963,
+    "slug": "n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen",
+    "topic": "entwicklung",
+    "title": "n8n – Zeitpläne über Zeitzonen und Zeitumstellungen prüfen",
+    "referralCode": "C951DC6A277692FC5C33",
+    "description": "Überprüfe lokale Uhrzeit und UTC in n8n und entscheide bewusst, was bei Zeitumstellungen oder verpassten Terminen passieren soll.",
+    "audience": "Teams, die n8n-Zeitpläne für unterschiedliche Zeitzonen betreiben",
+    "goals": [
+      "Lege fest, welche Zeit für den fachlichen Auftrag maßgeblich ist.",
+      "Prüfe beide Zeitumstellungen in einer isolierten n8n-Umgebung mit festen Kalenderdaten.",
+      "Vergleiche bewusstes Auslassen mit einmaligem Nachholen anhand eindeutiger Terminbelege."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7489781,
+    "slug": "ollama-antworten-fur-spatere-anfragen-zwischenspeichern",
+    "topic": "entwicklung",
+    "title": "Ollama – Antworten für spätere Anfragen zwischenspeichern",
+    "referralCode": "A45AC21DC0E2B04E2A17",
+    "description": "Baue einen Ollama-Cache mit SQLite und prüfe, welche Modellantwort bei gleichem Schlüssel erneut verwendet werden darf.",
+    "audience": "Entwickler:innen, die lokale Modellantworten wiederverwenden möchten",
+    "goals": [
+      "Halte Modellstand, Nachrichten, Quelle, Ausgabeoptionen und Bereich gemeinsam fest.",
+      "Vergleiche eine gültig gespeicherte Antwort mit einem ersten und einem wiederholten Modellaufruf.",
+      "Prüfe eine geänderte Quelle, einen abgelaufenen Eintrag und einen Fehler getrennt."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7475415,
+    "slug": "mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen",
+    "topic": "chatgpt",
+    "title": "Mit ChatGPT Marktrecherche betreiben und Quellen prüfen",
+    "referralCode": "5C9BE1BBC5E94EE3FFEA",
+    "description": "Formuliere eine messbare Marktfrage, prüfe ChatGPT-Fundstellen am Original und rechne Marktanteile mit dem richtigen Nenner nach.",
+    "audience": "Fachkräfte in Vertrieb, Strategie und Marktanalyse",
+    "goals": [
+      "Benenne Gebiet, Zeitraum und die zu messende Gruppe eindeutig.",
+      "Halte Quelle, Fundstelle, Einheit und Veröffentlichungsstand fest.",
+      "Nutze den passenden Nenner und trenne bundesweite von regionalen Beobachtungen."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
+    "id": 7467783,
+    "slug": "chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort",
+    "topic": "chatgpt",
+    "title": "ChatGPT im Kundenservice: Vom Ticket zur geprüften Antwort",
+    "referralCode": "2540AB69C27D8ED14E65",
+    "description": "Ordne ein Support-Ticket ein und formuliere eine Antwort, die freigegebene Schritte und noch offene Entscheidungen klar benennt.",
+    "audience": "Service- und Supportteams, die Antwortentwürfe mit ChatGPT prüfen",
+    "goals": [
+      "Trenne den bestätigten Sachverhalt, den Kundenwunsch und offene Angaben.",
+      "Übernimm den erlaubten nächsten Schritt und entferne unbelegte Zusagen.",
+      "Halte erkennbar fest, wer über den weiteren Schritt entscheidet."
+    ],
+    "updated": "2026-12-09",
+    "listedOn": "2026-12-09"
+  },
+  {
     "id": 7491525,
     "slug": "obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen",
     "topic": "entwicklung",

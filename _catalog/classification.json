@@ -491,5 +491,222 @@
     "tools": [
       "andere"
     ]
+  },
+  "bankumsatze-mit-offenen-posten-abgleichen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
+  },
+  "rechnungen-prufen-bestellung-und-wareneingang-abgleichen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
+  },
+  "wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "mit-ki-den-kritischen-pfad-und-projektpuffer-prufen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "chatgpt-im-qualitatsmanagement-8d-berichte-erstellen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "mit-chatgpt-eine-kennzahl-auf-drei-folien-erklaren": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "chatgpt-fur-suchanzeigen-suchbegriffe-gruppieren": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-fur-seo-verwaiste-seiten-finden-und-verlinken": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "englisch-im-beruf-uben-rollenspiele-mit-chatgpt": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "ki-dokumentensuche-zugriffsrechte-pro-team-testen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "pydanticai-eingabefehler-mit-ruckfragen-losen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "objekte-in-videos-verfolgen-stabile-kennungen-mit-opencv": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ki-modelle-kombinieren-wann-sich-ein-verbund-lohnt": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ki-wahrscheinlichkeiten-kalibrieren-und-zweifel-anzeigen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ki-entscheidungen-erklaren-merkmalswichtigkeit-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "yolo-lokal-objekte-finden-und-fehlalarme-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ki-modelle-mit-onnx-in-zwei-laufzeitumgebungen-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "mit-codex-alte-app-einstellungen-sicher-ubernehmen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "codex-und-sqlite-sicherungen-prufen-und-daten-zuruckholen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "codex-software-stucklisten-aus-abhangigkeiten-bauen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "codex-unzuverlassige-browsertests-eingrenzen-und-beheben": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "ollama-im-browser-antworten-anzeigen-und-abbrechen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "codex-neue-funktionen-schrittweise-einschalten": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "codex"
+    ]
+  },
+  "n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "ollama-antworten-fur-spatere-anfragen-zwischenspeichern": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "ollama"
+    ]
+  },
+  "mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
+  },
+  "chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "chatgpt"
+    ]
   }
 }

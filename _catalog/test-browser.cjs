@@ -829,9 +829,13 @@ async function checkPrioritySearchAndPracticeLinks(context) {
       assert.equal(await matches.first().getAttribute('data-course'), slug, phrase);
       assert.ok(await page.locator('#suchvorschlaege').isHidden(), phrase);
     }
+    const bookkeeping = 'belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten';
+    const practicePath = '/kurse/' + bookkeeping + '/#mitmachbeispiel';
+    assert.equal(await matches.first().locator('[data-catalog-practice]').getAttribute('href'), practicePath);
     const genericPractice = page.locator('#suchtreffer-arbeitsprobe [data-result-practice]');
-    assert.equal(await genericPractice.getAttribute('href'),
-      '/kurse/belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten/#mitmachbeispiel');
+    await search.fill('Belege mit ChatGPT für die Buchhaltung vorbereiten');
+    assert.equal(await matches.count(), 1);
+    assert.equal(await genericPractice.getAttribute('href'), practicePath);
     await search.fill('MS Copilot im Büro');
     assert.equal(await matches.count(), 0);
     assert.equal(await page.locator('[data-search-practice]:visible, #suchtreffer-arbeitsprobe:visible').count(), 0);

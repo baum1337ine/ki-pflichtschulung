@@ -593,5 +593,253 @@
     "time": "Plane etwa 10 Minuten für den Abgleich und die Gegenprobe ein.",
     "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
     "url": "#mitmachbeispiel"
+  },
+  "bankumsatze-mit-offenen-posten-abgleichen": {
+    "label": "Welche Zahlung lässt noch einen offenen Rest?",
+    "result": "R14 bleibt mit 180 € offen. R15 und R16 sind ausgeglichen. R17 bleibt mit 90 € offen; B03 geht zur Klärung.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "rechnungen-prufen-bestellung-und-wareneingang-abgleichen": {
+    "label": "Welche Abweichungen hat die Rechnung zu Position 20?",
+    "result": "Belegt sind 6 Stück. Die Rechnung fordert 2 Stück mehr und setzt je Stück 1 € mehr an. Beide Abweichungen kommen in die Differenzliste.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben": {
+    "label": "Wann darf die Auftragsannahme zurückschalten?",
+    "result": "Auf Handliste wechseln. A13 nachtragen und A12 einmalig führen. Die Rückkehr bleibt bis zum vollständigen Abgleich und zur Freigabe gesperrt.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "mit-ki-den-kritischen-pfad-und-projektpuffer-prufen": {
+    "label": "Welcher Zweig darf einen Tag länger dauern?",
+    "result": "Projektende ist Tag 7. A–B–D ist kritisch. C hat einen Tag Gesamtpuffer; bei einem Tag Verlängerung sind beide Pfade kritisch.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "chatgpt-im-qualitatsmanagement-8d-berichte-erstellen": {
+    "label": "Was darf im 8D-Bericht als wirksam gelten?",
+    "result": "Sperre ist Sofortmaßnahme. Falsche Anschlaghöhe ist Entstehungsursache; die fehlende Prüfung erklärt die Entdeckungslücke. Probelauf bestanden, dauerhafte Freigabe offen.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren": {
+    "label": "Was fehlt in der gekürzten Freigabeanleitung?",
+    "result": "Datei aus /eingang/ lesen, Prüfsumme vergleichen und bei Übereinstimmung nach /fertig/ schreiben. Bei Abweichung stoppen und die Schichtleitung informieren.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "mit-chatgpt-eine-kennzahl-auf-drei-folien-erklaren": {
+    "label": "Welcher Unterschied gehört auf die zweite Folie?",
+    "result": "Nord 9 %, Süd 8 %, insgesamt 26 von 300 beziehungsweise 8,67 %. Der Abstand beträgt 1 Prozentpunkt. Die Folie zeigt ihn auf derselben Skala; Ursachen brauchen eine gesonderte Prüfung.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "chatgpt-fur-suchanzeigen-suchbegriffe-gruppieren": {
+    "label": "Welche Anfrage zeigt, dass „Akku“ als Ausschluss zu breit wäre?",
+    "result": "Q01 gehört zu Reparatur, Q02 zu Wartung; Q03 sucht einen Kauf. Der pauschale Akku-Ausschluss würde Q01 treffen und bleibt draußen.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-fur-seo-verwaiste-seiten-finden-und-verlinken": {
+    "label": "Wie wird der Wartungsleitfaden in zwei Klicks erreichbar?",
+    "result": "Ergänze im Ratgeber einen Link zum Wartungsplan. Der Weg lautet Startseite → Ratgeber → Wartungsplan. /altblatt/ muss als 404 geklärt werden.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "englisch-im-beruf-uben-rollenspiele-mit-chatgpt": {
+    "label": "Welches Detail in der Antwort muss korrigiert werden?",
+    "result": "Die Uhrzeit bezieht sich in der Antwort auf London. Stelle klar: “I meant 10:30 Berlin time. Could you confirm by Wednesday at 3 p.m. Berlin time?”",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-dokumentensuche-zugriffsrechte-pro-team-testen": {
+    "label": "Welche Dokumente darf das Labor für Team A verarbeiten?",
+    "result": "A01 und G03 sind erlaubt. B02 fehlt zwar in der Ergebnisliste, wurde aber verarbeitet. Die Freigabe bleibt offen, bis beide Ebenen die erlaubte Menge einhalten.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "pydanticai-eingabefehler-mit-ruckfragen-losen": {
+    "label": "Welches Feld gehört in die nächste Rückfrage?",
+    "result": "Die nächste Frage betrifft die Menge: „Wie viele Stück benötigen Sie? Bitte nennen Sie eine positive ganze Zahl.“ M31 bleibt erhalten.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "objekte-in-videos-verfolgen-stabile-kennungen-mit-opencv": {
+    "label": "Welche Kennung gehört zum wieder sichtbaren Werkstück?",
+    "result": "x=86 gehört zu B und x=14 zu A. Für Bild 2 bleibt A als nicht beobachtet gekennzeichnet.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-modelle-kombinieren-wann-sich-ein-verbund-lohnt": {
+    "label": "Reichen zwei zusätzliche Treffer für den Modellverbund?",
+    "result": "Der Gewinn beträgt 2 Prozentpunkte bei zwei Aufrufen. Die Aufrufgrenze passt, die Qualitätsgrenze wird verfehlt.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen": {
+    "label": "Welcher Datenstand wurde tatsächlich zurückgeholt?",
+    "result": "Der Zeiger passt, die Datei ist v2. Lade die mit P1 referenzierte Datei und bestätige Prüfsumme A und 120 Zeilen vor dem Test.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-wahrscheinlichkeiten-kalibrieren-und-zweifel-anzeigen": {
+    "label": "Welche Schwelle erfüllt beide Abnahmevorgaben?",
+    "result": "0,85 erfüllt 60 % Abdeckung und genau 5 % Fehler. 0,70 hat 7,5 % Fehler, 0,95 deckt nur 30 % ab.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen": {
+    "label": "Was belegt der Eingabealarm für Fenster W2?",
+    "result": "W2 belegt eine Eingabeverschiebung. Für die vereinbarte Leistungsbewertung fehlen Befunde. Sensor und Datenquelle prüfen und fachliche Rückmeldungen abwarten.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-entscheidungen-erklaren-merkmalswichtigkeit-prufen": {
+    "label": "Welches Merkmal darf trotz guter Trefferquote nicht in den Annahmetest?",
+    "result": "Der Ablagecode ist bei Eingang nicht verfügbar. Für den Betrieb ist der Test des Modells ohne diese Spalte mit 0,74 maßgeblich.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "yolo-lokal-objekte-finden-und-fehlalarme-prufen": {
+    "label": "Wie viele Treffer bleiben bei einer Schwelle von 0,50?",
+    "result": "Bei 0,50 bleibt A ein Treffer. B ist ein Fehlalarm und Objekt 2 bleibt unentdeckt. C fällt an der Konfidenzgrenze heraus.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ki-modelle-mit-onnx-in-zwei-laufzeitumgebungen-prufen": {
+    "label": "Bestehen beide ONNX-Ausgaben die Abnahme?",
+    "result": "P besteht beide Kriterien. Q hält mit 0,002 die numerische Grenze ein, wechselt aber die Klasse und scheitert fachlich.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "mit-codex-alte-app-einstellungen-sicher-ubernehmen": {
+    "label": "Welche Einstellung muss beim zweiten Start erhalten bleiben?",
+    "result": "Zuerst übernimmt v2 dunkel, 16 und kupfer. Nach der Änderung bleibt beim Neustart in v2 der Wert 20 erhalten.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "codex-und-sqlite-sicherungen-prufen-und-daten-zuruckholen": {
+    "label": "Warum ist die Rücksicherung trotz intakter Datenbank offen?",
+    "result": "Technikprüfung bestanden. Der fachliche Stand fehlt um eine Buchung und 50 €. Den richtigen Sicherungsstand belegen und in ein separates Ziel erneut zurückspielen.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "codex-software-stucklisten-aus-abhangigkeiten-bauen": {
+    "label": "Welches Paket fehlt in der Stückliste?",
+    "result": "token@1 und der Verweis von parser@2 darauf fehlen. fixture@3 liegt außerhalb des Produktivumfangs.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen": {
+    "label": "Was meldet der Ablauf bei zwei unterschiedlichen Vorschlägen?",
+    "result": "Beide Befunde sind einzeln gültig, die Tage widersprechen sich. Der Status lautet Klärung, ohne freigegebenen Termin.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "codex-unzuverlassige-browsertests-eingrenzen-und-beheben": {
+    "label": "Welche Browserläufe dürfen als erfolgreich gelten?",
+    "result": "A und B erfüllen die Frist. C erreicht die Grenze zu spät. Eine begrenzte Zustandsprüfung akzeptiert A und B und meldet C als Fehler.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ollama-im-browser-antworten-anzeigen-und-abbrechen": {
+    "label": "Welchen Text darf Anfrage B anzeigen?",
+    "result": "B zeigt „Zweiter Versuch“ mit abgeschlossenem Status. „ Teil“ gehört zur abgebrochenen Anfrage A und darf B nicht verändern.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "codex-neue-funktionen-schrittweise-einschalten": {
+    "label": "Welche Kioske bleiben nach der Erweiterung freigeschaltet?",
+    "result": "Vorher ist A freigeschaltet. Danach sind A, B und C freigeschaltet. D bleibt draußen und A bleibt im Pilot.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen": {
+    "label": "Welcher Trigger ist für den Fachprozess eindeutig?",
+    "result": "A entspricht 00:30 UTC, B 01:30 UTC. A zählt als Tageslauf, B wird als zweiter Termin desselben Tages übersprungen.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "ollama-antworten-fur-spatere-anfragen-zwischenspeichern": {
+    "label": "Welche Anfrage darf die gespeicherte Antwort wiederverwenden?",
+    "result": "Anfrage 1 ist ein Cache-Treffer. 2 und 3 führen je zu einem neuen Modellaufruf, insgesamt zwei.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen": {
+    "label": "Welchen Anteil tragen die fiktiven Daten für Region R?",
+    "result": "In Region R sind 60 von 240 öffentlichen Ladepunkten schnell, also 25 %. R hat 60 von 8.000 bundesweiten Schnellladepunkten, also 0,75 %.",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort": {
+    "label": "Welche Zusage muss aus der Antwort heraus?",
+    "result": "„Danke für Ihren Hinweis. Ihre Angaben liegen uns vor. Die Buchhaltung prüft die Abbuchungen. Wir melden uns innerhalb von zwei Werktagen mit dem Stand.“",
+    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
+    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
   }
 }
