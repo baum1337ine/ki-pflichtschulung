@@ -43,7 +43,7 @@ SITE_STRUCTURE_UPDATED = "2026-12-02"
 HOME_UPDATED = "2026-12-04"
 COURSE_PRESENTATION_UPDATED = "2026-12-05"
 TOPIC_PRESENTATION_UPDATED = "2026-12-05"
-AREA_PRESENTATION_UPDATED = "2026-12-07"
+AREA_PRESENTATION_UPDATED = "2026-12-09"
 VIDEO_SITEMAP_PATH = "/sitemap-videos.xml"
 LEARNING = "/lernwege/"
 HELP = "/hilfe/"
@@ -1023,7 +1023,9 @@ def render_area(slug, area, by_slug):
     courses = as_list([
         f'<div class="resource-card"><h3><a data-journey="learning_course" data-journey-course="{course["slug"]}" '
         f'href="{course_path(course)}">{escape(course["title"])}</a></h3>'
-        f'<p>{escape(area["courses"][course["slug"]])}</p></div>'
+        f'<p>{escape(area["courses"][course["slug"]])}</p>{practice_course_format(course)}'
+        f'<p><strong>Fürs Mitmachen</strong> '
+        f'{escape(course["detail"].get("requirementSummary") or course["detail"]["requirements"][0])}</p></div>'
         for course in selected
     ], css="course-grid")
     related = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in area["related"]], css="text-links")
