@@ -1,4 +1,12 @@
 {
+  "bankumsatze-mit-offenen-posten-abgleichen": {
+    "file": "bankumsatze-mit-offenen-posten-abgleichen.jpg",
+    "height": 422,
+    "small": "bankumsatze-mit-offenen-posten-abgleichen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7493817_a3d3.jpg",
+    "width": 750
+  },
   "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten": {
     "file": "belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten.jpg",
     "height": 422,
@@ -15,12 +23,28 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7469369_4de1.jpg",
     "width": 750
   },
+  "chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren": {
+    "file": "chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren.jpg",
+    "height": 422,
+    "small": "chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7492535_a223_2.jpg",
+    "width": 750
+  },
   "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft": {
     "file": "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft.jpg",
     "height": 422,
     "small": "chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7455315_fe3c_2.jpg",
+    "width": 750
+  },
+  "chatgpt-fur-suchanzeigen-suchbegriffe-gruppieren": {
+    "file": "chatgpt-fur-suchanzeigen-suchbegriffe-gruppieren.jpg",
+    "height": 422,
+    "small": "chatgpt-fur-suchanzeigen-suchbegriffe-gruppieren-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7492393_a168_2.jpg",
     "width": 750
   },
   "chatgpt-fur-umfragen-offene-antworten-sauber-codieren": {
@@ -37,6 +61,22 @@
     "small": "chatgpt-fur-weiterbildung-lernpfade-und-assessments-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7472743_fe45.jpg",
+    "width": 750
+  },
+  "chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort": {
+    "file": "chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort.jpg",
+    "height": 422,
+    "small": "chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7467783_7895.jpg",
+    "width": 750
+  },
+  "chatgpt-im-qualitatsmanagement-8d-berichte-erstellen": {
+    "file": "chatgpt-im-qualitatsmanagement-8d-berichte-erstellen.jpg",
+    "height": 422,
+    "small": "chatgpt-im-qualitatsmanagement-8d-berichte-erstellen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7492563_5521_2.jpg",
     "width": 750
   },
   "chatgpt-projekte-fur-einsteiger-wissensprojekte-bauen": {
@@ -95,12 +135,44 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7488313_1a35.jpg",
     "width": 750
   },
+  "codex-neue-funktionen-schrittweise-einschalten": {
+    "file": "codex-neue-funktionen-schrittweise-einschalten.jpg",
+    "height": 422,
+    "small": "codex-neue-funktionen-schrittweise-einschalten-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7490079_4772.jpg",
+    "width": 750
+  },
+  "codex-software-stucklisten-aus-abhangigkeiten-bauen": {
+    "file": "codex-software-stucklisten-aus-abhangigkeiten-bauen.jpg",
+    "height": 422,
+    "small": "codex-software-stucklisten-aus-abhangigkeiten-bauen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7490977_727a_2.jpg",
+    "width": 750
+  },
   "codex-und-playwright-layoutfehler-im-bildvergleich-finden": {
     "file": "codex-und-playwright-layoutfehler-im-bildvergleich-finden.jpg",
     "height": 422,
     "small": "codex-und-playwright-layoutfehler-im-bildvergleich-finden-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7487787_b393.jpg",
+    "width": 750
+  },
+  "codex-und-sqlite-sicherungen-prufen-und-daten-zuruckholen": {
+    "file": "codex-und-sqlite-sicherungen-prufen-und-daten-zuruckholen.jpg",
+    "height": 422,
+    "small": "codex-und-sqlite-sicherungen-prufen-und-daten-zuruckholen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491025_2935_2.jpg",
+    "width": 750
+  },
+  "codex-unzuverlassige-browsertests-eingrenzen-und-beheben": {
+    "file": "codex-unzuverlassige-browsertests-eingrenzen-und-beheben.jpg",
+    "height": 422,
+    "small": "codex-unzuverlassige-browsertests-eingrenzen-und-beheben-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7490841_2c32_2.jpg",
     "width": 750
   },
   "comfyui-reproduzierbare-produktbilder-mit-vorlagen": {
@@ -127,12 +199,28 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7472417_0f6a.jpg",
     "width": 750
   },
+  "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen": {
+    "file": "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen.jpg",
+    "height": 422,
+    "small": "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491197_52a1_2.jpg",
+    "width": 750
+  },
   "digitaler-selbstschutz-konten-geld-identitat-sichern": {
     "file": "digitaler-selbstschutz-konten-geld-identitat-sichern.jpg",
     "height": 422,
     "small": "digitaler-selbstschutz-konten-geld-identitat-sichern-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7455071_d271.jpg",
+    "width": 750
+  },
+  "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen": {
+    "file": "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen.jpg",
+    "height": 422,
+    "small": "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491261_0112_2.jpg",
     "width": 750
   },
   "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
@@ -165,6 +253,14 @@
     "small": "einen-lokalen-mcp-server-mit-openai-codex-verbinden-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7469711_e50a.jpg",
+    "width": 750
+  },
+  "englisch-im-beruf-uben-rollenspiele-mit-chatgpt": {
+    "file": "englisch-im-beruf-uben-rollenspiele-mit-chatgpt.jpg",
+    "height": 422,
+    "small": "englisch-im-beruf-uben-rollenspiele-mit-chatgpt-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491643_3400.jpg",
     "width": 750
   },
   "eu-ai-act-ki-schulung-pflichtwissen-praxis": {
@@ -247,6 +343,22 @@
     "source": "https://img-c.udemycdn.com/course/480x270/7489349_4153.jpg",
     "width": 480
   },
+  "ki-dokumentensuche-zugriffsrechte-pro-team-testen": {
+    "file": "ki-dokumentensuche-zugriffsrechte-pro-team-testen.jpg",
+    "height": 422,
+    "small": "ki-dokumentensuche-zugriffsrechte-pro-team-testen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491447_e678_2.jpg",
+    "width": 750
+  },
+  "ki-entscheidungen-erklaren-merkmalswichtigkeit-prufen": {
+    "file": "ki-entscheidungen-erklaren-merkmalswichtigkeit-prufen.jpg",
+    "height": 422,
+    "small": "ki-entscheidungen-erklaren-merkmalswichtigkeit-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491171_7898_2.jpg",
+    "width": 750
+  },
   "ki-fur-customer-success-abwanderung-fruh-erkennen": {
     "file": "ki-fur-customer-success-abwanderung-fruh-erkennen.jpg",
     "height": 422,
@@ -269,6 +381,14 @@
     "small": "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7479923_fa85.jpg",
+    "width": 750
+  },
+  "ki-fur-seo-verwaiste-seiten-finden-und-verlinken": {
+    "file": "ki-fur-seo-verwaiste-seiten-finden-und-verlinken.jpg",
+    "height": 422,
+    "small": "ki-fur-seo-verwaiste-seiten-finden-und-verlinken-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7492195_fcab_2.jpg",
     "width": 750
   },
   "ki-gestutzte-lernvideos-mit-heygen-redaktionell-abnehmen": {
@@ -327,12 +447,28 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7475273_1382.jpg",
     "width": 750
   },
+  "ki-modelle-kombinieren-wann-sich-ein-verbund-lohnt": {
+    "file": "ki-modelle-kombinieren-wann-sich-ein-verbund-lohnt.jpg",
+    "height": 422,
+    "small": "ki-modelle-kombinieren-wann-sich-ein-verbund-lohnt-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491287_92eb_2.jpg",
+    "width": 750
+  },
   "ki-modelle-lokal-mit-mlflow-verwalten": {
     "file": "ki-modelle-lokal-mit-mlflow-verwalten.jpg",
     "height": 422,
     "small": "ki-modelle-lokal-mit-mlflow-verwalten-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7480927_5421.jpg",
+    "width": 750
+  },
+  "ki-modelle-mit-onnx-in-zwei-laufzeitumgebungen-prufen": {
+    "file": "ki-modelle-mit-onnx-in-zwei-laufzeitumgebungen-prufen.jpg",
+    "height": 422,
+    "small": "ki-modelle-mit-onnx-in-zwei-laufzeitumgebungen-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491095_0b7b_2.jpg",
     "width": 750
   },
   "ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen": {
@@ -367,6 +503,14 @@
     "source": "https://img-c.udemycdn.com/course/480x270/7491151_2d49_2.jpg",
     "width": 480
   },
+  "ki-wahrscheinlichkeiten-kalibrieren-und-zweifel-anzeigen": {
+    "file": "ki-wahrscheinlichkeiten-kalibrieren-und-zweifel-anzeigen.jpg",
+    "height": 422,
+    "small": "ki-wahrscheinlichkeiten-kalibrieren-und-zweifel-anzeigen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491225_4f99_2.jpg",
+    "width": 750
+  },
   "kleine-sprachmodelle-mit-lora-lokal-feinabstimmen": {
     "file": "kleine-sprachmodelle-mit-lora-lokal-feinabstimmen.jpg",
     "height": 270,
@@ -374,6 +518,14 @@
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/480x270/7488793_ba86.jpg",
     "width": 480
+  },
+  "langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen": {
+    "file": "langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen.jpg",
+    "height": 422,
+    "small": "langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7490933_e312_2.jpg",
+    "width": 750
   },
   "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme": {
     "file": "leistungsverzeichnisse-mit-ki-prufen-von-soll-zu-abnahme.jpg",
@@ -463,6 +615,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7477221_b928.jpg",
     "width": 750
   },
+  "mit-chatgpt-eine-kennzahl-auf-drei-folien-erklaren": {
+    "file": "mit-chatgpt-eine-kennzahl-auf-drei-folien-erklaren.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-eine-kennzahl-auf-drei-folien-erklaren-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7492467_c18c_2.jpg",
+    "width": 750
+  },
   "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen": {
     "file": "mit-chatgpt-eine-prozesskarte-fur-mensch-und-ki-erstellen.jpg",
     "height": 422,
@@ -503,12 +663,28 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7476751_0817_2.jpg",
     "width": 750
   },
+  "mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen": {
+    "file": "mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen.jpg",
+    "height": 422,
+    "small": "mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7475415_15d8.jpg",
+    "width": 750
+  },
   "mit-chatgpt-zwei-datenlisten-abgleichen": {
     "file": "mit-chatgpt-zwei-datenlisten-abgleichen.jpg",
     "height": 422,
     "small": "mit-chatgpt-zwei-datenlisten-abgleichen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7469617_9a1e.jpg",
+    "width": 750
+  },
+  "mit-codex-alte-app-einstellungen-sicher-ubernehmen": {
+    "file": "mit-codex-alte-app-einstellungen-sicher-ubernehmen.jpg",
+    "height": 422,
+    "small": "mit-codex-alte-app-einstellungen-sicher-ubernehmen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491069_f198_2.jpg",
     "width": 750
   },
   "mit-codex-eine-api-dokumentation-bauen-und-testen": {
@@ -607,6 +783,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7484729_a6c7.jpg",
     "width": 750
   },
+  "mit-ki-den-kritischen-pfad-und-projektpuffer-prufen": {
+    "file": "mit-ki-den-kritischen-pfad-und-projektpuffer-prufen.jpg",
+    "height": 422,
+    "small": "mit-ki-den-kritischen-pfad-und-projektpuffer-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7492691_3ad7_2.jpg",
+    "width": 750
+  },
   "mit-ki-einen-stockenden-veranderungsprozess-prufen": {
     "file": "mit-ki-einen-stockenden-veranderungsprozess-prufen.jpg",
     "height": 422,
@@ -663,6 +847,14 @@
     "source": "https://img-c.udemycdn.com/course/480x270/7488465_7aaa.jpg",
     "width": 480
   },
+  "n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen": {
+    "file": "n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen.jpg",
+    "height": 422,
+    "small": "n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7489963_8021.jpg",
+    "width": 750
+  },
   "neuronale-netze-verstehen-und-im-browser-trainieren": {
     "file": "neuronale-netze-verstehen-und-im-browser-trainieren.jpg",
     "height": 422,
@@ -679,6 +871,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7466475_1d79.jpg",
     "width": 750
   },
+  "objekte-in-videos-verfolgen-stabile-kennungen-mit-opencv": {
+    "file": "objekte-in-videos-verfolgen-stabile-kennungen-mit-opencv.jpg",
+    "height": 422,
+    "small": "objekte-in-videos-verfolgen-stabile-kennungen-mit-opencv-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491317_5eef_2.jpg",
+    "width": 750
+  },
   "obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen": {
     "file": "obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen.jpg",
     "height": 270,
@@ -686,6 +886,22 @@
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/480x270/7491525_0291_2.jpg",
     "width": 480
+  },
+  "ollama-antworten-fur-spatere-anfragen-zwischenspeichern": {
+    "file": "ollama-antworten-fur-spatere-anfragen-zwischenspeichern.jpg",
+    "height": 422,
+    "small": "ollama-antworten-fur-spatere-anfragen-zwischenspeichern-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7489781_1e42.jpg",
+    "width": 750
+  },
+  "ollama-im-browser-antworten-anzeigen-und-abbrechen": {
+    "file": "ollama-im-browser-antworten-anzeigen-und-abbrechen.jpg",
+    "height": 422,
+    "small": "ollama-im-browser-antworten-anzeigen-und-abbrechen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7490209_1bef.jpg",
+    "width": 750
   },
   "ollama-im-buro-dokumente-lokal-prufen-und-belegen": {
     "file": "ollama-im-buro-dokumente-lokal-prufen-und-belegen.jpg",
@@ -727,6 +943,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7470543_bbf9.jpg",
     "width": 750
   },
+  "pydanticai-eingabefehler-mit-ruckfragen-losen": {
+    "file": "pydanticai-eingabefehler-mit-ruckfragen-losen.jpg",
+    "height": 422,
+    "small": "pydanticai-eingabefehler-mit-ruckfragen-losen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491341_751e_2.jpg",
+    "width": 750
+  },
   "qdrant-fur-katalogsuche-trefferqualitat-messen": {
     "file": "qdrant-fur-katalogsuche-trefferqualitat-messen.jpg",
     "height": 422,
@@ -741,6 +965,14 @@
     "small": "rag-zum-nachbauen-mit-einem-lokalen-handbuch-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7470631_410a_2.jpg",
+    "width": 750
+  },
+  "rechnungen-prufen-bestellung-und-wareneingang-abgleichen": {
+    "file": "rechnungen-prufen-bestellung-und-wareneingang-abgleichen.jpg",
+    "height": 422,
+    "small": "rechnungen-prufen-bestellung-und-wareneingang-abgleichen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7493209_3a16.jpg",
     "width": 750
   },
   "softwaretests-mit-codex-vom-fehler-zum-regressionstest": {
@@ -783,12 +1015,28 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7480387_0f9e_2.jpg",
     "width": 750
   },
+  "wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben": {
+    "file": "wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben.jpg",
+    "height": 422,
+    "small": "wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7492717_b5a4_2.jpg",
+    "width": 750
+  },
   "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen": {
     "file": "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen.jpg",
     "height": 422,
     "small": "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen-360.jpg",
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7470365_ec14.jpg",
+    "width": 750
+  },
+  "yolo-lokal-objekte-finden-und-fehlalarme-prufen": {
+    "file": "yolo-lokal-objekte-finden-und-fehlalarme-prufen.jpg",
+    "height": 422,
+    "small": "yolo-lokal-objekte-finden-und-fehlalarme-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/750x422/7491123_0c32_2.jpg",
     "width": 750
   }
 }

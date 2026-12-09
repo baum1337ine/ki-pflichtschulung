@@ -5757,5 +5757,1679 @@
     ],
     "lessonCount": 24,
     "durationMinutes": 47
+  },
+  "bankumsatze-mit-offenen-posten-abgleichen": {
+    "seoTitle": "Bankumsätze mit offenen Posten abgleichen",
+    "intro": [
+      "Ein passender Betrag allein bestätigt keine Zuordnung. Besonders bei Teilzahlungen und Sammelüberweisungen braucht jede Buchung einen nachvollziehbaren Beleg.",
+      "Im Kurs verknüpfst du Bankbewegung, Postenliste und Zahlungsavis. Danach stehen fest: belegte Zuordnungen, Restbeträge und offene Klärfälle."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-belegkette",
+        "title": "Zahlungen zu Posten führen",
+        "copy": "Vergleiche Kennungen und Fundstellen in Bankzeile, Rechnung und Avis."
+      },
+      {
+        "anchor": "kursabschnitt-restbetrag",
+        "title": "Teil- und Sammelzahlungen abrechnen",
+        "copy": "Zerlege Sammelbeträge anhand belegter Positionen und führe verbleibende Forderungen fort."
+      },
+      {
+        "anchor": "kursabschnitt-klaerfall",
+        "title": "Unklare Zahlungen übergeben",
+        "copy": "Dokumentiere mögliche Zuordnungen und den nächsten Prüfschritt ohne vorzeitige Buchung."
+      }
+    ],
+    "requirements": [
+      "Ein Browser, ein Texteditor oder Tabellenprogramm und einfache Grundrechenarten genügen."
+    ],
+    "practice": {
+      "title": "Welche Zahlung lässt noch einen offenen Rest?",
+      "brief": "Gleiche vier fiktive Rechnungen mit drei Bankzeilen ab. Jeder Betrag ist in Euro angegeben.",
+      "input": "Offen: R14 480, R15 220, R16 150, R17 90.\nB01: 300 mit Vermerk R14.\nB02: 370; Avis ordnet 220 R15 und 150 R16 zu.\nB03: 90 ohne Kennung oder Avis.",
+      "steps": [
+        "Übertrage B01 auf R14 und rechne den Rest.",
+        "Gleiche die Summe im Avis zu B02 ab.",
+        "Entscheide anhand der Belege, welcher Posten durch B03 geschlossen werden darf."
+      ],
+      "result": "R14 bleibt mit 180 € offen. R15 und R16 sind ausgeglichen. R17 bleibt mit 90 € offen; B03 geht zur Klärung.",
+      "extension": {
+        "task": "Für B03 kommt ein gültiges Avis mit der Kennung R17 hinzu. Was ändert sich?",
+        "check": "B03 schließt R17. R14 bleibt mit 180 € offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Reicht ein exakt gleicher Betrag zur Zuordnung?",
+        "answer": "Der Betrag liefert einen Kandidaten. Sichere die Zuordnung über eine Rechnungskennung oder einen bestätigten Zahlungsbeleg."
+      },
+      {
+        "question": "Was gehört in die Restliste?",
+        "answer": "Der zugeordnete Teilbetrag, der noch offene Betrag und der Beleg für die Zuordnung."
+      }
+    ],
+    "lessonCount": 18,
+    "durationMinutes": 47
+  },
+  "rechnungen-prufen-bestellung-und-wareneingang-abgleichen": {
+    "seoTitle": "Rechnungen prüfen: Bestellung und Wareneingang abgleichen",
+    "intro": [
+      "Eine Rechnung kann bei der Menge korrekt aussehen und trotzdem einen falschen Stückpreis enthalten. Umgekehrt darf eine doppelte Lieferzeile die belegte Menge nicht erhöhen.",
+      "Im Kurs erstellst du aus den drei Belegen eine Differenzliste mit Positionskennung, Fundstelle und zuständigem Klärschritt."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-positionen",
+        "title": "Positionskennungen verknüpfen",
+        "copy": "Ordne Bestellung, Wareneingang und Rechnung je Position einander zu."
+      },
+      {
+        "anchor": "kursabschnitt-mengen",
+        "title": "Gelieferte Menge belegen",
+        "copy": "Zähle bestätigte Eingänge und markiere Duplikate."
+      },
+      {
+        "anchor": "kursabschnitt-preise",
+        "title": "Nettopreise separat vergleichen",
+        "copy": "Berechne Abweichungen beim Stückpreis und dokumentiere die ursprünglichen Belegzeilen."
+      }
+    ],
+    "requirements": [
+      "Du brauchst einen CSV-Editor oder eine Tabellenanwendung und Grundrechenarten."
+    ],
+    "practice": {
+      "title": "Welche Abweichungen hat die Rechnung zu Position 20?",
+      "brief": "Prüfe die fiktive Bestellung B80. Preise sind Nettostückpreise.",
+      "input": "B80/20: 10 Stück zu 12 €.\nWareneingang WE3/20: 6 Stück; in der Exportdatei zweimal dieselbe Zeilenkennung WE3/20.\nRechnung R91/20: 8 Stück zu 13 €.",
+      "steps": [
+        "Zähle belegte Eingänge je eindeutiger Kennung.",
+        "Vergleiche Rechnungsmenge und belegte Menge.",
+        "Berechne den Unterschied beim Nettostückpreis und benenne beide Klärpunkte."
+      ],
+      "result": "Belegt sind 6 Stück. Die Rechnung fordert 2 Stück mehr und setzt je Stück 1 € mehr an. Beide Abweichungen kommen in die Differenzliste.",
+      "extension": {
+        "task": "Ein zweiter gültiger Wareneingang WE4/20 belegt 2 Stück. Welche Abweichung bleibt?",
+        "check": "Die Mengen stimmen mit 8 Stück überein. Die Abweichung von 1 € pro Stück bleibt offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie erkenne ich eine doppelte Eingangszeile?",
+        "answer": "Vergleiche die Beleg- und Zeilenkennung. Zwei Zeilen mit derselben Quellenkennung zählen nur einmal, solange die Quelle keinen zweiten Eingang belegt."
+      },
+      {
+        "question": "Brauche ich für die Arbeitsprobe ein ERP?",
+        "answer": "Die drei fiktiven Belege stehen direkt auf der Seite. Du kannst sie von Hand oder in einer Tabelle abgleichen."
+      }
+    ],
+    "lessonCount": 22,
+    "durationMinutes": 64
+  },
+  "wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben": {
+    "seoTitle": "Wenn die KI ausfällt – einen manuellen Ersatzweg erproben",
+    "intro": [
+      "Bei einem Ausfall soll das Team weiterarbeiten können. Der anschließende Abgleich entscheidet, welche Vorgänge fehlen und welche durch doppeltes Nachtragen entstehen würden.",
+      "Du probst im Kurs den Wechsel auf eine Handliste, dokumentierst Ausnahmen und prüfst mit getrennten Testfällen, ob die Rückkehr freigegeben werden kann."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-wechsel",
+        "title": "Auslöser und Zuständigkeit festlegen",
+        "copy": "Definiere eine messbare Ausfallgrenze und wer das Umschalten bestätigt."
+      },
+      {
+        "anchor": "kursabschnitt-handliste",
+        "title": "Vorgänge in der Handliste sichern",
+        "copy": "Erfasse jeden Vorgang mit eindeutiger Kennung und markiere ungelöste Ausnahmen."
+      },
+      {
+        "anchor": "kursabschnitt-rueckkehr",
+        "title": "Rückkehr einzeln abnehmen",
+        "copy": "Gleiche Eingänge und Status ab und prüfe die vereinbarten Kriterien separat."
+      }
+    ],
+    "requirements": [
+      "Text- oder Tabellenanwendung. ChatGPT ist für einen eigenen Vorschlag optional."
+    ],
+    "practice": {
+      "title": "Wann darf die Auftragsannahme zurückschalten?",
+      "brief": "Wende die fiktive Regel auf drei Aufträge und einen Wiederanlauf an.",
+      "input": "Wechsel nach 10 Minuten Ausfall. Ausfall seit 12 Minuten.\nEingänge: A11, A12, A13. Handliste: A11, A12, A12.\nRückkehr erfordert vollständigen Abgleich, erreichbares System und Freigabe der Schichtleitung. System ist wieder erreichbar, Freigabe fehlt.",
+      "steps": [
+        "Entscheide, ob der Wechsel ausgelöst wird.",
+        "Benenne fehlende und doppelte Kennungen.",
+        "Prüfe jedes Rückkehrkriterium einzeln."
+      ],
+      "result": "Auf Handliste wechseln. A13 nachtragen und A12 einmalig führen. Die Rückkehr bleibt bis zum vollständigen Abgleich und zur Freigabe gesperrt.",
+      "extension": {
+        "task": "Die Schichtleitung gibt frei, A13 fehlt aber weiterhin. Darf das Team zurückschalten?",
+        "check": "Die Freigabe allein reicht nicht. Erst A13 belegen und den Bestand vollständig abgleichen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum braucht die Handliste eindeutige Kennungen?",
+        "answer": "Damit sich fehlende und doppelte Vorgänge beim Rückimport anhand der Quelle unterscheiden lassen."
+      },
+      {
+        "question": "Wann lässt sich eine Ausnahme weitergeben?",
+        "answer": "Sobald Grund, zuständige Rolle und nächster Schritt feststehen. Die Ausnahme bleibt bis zur Klärung sichtbar."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 45
+  },
+  "mit-ki-den-kritischen-pfad-und-projektpuffer-prufen": {
+    "seoTitle": "Mit KI den kritischen Pfad und Projektpuffer prüfen",
+    "intro": [
+      "Wer nur die längsten Einzelaufgaben betrachtet, übersieht Abhängigkeiten zwischen ganzen Projektzweigen.",
+      "Im Kurs rechnest du Vorwärts- und Rückwärtstermine nach und vergleichst die KI-Antwort mit dem Netzplan. Eine separate Terminreserve bleibt als eigene Vorgabe sichtbar."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-netzplan",
+        "title": "Vorgänger und Dauer erfassen",
+        "copy": "Lege für jeden Vorgang Dauer, Vorgänger und Abschlussbedingung fest."
+      },
+      {
+        "anchor": "kursabschnitt-rechnung",
+        "title": "Früheste und späteste Termine prüfen",
+        "copy": "Rechne einmal vom Start und einmal vom verbindlichen Abschluss zurück."
+      },
+      {
+        "anchor": "kursabschnitt-verzug",
+        "title": "Puffer bei Verzögerung neu berechnen",
+        "copy": "Prüfe einen Pfadgleichstand und eine tatsächliche Verschiebung des Endtermins getrennt."
+      }
+    ],
+    "requirements": [
+      "Einfache Tabellen und Ganzzahlen; eine Tabellen- oder Textanwendung. ChatGPT ist optional."
+    ],
+    "practice": {
+      "title": "Welcher Zweig darf einen Tag länger dauern?",
+      "brief": "Berechne Projektende und Puffer im folgenden fiktiven Projekt. Tag 0 ist der früheste Start.",
+      "input": "A dauert 2 Tage und startet zuerst.\nNach A laufen B mit 4 Tagen und C mit 3 Tagen parallel.\nD dauert 1 Tag und startet nach B und C.",
+      "steps": [
+        "Addiere die Dauer entlang A–B–D und A–C–D.",
+        "Bestimme den frühesten gemeinsamen Start von D.",
+        "Ermittle, um wie viele Tage sich C verlängern darf, bevor sich der Endtermin verschiebt."
+      ],
+      "result": "Projektende ist Tag 7. A–B–D ist kritisch. C hat einen Tag Gesamtpuffer; bei einem Tag Verlängerung sind beide Pfade kritisch.",
+      "extension": {
+        "task": "C verlängert sich um zwei Tage. Wann endet das Projekt?",
+        "check": "C endet nun an Tag 7. D folgt und das Projekt endet an Tag 8."
+      }
+    },
+    "faq": [
+      {
+        "question": "Kann ein Projekt zwei kritische Pfade haben?",
+        "answer": "Ja. Bei zwei gleich langen, terminbestimmenden Pfaden wirkt eine zusätzliche Verzögerung auf beiden auf den Endtermin."
+      },
+      {
+        "question": "Was unterscheidet Gesamtpuffer und Terminreserve?",
+        "answer": "Gesamtpuffer ergibt sich aus der Netzrechnung. Eine Terminreserve wird für Unsicherheit bewusst eingeplant."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 43
+  },
+  "chatgpt-im-qualitatsmanagement-8d-berichte-erstellen": {
+    "seoTitle": "ChatGPT im Qualitätsmanagement – 8D-Berichte erstellen",
+    "intro": [
+      "Eine Sofortmaßnahme kann weitere fehlerhafte Teile stoppen. Für die dauerhafte Korrektur muss das Team auch erklären, wie der Fehler entstand und warum er unentdeckt blieb.",
+      "Im Kurs prüfst du die acht Berichtsschritte am Original und hältst getrennt fest, was der Probelauf und was das Beobachtungsfenster belegen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-reklamation",
+        "title": "Reklamation und Bestand eingrenzen",
+        "copy": "Ordne Fehlerbild, betroffene Charge und Zeitfenster den Originalbelegen zu."
+      },
+      {
+        "anchor": "kursabschnitt-ursachen",
+        "title": "Entstehung und Entdeckung trennen",
+        "copy": "Prüfe für beide Ursachen die jeweils passenden Vergleichsbelege."
+      },
+      {
+        "anchor": "kursabschnitt-wirksamkeit",
+        "title": "Korrekturwirkung dokumentieren",
+        "copy": "Vergleiche die vereinbarte Prüffrist und Stichprobe mit dem tatsächlichen Verlauf."
+      }
+    ],
+    "requirements": [
+      "Einfache Tabellen und Stichproben lesen. Du brauchst eine Text- oder Tabellenanwendung; ChatGPT ist optional."
+    ],
+    "practice": {
+      "title": "Was darf im 8D-Bericht als wirksam gelten?",
+      "brief": "Ordne die fiktiven Belege zur Reklamation einer Bauteilcharge ein.",
+      "input": "Charge K7 gesperrt. Einstellblatt belegt falsche Anschlaghöhe.\nPrüfplan enthielt keine Kontrolle dieser Höhe.\nNach Korrektur im Probelauf 12 von 12 Teilen in Toleranz.\nVereinbarung: für dauerhafte Freigabe zusätzlich drei Schichten mit je zehn geprüften Teilen.",
+      "steps": [
+        "Ordne Sperre und Einstellblatt den passenden Berichtspunkten zu.",
+        "Benenne anhand des Prüfplans die Entdeckungslücke.",
+        "Vergleiche die vorliegenden Messungen mit der Freigaberegel."
+      ],
+      "result": "Sperre ist Sofortmaßnahme. Falsche Anschlaghöhe ist Entstehungsursache; die fehlende Prüfung erklärt die Entdeckungslücke. Probelauf bestanden, dauerhafte Freigabe offen.",
+      "extension": {
+        "task": "Zwei der drei Schichten melden je zehn fehlerfreie Teile. Ist die Freigabe jetzt möglich?",
+        "check": "Die dritte Schicht fehlt. Der Bericht kann den Zwischenstand mit 20 geprüften Teilen dokumentieren."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie prüfe ich eine KI-Behauptung zur Ursache?",
+        "answer": "Verweise auf den konkreten Vergleichsbeleg und dokumentiere, welche alternative Erklärung damit geprüft wurde."
+      },
+      {
+        "question": "Wofür braucht es die Entdeckungslücke?",
+        "answer": "Sie erklärt, warum bestehende Kontrollen den Fehler nicht fanden und an welcher Stelle die Prüfung verbessert werden muss."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 44
+  },
+  "chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren": {
+    "seoTitle": "ChatGPT für Anleitungen – klar schreiben, Schritte bewahren",
+    "intro": [
+      "Wenn eine Anleitung flüssiger klingt, kann sie zugleich einen wichtigen Zwischenschritt verschlucken. Ein Vergleich mit dem Original zeigt, welche Angaben erhalten bleiben müssen.",
+      "Im Kurs prüfst du zwei Fassungen mit Leseraufgaben. Der Test umfasst einen erwarteten Ablauf und eine Abweichung mit einer klaren Reaktion."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-pflichtangaben",
+        "title": "Pflichtangaben vor der Überarbeitung sichern",
+        "copy": "Erfasse Pfade, Reihenfolge und Bedingungen für jeden Schritt."
+      },
+      {
+        "anchor": "kursabschnitt-entwurf",
+        "title": "Zwei Fassungen am Original prüfen",
+        "copy": "Prüfe die kürzere Fassung anhand konkreter Fundstellen und markiere fehlende Angaben."
+      },
+      {
+        "anchor": "kursabschnitt-lesertest",
+        "title": "Normalfall und Störung erproben",
+        "copy": "Gib einer zweiten Person eine Aufgabe und dokumentiere, welche Entscheidung sie aus dem Text ableitet."
+      }
+    ],
+    "requirements": [
+      "Du solltest Arbeitsanleitungen und Dateipfade lesen können. Eine Textanwendung oder ein Browser genügt für das Material; ChatGPT ist optional."
+    ],
+    "practice": {
+      "title": "Was fehlt in der gekürzten Freigabeanleitung?",
+      "brief": "Prüfe eine fiktive Anleitung für den Versand einer internen Datei.",
+      "input": "Original: aus /eingang/ lesen, Prüfsumme vergleichen, danach nach /fertig/ schreiben.\nStörung: bei abweichender Prüfsumme stoppen und an die Schichtleitung melden.\nNeue Fassung: Datei nach /fertig/ kopieren und Prüfsumme vergleichen.",
+      "steps": [
+        "Vergleiche die Reihenfolge der Handlungen.",
+        "Markiere fehlende Eingangsadresse und Störungsregel.",
+        "Formuliere eine korrigierte kurze Fassung."
+      ],
+      "result": "Datei aus /eingang/ lesen, Prüfsumme vergleichen und bei Übereinstimmung nach /fertig/ schreiben. Bei Abweichung stoppen und die Schichtleitung informieren.",
+      "extension": {
+        "task": "Eine Leserin kopiert trotz abweichender Prüfsumme. Welche Formulierung kann sie eindeutig korrigieren?",
+        "check": "„Kopiere nur bei übereinstimmender Prüfsumme nach /fertig/. Stoppe bei Abweichung.“ Die Leseraufgabe danach wiederholen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie finde ich ausgelassene Bedingungen?",
+        "answer": "Markiere jede Wenn-dann-Regel im Original und suche in der überarbeiteten Fassung ihre ausführbare Entsprechung."
+      },
+      {
+        "question": "Was soll eine Leseraufgabe prüfen?",
+        "answer": "Eine konkrete Handlung mit einer beobachtbaren Entscheidung, etwa Kopieren oder Abbrechen."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 41
+  },
+  "mit-chatgpt-eine-kennzahl-auf-drei-folien-erklaren": {
+    "seoTitle": "Mit ChatGPT eine Kennzahl auf drei Folien erklären",
+    "intro": [
+      "Ein falsch gewählter Nenner oder eine andere Achse kann einen einfachen Standortvergleich verzerren. Die Präsentation braucht einen messbaren Ausgangspunkt.",
+      "Du prüfst im Kurs den ChatGPT-Entwurf, rechnest die Quote nach und leitest aus dem beobachteten Unterschied eine begrenzte nächste Prüfung ab."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-quote",
+        "title": "Vergleichsquote nachrechnen",
+        "copy": "Ermittle für beide Gruppen Zähler, Nenner und gemeinsamen Vergleichsrahmen."
+      },
+      {
+        "anchor": "kursabschnitt-folien",
+        "title": "Drei Folien fachlich strukturieren",
+        "copy": "Zeige Kennzahl, nachvollziehbaren Vergleich und vereinbarten nächsten Schritt."
+      },
+      {
+        "anchor": "kursabschnitt-entscheidung",
+        "title": "Befund mit Prüftermin übergeben",
+        "copy": "Formuliere eine Beobachtung, die die Zahlen tragen, und lege die nächste Datenerhebung fest."
+      }
+    ],
+    "requirements": [
+      "Tabellen und Prozentwerte lesen. Für die Kursdateien brauchst du einen CSV-Editor und einen Browser; ChatGPT ist optional."
+    ],
+    "practice": {
+      "title": "Welcher Unterschied gehört auf die zweite Folie?",
+      "brief": "Prüfe den Entwurf mit den fiktiven Prüfzahlen zweier Standorte.",
+      "input": "Nord: 18 von 200 Vorgängen verspätet. Süd: 8 von 100 verspätet.\nFolienentwurf: „Nord ist um 10 Prozentpunkte schlechter“.\nBeide Standorte erfassen Verspätung nach derselben Regel.",
+      "steps": [
+        "Berechne die beiden Quoten und ihren Abstand.",
+        "Berechne die Gesamtquote mit dem gemeinsamen Nenner.",
+        "Formuliere den Befund und einen sinnvollen nächsten Prüfschritt."
+      ],
+      "result": "Nord 9 %, Süd 8 %, insgesamt 26 von 300 beziehungsweise 8,67 %. Der Abstand beträgt 1 Prozentpunkt. Die Folie zeigt ihn auf derselben Skala; Ursachen brauchen eine gesonderte Prüfung.",
+      "extension": {
+        "task": "Süd korrigiert seinen Nenner auf 80 Vorgänge. Welcher Standort hat nun die höhere Quote?",
+        "check": "Süd mit 10 % gegenüber 9 % in Nord. Der Abstand beträgt weiterhin 1 Prozentpunkt, nun in die andere Richtung."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum kann ich die beiden Quoten nicht einfach mitteln?",
+        "answer": "Bei ungleich großen Gruppen berechnest du den Gesamtwert aus der Summe der Fälle geteilt durch die Summe der Vorgänge."
+      },
+      {
+        "question": "Welche Aussage passt auf die letzte Folie?",
+        "answer": "Eine beobachtete Abweichung mit klarer Prüfaufgabe, Termin und verantwortlicher Rolle."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 49
+  },
+  "chatgpt-fur-suchanzeigen-suchbegriffe-gruppieren": {
+    "seoTitle": "ChatGPT für Suchanzeigen – Suchbegriffe gruppieren",
+    "intro": [
+      "Eine weit gefasste Ausschlussregel kann Suchende mit einer passenden Reparaturanfrage blockieren. Für die Zuordnung zählen Angebot, Region und erkennbare Absicht.",
+      "Im Kurs ordnest du Suchbegriffe anhand ihrer Zeilenkennungen, prüfst den Modellvorschlag und dokumentierst gezielt, welche Wörter wofür ausgeschlossen werden sollen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-absicht",
+        "title": "Anfragen nach Absicht zuordnen",
+        "copy": "Unterscheide Reparatur, Wartung, Klärfall und unpassende Suche."
+      },
+      {
+        "anchor": "kursabschnitt-beleg",
+        "title": "ChatGPT-Ausgabe am Suchtext prüfen",
+        "copy": "Gleiche Entscheidung, Kennung und Begründung mit den Originalzeilen ab."
+      },
+      {
+        "anchor": "kursabschnitt-gegenprobe",
+        "title": "Vorgeschlagenen Ausschluss testen",
+        "copy": "Suche eine passende Anfrage, die dieselbe Wortform enthält und erreichbar bleiben muss."
+      }
+    ],
+    "requirements": [
+      "Browser, CSV-Anwendung und ein Grundverständnis von Suchanfragen. ChatGPT ist optional."
+    ],
+    "practice": {
+      "title": "Welche Anfrage zeigt, dass „Akku“ als Ausschluss zu breit wäre?",
+      "brief": "Ein fiktiver Fahrradservice in Bonn repariert E-Bikes und bietet Inspektionen an. Er verkauft keine Akkus.",
+      "input": "Q01 „E-Bike Akku Fehler Reparatur Bonn“.\nQ02 „E-Bike Inspektion Bonn“.\nQ03 „E-Bike Akku kaufen Bonn“.\nVorschlag aus dem Entwurf: alle Anfragen mit „Akku“ ausschließen.",
+      "steps": [
+        "Ordne Q01 und Q02 nach angebotener Leistung ein.",
+        "Prüfe, was Q03 tatsächlich sucht.",
+        "Teste den Ausschlussvorschlag gegen Q01 und entscheide über die Übernahme."
+      ],
+      "result": "Q01 gehört zu Reparatur, Q02 zu Wartung; Q03 sucht einen Kauf. Der pauschale Akku-Ausschluss würde Q01 treffen und bleibt draußen.",
+      "extension": {
+        "task": "Q04 lautet nur „Akku Bonn“. Welche Gruppe passt?",
+        "check": "Klärfall. Gegenstand und Absicht reichen für eine feste Zuordnung noch nicht aus."
+      }
+    },
+    "faq": [
+      {
+        "question": "Brauche ich für diese Aufgabe ein Anzeigenkonto?",
+        "answer": "Die Arbeitsprobe prüft fiktive Suchanfragen am Text. Sie erfordert keinen Zugriff auf ein Anzeigenkonto."
+      },
+      {
+        "question": "Wie halte ich einen Ausschluss nachvollziehbar fest?",
+        "answer": "Notiere betroffene Anfrage, Wortform und mindestens eine passende Gegenprobe, die erhalten bleiben soll."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 50
+  },
+  "ki-fur-seo-verwaiste-seiten-finden-und-verlinken": {
+    "seoTitle": "KI für SEO – verwaiste Seiten finden und verlinken",
+    "intro": [
+      "Eine Sitemap kann eine URL melden, die Leser:innen über die Website-Navigation nie erreichen. Erst der tatsächliche Linkweg zeigt, an welcher Stelle eine Verbindung fehlt.",
+      "Im Kurs prüfst du den lokalen Crawl und bestätigst einen neuen Einstieg vom Themenbereich bis zur Zielseite."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-abgleich",
+        "title": "Sitemap und Einstiegslauf vergleichen",
+        "copy": "Erfasse gemeldete URLs und die vom gewählten Einstieg aus erreichbaren HTML-Links."
+      },
+      {
+        "anchor": "kursabschnitt-ausnahmen",
+        "title": "Status und Ausnahmen prüfen",
+        "copy": "Trenne erreichbare Dokumente, 404-Adressen und bewusst isolierte Bereiche."
+      },
+      {
+        "anchor": "kursabschnitt-verlinkung",
+        "title": "Verbindung setzen und erneut messen",
+        "copy": "Wähle eine inhaltlich passende Seite und belege den neuen Weg bis zum Ziel."
+      }
+    ],
+    "requirements": [
+      "Grundlagen zu Webseiten und Links, Python ab 3.9 und ein Browser für den lokalen Testserver."
+    ],
+    "practice": {
+      "title": "Wie wird der Wartungsleitfaden in zwei Klicks erreichbar?",
+      "brief": "Eine fiktive Website für Werkstattmaterial hat folgende interne Linkwege.",
+      "input": "Sitemap: /, /ratgeber/, /wartungsplan/, /altblatt/.\nLink von / nach /ratgeber/. Ratgeber verlinkt nur auf /.\n/wartungsplan/ liefert 200; /altblatt/ liefert 404.\nDer Ratgeber erklärt, wann die jährliche Wartung fällig ist.",
+      "steps": [
+        "Verfolge die Links ab Startseite.",
+        "Unterscheide den verwaisten Leitfaden von der fehlenden Altseite.",
+        "Wähle einen redaktionellen Link und benenne beide Klicks."
+      ],
+      "result": "Ergänze im Ratgeber einen Link zum Wartungsplan. Der Weg lautet Startseite → Ratgeber → Wartungsplan. /altblatt/ muss als 404 geklärt werden.",
+      "extension": {
+        "task": "Der Wartungsplan ist in der Sitemap, antwortet nun aber mit 404. Was prüfst du zuerst?",
+        "check": "Existenz und gewünschte Zieladresse klären. Einen neuen internen Link erst setzen, wenn ein passendes Ziel erreichbar ist."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was ist eine verwaiste Seite in dieser Übung?",
+        "answer": "Eine vorhandene Seite, die der Crawl vom definierten Einstieg über interne Links nicht erreicht."
+      },
+      {
+        "question": "Was belegt eine Änderung der Klicktiefe?",
+        "answer": "Den konkreten Pfad mit erreichbaren Adressen, internen Links und HTTP-Status vor und nach dem Einbau."
+      }
+    ],
+    "lessonCount": 20,
+    "durationMinutes": 41
+  },
+  "englisch-im-beruf-uben-rollenspiele-mit-chatgpt": {
+    "seoTitle": "Englisch im Beruf üben – Rollenspiele mit ChatGPT",
+    "intro": [
+      "Eine höfliche Antwort hilft erst, wenn die andere Seite Datum, Uhrzeit und erwartete Handlung eindeutig versteht.",
+      "Du wählst im Kurs eine fiktive Rolle, spielst eine Rückfrage durch und vergleichst die tatsächliche Antwort mit den Angaben im Gesprächsauftrag."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-rolle",
+        "title": "Gesprächsziel und Rolle klären",
+        "copy": "Definiere Anlass, Gesprächspartner und das gewünschte Ergebnis."
+      },
+      {
+        "anchor": "kursabschnitt-termin",
+        "title": "Termin und Frist auf Englisch formulieren",
+        "copy": "Verbinde eine höfliche Frage mit genauer Uhrzeit und eindeutiger Bestätigungsfrist."
+      },
+      {
+        "anchor": "kursabschnitt-antwort",
+        "title": "Bestätigung am Auftrag prüfen",
+        "copy": "Vergleiche Datum, Uhrzeit und nächsten Schritt mit den vereinbarten Fakten."
+      }
+    ],
+    "requirements": [
+      "Einfaches Berufsenglisch. Für eigene Rollenspiele brauchst du ChatGPT; der Kurs enthält einen dokumentierten Gesprächsverlauf."
+    ],
+    "practice": {
+      "title": "Welches Detail in der Antwort muss korrigiert werden?",
+      "brief": "Übe eine fiktive Terminverschiebung für ein Teamgespräch.",
+      "input": "Neuer Termin: Donnerstag, 10:30 Uhr, Ortszeit Berlin. Rückmeldung bis Mittwoch, 15:00 Uhr.\nEntwurf: “Could we move the review to Thursday at 10:30 Berlin time?”\nAntwort: “Confirmed for Thursday at 10:30 London time.”",
+      "steps": [
+        "Ergänze im Entwurf eine höfliche Bitte um Bestätigung bis zur Frist.",
+        "Vergleiche die Antwort mit dem beabsichtigten Termin.",
+        "Schreibe eine kurze englische Rückfrage zur Abweichung."
+      ],
+      "result": "Die Uhrzeit bezieht sich in der Antwort auf London. Stelle klar: “I meant 10:30 Berlin time. Could you confirm by Wednesday at 3 p.m. Berlin time?”",
+      "extension": {
+        "task": "Die Antwort nennt 10:30 Berlin time und verspricht die Rückmeldung am Donnerstag. Was bleibt falsch?",
+        "check": "Die Bestätigungsfrist bleibt Mittwoch, 15:00 Uhr Berliner Ortszeit. Sie muss noch einmal angesprochen werden."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie verhindere ich, dass das Rollenspiel zu vage wird?",
+        "answer": "Gib ChatGPT eine Rolle, einen konkreten Anlass und feste Angaben für Termin und erwartete Rückfrage."
+      },
+      {
+        "question": "Was sollte ich außer Grammatik prüfen?",
+        "answer": "Prüfe, ob die Antwort denselben Termin bestätigt und wer welchen nächsten Schritt übernimmt."
+      }
+    ],
+    "lessonCount": 21,
+    "durationMinutes": 41
+  },
+  "ki-dokumentensuche-zugriffsrechte-pro-team-testen": {
+    "seoTitle": "KI-Dokumentensuche – Zugriffsrechte pro Team testen",
+    "intro": [
+      "Eine fehlende Fundstelle in der Ergebnisliste reicht als Nachweis für die Zugriffstrennung nicht aus. Entscheidend ist auch, welcher Text für die Suche verarbeitet wird.",
+      "Du leitest im Kurs die erlaubte Quellenmenge für zwei Teams ab und vergleichst Treffer und Textübergaben mit dem Rollenplan."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-rollen",
+        "title": "Quellen je Team festlegen",
+        "copy": "Erfasse eigene, gemeinsame und gesperrte Dokumente mit eindeutiger Kennung."
+      },
+      {
+        "anchor": "kursabschnitt-auswahl",
+        "title": "Freigegebene Quellen vorab bestimmen",
+        "copy": "Leite die erlaubte Menge aus der bestätigten Prüfidentität ab."
+      },
+      {
+        "anchor": "kursabschnitt-nachweis",
+        "title": "Treffer und Textübergaben abgleichen",
+        "copy": "Vergleiche dieselbe Anfrage für beide Teams und einen abgewiesenen Fall in einem fiktiven Labor."
+      }
+    ],
+    "requirements": [
+      "Python- und Terminalgrundlagen sowie ein Browser. Für die Modelldemo brauchst du lokales Ollama mit dem Einbettungsmodell aus dem Kurs."
+    ],
+    "practice": {
+      "title": "Welche Dokumente darf das Labor für Team A verarbeiten?",
+      "brief": "Vergleiche die fiktive Freigabeliste mit einer protokollierten Suche in einem Testsystem.",
+      "input": "A01 nur Team A; B02 nur Team B; G03 beide Teams.\nBestätigte Suchidentität: Team A.\nErgebnis enthält A01 und G03. Protokollierte Textübergabe: A01, B02, G03.",
+      "steps": [
+        "Bestimme die erlaubte Menge für Team A.",
+        "Prüfe Ergebnisliste und Textübergabe getrennt.",
+        "Notiere den blockierenden Befund und den beabsichtigten erneuten Test."
+      ],
+      "result": "A01 und G03 sind erlaubt. B02 fehlt zwar in der Ergebnisliste, wurde aber verarbeitet. Die Freigabe bleibt offen, bis beide Ebenen die erlaubte Menge einhalten.",
+      "extension": {
+        "task": "Dieselbe Anfrage kommt ohne bestätigte Identität. Welche Textübergabe ist zulässig?",
+        "check": "Keine. Prüfe die Abweisung und eine leere Textübergabe im kontrollierten Test."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum braucht der Test zwei Rollen?",
+        "answer": "Damit jede Rolle sowohl passende Treffer als auch den Ausschluss einer nur der anderen Rolle erlaubten Quelle belegt."
+      },
+      {
+        "question": "Welche Daten eignen sich für die Probe?",
+        "answer": "Ein kleiner synthetischer Satz mit klaren Quellenkennungen und einer überprüfbaren gemeinsamen Quelle."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 41
+  },
+  "pydanticai-eingabefehler-mit-ruckfragen-losen": {
+    "seoTitle": "PydanticAI – Eingabefehler mit Rückfragen lösen",
+    "intro": [
+      "Ein Modell kann höflich rückfragen und trotzdem ein bereits bestätigtes Feld erneut verlangen. Die Feldzustände müssen deshalb außerhalb der Modellantwort nachvollziehbar bleiben.",
+      "Du legst im Kurs getrennte Schemata für Teilanfragen und vollständige Belege an. Falsche Vorschläge werden mit einer festen Rückfallfrage getestet."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-felder",
+        "title": "Feldzustände unterscheiden",
+        "copy": "Leite aus den Eingaben ab, welche Angaben fehlen, ungültig oder gültig sind."
+      },
+      {
+        "anchor": "kursabschnitt-schema",
+        "title": "Anfrage und fertigen Beleg typisieren",
+        "copy": "Formuliere für Teildaten und bestätigte Ausgabe passende Prüfregeln."
+      },
+      {
+        "anchor": "kursabschnitt-rueckfrage",
+        "title": "Modellvorschlag kontrollieren",
+        "copy": "Gleiche die vorgeschlagene Frage mit den offenen Feldern ab und prüfe den Rückfalltext."
+      }
+    ],
+    "requirements": [
+      "Python, PydanticAI und Terminalgrundlagen. Für den Modelllauf brauchst du lokales Ollama; kontrollierte Tests laufen ohne Modellserver."
+    ],
+    "practice": {
+      "title": "Welches Feld gehört in die nächste Rückfrage?",
+      "brief": "Aus einer fiktiven Materialanfrage soll ein vollständiger Beleg entstehen.",
+      "input": "Auftrag M31 ist bestätigt.\nMenge „viel“ ist ungültig; verlangt ist eine positive Ganzzahl.\nAbholtag fehlt. Die Regel behandelt ungültige Felder vor fehlenden.\nModell fragt: „Wie lautet der Auftrag?“",
+      "steps": [
+        "Markiere den Zustand jedes Felds.",
+        "Wende die festgelegte Reihenfolge der Rückfragen an.",
+        "Formuliere eine Rückfallfrage mit dem erwarteten Typ."
+      ],
+      "result": "Die nächste Frage betrifft die Menge: „Wie viele Stück benötigen Sie? Bitte nennen Sie eine positive ganze Zahl.“ M31 bleibt erhalten.",
+      "extension": {
+        "task": "Die Menge wird als 3 bestätigt und der Abholtag fehlt weiter. Was fragst du jetzt?",
+        "check": "Nach dem Abholtag fragen; Auftrag und Menge bleiben unverändert."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wann ist das Ergebnis vollständig?",
+        "answer": "Wenn alle Pflichtfelder vorhanden sind und die Typ- sowie Fachregeln des vollständigen Belegs erfüllen."
+      },
+      {
+        "question": "Was wird am Modellvorschlag geprüft?",
+        "answer": "Ob er das nach Regel nächste offene Feld abfragt und bestätigte Werte respektiert."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 45
+  },
+  "objekte-in-videos-verfolgen-stabile-kennungen-mit-opencv": {
+    "seoTitle": "Objekte in Videos verfolgen – stabile Kennungen mit OpenCV",
+    "intro": [
+      "Die Reihenfolge von Bildfunden kann sich zwischen zwei Bildern ändern. Eine Kennung, die aus der Listenposition entsteht, vertauscht dann möglicherweise zwei Werkstücke.",
+      "Im Kurs vergleichst du einzelne Bildfunde mit einer fortgeführten Spur und trennst sichtbare Erkennung, Schätzung und bestätigte Zuordnung."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-fund",
+        "title": "Mittelpunkte im Bild bestimmen",
+        "copy": "Lies fiktive Standbilder und ordne jedem sichtbaren Werkstück einen Mittelpunkt zu."
+      },
+      {
+        "anchor": "kursabschnitt-spur",
+        "title": "Spur über mehrere Bilder verfolgen",
+        "copy": "Vergleiche bekannte Positionen, neue Funde und die Reihenfolge der Ausgabeliste."
+      },
+      {
+        "anchor": "kursabschnitt-verdeckung",
+        "title": "Abwesenheit und Rückkehr prüfen",
+        "copy": "Prüfe, wie lange eine Spur ohne neuen Fund erhalten bleibt und wann eine neue Kennung nötig ist."
+      }
+    ],
+    "requirements": [
+      "Python- und Terminalgrundlagen, eine lokale Umgebung mit OpenCV, NumPy und SciPy sowie ein Videoplayer."
+    ],
+    "practice": {
+      "title": "Welche Kennung gehört zum wieder sichtbaren Werkstück?",
+      "brief": "Vergleiche drei fiktive Bildmessungen. Die Spuren bewegen sich voneinander weg.",
+      "input": "Bild 1: Spur A auf x=20, Spur B auf x=80.\nBild 2: B auf x=83; A verdeckt.\nBild 3: Funde in Listenreihenfolge x=86, x=14.\nRegel: Ein fehlendes Bild ist erlaubt; linke und rechte Spur bleiben räumlich getrennt.",
+      "steps": [
+        "Verfolge die rechte Spur über alle Messungen.",
+        "Unterscheide den fehlenden Fund von einer neuen Kennung.",
+        "Ordne die beiden Funde in Bild 3 in der richtigen Reihenfolge zu."
+      ],
+      "result": "x=86 gehört zu B und x=14 zu A. Für Bild 2 bleibt A als nicht beobachtet gekennzeichnet.",
+      "extension": {
+        "task": "A fehlt zusätzlich in Bild 3 und erscheint erst in Bild 4 wieder. Welche Regel greift?",
+        "check": "Die alte Spur überschreitet die erlaubte Lücke. Der neue Fund erhält eine neue Kennung, solange kein weiterer Zuordnungsbeleg vorliegt."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum genügt die Reihenfolge der Funde nicht?",
+        "answer": "Die Detektion kann Funde anders sortieren. Die Spur braucht eine eigene Zuordnungsregel."
+      },
+      {
+        "question": "Was darf bei Verdeckung als gemessen gelten?",
+        "answer": "Nur ein tatsächlicher Bildfund. Eine fortgeschriebene Position bleibt ausdrücklich als Schätzung gekennzeichnet."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 40
+  },
+  "ki-modelle-kombinieren-wann-sich-ein-verbund-lohnt": {
+    "seoTitle": "KI-Modelle kombinieren – Wann sich ein Verbund lohnt",
+    "intro": [
+      "Ein Verbund kann Fehler einzelner Modelle ausgleichen. Er kann auch Aufwand verdoppeln und beide Modelle an denselben Fällen scheitern lassen.",
+      "Du wählst im Kurs das Mischgewicht getrennt aus und prüfst beide Einzelmodelle und den Verbund auf demselben unabhängigen Bestand."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-referenz",
+        "title": "Vergleich und Referenz festlegen",
+        "copy": "Halte Prüfsatz, führendes Einzelmodell und Erfolgsschwelle vorab fest."
+      },
+      {
+        "anchor": "kursabschnitt-fehler",
+        "title": "Gemeinsame und verschiedene Fehler trennen",
+        "copy": "Ordne Fälle danach ein, welche Modelle sie richtig lösen."
+      },
+      {
+        "anchor": "kursabschnitt-verbund",
+        "title": "Verbund mit Nutzen und Aufwand abnehmen",
+        "copy": "Vergleiche unabhängige Trefferquote, Aufwand und Antwort bei einem fehlenden Messkanal."
+      }
+    ],
+    "requirements": [
+      "Python, NumPy und scikit-learn sowie Grundkenntnisse zu binärer Klassifikation und Prozentwerten."
+    ],
+    "practice": {
+      "title": "Reichen zwei zusätzliche Treffer für den Modellverbund?",
+      "brief": "Die fiktive Freigabe verlangt mindestens 3 Prozentpunkte Gewinn; höchstens zwei Aufrufe je Fall sind erlaubt.",
+      "input": "100 Fälle im unabhängigen Test. Referenz A: 88 richtig mit einem Aufruf.\nB: 85 richtig mit einem Aufruf.\nVorab gewählter Verbund: 90 richtig mit zwei Aufrufen.",
+      "steps": [
+        "Rechne für A und den Verbund die Trefferquoten aus.",
+        "Bestimme den Abstand in Prozentpunkten und die Aufrufkosten.",
+        "Prüfe beide Freigabekriterien."
+      ],
+      "result": "Der Gewinn beträgt 2 Prozentpunkte bei zwei Aufrufen. Die Aufrufgrenze passt, die Qualitätsgrenze wird verfehlt.",
+      "extension": {
+        "task": "Der Verbund löst auf einem neuen gleich großen Testsatz 92 Fälle, A weiterhin 88. Was ergibt die Freigaberechnung?",
+        "check": "Vier Prozentpunkte Gewinn bei zwei Aufrufen erfüllen die beiden Vorgaben für diesen Test."
+      }
+    },
+    "faq": [
+      {
+        "question": "Worauf lege ich die Gewichte fest?",
+        "answer": "Auf einem Auswahlbestand. Die abschließende Abnahme nutzt getrennte Fälle."
+      },
+      {
+        "question": "Wann lohnt eine Fehleraufteilung?",
+        "answer": "Wenn sie zeigt, dass Modelle unterschiedliche Fälle lösen und ein Verbund diesen Vorteil nachweislich nutzt."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 41
+  },
+  "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen": {
+    "seoTitle": "DVC und Git – Trainingsdaten reproduzierbar zurückholen",
+    "intro": [
+      "Eine Git-Marke kann zum richtigen DVC-Zeiger führen, während der eigentliche Dateiinhalt im Datenspeicher fehlt. Die Wiederholbarkeit zeigt sich erst in einer frischen Kopie.",
+      "Im Kurs sicherst du zwei Datenstände, holst die ältere Fassung zurück und wiederholst eine fachliche Prüfstufe mit den wiederhergestellten Bytes."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-datenstand",
+        "title": "Git-Marke und DVC-Zeiger zuordnen",
+        "copy": "Halte Versionsname, Datenobjekt und erwartete Dateiprüfsumme zusammen fest."
+      },
+      {
+        "anchor": "kursabschnitt-rueckholen",
+        "title": "Fassung in frischem Klon abrufen",
+        "copy": "Prüfe die Datenablage unabhängig von einem schon vorhandenen lokalen Cache."
+      },
+      {
+        "anchor": "kursabschnitt-abnahme",
+        "title": "Prüfsumme und Folgeschritt wiederholen",
+        "copy": "Vergleiche die gezogene Datei mit dem Referenzwert und führe den vorgesehenen Datencheck aus."
+      }
+    ],
+    "requirements": [
+      "Git- und Terminalgrundlagen, lokale Installationen von Git, DVC und Python sowie ein Texteditor."
+    ],
+    "practice": {
+      "title": "Welcher Datenstand wurde tatsächlich zurückgeholt?",
+      "brief": "A und B sind Kurzbezeichnungen für vollständige Prüfsummen in diesem fiktiven Protokoll.",
+      "input": "Git-Marke v1: Zeiger P1, erwartete Prüfsumme A, 120 Datenzeilen.\nGit-Marke v2: Zeiger P2, erwartete Prüfsumme B, 140 Zeilen.\nFrischer Klon mit v1: Zeiger P1; die vorhandene CSV hat Prüfsumme B und 140 Zeilen.",
+      "steps": [
+        "Vergleiche die Marke und den Zeiger mit dem Sollstand.",
+        "Prüfe die tatsächlich vorhandene Datei.",
+        "Entscheide, welche Fassung für den nächsten fachlichen Test verwendet werden darf."
+      ],
+      "result": "Der Zeiger passt, die Datei ist v2. Lade die mit P1 referenzierte Datei und bestätige Prüfsumme A und 120 Zeilen vor dem Test.",
+      "extension": {
+        "task": "Der Abruf von P1 meldet, dass das Objekt im Datenspeicher fehlt. Darf v1 als wiederhergestellt gelten?",
+        "check": "Nein. Stelle das fehlende Objekt aus einer belegten Sicherung bereit und wiederhole Abruf, Prüfsumme und Fachtest."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wieso reicht der DVC-Zeiger allein nicht aus?",
+        "answer": "Er bezeichnet den erwarteten Inhalt. Erst der Abruf mit anschließender Prüfsumme belegt, dass die Daten vollständig vorliegen."
+      },
+      {
+        "question": "Was gehört zur Übergabe?",
+        "answer": "Git-Marke, Datenobjekt, Dateiprüfsumme und ein ausführbarer Folgetest."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 40
+  },
+  "ki-wahrscheinlichkeiten-kalibrieren-und-zweifel-anzeigen": {
+    "seoTitle": "KI-Wahrscheinlichkeiten kalibrieren und Zweifel anzeigen",
+    "intro": [
+      "Eine hohe ausgegebene Wahrscheinlichkeit wirkt präzise. Ob sie als Konfidenz brauchbar ist, lässt sich erst mit den beobachteten Fällen vergleichen.",
+      "Im Kurs trennst du Daten für Training, Kalibrierung, Regelauswahl und Test. Die gewählte Schwelle wird auf unbekannten Fällen erneut geprüft."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-anteile",
+        "title": "Wahrscheinlichkeit und Wirklichkeit abgleichen",
+        "copy": "Vergleiche Vorhersagegruppen mit beobachteten Anteilen und ihren Fallzahlen."
+      },
+      {
+        "anchor": "kursabschnitt-kalibrierung",
+        "title": "Datenstände und Gütemaße trennen",
+        "copy": "Beurteile Kalibrierung und Güte auf geeigneten getrennten Beständen."
+      },
+      {
+        "anchor": "kursabschnitt-schwelle",
+        "title": "Rückfragegrenze unabhängig prüfen",
+        "copy": "Berechne Abdeckung und Fehler unter den weitergegebenen Fällen."
+      }
+    ],
+    "requirements": [
+      "Python, NumPy, SciPy und scikit-learn. Grundkenntnisse in Prozentrechnung und Klassifikation helfen."
+    ],
+    "practice": {
+      "title": "Welche Schwelle erfüllt beide Abnahmevorgaben?",
+      "brief": "Die fiktive Regel verlangt mindestens 50 % Abdeckung und höchstens 5 % Fehler bei den angenommenen Fällen.",
+      "input": "100 voneinander unabhängige Prüffälle.\nSchwelle 0,70: 80 Fälle angenommen, 6 Fehler.\nSchwelle 0,85: 60 Fälle angenommen, 3 Fehler.\nSchwelle 0,95: 30 Fälle angenommen, 0 Fehler.",
+      "steps": [
+        "Berechne für jede Regel die Abdeckung.",
+        "Teile die Fehlerzahl durch die angenommene Fallzahl.",
+        "Wähle die Regel, die beide Grenzen erfüllt."
+      ],
+      "result": "0,85 erfüllt 60 % Abdeckung und genau 5 % Fehler. 0,70 hat 7,5 % Fehler, 0,95 deckt nur 30 % ab.",
+      "extension": {
+        "task": "Unter 0,85 tritt ein vierter Fehler auf, ohne dass sich die Fallzahl ändert. Was ergibt die Prüfung?",
+        "check": "Die Fehlerquote steigt auf rund 6,67 %. Damit erfüllt keine der drei Schwellen beide Vorgaben."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was bedeutet Abdeckung?",
+        "answer": "Der Anteil aller Prüffälle, die unter der festen Regel direkt weitergegeben werden."
+      },
+      {
+        "question": "Warum die Schwelle getrennt auswählen und testen?",
+        "answer": "Eine auf denselben Fällen optimierte Schwelle kann besser aussehen als bei neuen Fällen."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 47
+  },
+  "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen": {
+    "seoTitle": "Datenverschiebungen erkennen und KI-Modelle neu prüfen",
+    "intro": [
+      "Ein Alarm zu veränderten Eingabewerten sagt zunächst etwas über die Eingaben. Ob das Modell weiter zuverlässig arbeitet, hat eine eigene Beleggrundlage.",
+      "Im Kurs vergleichst du Datenfenster und die Abdeckung fachlich bestätigter Ergebnisse. Ein Sensorfehler und eine saisonale Verschiebung bekommen unterschiedliche Reaktionen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-fenster",
+        "title": "Referenz und Zeitfenster festlegen",
+        "copy": "Halte Referenzbestand, Folgefenster und Modellstand nachvollziehbar fest."
+      },
+      {
+        "anchor": "kursabschnitt-messwerte",
+        "title": "Verteilungen und Sensorhinweise prüfen",
+        "copy": "Beurteile Verschiebungen anhand von Messwerten, Fallzahl und möglicher Datenerhebung."
+      },
+      {
+        "anchor": "kursabschnitt-leistung",
+        "title": "Fachliche Befunde gesondert auswerten",
+        "copy": "Trenne beobachtete Leistung, offene Rückmeldungen und nachweisliche Modelländerung."
+      }
+    ],
+    "requirements": [
+      "Python- und Terminalgrundlagen, NumPy, SciPy und scikit-learn sowie einfache Diagramme und Kennzahlen lesen."
+    ],
+    "practice": {
+      "title": "Was belegt der Eingabealarm für Fenster W2?",
+      "brief": "Ein fiktives Modell bewertet Lieferchargen. Die Genauigkeit darf erst ab 80 bestätigten Fällen je Fenster bewertet werden.",
+      "input": "W1: 95 von 100 bestätigt, davon 88 richtig.\nW2: Sensorwerte deutlich verschoben, erst 12 von 100 fachlich bestätigt, davon 10 richtig.\nDas Modell wurde zwischen W1 und W2 nicht geändert.",
+      "steps": [
+        "Unterscheide Eingabesignal und fachliches Ergebnis.",
+        "Vergleiche die Befundabdeckung mit der Schwelle.",
+        "Formuliere eine Maßnahme, die der Nachweis bereits trägt."
+      ],
+      "result": "W2 belegt eine Eingabeverschiebung. Für die vereinbarte Leistungsbewertung fehlen Befunde. Sensor und Datenquelle prüfen und fachliche Rückmeldungen abwarten.",
+      "extension": {
+        "task": "W2 erreicht 90 bestätigte Fälle, davon 65 richtig. Was darfst du jetzt vergleichen?",
+        "check": "Die Abdeckung erfüllt die Vorgabe. Etwa 72,2 % stehen den etwa 92,6 % in W1 gegenüber; die Ursache ist separat zu prüfen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Belegt Datenverschiebung automatisch einen Modellfehler?",
+        "answer": "Sie belegt eine Veränderung der Eingaben. Für die Leistung ist eine geeignete fachliche Referenz nötig."
+      },
+      {
+        "question": "Welche Zahl gehört neben die Fehlerquote?",
+        "answer": "Die Zahl bestätigter Fälle und die Gesamtzahl, damit die Abdeckung nachvollziehbar ist."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 47
+  },
+  "ki-entscheidungen-erklaren-merkmalswichtigkeit-prufen": {
+    "seoTitle": "KI-Entscheidungen erklären – Merkmalswichtigkeit prüfen",
+    "intro": [
+      "Ein auffälliges Merkmal kann eine spätere Entscheidung verraten. Eine gute gemessene Quote hilft wenig, wenn dieses Merkmal im Betrieb noch nicht vorliegt.",
+      "Im Kurs misst du die Wirkung auf einem getrennten Test und wiederholst den Vergleich mit einem Modell aus verfügbaren Eingaben."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-herkunft",
+        "title": "Herkunft und Zeitpunkt prüfen",
+        "copy": "Dokumentiere für jedes Merkmal, wann und durch welche Rolle es entsteht."
+      },
+      {
+        "anchor": "kursabschnitt-messung",
+        "title": "Permutationswichtigkeit messen",
+        "copy": "Vergleiche wiederholte Änderungen der Prüfleistung und halte Streuung sowie Vergleichsstand fest."
+      },
+      {
+        "anchor": "kursabschnitt-gegenfall",
+        "title": "Modell ohne späte Eingabe prüfen",
+        "copy": "Vergleiche eine neue Modellfassung und einen fachlichen Einzelfall auf demselben Testbestand."
+      }
+    ],
+    "requirements": [
+      "Python, NumPy und scikit-learn; Grundkenntnisse zu tabellarischen Merkmalen und binären Entscheidungen."
+    ],
+    "practice": {
+      "title": "Welches Merkmal darf trotz guter Trefferquote nicht in den Annahmetest?",
+      "brief": "Ein fiktives Modell soll Schäden bei Eingang vorhersagen.",
+      "input": "Messwert und Produkttyp liegen bei Eingang vor.\nDer spätere Ablagecode entsteht erst nach der Reparaturentscheidung.\nMit allen Spalten: ausgewogene Trefferquote 0,95. Ablagecode bei Permutation: −0,22. Ohne Ablagecode neu trainiert: 0,74.",
+      "steps": [
+        "Bestimme den Entscheidungszeitpunkt.",
+        "Prüfe die Verfügbarkeit der stark wirkenden Spalte.",
+        "Wähle den fachlich zulässigen Vergleichsstand."
+      ],
+      "result": "Der Ablagecode ist bei Eingang nicht verfügbar. Für den Betrieb ist der Test des Modells ohne diese Spalte mit 0,74 maßgeblich.",
+      "extension": {
+        "task": "Ein früher Tickettyp ersetzt den Ablagecode. Darf er allein aufgrund des Namens freigegeben werden?",
+        "check": "Nein. Belege, dass der Typ vor Eingang in die Entscheidung vorliegt und weder direkt noch indirekt das spätere Ergebnis enthält."
+      }
+    },
+    "faq": [
+      {
+        "question": "Ist die gemessene Wichtigkeit ein Kausalnachweis?",
+        "answer": "Sie beschreibt, wie sich die Vorhersagen bei einer kontrollierten Störung der Spalte ändern."
+      },
+      {
+        "question": "Warum sind Wiederholungen sinnvoll?",
+        "answer": "Sie zeigen, ob der beobachtete Leistungsunterschied stabil ist oder von einer einzelnen Permutation abhängt."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 47
+  },
+  "yolo-lokal-objekte-finden-und-fehlalarme-prufen": {
+    "seoTitle": "YOLO lokal – Objekte finden und Fehlalarme prüfen",
+    "intro": [
+      "Auch ein Kasten mit hoher Modellkonfidenz kann fachlich falsch sein. Referenzklasse und räumliche Überlappung machen die Entscheidung überprüfbar.",
+      "Im Kurs führst du YOLOX-Nano lokal aus und belegst einen ausgewählten Mindestwert mit einem getrennten Foto."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-referenz",
+        "title": "Objekte am Original markieren",
+        "copy": "Lege die Referenzklasse und Lage jedes relevanten Gegenstands fest."
+      },
+      {
+        "anchor": "kursabschnitt-zuordnung",
+        "title": "Funde nach Klasse und Überlappung prüfen",
+        "copy": "Unterscheide bestätigte Treffer, zusätzliche Kästen und fehlende Gegenstände."
+      },
+      {
+        "anchor": "kursabschnitt-schwelle",
+        "title": "Mindestwert auf neuem Foto abnehmen",
+        "copy": "Wähle eine Schwelle auf vorbereiteten Motiven und prüfe sie auf einem getrennten Beispiel."
+      }
+    ],
+    "requirements": [
+      "Python- und Terminalgrundlagen, NumPy, ONNX Runtime und Pillow. Die Pakete und das Modell werden einmalig geladen."
+    ],
+    "practice": {
+      "title": "Wie viele Treffer bleiben bei einer Schwelle von 0,50?",
+      "brief": "Ein fiktives Foto enthält zwei Referenzobjekte. Ein Treffer braucht passende Klasse und mindestens 0,50 räumliche Überlappung.",
+      "input": "Fund A: passende Klasse, 0,73 Überlappung mit Objekt 1, Konfidenz 0,62.\nFund B: passende Klasse, 0,42 Überlappung mit Objekt 2, Konfidenz 0,87.\nFund C: passende Klasse, 0,67 Überlappung mit Objekt 2, Konfidenz 0,45.",
+      "steps": [
+        "Filtere nach Konfidenz.",
+        "Prüfe die Überlappung der verbleibenden Funde.",
+        "Zähle Treffer, Fehlalarm und fehlendes Objekt."
+      ],
+      "result": "Bei 0,50 bleibt A ein Treffer. B ist ein Fehlalarm und Objekt 2 bleibt unentdeckt. C fällt an der Konfidenzgrenze heraus.",
+      "extension": {
+        "task": "Die Konfidenzschwelle sinkt auf 0,45. Welche Zählung ergibt sich auf diesem Foto?",
+        "check": "C wird zugelassen und trifft Objekt 2. Es gibt zwei Treffer, einen Fehlalarm und kein fehlendes Objekt."
+      }
+    },
+    "faq": [
+      {
+        "question": "Ist Konfidenz dasselbe wie räumliche Überlappung?",
+        "answer": "Konfidenz ist die Modellbewertung des Fundes. Die Überlappung vergleicht den Kasten mit einer fachlichen Referenz."
+      },
+      {
+        "question": "Warum verwende ich ein separates Foto?",
+        "answer": "Damit die Schwelle an einem Bild geprüft wird, das bei ihrer Auswahl noch nicht berücksichtigt wurde."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 46
+  },
+  "ki-modelle-mit-onnx-in-zwei-laufzeitumgebungen-prufen": {
+    "seoTitle": "KI-Modelle mit ONNX in zwei Laufzeitumgebungen prüfen",
+    "intro": [
+      "Fast gleiche Wahrscheinlichkeiten können auf unterschiedlichen Seiten einer Entscheidungsschwelle liegen. Deshalb braucht eine Freigabe zwei unabhängige Kriterien.",
+      "Im Kurs speicherst du ein Modell und überprüfst sein Eingabeformat, seine Wahrscheinlichkeiten und die abgegebene Klasse unter zwei Laufzeiten."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-vertrag",
+        "title": "Eingabe- und Ausgabevertrag prüfen",
+        "copy": "Halte Modellstand, Datentyp und Merkmalsreihenfolge fest."
+      },
+      {
+        "anchor": "kursabschnitt-laufzeiten",
+        "title": "Identische Eingaben wiederholen",
+        "copy": "Führe dieselbe exportierte Datei in beiden Laufzeiten mit demselben Eingabebestand aus."
+      },
+      {
+        "anchor": "kursabschnitt-abnahme",
+        "title": "Numerische und fachliche Gleichheit trennen",
+        "copy": "Vergleiche absolute Toleranz und exakte Übereinstimmung der abgegebenen Klasse."
+      }
+    ],
+    "requirements": [
+      "Python- und Terminalgrundlagen, NumPy, ONNX und ONNX Runtime. Du solltest Zahlen in Tabellen vergleichen können."
+    ],
+    "practice": {
+      "title": "Bestehen beide ONNX-Ausgaben die Abnahme?",
+      "brief": "Ein fiktives Beispiel nutzt dieselbe Modellversion und Float32-Eingabe. Klassenregel: positiv ab 0,500; maximale Abweichung 0,002.",
+      "input": "Fall P: Laufzeit A 0,561 und Laufzeit B 0,560.\nFall Q: Laufzeit A 0,501 und Laufzeit B 0,499.",
+      "steps": [
+        "Berechne je Fall den absoluten Unterschied.",
+        "Bestimme die Klasse je Laufzeit laut Schwelle.",
+        "Beurteile beide Abnahmekriterien."
+      ],
+      "result": "P besteht beide Kriterien. Q hält mit 0,002 die numerische Grenze ein, wechselt aber die Klasse und scheitert fachlich.",
+      "extension": {
+        "task": "Bei Q meldet B nun 0,500. Besteht Q?",
+        "check": "Ja. Beide Werte sind positiv eingestuft und der Unterschied von 0,001 liegt innerhalb der Toleranz."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum muss die Merkmalsreihenfolge identisch sein?",
+        "answer": "Sonst verarbeitet das Modell Werte an anderen Positionen und die beiden Läufe sind fachlich nicht vergleichbar."
+      },
+      {
+        "question": "Was heißt exakte Klassenübereinstimmung?",
+        "answer": "Beide Umgebungen müssen für denselben Fall dieselbe Entscheidung liefern, auch bei erlaubter numerischer Rundung."
+      }
+    ],
+    "lessonCount": 28,
+    "durationMinutes": 55
+  },
+  "mit-codex-alte-app-einstellungen-sicher-ubernehmen": {
+    "seoTitle": "Mit Codex alte App-Einstellungen sicher übernehmen",
+    "intro": [
+      "Eine Übernahme kann beim ersten Start gut aussehen und beim nächsten Start selbst die neuere Einstellung überschreiben. Geprüft wird deshalb der gespeicherte Stand über mehrere Starts.",
+      "Im Kurs legst du Typen und Vorgaben fest, erhältst zusätzliche Felder und prüfst, wie sich die Anwendung bei einer Schreibstörung verhält."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-vertrag",
+        "title": "Alte und neue Regeln festhalten",
+        "copy": "Bestimme gültige Werte, Vorgaben und zusätzliche Felder, die erhalten bleiben müssen."
+      },
+      {
+        "anchor": "kursabschnitt-migration",
+        "title": "Zielstand getrennt anlegen",
+        "copy": "Übernimm bestätigte Angaben in eine versionierte Datei und bewahre die Quelle."
+      },
+      {
+        "anchor": "kursabschnitt-start",
+        "title": "Neustart und Störfall prüfen",
+        "copy": "Vergleiche das tatsächlich gespeicherte Ziel nach erneutem Start und kontrolliertem Schreibfehler."
+      }
+    ],
+    "requirements": [
+      "Python-, JSON- und Terminalgrundlagen. Für einen eigenen KI-Prüfauftrag brauchst du einen Codex-Zugang."
+    ],
+    "practice": {
+      "title": "Welche Einstellung muss beim zweiten Start erhalten bleiben?",
+      "brief": "Eine fiktive App übernimmt Einstellungen aus v1 und schreibt genau einmal eine gültige v2. Nach erfolgreicher Übernahme gilt v2.",
+      "input": "v1: thema=dunkel, schrift=16, akzent=kupfer.\nRegel: schrift ist ganzzahlig zwischen 12 und 24; akzent bleibt erhalten.\nNach erster Migration ändert die Nutzerin schrift in v2 auf 20. Die alte v1 bleibt unverändert.",
+      "steps": [
+        "Leite v2 beim ersten Start fachlich ab.",
+        "Vergleiche v1 und die später bewusst geänderte v2.",
+        "Bestimme den erwarteten Wert nach dem Neustart."
+      ],
+      "result": "Zuerst übernimmt v2 dunkel, 16 und kupfer. Nach der Änderung bleibt beim Neustart in v2 der Wert 20 erhalten.",
+      "extension": {
+        "task": "v2 fehlt und der erste Schreibversuch schlägt fehl. Welcher Dateistand darf als erfolgreich gelten?",
+        "check": "Kein neuer Stand. Die ursprüngliche v1 bleibt erhalten; eine erfolglose Übernahme wird als solche angezeigt."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was prüfe ich bei zwei gleichzeitigen Starts?",
+        "answer": "Dass beide am Ende einen vollständigen gültigen Zielstand sehen und keine frühere Kopie eine neuere Auswahl überschreibt."
+      },
+      {
+        "question": "Warum die ursprüngliche Datei getrennt behalten?",
+        "answer": "Sie belegt den Ausgangsstand und ermöglicht eine neue Prüfung nach einem fehlgeschlagenen Versuch."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 53
+  },
+  "codex-und-sqlite-sicherungen-prufen-und-daten-zuruckholen": {
+    "seoTitle": "Codex und SQLite – Sicherungen prüfen und Daten zurückholen",
+    "intro": [
+      "Eine formal fehlerfreie Datenbank kann aus dem falschen Sicherungszeitpunkt stammen. Die Abnahme braucht deshalb technische und fachliche Nachweise.",
+      "Du vergleichst im Kurs eine Sicherungsdatei und ein getrenntes Rückspielziel. Bestandszahlen und Einzelbelege zeigen, ob der gewünschte Stand vorliegt."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-sicherung",
+        "title": "Referenzstand sichern",
+        "copy": "Erfasse Prüfsumme, Sollsummen und ausgewählte Datensätze für den gewünschten Zeitpunkt."
+      },
+      {
+        "anchor": "kursabschnitt-wiederherstellung",
+        "title": "In getrenntes Ziel zurückspielen",
+        "copy": "Halte Testziel, Betriebsdatei und Quelle klar unterscheidbar."
+      },
+      {
+        "anchor": "kursabschnitt-kontrolle",
+        "title": "Struktur und Fachwerte vergleichen",
+        "copy": "Prüfe Integrität, Fremdschlüssel und fachliche Sollwerte getrennt."
+      }
+    ],
+    "requirements": [
+      "Python und das Standardmodul sqlite3. Für einen eigenen KI-Prüfauftrag brauchst du einen Codex-Zugang."
+    ],
+    "practice": {
+      "title": "Warum ist die Rücksicherung trotz intakter Datenbank offen?",
+      "brief": "Ein fiktives Vereinsarchiv soll auf den Abendstand zurückgesetzt werden. Die Probe erfolgt in einem separaten Ordner.",
+      "input": "Soll: 41 Buchungen, Summe 1.250 €, Buchung B41 vorhanden.\nRückspielziel: SQLite-Integritätscheck ok, keine Fremdschlüsselfehler.\nGezählt: 40 Buchungen, Summe 1.200 €, B41 fehlt.",
+      "steps": [
+        "Ordne die technischen Befunde ein.",
+        "Vergleiche Anzahl, Summe und Einzelbeleg mit dem Soll.",
+        "Leite daraus den nächsten vorsichtigen Schritt ab."
+      ],
+      "result": "Technikprüfung bestanden. Der fachliche Stand fehlt um eine Buchung und 50 €. Den richtigen Sicherungsstand belegen und in ein separates Ziel erneut zurückspielen.",
+      "extension": {
+        "task": "Ein weiterer Stand hat 41 Buchungen und 1.250 €, enthält aber B42 statt B41. Ist er bestätigt?",
+        "check": "Nein. Anzahl und Summe passen, der geforderte Einzelbeleg fehlt weiterhin."
+      }
+    },
+    "faq": [
+      {
+        "question": "Ersetzt der Integritätscheck die fachliche Kontrolle?",
+        "answer": "Er prüft die Struktur. Der Fachvergleich klärt, ob die richtige Datenfassung zurückgespielt wurde."
+      },
+      {
+        "question": "Warum ein separates Ziel verwenden?",
+        "answer": "Die Rücksicherung bleibt überprüfbar, ohne dass sie den laufenden Datenbestand überschreibt."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 55
+  },
+  "codex-software-stucklisten-aus-abhangigkeiten-bauen": {
+    "seoTitle": "Codex – Software-Stücklisten aus Abhängigkeiten bauen",
+    "intro": [
+      "Eine Stückliste kann ihr Format korrekt erfüllen und trotzdem ein transitives Paket auslassen. Eine unabhängige Prüfung beginnt am aufgelösten Paketpfad.",
+      "Im Kurs verfolgst du direkte und indirekte Abhängigkeiten im Lockfile und bestätigst Komponenten, Versionen und Verweise getrennt."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-pfade",
+        "title": "Produktive Bezugsketten lesen",
+        "copy": "Unterscheide direkte Komponenten, transitive Pakete und reine Entwicklungswerkzeuge."
+      },
+      {
+        "anchor": "kursabschnitt-stueckliste",
+        "title": "Komponenten und Verweise erfassen",
+        "copy": "Leite CycloneDX-Einträge aus den tatsächlich installierten Paketpfaden ab."
+      },
+      {
+        "anchor": "kursabschnitt-abnahme",
+        "title": "Schema und Vollständigkeit prüfen",
+        "copy": "Vergleiche die fertige Liste mit einem unabhängig festgehaltenen Produktivgraphen."
+      }
+    ],
+    "requirements": [
+      "Grundlagen in JavaScript oder Python und im Terminal, Node.js mit npm und Python. Eigene Codex-Aufträge brauchen einen Zugang."
+    ],
+    "practice": {
+      "title": "Welches Paket fehlt in der Stückliste?",
+      "brief": "Die fiktive Stückliste soll genau die produktiven npm-Pakete der App enthalten.",
+      "input": "App hängt produktiv von parser@2 ab.\nparser@2 benötigt token@1.\nfixture@3 wird nur in der Entwicklung installiert.\nStückliste ist formal gültig und führt nur parser@2 auf.",
+      "steps": [
+        "Verfolge den Produktivgraphen ab der App.",
+        "Vergleiche die Paketversionen mit der Stückliste.",
+        "Benenne den fehlenden Eintrag und seine Verbindung."
+      ],
+      "result": "token@1 und der Verweis von parser@2 darauf fehlen. fixture@3 liegt außerhalb des Produktivumfangs.",
+      "extension": {
+        "task": "Die App verwendet zusätzlich token@2 direkt. Was muss nachgetragen werden?",
+        "check": "token@2 als eigene Komponente und direkte Abhängigkeit der App. token@1 bleibt als Abhängigkeit von parser@2 erhalten."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum die aufgelöste Version prüfen?",
+        "answer": "Ein Paketname kann an mehreren Stellen in verschiedenen Versionen vorkommen."
+      },
+      {
+        "question": "Wofür ist eine unabhängige Graphprüfung gut?",
+        "answer": "Sie erkennt ausgelassene Komponenten und Beziehungen, die eine reine Schemaprüfung nicht findet."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 56
+  },
+  "langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen": {
+    "seoTitle": "LangGraph – KI-Rollen parallel ausführen und abgleichen",
+    "intro": [
+      "Zwei strukturierte Modellantworten können sich widersprechen oder zu unterschiedlichen Zeitpunkten ankommen. Der gemeinsame Ausgang muss auf beide Befunde warten.",
+      "Im Kurs legst du fachliche Grenzen für jede Rolle fest und prüfst Einigkeit, Widerspruch sowie einen fehlenden Befund als getrennte Fälle."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-rollen",
+        "title": "Aufträge und Felder trennen",
+        "copy": "Bestimme je Rolle Eingaben, Ausgabefelder und fachlich zulässige Werte."
+      },
+      {
+        "anchor": "kursabschnitt-zusammenfuehrung",
+        "title": "Auf beide Prüfungen warten",
+        "copy": "Vergleiche die Laufzeiten und verarbeite eine Entscheidung erst nach beiden Befunden."
+      },
+      {
+        "anchor": "kursabschnitt-konflikt",
+        "title": "Widersprüche und Ausfälle prüfen",
+        "copy": "Leite einen eindeutigen Status für Freigabe, Klärung und fehlende Ergebnisse ab."
+      }
+    ],
+    "requirements": [
+      "Python und LangGraph lokal. Für die Modellläufe brauchst du ein lokal installiertes Ollama-Chatmodell."
+    ],
+    "practice": {
+      "title": "Was meldet der Ablauf bei zwei unterschiedlichen Vorschlägen?",
+      "brief": "Eine fiktive Versandplanung prüft Kapazität und Termin. Freigabe verlangt einen gemeinsamen bestätigten Vorschlag.",
+      "input": "Rolle Kapazität empfiehlt Dienstag mit 20 Einheiten.\nRolle Termin empfiehlt Mittwoch mit 20 Einheiten.\nBeide Antworten sind vollständig und die Einzelwerte erlaubt.",
+      "steps": [
+        "Prüfe, ob beide Rollen geantwortet haben.",
+        "Vergleiche den vorgeschlagenen Tag und die Menge.",
+        "Ordne den gemeinsamen Status ein."
+      ],
+      "result": "Beide Befunde sind einzeln gültig, die Tage widersprechen sich. Der Status lautet Klärung, ohne freigegebenen Termin.",
+      "extension": {
+        "task": "Die Terminrolle antwortet gar nicht. Welcher Status ist passender?",
+        "check": "Prüfung unvollständig. Es liegt kein nachweislicher Widerspruch vor, und eine Freigabe bleibt offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was gehört in ein gemeinsames Ergebnis?",
+        "answer": "Ergebnisse beider Rollen, Vergleich der Entscheidung und Grund des gemeinsamen Status."
+      },
+      {
+        "question": "Was zeigt Parallelität?",
+        "answer": "Überlappende Laufzeiten der Knoten. Die Zusammenführung startet fachlich erst mit den erforderlichen Befunden."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 54
+  },
+  "codex-unzuverlassige-browsertests-eingrenzen-und-beheben": {
+    "seoTitle": "Codex – unzuverlässige Browsertests eingrenzen und beheben",
+    "intro": [
+      "Ein UI-Test kann vor einer korrekten Antwort scheitern oder bei zu langer Wartezeit einen echten Fehler verdecken.",
+      "Im Kurs grenzt du den Codex-Prüfauftrag ein, wartest auf den erwarteten Browserzustand und testest die vereinbarte Zeitgrenze separat."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-nachstellen",
+        "title": "Zwei Antwortzeiten kontrolliert nachstellen",
+        "copy": "Halte Eingabe und Solltext gleich und variiere ausschließlich die Antwortzeit."
+      },
+      {
+        "anchor": "kursabschnitt-warten",
+        "title": "Sichtbaren Zustand gezielt abwarten",
+        "copy": "Prüfe auf den vereinbarten Text, soweit die abgemachte Zeitgrenze noch nicht erreicht ist."
+      },
+      {
+        "anchor": "kursabschnitt-grenze",
+        "title": "Zeitgrenze und Fehlerfälle testen",
+        "copy": "Teste mit einer kontrollierten Uhr kurz vor und genau auf der Grenze."
+      }
+    ],
+    "requirements": [
+      "JavaScript, Node.js, Playwright und Terminalgrundlagen. Eigene Codex-Aufträge brauchen einen Zugang."
+    ],
+    "practice": {
+      "title": "Welche Browserläufe dürfen als erfolgreich gelten?",
+      "brief": "In einem fiktiven Formular soll „Gespeichert“ strikt vor 1.000 ms sichtbar sein.",
+      "input": "Lauf A: Text erscheint nach 300 ms.\nLauf B: nach 760 ms.\nLauf C: nach exakt 1.000 ms.\nAlter Test prüft immer nach 500 ms.",
+      "steps": [
+        "Bewerte die drei Läufe nach dem bisherigen Test.",
+        "Wende die fachliche Frist auf jeden Lauf an.",
+        "Bestimme, worauf der neue Test warten soll."
+      ],
+      "result": "A und B erfüllen die Frist. C erreicht die Grenze zu spät. Eine begrenzte Zustandsprüfung akzeptiert A und B und meldet C als Fehler.",
+      "extension": {
+        "task": "In einem vierten Lauf erscheint bei 400 ms „Fehler“ und kein Erfolgstext. Wie muss der Test reagieren?",
+        "check": "Der vorgesehene Erfolgstext fehlt. Der Test muss scheitern und den sichtbaren Fehlerstatus nachvollziehbar machen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum wird eine feste Pause leicht unzuverlässig?",
+        "answer": "Eine Pause nimmt eine Verzögerung an. Eine Zustandsprüfung wartet auf den konkret erwarteten Browserbefund."
+      },
+      {
+        "question": "Wann braucht es eine kontrollierte Uhr?",
+        "answer": "Bei einer ausdrücklich definierten Zeitgrenze, die auf realen Geräten reproduzierbar nachgeprüft werden soll."
+      }
+    ],
+    "lessonCount": 33,
+    "durationMinutes": 75
+  },
+  "ollama-im-browser-antworten-anzeigen-und-abbrechen": {
+    "seoTitle": "Ollama im Browser – Antworten anzeigen und abbrechen",
+    "intro": [
+      "Ein Netzwerkblock kann mitten in einem Zeichen oder einer JSON-Zeile enden. Beim Abbruch muss außerdem klar bleiben, zu welcher Anfrage ein später Block gehört.",
+      "Im Kurs verfolgst du die Antwort bis zur Oberfläche. Die fertige App zeigt empfangenen Text mit einem eindeutigen Status und behandelt alte Meldungen getrennt."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-antwortstrom",
+        "title": "Vollständige Meldungen aus Blöcken lesen",
+        "copy": "Verarbeite geteilte Zeichen und JSON-Zeilen erst mit vollständig gelesenen Daten."
+      },
+      {
+        "anchor": "kursabschnitt-abbruch",
+        "title": "Laufende Antwort gezielt abbrechen",
+        "copy": "Erhalte den bereits bestätigten Teiltext und kennzeichne den Abbruch sichtbar."
+      },
+      {
+        "anchor": "kursabschnitt-anfragen",
+        "title": "Alte und neue Anfrage trennen",
+        "copy": "Ordne jeden Block einer Kennung zu und prüfe einen verspäteten Block nach dem Neustart."
+      }
+    ],
+    "requirements": [
+      "JavaScript, HTML, Terminalgrundlagen, Node.js und lokales Ollama mit einem Chatmodell."
+    ],
+    "practice": {
+      "title": "Welchen Text darf Anfrage B anzeigen?",
+      "brief": "Der fiktive Browser zeigt jeweils nur die aktive Anfrage.",
+      "input": "A beginnt und liefert „Erster“. A wird abgebrochen.\nB beginnt und liefert „Zweiter“.\nVerspätet trifft für A der Block „ Teil“ ein.\nDanach liefert B „ Versuch“ und meldet Abschluss.",
+      "steps": [
+        "Ordne jeden Block seiner Anfrage zu.",
+        "Bestimme, welcher verspätete Block verworfen wird.",
+        "Schreibe erwarteten Text und Status für B auf."
+      ],
+      "result": "B zeigt „Zweiter Versuch“ mit abgeschlossenem Status. „ Teil“ gehört zur abgebrochenen Anfrage A und darf B nicht verändern.",
+      "extension": {
+        "task": "B endet mit einem Fehler nach „Zweiter“. Was zeigt eine nachvollziehbare Oberfläche?",
+        "check": "Den bereits empfangenen Text „Zweiter“ mit Fehlerstatus. Sie kennzeichnet ihn als unvollständige Antwort."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum erst ganze JSON-Zeilen auswerten?",
+        "answer": "Netzwerkblöcke können eine Zeile in beliebige Teile zerlegen. Der Parser braucht vollständige Meldungen."
+      },
+      {
+        "question": "Was hält eine späte Antwort von der neuen Anfrage fern?",
+        "answer": "Die eindeutige Zuordnung jedes Blocks zur noch gültigen Anfragekennung."
+      }
+    ],
+    "lessonCount": 30,
+    "durationMinutes": 87
+  },
+  "codex-neue-funktionen-schrittweise-einschalten": {
+    "seoTitle": "Codex – neue Funktionen schrittweise einschalten",
+    "intro": [
+      "Eine prozentuale Freigabe sollte beim Erweitern die schon erreichbare Gruppe erhalten. Die Rücknahme muss zusätzlich den gewünschten Betriebszustand nachvollziehbar herstellen.",
+      "Im Kurs beobachtest du die Anwendung mit festen Prüfidentitäten und belegst die Freigaberegel an konkreten Geräten."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-regel",
+        "title": "Stufen und Ausnahmen festlegen",
+        "copy": "Lege interne Gruppe, Prozentzuordnung und sicheren Ausgang fest."
+      },
+      {
+        "anchor": "kursabschnitt-gruppe",
+        "title": "Erweiterung an festen Kennungen prüfen",
+        "copy": "Ordne identische Kennungen wiederholt zu und vergleiche die Gruppenmengen."
+      },
+      {
+        "anchor": "kursabschnitt-ruecknahme",
+        "title": "Fehlkonfiguration und Rücknahme abnehmen",
+        "copy": "Prüfe in einem Teststand, wie sich die Ansicht bei ungültigem Stand und Deaktivierung verhält."
+      }
+    ],
+    "requirements": [
+      "Grundlagen in JavaScript oder Node.js; im Kurs läuft Node.js 24. Eigene Codex-Aufträge brauchen einen Zugang."
+    ],
+    "practice": {
+      "title": "Welche Kioske bleiben nach der Erweiterung freigeschaltet?",
+      "brief": "Ein fiktiver Pilot nutzt eine stabile Zahl von 0 bis 99 je Kiosk. Freigabe gilt, wenn Zahl kleiner als der Prozentwert ist.",
+      "input": "Kiosk A: 09; B: 14; C: 24; D: 65.\nDie Pilotquote steigt von 10 % auf 25 %.\nInterne Freigaben sind in dieser Probe deaktiviert.",
+      "steps": [
+        "Bestimme die bisher freigegebene Gruppe.",
+        "Berechne die Gruppe nach der Erweiterung.",
+        "Prüfe, ob ein schon freigegebener Kiosk herausfällt."
+      ],
+      "result": "Vorher ist A freigeschaltet. Danach sind A, B und C freigeschaltet. D bleibt draußen und A bleibt im Pilot.",
+      "extension": {
+        "task": "Die Quote wird auf 0 % gesetzt. Welche Ansicht öffnet sich?",
+        "check": "Alle vier Kioske sehen den Ausgangszustand, weil interne Freigaben in dieser Probe deaktiviert sind."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum dieselben Testkennungen erneut verwenden?",
+        "answer": "Damit nachweisbar bleibt, ob sich die Zuordnung bei einer Erweiterung stabil verhält."
+      },
+      {
+        "question": "Was soll die Abnahme nach einer Rücknahme belegen?",
+        "answer": "Dass die sichtbare Funktion in der vorgesehenen Gruppe wieder ausgeschaltet ist und übrige Wege funktionieren."
+      }
+    ],
+    "lessonCount": 32,
+    "durationMinutes": 89
+  },
+  "n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen": {
+    "seoTitle": "n8n – Zeitpläne über Zeitzonen und Zeitumstellungen prüfen",
+    "intro": [
+      "Eine feste UTC-Uhrzeit und eine feste Ortszeit beschreiben unterschiedliche Anforderungen. Im Frühjahr können lokale Termine fehlen, im Herbst können sie doppelt erscheinen.",
+      "Im Kurs vergleichst du Ausführungsbelege mit erwarteter Uhrzeit und Offset. Die Regeln für Wiederholung und Nachholen werden separat erprobt."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-planung",
+        "title": "Ortszeit und UTC-Anker unterscheiden",
+        "copy": "Lege fest, welche Zeit für den fachlichen Auftrag maßgeblich ist."
+      },
+      {
+        "anchor": "kursabschnitt-kalender",
+        "title": "Fehlende und doppelte Ortszeit erproben",
+        "copy": "Prüfe beide Zeitumstellungen in einer isolierten n8n-Umgebung mit festen Kalenderdaten."
+      },
+      {
+        "anchor": "kursabschnitt-nachholen",
+        "title": "Versäumte Ausführung behandeln",
+        "copy": "Vergleiche bewusstes Auslassen mit einmaligem Nachholen anhand eindeutiger Terminbelege."
+      }
+    ],
+    "requirements": [
+      "n8n-Grundkenntnisse und eine separate lokale Installation. Für die Kalenderprobe brauchst du zusätzlich Node.js."
+    ],
+    "practice": {
+      "title": "Welcher Trigger ist für den Fachprozess eindeutig?",
+      "brief": "Ein fiktiver Bericht soll je Kalendertag höchstens einmal laufen. Am Herbsttag existiert 02:30 Uhr zweimal.",
+      "input": "Lauf A: 02:30 Ortszeit mit Offset +02:00.\nLauf B: 02:30 Ortszeit mit Offset +01:00.\nFachregel bei wiederholter Ortszeit: den zuerst erreichten der beiden Zeitpunkte wählen.",
+      "steps": [
+        "Rechne beide Zeitpunkte in UTC um.",
+        "Bestimme die zeitliche Reihenfolge.",
+        "Entscheide, welchen Termin der Prozess als Tageslauf zählt."
+      ],
+      "result": "A entspricht 00:30 UTC, B 01:30 UTC. A zählt als Tageslauf, B wird als zweiter Termin desselben Tages übersprungen.",
+      "extension": {
+        "task": "Am Frühjahrstag existiert 02:30 Uhr nicht. Die Fachregel verlangt einen Nachholtermin um 03:30 Ortszeit. Was überprüfst du?",
+        "check": "Einen einzigen Lauf um 03:30 Ortszeit mit Bezug zum versäumten Tageslauf. Das ist eine ausdrücklich festgelegte Regel für diese Übung."
+      }
+    },
+    "faq": [
+      {
+        "question": "Was gehört in einen Laufbeleg?",
+        "answer": "Geplanter lokaler Termin mit Zone, tatsächliche Startzeit mit Offset und eine eindeutige Terminkennung."
+      },
+      {
+        "question": "Ist ein fester UTC-Zeitpunkt für jeden Anwendungsfall passend?",
+        "answer": "Bei weltweit gleichzeitigem Start oft ja. Ein Geschäftsprozess mit fester lokaler Uhrzeit braucht die gewählte Zeitzone als Bezug."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 46
+  },
+  "ollama-antworten-fur-spatere-anfragen-zwischenspeichern": {
+    "seoTitle": "Ollama – Antworten für spätere Anfragen zwischenspeichern",
+    "intro": [
+      "Ein Cache kann veraltete Quellen überdecken oder eine Antwort aus einem anderen Bereich liefern. Der Schlüssel muss die fachlich relevanten Unterschiede abbilden.",
+      "Im Kurs belegst du einen Cache-Treffer am Modellaufrufzähler. Quellenwechsel, Verfallszeit und fehlgeschlagene Modellantworten werden einzeln geprüft."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-schluessel",
+        "title": "Relevante Eingaben in den Schlüssel aufnehmen",
+        "copy": "Halte Modellstand, Nachrichten, Quelle, Ausgabeoptionen und Bereich gemeinsam fest."
+      },
+      {
+        "anchor": "kursabschnitt-treffer",
+        "title": "Wiederverwendung am Zähler prüfen",
+        "copy": "Vergleiche eine gültig gespeicherte Antwort mit einem ersten und einem wiederholten Modellaufruf."
+      },
+      {
+        "anchor": "kursabschnitt-fehler",
+        "title": "Verfall und unvollständige Antwort abnehmen",
+        "copy": "Prüfe eine geänderte Quelle, einen abgelaufenen Eintrag und einen Fehler getrennt."
+      }
+    ],
+    "requirements": [
+      "Python ab 3.10, lokales Ollama und einmalig Internet für das Beispielmodell."
+    ],
+    "practice": {
+      "title": "Welche Anfrage darf die gespeicherte Antwort wiederverwenden?",
+      "brief": "Der fiktive Cache nutzt Frage, Modell, Bereich und Quellfassung. Alle Anfragen liegen innerhalb der Laufzeit.",
+      "input": "Gespeichert: Frage Q, Modell M, Bereich A, Quelle V1, vollständig.\nAnfrage 1: Q, M, A, V1.\nAnfrage 2: Q, M, A, V2.\nAnfrage 3: Q, M, B, V1.",
+      "steps": [
+        "Vergleiche alle Schlüsselbestandteile je Anfrage.",
+        "Unterscheide passenden Treffer und nötigen neuen Modellaufruf.",
+        "Ermittle die erwartete Zahl neuer Modellaufrufe."
+      ],
+      "result": "Anfrage 1 ist ein Cache-Treffer. 2 und 3 führen je zu einem neuen Modellaufruf, insgesamt zwei.",
+      "extension": {
+        "task": "Anfrage 2 bricht ab, bevor die Modellantwort vollständig vorliegt. Was passiert bei einer Wiederholung?",
+        "check": "Der unvollständige Stand wurde nicht gespeichert. Die Wiederholung startet einen neuen Modellaufruf."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum gehört die Quellfassung in den Schlüssel?",
+        "answer": "Ein Quellenwechsel kann die Antwort ändern, auch wenn die Fragestellung gleich bleibt."
+      },
+      {
+        "question": "Wie belege ich einen Cache-Treffer?",
+        "answer": "Vergleiche Schlüssel und Laufzeit und kontrolliere, dass der Modellaufrufzähler bei der Wiederholung unverändert bleibt."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 45
+  },
+  "mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen": {
+    "seoTitle": "Mit ChatGPT Marktrecherche betreiben und Quellen prüfen",
+    "intro": [
+      "Eine Quellenangabe kann seriös aussehen, obwohl Datenstand, Region oder Messgröße nicht zur Frage passen. Das fällt erst am Original auf.",
+      "Im Kurs belegst du den Marktbefund anhand öffentlicher Fundstellen, prüfst die Rechnung und markierst offen, welche regionale Aussage die Daten tragen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-frage",
+        "title": "Messfrage und Datenstand festlegen",
+        "copy": "Benenne Gebiet, Zeitraum und die zu messende Gruppe eindeutig."
+      },
+      {
+        "anchor": "kursabschnitt-fundstelle",
+        "title": "Originalquelle und Geltungsbereich prüfen",
+        "copy": "Halte Quelle, Fundstelle, Einheit und Veröffentlichungsstand fest."
+      },
+      {
+        "anchor": "kursabschnitt-anteil",
+        "title": "Marktanteile und Regionalbezug nachrechnen",
+        "copy": "Nutze den passenden Nenner und trenne bundesweite von regionalen Beobachtungen."
+      }
+    ],
+    "requirements": [
+      "Ein Browser und einfache Prozentrechnung. Ein ChatGPT-Zugang hilft bei eigenen Suchläufen."
+    ],
+    "practice": {
+      "title": "Welchen Anteil tragen die fiktiven Daten für Region R?",
+      "brief": "Die Fragestellung bezieht sich auf öffentliche Ladepunkte, nicht auf Verkehrsflächen oder Standorte.",
+      "input": "Region R, Stand Juni: 240 öffentliche Ladepunkte, davon 60 Schnellladepunkte.\nBund, Stand Juni: 8.000 Schnellladepunkte.\nChatGPT-Entwurf: „25 % aller deutschen Schnellladepunkte stehen in Region R.“",
+      "steps": [
+        "Berechne den Schnellladeanteil innerhalb von R.",
+        "Berechne den Anteil von R an bundesweiten Schnellladepunkten.",
+        "Formuliere beide Aussagen mit Gebiet und korrektem Nenner."
+      ],
+      "result": "In Region R sind 60 von 240 öffentlichen Ladepunkten schnell, also 25 %. R hat 60 von 8.000 bundesweiten Schnellladepunkten, also 0,75 %.",
+      "extension": {
+        "task": "Die Bundesquelle zählt Lade-Standorte, die regionale Quelle Ladepunkte. Darf der bundesweite Anteil berechnet werden?",
+        "check": "Nein. Die Einheiten unterscheiden sich. Suche Daten mit derselben Zähleinheit, bevor du einen Anteil ausweist."
+      }
+    },
+    "faq": [
+      {
+        "question": "Welche Angaben speichere ich zur Fundstelle?",
+        "answer": "Quelle, genaue Stelle, Zeitraum, Gebiet, Einheit und Abgrenzung."
+      },
+      {
+        "question": "Woran erkenne ich eine zu weit gehende Folgerung?",
+        "answer": "Daran, dass die Aussage eine Region, einen Zeitraum oder eine Zielgruppe betrifft, die die Quelle nicht abdeckt."
+      }
+    ],
+    "lessonCount": 24,
+    "durationMinutes": 47
+  },
+  "chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort": {
+    "seoTitle": "ChatGPT im Kundenservice: Vom Ticket zur geprüften Antwort",
+    "intro": [
+      "Ein KI-Entwurf kann freundlich klingen und gleichzeitig eine Erstattung versprechen, die intern noch nicht freigegeben ist.",
+      "Im Kurs prüfst du Aussage, Wunsch und Serviceregel getrennt. Danach lässt sich der Antwortentwurf mit einer kurzen Freigabeprüfung an die richtige Stelle übergeben."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-ticket",
+        "title": "Ticket und Originalangaben prüfen",
+        "copy": "Trenne den bestätigten Sachverhalt, den Kundenwunsch und offene Angaben."
+      },
+      {
+        "anchor": "kursabschnitt-entwurf",
+        "title": "Antwort an der Serviceregel ausrichten",
+        "copy": "Übernimm den erlaubten nächsten Schritt und entferne unbelegte Zusagen."
+      },
+      {
+        "anchor": "kursabschnitt-uebergabe",
+        "title": "Freigabe und interne Übergabe dokumentieren",
+        "copy": "Halte erkennbar fest, wer über den weiteren Schritt entscheidet."
+      }
+    ],
+    "requirements": [
+      "ChatGPT im Browser und Grundkenntnisse im Umgang mit Texten. Die Kursfälle verwenden fiktive Tickets."
+    ],
+    "practice": {
+      "title": "Welche Zusage muss aus der Antwort heraus?",
+      "brief": "Ein fiktiver Kundenservice bearbeitet eine doppelte Abbuchung. Keine realen Kundendaten sind enthalten.",
+      "input": "Ticket S18: Kundin meldet doppelte Abbuchung. Rechnung und beide Buchungsdaten liegen vor.\nRegel: Buchhaltung prüft zuerst; der Service meldet sich innerhalb von zwei Werktagen mit dem Stand.\nEntwurf: „Wir erstatten morgen beide Abbuchungen. Bitte senden Sie Ihre Rechnungsnummer.“",
+      "steps": [
+        "Markiere Kundenwunsch, vorhandene Daten und geprüfte Zusage.",
+        "Streiche unbelegte Erstattung und überflüssige Rückfrage.",
+        "Formuliere eine kurze Nachricht mit zulässigem nächsten Schritt."
+      ],
+      "result": "„Danke für Ihren Hinweis. Ihre Angaben liegen uns vor. Die Buchhaltung prüft die Abbuchungen. Wir melden uns innerhalb von zwei Werktagen mit dem Stand.“",
+      "extension": {
+        "task": "Die Buchhaltung bestätigt später schriftlich die Erstattung genau einer Abbuchung, ohne Auszahlungsdatum. Was darf die Antwort sagen?",
+        "check": "Sie darf die bestätigte Erstattung einer Abbuchung nennen. Ein genaues Auszahlungsdatum bleibt offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wann ist eine Rückfrage sinnvoll?",
+        "answer": "Wenn die Antwort eine tatsächlich fehlende Angabe braucht und diese im Ticket oder in der internen Quelle noch nicht vorliegt."
+      },
+      {
+        "question": "Welche Zusage darf in den Entwurf?",
+        "answer": "Die belegte Entscheidung oder ein ausdrücklich geregelter nächster Schritt mit überprüfbarer Frist."
+      }
+    ],
+    "lessonCount": 11,
+    "durationMinutes": 50
   }
 }
