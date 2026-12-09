@@ -1973,12 +1973,21 @@ def render_practice_case(case, course, start=None):
                         + (render_course_figure(course["media"]) if course["media"] else ""))
     journey = case.get("journey")
     intro_link, task_link, solution_next, course_time = "", "", "", ""
+    method_picker = ""
     course_heading = "Mit dem passenden Kurs weiterüben"
     if excel_demo:
         intro_link = (
             '<p><a class="button button-dark" href="#import-test">Excel-Arbeitsprobe im Browser starten</a></p>'
             '<p><a href="#uebungsdateien">Excel-Datei mit fünf Soll-Ergebnissen</a> · '
             '<a href="#loesung">Musterlösung ansehen</a></p>'
+            '<p><strong>Soll-Ergebnis</strong> <code>0042</code> bleibt ein eigener Artikel und hat in beiden Listen '
+            'Menge 8. Bei <code>42</code> enthält die Lieferung ein Stück mehr.</p>'
+        )
+        method_picker = (
+            '<section aria-labelledby="methodenwahl"><h2 id="methodenwahl">Welcher Abgleich passt zu deiner Liste?</h2>'
+            '<ul class="text-links"><li><a href="#xverweis">XVERWEIS</a> für einzelne, eindeutige Artikelnummern.</li>'
+            '<li><a href="#power-query">Power Query</a> für Lieferlisten, die du regelmäßig neu abgleichst.</li>'
+            '<li><a href="#csv-werkzeug">Browser-Abgleich</a> zum Ausprobieren ohne Excel.</li></ul></section>'
         )
         task_link = '<p><a class="action-link" href="#import-test">Mit den Testdaten direkt im Browser üben</a></p>'
         course_heading = "Eigene Listen mit einem Prüfprotokoll abgleichen"
@@ -2017,7 +2026,7 @@ def render_practice_case(case, course, start=None):
       {summary}
       <p><a href="#aufgabe">Zur Aufgabe und den Testdaten</a> · <a href="#loesung">Zur Musterlösung</a></p>
       <section id="aufgabe"><h2>Deine Aufgabe</h2>{task_check}<p>{escape(case["task"])}</p>
-        <p class="sample-access">{escape(course["sample_access"])}</p>{task_actions}{share}</section>{demo}{methods}{checklist}
+        <p class="sample-access">{escape(course["sample_access"])}</p>{task_actions}{share}</section>{demo}{method_picker}{checklist}
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
         <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>{solution_summary}
@@ -2026,7 +2035,7 @@ def render_practice_case(case, course, start=None):
       <section id="weiterlernen"><h2>{escape(course_heading)}</h2><p>{escape(case["related"])}</p>{course_time}{booking}{course_proof}
       {comparison_links(course["comparison_questions"])}
         <p><a href="{escape(case["guide"])}">Zur passenden Praxisanleitung</a></p>{video_step}{next_step}
-      </section>
+      </section>{methods}
       <section id="pruefweg"><h2>So prüfst du dein Ergebnis</h2>{steps}
         <p class="guide-byline">Testdaten und Soll-Ergebnis geprüft von der <a href="{EDITORIAL}">Redaktion von {BRAND}</a>
           am {visible_date(PRACTICE_PUBLISHED, include_year=True)}.
