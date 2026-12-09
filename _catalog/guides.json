@@ -4,7 +4,7 @@
     "topic": "chatgpt",
     "title": "Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen",
     "description": "Prüfe vier widersprüchliche Quellen in Gemini Notebook (NotebookLM) und erstelle ein Briefing, das den Raumwechsel bei gleicher Uhrzeit belegt.",
-    "updated": "2026-12-05",
+    "updated": "2026-12-09",
     "journey": {
       "title": "Quellen mit NotebookLM prüfen",
       "summary": "Vergleiche vier kurze Quellen und belege, wann der Termin stattfindet und welcher Raum freigegeben ist.",
@@ -52,7 +52,7 @@
       "file": "uebungen/notebooklm-lehruebung.txt",
       "label": "Lehrübung mit Arbeitsauftrag, Quellen und Musterlösung herunterladen"
     },
-    "change": "Arbeitsblatt für Weiterbildung mit Musterlösung und Nutzungsbedingungen ergänzt.",
+    "change": "Die drei entscheidenden Originalzitate direkt sichtbar gemacht und den Download der Lehrübung mit Musterlösung nach oben gezogen.",
     "published": "2026-12-02"
   },
   {

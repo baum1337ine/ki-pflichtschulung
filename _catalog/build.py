@@ -47,6 +47,7 @@ AREA_PRESENTATION_UPDATED = "2026-12-07"
 VIDEO_SITEMAP_PATH = "/sitemap-videos.xml"
 LEARNING = "/lernwege/"
 HELP = "/hilfe/"
+OFFER_DETAILS_UPDATED = "2026-12-09"
 PRACTICE = "/praxis/"
 EXCEL_PRACTICE = "excel-listen-fuehrende-nullen-abgleichen"
 EXCEL_PRACTICE_PATH = PRACTICE + EXCEL_PRACTICE + "/"
@@ -672,7 +673,8 @@ def render_home(courses, topics, portrait, starts, areas):
           <nav class="course-shortcuts" aria-label="Kurse nach Aufgabe">
             {shortcuts}
           </nav>
-          <p class="hero-buying-note">Arbeitsproben sind kostenlos. Kurse buchst du auf Udemy.</p>
+          <p class="hero-buying-note">Arbeitsproben sind kostenlos. Kurse buchst du auf Udemy.
+            <a href="{HELP}#anbieter">Anbieter und Buchung</a></p>
         </div>
         <figure class="hero-portrait">
           {picture(portrait, priority=True, sizes="(max-width: 560px) 72px, (max-width: 650px) 56px, 360px")}
@@ -719,7 +721,10 @@ def render_home(courses, topics, portrait, starts, areas):
         {"@type": "WebSite", "@id": SITE, "url": ORIGIN + "/", "name": BRAND, "inLanguage": "de",
          "publisher": {"@id": ORG}},
         {"@type": "Organization", "@id": ORG, "url": ORIGIN + "/", "name": BRAND,
-         "logo": ORIGIN + "/icon-512.png", "sameAs": [YOUTUBE_CHANNEL]},
+         "logo": ORIGIN + "/icon-512.png", "sameAs": [YOUTUBE_CHANNEL],
+         "founder": {"@id": PERSON}, "contactPoint": {"@type": "ContactPoint",
+             "contactType": "Kurswahl und Arbeitsmaterial", "url": ORIGIN + HELP + "#anbieter",
+             "email": "kontakt@ki-pflichtschulung.online", "availableLanguage": "de"}},
     ]
     return page("KI-Kurse auf Deutsch für Beruf und Alltag", description, "/", body, schema,
                 styles=("/assets/startseitenfoto.css",), feed=True)
@@ -1485,20 +1490,38 @@ def render_learning_way(way, by_slug, cases):
 
 
 def render_help():
-    title = "Hilfe bei Kurswahl, Buchung und Übungen"
-    description = "Hier findest du den passenden Kontakt für Fragen zur Kurswahl, zu einer Übungsdatei oder zu einer Udemy-Buchung."
+    title = "Anbieter, Udemy-Buchung und Kontakt"
+    description = "Dominik Schuller betreibt KI-Pflichtschulung und unterrichtet die Kurse. Arbeitsproben sind frei zugänglich. Buchung und Zahlung laufen über Udemy."
     ancestors = [("Startseite", "/")]
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "Hilfe")}
-<h1>{title}</h1><p>{description}</p></div></section>
+<h1>{title}</h1><p>{description}</p>
+<p><a href="#anbieter">Betreiber und Kontakt prüfen</a> · <a href="#buchung">So buchst du einen Kurs</a></p></div></section>
 <article class="wrap section prose learning-prose">
+  <section id="anbieter"><h2>Wer betreibt KI-Pflichtschulung?</h2>
+    <p>{INSTRUCTOR} ist Betreiber dieser Website und Dozent der hier angebotenen Udemy-Kurse.</p>
+    <ul class="text-links">
+      <li><a href="/impressum.html">Vollständiges Impressum und Anschrift</a></li>
+      <li><a href="/dozent/">Dozent und Lehrmethode auf dieser Website</a></li>
+      <li><a href="{PROFILE}">Öffentliches Dozentenprofil bei Udemy</a></li>
+      <li><a href="{YOUTUBE_CHANNEL}">Öffentliche Kursvorschauen auf YouTube</a></li>
+      <li><a href="mailto:kontakt@ki-pflichtschulung.online">kontakt@ki-pflichtschulung.online</a></li>
+    </ul>
+    <p>Bei Udemy findest du auch die dort veröffentlichten Bewertungen, zum Beispiel auf der
+      <a href="{UDEMY}eu-ai-act-ki-schulung-pflichtwissen-praxis/">Kursseite zum EU AI Act</a>.</p>
+    <p>KI-Pflichtschulung ist der Name dieses Lernangebots. Ob und welche Maßnahmen zur KI-Kompetenz für einen konkreten Einsatz nötig sind, erläutert die
+      <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">Europäische Kommission</a>.
+      Unsere Kurse sind freiwillige Lernangebote. Auf dieser Website gibt es keinen Verkauf separater Zertifikate.</p>
+  </section>
   <section id="kurswahl-hilfe"><h2>Welcher Kurs passt?</h2><p>Starte mit der <a href="/kurse/#kurswahl">geführten Kurswahl</a>,
   <a href="{COMPARISON}">vergleiche die Voraussetzungen</a> oder probiere eine <a href="{LEARNING}">freie Aufgabe</a> aus.
   Wenn du zwischen zwei Kursen schwankst, <a href="mailto:kontakt@ki-pflichtschulung.online?subject=Frage%20zur%20Kurswahl">schreib uns zur Kurswahl</a> und nenne deine Aufgabe, die Kursnamen und deine Vorkenntnisse.</p></section>
   <section id="material"><h2>Eine Übungsdatei fehlt?</h2><p>Material zur freien Aufgabe steht auf dem jeweiligen Lernweg. Zu einem gebuchten Kurs findest
   du die dort angebotenen Ressourcen in der betreffenden Lektion auf Udemy. Melde einen defekten Website-Link über den
   <a href="mailto:kontakt@ki-pflichtschulung.online?subject=Fehlende%20%C3%9Cbungsdatei">Website-Kontakt für Übungsdateien</a> und nenne Seite und Dateiname. Viele Dateien findest du auch gesammelt im <a href="{MATERIALS}">Unterrichtsmaterial</a>.</p></section>
-  <section id="buchung"><h2>Kauf, Bezahlung und Zugang</h2><p>Preis, Zahlung und Kurszugang verwaltet Udemy. Prüfe, ob du das Konto verwendest,
-  mit dem du gebucht hast.</p>
+  <section id="buchung"><h2>Kauf, Bezahlung und Zugang</h2>
+    <p>Die <a href="{PRACTICE}">kostenlosen Arbeitsproben</a> kannst du ohne Kursbuchung und ohne Konto auf dieser Website nutzen.
+    Preis, Zahlung und Kurszugang verwaltet Udemy. Die Kurslinks führen zu <strong>udemy.com</strong>.
+    Bei einer Buchung über einen Empfehlungslink erhalten wir eine Provision von Udemy.</p>
     <ul class="text-links">
       <li><a href="https://www.udemy.com/home/my-courses/learning/">Meine Kurse auf Udemy öffnen</a></li>
       <li><a href="https://support.udemy.com/hc/de/articles/1500010880021">Kaufkonto überprüfen, wenn ein Kurs fehlt</a></li>
@@ -2731,7 +2754,8 @@ def render_instructor(portrait, courses, topics):
           <p>Ich baue die Kurse um Aufgaben, die du mit eigenen Ergebnissen abschließen kannst. Bei ChatGPT kann das ein anhand von Belegen geprüfter Monatsbericht sein. Bei Codex ist es ein Python-Werkzeug, dessen Fehlerfälle du mit Tests nachvollziehst.</p>
           <p>In den Kursen zur KI-Kompetenz geht es darum, Chancen und Risiken einzuordnen und KI-Ausgaben sorgfältig zu prüfen. Einige Lehrvideos stellen mich mit einem Kursavatar dar. Die Kursseiten zeigen dir Lernziele, Voraussetzungen und ein Beispiel für die Arbeitsweise.</p>
           <a class="button button-dark" href="/kurse/">Alle Kurse entdecken</a>
-          <p><a href="{PROFILE}">Dozentenprofil auf Udemy</a> · <a href="{YOUTUBE_CHANNEL}">Kursdemos auf YouTube</a></p>
+          <p><a href="{PROFILE}">Dozentenprofil auf Udemy</a> · <a href="{YOUTUBE_CHANNEL}">Kursdemos auf YouTube</a>
+            · <a href="{HELP}#anbieter">Anbieter und Kontakt</a></p>
         </section>
         {newest_section}
         <section><h2>So sehen die Kursaufgaben aus</h2>
@@ -2916,6 +2940,7 @@ def render_guide(guide, course, topic, cases):
     summary = f'<p class="guide-summary" id="kurzantwort"><strong>Kurzantwort.</strong> {escape(guide["summary"])}</p>' if guide.get("summary") else ""
     version_note = f'<p class="guide-byline">{escape(guide["versionNote"])}</p>' if guide.get("versionNote") else ""
     alternate_task = ""
+    source_comparison = ""
     if guide["slug"] == "datenlisten-mit-chatgpt-abgleichen":
         alternate_task = (f'<p>Du arbeitest in Excel? <a href="{EXCEL_PRACTICE_PATH}#uebungsdateien">'
                           'Lade die Excel-Arbeitsmappe und prüfe, ob führende Nullen erhalten bleiben</a>.</p>')
@@ -2924,6 +2949,18 @@ def render_guide(guide, course, topic, cases):
             f'<p><a href="{PRACTICE}ki-antworten-mit-fundstellen-pruefen/#checkliste">'
             'Checkliste zum Prüfen von KI-Antworten anhand der Originalquelle</a></p>'
         )
+        source_comparison = """<section id="fundstellen" aria-labelledby="fundstellen-titel">
+          <h2 id="fundstellen-titel">Welche Quelle belegt den Raum?</h2>
+          <dl class="text-links">
+            <dt><strong>E2 · Werkraum A freigegeben</strong></dt>
+            <dd>„Der Werkstatttermin findet am 19. Mai um 18 Uhr in Werkraum A statt.“</dd>
+            <dt><strong>R3 · Ersatzraum B angefragt</strong></dt>
+            <dd>„Werkraum B ist als Ersatz angefragt. Eine Zusage steht aus.“ Bis dahin gilt E2.</dd>
+            <dt><strong>R4 · Werkraum B bestätigt</strong></dt>
+            <dd>„Für den 19. Mai um 18 Uhr ist Werkraum B bestätigt.“ Der Raum wechselt, Datum und Uhrzeit bleiben.</dd>
+          </dl>
+          <p><a href="#durchfuehrung">Fundstellen in Gemini Notebook nachprüfen</a></p>
+        </section>"""
     preview = (
         f'<p><a class="action-link" href="{watch_path(course)}">Passende Videovorschau mit Transkript</a></p>'
         if course["video"] else ""
@@ -2946,6 +2983,13 @@ def render_guide(guide, course, topic, cases):
             f'          <section id="weiterlernen"><h3>{escape(journey["outcome"])}</h3>'
             f'<p>{escape(journey["copy"])}</p>{practice_course_format(course)}{offer}</section>'
         )
+    if source_comparison:
+        intro_link = (
+            f'<p><a class="button button-dark" href="/assets/{escape(guide["teaching"]["file"])}" download>'
+            'Quellen und Musterlösung herunterladen</a></p>'
+            '<p><a href="#fundstellen">Die drei entscheidenden Fundstellen ansehen</a> · '
+            '<a href="#ausgangsdaten">Zur kostenlosen Arbeitsprobe</a></p>'
+        )
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Praxisanleitung")}
       <h1>{escape(title)}</h1>
@@ -2955,7 +2999,7 @@ def render_guide(guide, course, topic, cases):
       <article class="prose">
         <p class="guide-byline">Von <a href="{author_url}">{escape(author_name)}</a> · Stand {visible_date(guide["updated"], include_year=True)}
           · <a href="{EDITORIAL}">So prüfen wir die Beispiele</a></p>
-        {summary}{version_note}{inline_source}{alternate_task}
+        {source_comparison}{summary}{version_note}{inline_source}{alternate_task}
         <nav aria-label="Abschnitte der Praxisanleitung"><a href="#ausgangsdaten">Ausgangsdaten</a>
           · <a href="#durchfuehrung">Prüfweg</a> · <a href="#soll-ergebnis">Soll-Ergebnis</a>{sources_jump}</nav>
         <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{access}{"".join(downloads)}{preview}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}{task_link}{practice_share(path + "#ausgangsdaten")}</section>
@@ -3230,7 +3274,7 @@ def generate(courses, topics, portrait):
         ))
         for key, topic in topics.items()
     }
-    instructor_updated = max(PRACTICE_PUBLISHED, newest, last_course_video_change)
+    instructor_updated = max(PRACTICE_PUBLISHED, newest, last_course_video_change, OFFER_DETAILS_UPDATED)
     comparison_updated = max(latest, newest, COURSE_PRESENTATION_UPDATED)
     urls.extend([
         f"  <url><loc>{ORIGIN}/themen/</loc><lastmod>{max(last_topic_change.values())}</lastmod></url>",
@@ -3240,7 +3284,8 @@ def generate(courses, topics, portrait):
                 for path, updated in last_topic_change.items())
     urls.append(f"  <url><loc>{ORIGIN}{COMPARISON}</loc><lastmod>{comparison_updated}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
-                for path in (LEARNING, HELP, *(learning_path(way) for way in ways)))
+                for path in (LEARNING, *(learning_path(way) for way in ways)))
+    urls.append(f"  <url><loc>{ORIGIN}{HELP}</loc><lastmod>{OFFER_DETAILS_UPDATED}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
                 for path in (GLOSSARY, EDITORIAL, COMPETENCE_PLAN))
     package_dates = [guide_package_updated(guide) for guide in guides if guide.get("package")]
@@ -3298,6 +3343,7 @@ def generate(courses, topics, portrait):
         f"- [Prüfbegriffe]({ORIGIN}{GLOSSARY}): Definitionen anhand der Beispiele.",
         f"- [Redaktionelle Prüfmethodik]({ORIGIN}{EDITORIAL}): Herkunft und Prüfbarkeit der Inhalte.",
         f"- [Dozent {INSTRUCTOR}]({ORIGIN}/dozent/): Informationen zur Lehrmethode.",
+        f"- [Anbieter, Udemy-Buchung und Kontakt]({ORIGIN}{HELP}#anbieter): {INSTRUCTOR} betreibt die Website. Arbeitsproben sind frei zugänglich, bezahlte Kurse werden auf Udemy gebucht.",
         f"- [Videovorschauen und Demos]({ORIGIN}/vorschauen/): Videos nach Thema mit Transkripten.",
         "", "### Themen", "",
     ]
