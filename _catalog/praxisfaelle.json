@@ -4,7 +4,7 @@
     "title": "Zwei Excel-Listen abgleichen und führende Nullen erhalten",
     "short": "Zwei Excel-Listen mit uneinheitlichen IDs abgleichen",
     "description": "Lerne, wie du 0042 und 42 in Excel getrennt hältst. Kostenlose Excel-Datei mit fünf Prüffällen, Musterlösung und Beispielen für XVERWEIS und Power Query.",
-    "updated": "2026-12-07",
+    "updated": "2026-12-09",
     "answer": "Importiere Artikelnummern in beiden Listen als Text. Prüfe doppelte Schlüssel vor dem Abgleich und halte Mehrfachtreffer sowie fehlende Artikel getrennt fest.",
     "task": "Eine Werkstatt vergleicht ihren Bestand mit einer Lieferung. Im Bestand gibt es Artikel 0042 und 42. Beide sind laut Stammdaten verschieden. Erstelle eine Liste mit gleichen Mengen, Abweichungen und Fällen, die du zuerst klären musst.",
     "topic": "daten",
