@@ -13,7 +13,8 @@ from urllib.parse import urlsplit
 sys.dont_write_bytecode = True
 
 from build import (
-    COMPARISON, COMPETENCE_DOCUMENT, COMPETENCE_PLAN, COURSE_FEED, CSV_TOOL, FEATURED, LEARNING, ORIGIN, PRACTICE,
+    COMPARISON, COMPETENCE_DOCUMENT, COMPETENCE_PLAN, COURSE_FEED, CSV_TOOL, FEATURED, HELP, LEARNING, ORIGIN, PRACTICE,
+    PROFILE,
     PRACTICE_FEED, ROOT,
     VIDEO_SITEMAP_PATH, course_booking_positions, course_path, demo_path, read_catalog, read_json,
     referral_url, versioned_asset, video_poster, watch_path,
@@ -72,7 +73,7 @@ def check_course(course):
 
 def smoke(courses):
     for path, markers in (
-        ("/", ('id="startsuche"', f'href="{LEARNING}"')),
+        ("/", ('id="startsuche"', f'href="{LEARNING}"', f'href="{HELP}#anbieter"')),
         ("/kurse/?q=python", ('id="kurswahl"', 'id="suchvorschlaege"', versioned_asset("/kurse/suche.js"), versioned_asset("/kurse/auswahl.js"))),
         (COMPARISON + "?kurse=" + ",".join(FEATURED[:2]), ('id="vergleich-liste"', 'id="vergleich-unterschiede"')),
         (LEARNING, ('href="/lernwege/daten-pruefen/"',)),
@@ -82,6 +83,8 @@ def smoke(courses):
             'id="xverweis"', 'id="power-query"', 'id="csv-werkzeug"', 'Excel-Listenabgleich-Paket.zip',
         )),
         (COMPETENCE_PLAN, (COMPETENCE_DOCUMENT, 'id="beispiel"')),
+        ("/artikel/ki-schulungsnachweis/", ('id="muster"', "KI-Schulungsnachweis-Vorlage-und-Muster.docx")),
+        ("/artikel/notebooklm-quellen-pruefen/", ('id="fundstellen"', "notebooklm-lehruebung.txt")),
         (PRACTICE + "lieferantenangebote-auf-100-stueck-umrechnen/", ('id="loesung"', 'data-cta-position="practice_end"', "166,60")),
         (PRACTICE + "pdf-monatsbericht-anhand-csv-pruefen/", ('id="loesung"', "100,00")),
         ("/themen/ki-im-einkauf/", ('id="aufgabe"', "180,00")),
@@ -92,6 +95,27 @@ def smoke(courses):
         if not all(mark in response for mark in markers):
             raise ValueError(f"Wesentlicher Website-Weg fehlerhaft: {path}")
     check_course(next(course for course in courses if course["slug"] == FEATURED[0]))
+    check_provider_routes()
+
+
+def check_provider_routes():
+    provider = ORIGIN + HELP
+    for agent in ("KI-Pflichtschulung-Websitecheck/1.0", "OAI-SearchBot", "ChatGPT-User", "Bingbot"):
+        with response_for(provider, agent=agent) as response:
+            body = response.read().decode("utf-8")
+            page = CrawlPage()
+            page.feed(body)
+            page.check_indexable(provider, response.headers.get_all("X-Robots-Tag", []))
+            if response.geturl() != provider or not all(mark in body for mark in ('id="anbieter"', PROFILE, "/impressum.html")):
+                raise ValueError(f"Betreiberangaben fehlen für {agent}: {response.geturl()}")
+    www = "https://www." + urlsplit(ORIGIN).hostname
+    with response_for(www + HELP) as response:
+        if response.geturl() != provider:
+            raise ValueError(f"www führt nicht zur kanonischen Anbieteradresse: {response.geturl()}")
+    if b'content="0;url=/impressum.html"' not in get(ORIGIN + "/impressum/"):
+        raise ValueError("Impressum-Kurzpfad führt nicht zur Anbieterkennzeichnung.")
+    if b"Dominik Schuller" not in get(ORIGIN + "/impressum.html"):
+        raise ValueError("Betreiber fehlt im erreichbaren Impressum.")
 
 
 def check_public_discovery(live_sitemap):
