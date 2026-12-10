@@ -5785,18 +5785,20 @@
       "Ein Browser, ein Texteditor oder Tabellenprogramm und einfache Grundrechenarten genügen."
     ],
     "practice": {
-      "title": "Welche Zahlung lässt noch einen offenen Rest?",
-      "brief": "Gleiche vier fiktive Rechnungen mit drei Bankzeilen ab. Jeder Betrag ist in Euro angegeben.",
-      "input": "Offen: R14 480, R15 220, R16 150, R17 90.\nB01: 300 mit Vermerk R14.\nB02: 370; Avis ordnet 220 R15 und 150 R16 zu.\nB03: 90 ohne Kennung oder Avis.",
+      "title": "Teil- und Sammelzahlungen offenen Posten zuordnen",
+      "brief": "Vier fiktive Zahlungseingänge treffen auf vier offene Rechnungen. Erstelle eine Zuordnung mit Fundstellen, eine Restliste und eine Rückfrage. Plane rund 12 Minuten ein. Ein Browser und ein Taschenrechner genügen.",
+      "input": "Offene Rechnungen (EUR)\nR14 | 480,00\nR15 | 220,00\nR16 | 150,00\nR17 | 90,00\n\nBankzeilen (EUR)\nB01 | 300,00 | Verwendungszweck R14\nB02 | 370,00 | Zahlungsavis A02\nB03 | 90,00 | kein Belegverweis\nB04 | 40,00 | Verwendungszweck R14\n\nZahlungsavis A02 (EUR)\nA02-1 | R15 | 220,00\nA02-2 | R16 | 150,00",
+      "download": ["bankabgleich-arbeitsblatt.txt", "Testdaten und Prüfblatt herunterladen (TXT)"],
       "steps": [
-        "Übertrage B01 auf R14 und rechne den Rest.",
-        "Gleiche die Summe im Avis zu B02 ab.",
-        "Entscheide anhand der Belege, welcher Posten durch B03 geschlossen werden darf."
+        "Ordne B01 und B04 über den Verwendungszweck R14 zu. Halte beide Bankzeilen fest und berechne, wie viel von R14 offen bleibt.",
+        "Vergleiche B02 mit der Summe aus A02. Ordne die zwei Teilbeträge mit ihren Avispositionen R15 und R16 zu.",
+        "Halte B03 getrennt als Klärfall fest. Frage beim Zahlungspflichtigen nach der Rechnungsnummer oder einem Zahlungsavis zu B03.",
+        "Kontrolliere beide Summen: Gesamteingänge entsprechen den belegten Zuordnungen plus ungeklärtem Eingang. Offene Forderungen zu Beginn entsprechen den belegten Zuordnungen plus Restforderungen."
       ],
-      "result": "R14 bleibt mit 180 € offen. R15 und R16 sind ausgeglichen. R17 bleibt mit 90 € offen; B03 geht zur Klärung.",
+      "result": "B01 und B04 ergeben 340,00 € für R14. Der Rest beträgt 140,00 €. B02 gleicht über A02-1 und A02-2 die Posten R15 und R16 vollständig aus. R17 bleibt mit 90,00 € offen. B03 bleibt mit 90,00 € ungeklärt. Die Bankkontrolle ergibt 800,00 € = 710,00 € zugeordnet + 90,00 € ungeklärt. Die Postenkontrolle ergibt 940,00 € = 710,00 € zugeordnet + 230,00 € offen.",
       "extension": {
-        "task": "Für B03 kommt ein gültiges Avis mit der Kennung R17 hinzu. Was ändert sich?",
-        "check": "B03 schließt R17. R14 bleibt mit 180 € offen."
+        "task": "Ein bestätigtes Avis A03 verbindet B03 mit R17. Welche Summen ändern sich?",
+        "check": "R17 ist ausgeglichen. Alle 800,00 € sind belegt zugeordnet. Die ungeklärten Eingänge sinken auf 0,00 €. Der einzige offene Posten ist R14 mit 140,00 €."
       }
     },
     "faq": [

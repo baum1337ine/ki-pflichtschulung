@@ -1,0 +1,41 @@
+Bankumsätze mit offenen Posten abgleichen
+
+Fiktive Testdaten. Du brauchst einen Browser und einen Taschenrechner.
+Plane für den Abgleich und die Gegenprobe rund 12 Minuten ein.
+
+Offene Rechnungen (EUR)
+R14 | 480,00
+R15 | 220,00
+R16 | 150,00
+R17 | 90,00
+
+Bankzeilen (EUR)
+B01 | 300,00 | Verwendungszweck R14
+B02 | 370,00 | Zahlungsavis A02
+B03 | 90,00 | kein Belegverweis
+B04 | 40,00 | Verwendungszweck R14
+
+Zahlungsavis A02 (EUR)
+A02-1 | R15 | 220,00
+A02-2 | R16 | 150,00
+
+Dein Prüfblatt
+
+Zuordnung | Bankzeile | Rechnung | Betrag | Fundstelle
+Offene Forderungen | Rechnung | Restbetrag
+Klärfall | Bankzeile | Betrag | Welche Bestätigung fehlt?
+
+Bankkontrolle
+Gesamteingänge = belegte Zuordnungen + ungeklärte Eingänge
+____ Euro = ____ Euro + ____ Euro
+
+Postenkontrolle
+Forderungen zu Beginn = belegte Zuordnungen + offene Forderungen
+____ Euro = ____ Euro + ____ Euro
+
+Gegenprobe
+Ein bestätigtes Avis A03 verbindet B03 mit R17.
+Berechne die beiden Kontrollen neu.
+
+Aufgabe und Musterlösung
+https://ki-pflichtschulung.online/kurse/bankumsatze-mit-offenen-posten-abgleichen/#mitmachbeispiel

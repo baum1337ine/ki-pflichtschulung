@@ -595,11 +595,11 @@
     "url": "#mitmachbeispiel"
   },
   "bankumsatze-mit-offenen-posten-abgleichen": {
-    "label": "Welche Zahlung lässt noch einen offenen Rest?",
-    "result": "R14 bleibt mit 180 € offen. R15 und R16 sind ausgeglichen. R17 bleibt mit 90 € offen; B03 geht zur Klärung.",
-    "tools": "Für die Arbeitsprobe genügen der Browser und die fiktiven Beispieldaten.",
-    "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
-    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "label": "Teil- und Sammelzahlungen mit dem Prüfblatt abgleichen",
+    "result": "Von 800,00 € Zahlungseingang sind 710,00 € zugeordnet. Du hältst 90,00 € als Klärfall und 230,00 € als offene Forderungen fest.",
+    "tools": "Browser, Taschenrechner und das kostenlose Prüfblatt.",
+    "time": "Rund 12 Minuten für Abgleich, Kontrollsummen und Gegenprobe.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser, Testdaten als TXT-Download.",
     "url": "#mitmachbeispiel"
   },
   "rechnungen-prufen-bestellung-und-wareneingang-abgleichen": {
