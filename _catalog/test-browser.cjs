@@ -1624,7 +1624,7 @@ async function checkLiveBookingJourneys() {
         await checkPracticeBookingJourneys(context, viewport);
         await checkInlinePracticeBookingJourneys(context, viewport);
         if (newExamples.length) await checkInlinePracticeBookingJourneys(context, viewport, newExamples);
-        console.log(`Mobiler Buchungsweg · ${viewport.width} × ${viewport.height} · 11 Referenzwege und ${newExamples.length} neue Kurse geprüft`);
+        console.log(`Mobiler Buchungsweg · ${viewport.width} × ${viewport.height} · 12 Referenzwege und ${newExamples.length} neue Kurse geprüft`);
       } finally {
         await context.close();
       }
