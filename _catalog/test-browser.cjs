@@ -41,6 +41,7 @@ async function checkSearchCoverage(page) {
     ['KI Schulung für Personalabteilung', 'ki-im-personalwesen-kompetenzen-und-feedback-prufen'],
     ['zwei Excel-Listen mit Artikelnummern vergleichen', 'mit-chatgpt-zwei-datenlisten-abgleichen'],
     ['PDF gegen Excel prüfen', 'mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen'],
+    ['Bankumsätze mit offenen Posten abgleichen', 'bankumsatze-mit-offenen-posten-abgleichen'],
     ['Was muss ich bei KI im Einkauf beachten', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
     ['Lieferkosten und Skonto vergleichen', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
     ['ChatGPT Kurs für absolute Anfänger', 'chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft'],
@@ -741,6 +742,8 @@ async function checkInlinePracticeBookingJourneys(context, viewport = {width: 32
   const examples = newCourses ?? [
     ['n8n Freigabe Workflow Testdaten', 'n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen', /30 Minuten/],
     ['Digitaler Selbstschutz', 'digitaler-selbstschutz-konten-geld-identitat-sichern', /pausieren/i],
+    ['Bankumsätze mit offenen Posten abgleichen', 'bankumsatze-mit-offenen-posten-abgleichen',
+      /800,00 € = 710,00 €.*940,00 € = 710,00 €.*230,00 €/s],
   ];
   const page = await context.newPage();
   await page.setViewportSize(viewport);
@@ -1491,6 +1494,14 @@ async function checkBrowser() {
         assert.match(await page.locator('[data-completion-note]').innerText(), /Abschlusstest und ein Udemy-Kurszertifikat/);
       }
     }
+    const bankCourse = 'bankumsatze-mit-offenen-posten-abgleichen';
+    await page.goto(origin + '/kurse/' + bankCourse + '/#mitmachbeispiel');
+    const bankPractice = page.locator('#mitmachbeispiel');
+    const bankDownload = bankPractice.getByRole('link', {name: 'Testdaten und Prüfblatt herunterladen (TXT)'});
+    assert.ok(await bankDownload.isVisible());
+    const bankWorksheet = await context.request.get(preview + await bankDownload.getAttribute('href'));
+    assert.ok(bankWorksheet.ok());
+    assert.match(await bankWorksheet.text(), /B03 \| 90,00 \| kein Belegverweis/);
     await page.goto(origin + '/praxis/lieferantenangebote-auf-100-stueck-umrechnen/#loesung');
     assert.match(await page.locator('#loesung').innerText(), /172,00 €.*170,00 €.*166,60 €/s);
     assert.match(await page.locator('#weiterlernen [data-cta-position="practice_end"]').getAttribute('href'),

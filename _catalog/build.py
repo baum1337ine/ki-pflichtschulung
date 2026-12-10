@@ -247,6 +247,7 @@ def course_lesson_example(slug, practice, existing):
             "title": practice["title"], "intro": practice["brief"],
             "input": practice.get("input"), "steps": practice["steps"], "result": practice["result"],
             "counterexample": practice["extension"]["check"], "heroResult": practice["result"],
+            "download": practice.get("download"),
             "basedOnPractice": True,
         }
     fields = ("title", "intro", "input", "result", "counterexample", "heroResult")
@@ -1263,6 +1264,10 @@ def render_lesson_example(course, *, figure="", next_task=""):
         return ""
     guide = example.get("guidePath")
     guide_link = f'<p><a href="{escape(guide)}">Ausführliche Praxisanleitung</a></p>' if guide else ""
+    download_link = ""
+    if download := example.get("download"):
+        filename, label = download
+        download_link = f'<p><a href="/assets/uebungen/{escape(filename)}" download>{escape(label)}</a></p>'
     chapter = example.get("chapter") or next(
         (item for item in course["detail"]["outline"] if item["title"] == course["practice_chapter"]),
         course["detail"]["outline"][0],
@@ -1286,7 +1291,7 @@ def render_lesson_example(course, *, figure="", next_task=""):
           {legacy}
           <h2>{escape(example["title"])}</h2><p>{escape(example["intro"])}</p>
           <p class="sample-access">{escape(sample_access)}</p>
-          <h3>Ausgangsdaten</h3>{copyable_data(example["input"], "kurs-ausgangsdaten")}
+          <h3>Ausgangsdaten</h3>{copyable_data(example["input"], "kurs-ausgangsdaten")}{download_link}
           <h3>Aufgabe</h3>{plain_list(example["steps"], "ol", "goals")}
           <p><a class="action-link" href="#{result_id}">Zur Musterlösung</a></p>
           {figure}{result_alias}

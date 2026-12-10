@@ -21,7 +21,7 @@ from build import (
     guide_package_updated, learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
     render_course_feed, render_practice_feed, site_header, versioned_generated_asset, watch_path,
 )
-from practice_checks import check_area_material, check_practice_material
+from practice_checks import check_area_material, check_bank_material, check_practice_material
 from crawl_checks import CRAWLERS, NOINDEX_ROUTES, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
 
 IMAGE_NAMESPACE = {"image": "http://www.google.com/schemas/sitemap-image/1.1"}
@@ -388,6 +388,8 @@ def main():
         assert NEW_COURSES in instructor_page.content_links
     cases = read_json("praxisfaelle.json")
     check_practice_material(ROOT / "assets" / "uebungen", cases)
+    bank_practice = read_json("course-details.json")["bankumsatze-mit-offenen-posten-abgleichen"]["practice"]
+    check_bank_material(ROOT / "assets" / "uebungen", bank_practice)
     check_area_material(ROOT / "assets" / "uebungen", read_json("arbeitsbereiche.json"))
     practice_routes = [practice_path(case) for case in cases]
     assert all(lastmod_by_url[ORIGIN + PRACTICE] >= lastmod_by_url[ORIGIN + route] for route in practice_routes), (

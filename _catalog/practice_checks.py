@@ -16,6 +16,33 @@ def euros(value):
     return f"{value:.2f}".replace(".", ",") + " €"
 
 
+def check_bank_material(directory, practice):
+    filename, _ = practice["download"]
+    worksheet = (directory / filename).read_text(encoding="utf-8")
+    assert practice["input"] in worksheet
+    invoices, bank, advice = practice["input"].split("\n\n")
+    invoices = {key: Decimal(amount.replace(",", ".")) for key, amount in
+                (line.split(" | ") for line in invoices.splitlines()[1:])}
+    bank = {key: (Decimal(amount.replace(",", ".")), reference) for key, amount, reference in
+            (line.split(" | ") for line in bank.splitlines()[1:])}
+    advice = {invoice: Decimal(amount.replace(",", ".")) for _, invoice, amount in
+              (line.split(" | ") for line in advice.splitlines()[1:])}
+    assert sum(advice.values()) == bank["B02"][0]
+    assert bank["B03"][1] == "kein Belegverweis"
+    direct = sum(amount for amount, reference in bank.values() if reference == "Verwendungszweck R14")
+    assigned = direct + sum(advice.values())
+    receipts = sum(amount for amount, _ in bank.values())
+    outstanding = sum(invoices.values())
+    assert set(advice) == {"R15", "R16"} and all(invoices[key] == amount for key, amount in advice.items())
+    assert invoices["R17"] == bank["B03"][0] == receipts - assigned
+    assert outstanding - assigned == invoices["R14"] - direct + invoices["R17"]
+    for value in (direct, invoices["R14"] - direct, receipts, assigned, receipts - assigned,
+                  outstanding, outstanding - assigned):
+        assert euros(value) in practice["result"], value
+    assert euros(outstanding - receipts) in practice["extension"]["check"]
+    assert euros(receipts) in practice["extension"]["check"]
+
+
 def check_excel_downloads(directory):
     source = csv_rows(directory, "excel-schluesselvergleich.csv")
     direct_files = {
