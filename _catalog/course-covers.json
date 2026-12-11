@@ -1,4 +1,20 @@
 {
+  "alembic-sqlite-schemaanderungen-sicher-proben": {
+    "file": "alembic-sqlite-schemaanderungen-sicher-proben.jpg",
+    "height": 270,
+    "small": "alembic-sqlite-schemaanderungen-sicher-proben-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7496913_ec41_2.jpg",
+    "width": 480
+  },
+  "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen": {
+    "file": "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen.jpg",
+    "height": 270,
+    "small": "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7496977_7012_2.jpg",
+    "width": 480
+  },
   "bankumsatze-mit-offenen-posten-abgleichen": {
     "file": "bankumsatze-mit-offenen-posten-abgleichen.jpg",
     "height": 422,
@@ -14,6 +30,14 @@
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7470685_b08b_3.jpg",
     "width": 750
+  },
+  "camt053-kontoauszuge-prufen-und-als-csv-ausgeben": {
+    "file": "camt053-kontoauszuge-prufen-und-als-csv-ausgeben.jpg",
+    "height": 270,
+    "small": "camt053-kontoauszuge-prufen-und-als-csv-ausgeben-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7495425_44b5_2.jpg",
+    "width": 480
   },
   "chatgpt-antworten-testen-und-prompts-messbar-verbessern": {
     "file": "chatgpt-antworten-testen-und-prompts-messbar-verbessern.jpg",
@@ -207,6 +231,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7491197_52a1_2.jpg",
     "width": 750
   },
+  "datev-buchungsstapel-vor-der-ubergabe-prufen": {
+    "file": "datev-buchungsstapel-vor-der-ubergabe-prufen.jpg",
+    "height": 270,
+    "small": "datev-buchungsstapel-vor-der-ubergabe-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7496651_9f9b.jpg",
+    "width": 480
+  },
   "digitaler-selbstschutz-konten-geld-identitat-sichern": {
     "file": "digitaler-selbstschutz-konten-geld-identitat-sichern.jpg",
     "height": 422,
@@ -215,6 +247,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7455071_d271.jpg",
     "width": 750
   },
+  "duckdb-parquet-lieferungen-prufen-und-freigeben": {
+    "file": "duckdb-parquet-lieferungen-prufen-und-freigeben.jpg",
+    "height": 270,
+    "small": "duckdb-parquet-lieferungen-prufen-und-freigeben-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7494963_5346.jpg",
+    "width": 480
+  },
   "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen": {
     "file": "dvc-und-git-trainingsdaten-reproduzierbar-zuruckholen.jpg",
     "height": 422,
@@ -222,6 +262,14 @@
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7491261_0112_2.jpg",
     "width": 750
+  },
+  "e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd": {
+    "file": "e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd.jpg",
+    "height": 270,
+    "small": "e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7494889_5aa6.jpg",
+    "width": 480
   },
   "ein-bestehendes-python-projekt-mit-codex-ubernehmen": {
     "file": "ein-bestehendes-python-projekt-mit-codex-ubernehmen.jpg",
@@ -535,6 +583,22 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7484013_86de.jpg",
     "width": 750
   },
+  "lieferantenstammdaten-dubletten-sicher-entscheiden": {
+    "file": "lieferantenstammdaten-dubletten-sicher-entscheiden.jpg",
+    "height": 270,
+    "small": "lieferantenstammdaten-dubletten-sicher-entscheiden-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7496781_f5b3_3.jpg",
+    "width": 480
+  },
+  "liefertreue-messen-liefertermine-und-mengen-prufen": {
+    "file": "liefertreue-messen-liefertermine-und-mengen-prufen.jpg",
+    "height": 270,
+    "small": "liefertreue-messen-liefertermine-und-mengen-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7495489_d04b.jpg",
+    "width": 480
+  },
   "llm-anwendungen-mit-opentelemetry-messen": {
     "file": "llm-anwendungen-mit-opentelemetry-messen.jpg",
     "height": 422,
@@ -590,6 +654,14 @@
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7476711_f5e4.jpg",
     "width": 750
+  },
+  "metabase-fehlerhafte-dashboard-filter-finden-und-beheben": {
+    "file": "metabase-fehlerhafte-dashboard-filter-finden-und-beheben.jpg",
+    "height": 270,
+    "small": "metabase-fehlerhafte-dashboard-filter-finden-und-beheben-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7497205_a8f9_2.jpg",
+    "width": 480
   },
   "mit-agents-dateien-verlassliche-codex-auftrage-bauen": {
     "file": "mit-agents-dateien-verlassliche-codex-auftrage-bauen.jpg",
@@ -823,6 +895,14 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7469109_2781.jpg",
     "width": 750
   },
+  "monatsabschluss-haupt-und-nebenbuch-abstimmen": {
+    "file": "monatsabschluss-haupt-und-nebenbuch-abstimmen.jpg",
+    "height": 270,
+    "small": "monatsabschluss-haupt-und-nebenbuch-abstimmen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7495631_c678.jpg",
+    "width": 480
+  },
   "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen": {
     "file": "n8n-einen-ki-freigabe-workflow-mit-testdaten-bauen.jpg",
     "height": 422,
@@ -935,6 +1015,30 @@
     "source": "https://img-c.udemycdn.com/course/750x422/7474807_d0d5.jpg",
     "width": 750
   },
+  "playwright-veraltete-suchergebnisse-testen": {
+    "file": "playwright-veraltete-suchergebnisse-testen.jpg",
+    "height": 270,
+    "small": "playwright-veraltete-suchergebnisse-testen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7495009_a2bf_2.jpg",
+    "width": 480
+  },
+  "polars-csv-importe-mit-wenig-arbeitsspeicher-prufen": {
+    "file": "polars-csv-importe-mit-wenig-arbeitsspeicher-prufen.jpg",
+    "height": 270,
+    "small": "polars-csv-importe-mit-wenig-arbeitsspeicher-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7495555_1010_2.jpg",
+    "width": 480
+  },
+  "process-mining-im-einkauf-wartezeiten-belegen": {
+    "file": "process-mining-im-einkauf-wartezeiten-belegen.jpg",
+    "height": 270,
+    "small": "process-mining-im-einkauf-wartezeiten-belegen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7495115_4df5_2.jpg",
+    "width": 480
+  },
   "produktfeedback-mit-chatgpt-priorisieren-und-belegen": {
     "file": "produktfeedback-mit-chatgpt-priorisieren-und-belegen.jpg",
     "height": 422,
@@ -950,6 +1054,14 @@
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7491341_751e_2.jpg",
     "width": 750
+  },
+  "python-abhangigkeiten-mit-uv-verlasslich-ubergeben": {
+    "file": "python-abhangigkeiten-mit-uv-verlasslich-ubergeben.jpg",
+    "height": 270,
+    "small": "python-abhangigkeiten-mit-uv-verlasslich-ubergeben-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7495363_a73b_2.jpg",
+    "width": 480
   },
   "qdrant-fur-katalogsuche-trefferqualitat-messen": {
     "file": "qdrant-fur-katalogsuche-trefferqualitat-messen.jpg",

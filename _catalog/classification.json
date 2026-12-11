@@ -708,5 +708,103 @@
     "tools": [
       "chatgpt"
     ]
+  },
+  "metabase-fehlerhafte-dashboard-filter-finden-und-beheben": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "alembic-sqlite-schemaanderungen-sicher-proben": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "lieferantenstammdaten-dubletten-sicher-entscheiden": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
+  },
+  "datev-buchungsstapel-vor-der-ubergabe-prufen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
+  },
+  "monatsabschluss-haupt-und-nebenbuch-abstimmen": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
+  },
+  "polars-csv-importe-mit-wenig-arbeitsspeicher-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "liefertreue-messen-liefertermine-und-mengen-prufen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "camt053-kontoauszuge-prufen-und-als-csv-ausgeben": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "python-abhangigkeiten-mit-uv-verlasslich-ubergeben": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "process-mining-im-einkauf-wartezeiten-belegen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "playwright-veraltete-suchergebnisse-testen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "duckdb-parquet-lieferungen-prufen-und-freigeben": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
+  },
+  "e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd": {
+    "level": "praxis",
+    "setup": "browser",
+    "tools": [
+      "andere"
+    ]
   }
 }

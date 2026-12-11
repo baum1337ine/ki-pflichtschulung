@@ -4,8 +4,120 @@
   <title>Neue KI-Kurse bei KI-Pflichtschulung</title>
   <link rel="self" href="https://ki-pflichtschulung.online/kurse.atom"/>
   <link href="https://ki-pflichtschulung.online/kurse/neu/"/>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/metabase-fehlerhafte-dashboard-filter-finden-und-beheben/</id>
+    <title>Metabase: Falsche Monatszahlen durch Filter korrigieren</title>
+    <link href="https://ki-pflichtschulung.online/kurse/metabase-fehlerhafte-dashboard-filter-finden-und-beheben/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Prüfe in Metabase, ob Monatsfilter auf Eingang oder Abschluss wirken. Belege die erwarteten Vorgänge mit CSV- oder SQLite-Daten.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/astro-inhaltsfehler-vor-der-veroffentlichung-stoppen/</id>
+    <title>Astro: Inhaltsfehler vor der Veröffentlichung stoppen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/astro-inhaltsfehler-vor-der-veroffentlichung-stoppen/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Stoppe in Astro fehlerhafte Markdown-Inhalte, prüfe Gerätebezüge und bestätige, welche öffentlichen Dateien der Build tatsächlich erzeugt.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/alembic-sqlite-schemaanderungen-sicher-proben/</id>
+    <title>Alembic: SQLite-Schemaänderungen sicher proben</title>
+    <link href="https://ki-pflichtschulung.online/kurse/alembic-sqlite-schemaanderungen-sicher-proben/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Probe eine Alembic-Migration an einer SQLite-Kopie. Prüfe die Statuszuordnung, einen Abbruchfall und den Rückweg mit später hinzugekommenen Daten.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/lieferantenstammdaten-dubletten-sicher-entscheiden/</id>
+    <title>Lieferantenstammdaten: Echte Dubletten erkennen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/lieferantenstammdaten-dubletten-sicher-entscheiden/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Trenne echte Lieferantendubletten von Namensähnlichkeiten und prüfe nach einer Testzusammenführung Belege, Lieferanten-IDs und Rücknahme.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/datev-buchungsstapel-vor-der-ubergabe-prufen/</id>
+    <title>DATEV-Buchungsstapel vor der Übergabe prüfen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/datev-buchungsstapel-vor-der-ubergabe-prufen/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Prüfe einen fiktiven DATEV-Buchungsstapel vor der Übergabe: Satzstruktur lesen, Sollbeträge vergleichen und Abweichungen feldgenau dokumentieren.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/monatsabschluss-haupt-und-nebenbuch-abstimmen/</id>
+    <title>Monatsabschluss: Haupt- und Nebenbuch abstimmen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/monatsabschluss-haupt-und-nebenbuch-abstimmen/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Stimme Haupt- und Nebenbuch je Konto ab. Verfolge einen offenen Differenzposten bis zum Buchungsbeleg und kontrolliere den Vortrag.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/polars-csv-importe-mit-wenig-arbeitsspeicher-prufen/</id>
+    <title>Polars: CSV-Importe mit wenig Arbeitsspeicher prüfen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/polars-csv-importe-mit-wenig-arbeitsspeicher-prufen/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Vergleiche CSV-Importe mit Polars. Halte Schlüssel als Text, dokumentiere fehlerhafte Zeilen und prüfe Ergebnis und Speichergrenze gemeinsam.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/liefertreue-messen-liefertermine-und-mengen-prufen/</id>
+    <title>Liefertermintreue messen: Zu spät oder unvollständig?</title>
+    <link href="https://ki-pflichtschulung.online/kurse/liefertreue-messen-liefertermine-und-mengen-prufen/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Rechne Liefertermintreue und vollständige Anlieferung am bestätigten Termin nach. Halte Teilmengen und fehlende Belege im Bericht auseinander.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/camt053-kontoauszuge-prufen-und-als-csv-ausgeben/</id>
+    <title>camt.053: Kontoauszüge prüfen und nach CSV exportieren</title>
+    <link href="https://ki-pflichtschulung.online/kurse/camt053-kontoauszuge-prufen-und-als-csv-ausgeben/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Prüfe camt.053.001.08 am fiktiven Kontoauszug, rechne den Schlusssaldo nach und behalte Sammelbuchungen beim CSV-Export im Blick.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/python-abhangigkeiten-mit-uv-verlasslich-ubergeben/</id>
+    <title>Python mit uv: Reproduzierbare Umgebungen übergeben</title>
+    <link href="https://ki-pflichtschulung.online/kurse/python-abhangigkeiten-mit-uv-verlasslich-ubergeben/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Baue mit uv eine Python-Umgebung aus einem bestätigten Stand auf. Prüfe Sperrdatei und Plattform und grenze einen fehlgeschlagenen Aufbau ein.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/process-mining-im-einkauf-wartezeiten-belegen/</id>
+    <title>Process Mining im Einkauf: Wartezeiten belegen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/process-mining-im-einkauf-wartezeiten-belegen/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Berechne Freigabezeiten aus Ereignisdaten. Trenne offene Fälle, erkenne doppelte Ereignisse und dokumentiere Kennzahlen mit Originalbelegen.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/playwright-veraltete-suchergebnisse-testen/</id>
+    <title>Playwright: Veraltete Suchergebnisse testen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/playwright-veraltete-suchergebnisse-testen/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Baue mit Playwright einen reproduzierbaren Test für veraltete Suchtreffer. Prüfe bei verzögerten Antworten die sichtbare Trefferliste und Fehlermeldung.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/duckdb-parquet-lieferungen-prufen-und-freigeben/</id>
+    <title>DuckDB: Parquet-Lieferungen prüfen und freigeben</title>
+    <link href="https://ki-pflichtschulung.online/kurse/duckdb-parquet-lieferungen-prufen-und-freigeben/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Prüfe eine Parquet-Lieferung mit DuckDB auf Vollständigkeit und konsistentes Schema. Belege offene Dateien und lies eine freigegebene Ausgabe unabhängig zurück.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd/</id>
+    <title>E-Rechnungen prüfen: Fehler in XRechnung und ZUGFeRD</title>
+    <link href="https://ki-pflichtschulung.online/kurse/e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd/"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Lies KoSIT-Prüfberichte und vergleiche sichtbare PDF-Angaben mit eingebetteten XML-Daten. Dokumentiere Abweichungen im Rechnungseingang.</summary>
+  </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/kurse/bankumsatze-mit-offenen-posten-abgleichen/</id>
     <title>Bankumsätze mit offenen Posten abgleichen</title>
@@ -213,117 +325,5 @@
     <published>2026-12-09T00:00:00Z</published>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>Lies Modellantworten stückweise, brich laufende Anfragen ab und halte verspätete Meldungen von der nächsten Anfrage fern.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/codex-neue-funktionen-schrittweise-einschalten/</id>
-    <title>Codex – neue Funktionen schrittweise einschalten</title>
-    <link href="https://ki-pflichtschulung.online/kurse/codex-neue-funktionen-schrittweise-einschalten/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Schalte eine Funktion für interne und prozentuale Gruppen frei und prüfe, ob Erweiterung und Rücknahme stabil wirken.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen/</id>
-    <title>n8n – Zeitpläne über Zeitzonen und Zeitumstellungen prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/n8n-zeitplane-uber-zeitzonen-und-zeitumstellungen-prufen/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Überprüfe lokale Uhrzeit und UTC in n8n und entscheide bewusst, was bei Zeitumstellungen oder verpassten Terminen passieren soll.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ollama-antworten-fur-spatere-anfragen-zwischenspeichern/</id>
-    <title>Ollama – Antworten für spätere Anfragen zwischenspeichern</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ollama-antworten-fur-spatere-anfragen-zwischenspeichern/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Baue einen Ollama-Cache mit SQLite und prüfe, welche Modellantwort bei gleichem Schlüssel erneut verwendet werden darf.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen/</id>
-    <title>Mit ChatGPT Marktrecherche betreiben und Quellen prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-chatgpt-marktrecherche-betreiben-und-quellen-prufen/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Formuliere eine messbare Marktfrage, prüfe ChatGPT-Fundstellen am Original und rechne Marktanteile mit dem richtigen Nenner nach.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort/</id>
-    <title>ChatGPT im Kundenservice: Vom Ticket zur geprüften Antwort</title>
-    <link href="https://ki-pflichtschulung.online/kurse/chatgpt-im-kundenservice-vom-ticket-zur-gepruften-antwort/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Ordne ein Support-Ticket ein und formuliere eine Antwort, die freigegebene Schritte und noch offene Entscheidungen klar benennt.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen/</id>
-    <title>Obsidian mit KI aufräumen – Notizlinks wiederherstellen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/obsidian-mit-ki-aufraumen-notizlinks-wiederherstellen/"/>
-    <published>2026-12-08T00:00:00Z</published>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <summary>Repariere Obsidian-Verweise nach Umbenennungen und prüfe KI-Vorschläge anhand freigegebener Änderungsbelege.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ki-trainingsbilder-beschriften-und-markierungen-abnehmen/</id>
-    <title>KI-Trainingsbilder beschriften und Markierungen abnehmen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ki-trainingsbilder-beschriften-und-markierungen-abnehmen/"/>
-    <published>2026-12-08T00:00:00Z</published>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <summary>Prüfe Rechteckmarkierungen in VIA, entscheide Konflikte am Bild und kontrolliere den gespeicherten COCO-Export.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/sprachmodelle-verkleinern-und-antwortqualitat-prufen/</id>
-    <title>Sprachmodelle verkleinern und Antwortqualität prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/sprachmodelle-verkleinern-und-antwortqualitat-prufen/"/>
-    <published>2026-12-08T00:00:00Z</published>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <summary>Vergleiche ein lokales Sprachmodell in Basis-, 8-Bit- und 4-Bit-Fassung anhand von Speicher, Laufzeit und Antwortqualität.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ki-dokumentensuche-bei-versionswechseln-aktuell-halten/</id>
-    <title>KI-Dokumentensuche bei Versionswechseln aktuell halten</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ki-dokumentensuche-bei-versionswechseln-aktuell-halten/"/>
-    <published>2026-12-08T00:00:00Z</published>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <summary>Aktiviere neue Dokumentfassungen in einer lokalen Suche mit Ollama und SQLite und prüfe Treffer am Original.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/kleine-sprachmodelle-mit-lora-lokal-feinabstimmen/</id>
-    <title>Kleine Sprachmodelle mit LoRA lokal feinabstimmen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/kleine-sprachmodelle-mit-lora-lokal-feinabstimmen/"/>
-    <published>2026-12-08T00:00:00Z</published>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <summary>Trainiere lokal einen LoRA-Adapter und prüfe seine Zuordnungen und JSON-Ausgaben auf unabhängigen Beispielen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mit-codex-eine-eigene-mac-menuleisten-app-bauen/</id>
-    <title>Mit Codex eine eigene Mac-Menüleisten-App bauen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mit-codex-eine-eigene-mac-menuleisten-app-bauen/"/>
-    <published>2026-12-08T00:00:00Z</published>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <summary>Baue mit Codex eine SwiftUI-Menüleisten-App und prüfe Fokus, Pause und Neustart mit fest vorgegebenen Zeiten.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/n8n-verspatete-daten-in-tagesabschlusse-einarbeiten/</id>
-    <title>n8n – verspätete Daten in Tagesabschlüsse einarbeiten</title>
-    <link href="https://ki-pflichtschulung.online/kurse/n8n-verspatete-daten-in-tagesabschlusse-einarbeiten/"/>
-    <published>2026-12-08T00:00:00Z</published>
-    <updated>2026-12-08T00:00:00Z</updated>
-    <summary>Berichtige Tagesabschlüsse in n8n anhand von Ereigniszeit, Eingangszeit und eindeutigem Prüfjournal.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/codex-furs-monorepo-betroffene-pakete-gezielt-bauen/</id>
-    <title>Codex fürs Monorepo – betroffene Pakete gezielt bauen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/codex-furs-monorepo-betroffene-pakete-gezielt-bauen/"/>
-    <published>2026-12-07T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Ermittle betroffene Monorepo-Pakete aus Git-Änderungen und prüfe die gezielte Build-Auswahl an erwarteten Dateien.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen/</id>
-    <title>MCP Apps – bedienbare Werkzeugausgaben lokal prüfen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/mcp-apps-bedienbare-werkzeugausgaben-lokal-prufen/"/>
-    <published>2026-12-07T00:00:00Z</published>
-    <updated>2026-12-07T00:00:00Z</updated>
-    <summary>Verknüpfe eine lokale MCP-Werkzeugausgabe mit einer Oberfläche und prüfe Treffer, leere Ergebnisse und Fehler getrennt.</summary>
   </entry>
 </feed>
