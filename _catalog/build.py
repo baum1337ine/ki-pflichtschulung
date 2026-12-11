@@ -41,6 +41,7 @@ CATALOG_INDEX = "/kurse/suchindex.json"
 COMPARISON_INDEX = "/kurse/vergleichsdaten.json"
 SITE_STRUCTURE_UPDATED = "2026-12-02"
 HOME_UPDATED = "2026-12-04"
+INSTRUCTOR_UPDATED = "2026-12-11"
 COURSE_PRESENTATION_UPDATED = "2026-12-05"
 TOPIC_PRESENTATION_UPDATED = "2026-12-05"
 AREA_PRESENTATION_UPDATED = "2026-12-09"
@@ -2728,7 +2729,7 @@ def render_instructor(portrait, courses, topics):
     if recent:
         newest_date = recent[0]["listedOn"]
         newest = [course for course in recent if course["listedOn"] == newest_date]
-        newest_jump = '<div class="hero-links"><a class="action-link" href="#neue-kurse">Neueste Kurse ansehen</a></div>'
+        newest_jump = '<a class="action-link" href="#neue-kurse">Neueste Kurse ansehen</a>'
         further = newest[4:]
         further_courses = ""
         if further:
@@ -2741,6 +2742,18 @@ def render_instructor(portrait, courses, topics):
           {further_courses}
           <p><a href="{NEW_COURSES}">Alle Neuheiten im Katalog</a></p>
         </section>'''
+    course_groups = []
+    umlauts = str.maketrans("äöü", "aou")
+    for key, topic in topics.items():
+        group = sorted(
+            (course for course in courses if course["topic"] == key),
+            key=lambda course: course["title"].casefold().translate(umlauts),
+        )
+        if group:
+            course_groups.append(
+                f'<details><summary>{escape(topic["label"])} ({len(group)})</summary>'
+                f'{course_list(group)}</details>'
+            )
     demos = [course for course in courses if course["video"]]
     sample_groups = []
     for key, topic in topics.items():
@@ -2752,7 +2765,10 @@ def render_instructor(portrait, courses, topics):
     samples = "".join(sample_groups)
     body = f"""    <section class="page-hero"><div class="wrap">
       {breadcrumb(ancestors, "Dozent")}<h1>{INSTRUCTOR}</h1><p>{description}</p>
-      {newest_jump}
+      <nav class="hero-links" aria-label="Kurse auf der Dozentenseite">
+        <a class="action-link" href="#alle-kurse">Alle {len(courses)} Kurse</a>
+        {newest_jump}
+      </nav>
     </div></section>
     <div class="wrap section instructor">
       <figure>{picture(portrait, priority=True)}<figcaption>{escape(portrait["caption"])}</figcaption></figure>
@@ -2779,6 +2795,11 @@ def render_instructor(portrait, courses, topics):
         </section>
       </div>
     </div>
+    <section id="alle-kurse" class="wrap section prose recent" aria-labelledby="alle-kurse-titel">
+      <h2 id="alle-kurse-titel">Alle {len(courses)} Kurse</h2>
+      <p>Öffne ein Thema. Die Kurse darin sind alphabetisch sortiert.</p>
+      {"".join(course_groups)}
+    </section>
     <section class="featured"><div class="wrap section"><h2>Über diese Themen unterrichte ich</h2>
       <ul class="theme-grid">{theme_items(topics, courses)}</ul>
     </div></section>"""
@@ -3281,7 +3302,7 @@ def generate(courses, topics, portrait):
         ))
         for key, topic in topics.items()
     }
-    instructor_updated = max(PRACTICE_PUBLISHED, newest, last_course_video_change, OFFER_DETAILS_UPDATED)
+    instructor_updated = max(INSTRUCTOR_UPDATED, latest_course, newest, last_course_video_change, OFFER_DETAILS_UPDATED)
     comparison_updated = max(latest, newest, COURSE_PRESENTATION_UPDATED)
     urls.extend([
         f"  <url><loc>{ORIGIN}/themen/</loc><lastmod>{max(last_topic_change.values())}</lastmod></url>",

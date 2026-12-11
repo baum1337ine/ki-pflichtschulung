@@ -34,6 +34,39 @@ function checkCsvRules() {
   assert.ok(exportRows(output).includes('"-3"'));
 }
 
+async function checkInstructorCourseIndex(page) {
+  const catalog = require('./courses.json');
+  const index = page.locator('#alle-kurse');
+  await page.goto(preview + '/');
+  await page.getByRole('navigation', {name: 'Hauptnavigation'}).locator('a[href="/dozent/"]').click();
+  await page.waitForURL(preview + '/dozent/');
+  await page.getByRole('link', {name: `Alle ${catalog.length} Kurse`, exact: true}).click();
+  await page.waitForURL(preview + '/dozent/#alle-kurse');
+  assert.equal(await index.getByRole('heading').innerText(), `Alle ${catalog.length} Kurse`);
+  const actual = await index.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+  assert.deepEqual(actual.sort(), catalog.map(course => '/kurse/' + course.slug + '/').sort());
+  for (const summary of await index.locator('summary').all()) {
+    assert.ok((await summary.boundingBox()).height >= 44);
+    await summary.press('Enter');
+  }
+  assert.equal(await index.locator('a:visible').count(), catalog.length);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+  const byListing = [...catalog].sort((a, b) => (a.listedOn || a.updated).localeCompare(b.listedOn || b.updated));
+  for (const course of [byListing[0], byListing.at(-1)]) {
+    const path = `/kurse/${course.slug}/`;
+    const target = index.locator(`a[href="${path}"]`);
+    const group = index.locator('details').filter({has: page.locator(`a[href="${path}"]`)});
+    if (await group.getAttribute('open') === null) await group.locator('summary').press('Enter');
+    assert.ok(await target.isVisible(), path);
+    await target.press('Enter');
+    await page.waitForURL(preview + path);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), origin + path);
+    await page.goBack();
+    await page.waitForURL(preview + '/dozent/#alle-kurse');
+  }
+}
+
 async function checkSearchCoverage(page) {
   const cases = [
     ['NotebookLM', 'notebooklm-fur-einsteiger-quellen-prufen-und-auswerten'],
@@ -1523,6 +1556,7 @@ async function checkBrowser() {
 
     const plain = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 800}});
     const withoutScripts = await plain.newPage();
+    await checkInstructorCourseIndex(withoutScripts);
     await withoutScripts.goto(preview + '/artikel/');
     const finderLink = withoutScripts.getByRole('link', {name: 'Wie finde ich einen passenden Kurs?'});
     await finderLink.focus();

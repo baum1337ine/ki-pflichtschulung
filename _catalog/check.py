@@ -5,7 +5,7 @@ import json
 import sys
 import re
 import subprocess
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from datetime import date, datetime, timedelta, timezone
 from http.client import HTTPConnection
 from itertools import combinations
@@ -19,7 +19,7 @@ from build import (
     NEW_COURSES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT, VIDEO_SITEMAP_PATH,
     article_video_path, course_booking_positions, course_path, demo_path, generate,
     guide_package_updated, learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
-    render_course_feed, render_practice_feed, site_header, versioned_generated_asset, watch_path,
+    render_course_feed, render_instructor, render_practice_feed, site_header, versioned_generated_asset, watch_path,
 )
 from practice_checks import check_area_material, check_bank_material, check_practice_material
 from crawl_checks import CRAWLERS, NOINDEX_ROUTES, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
@@ -51,6 +51,8 @@ class Page(CrawlPage):
         self.hero_practice = None
         self.catalog_practices = {}
         self.library_practices = {}
+        self.instructor_course_links = []
+        self.instructor_index_depth = 0
         self.structured_data = []
         self.json_ld = None
 
@@ -59,6 +61,8 @@ class Page(CrawlPage):
         attributes = dict(attributes)
         if name == "main":
             self.in_main = True
+        if name == "section" and (self.instructor_index_depth or attributes.get("id") == "alle-kurse"):
+            self.instructor_index_depth += 1
         if "id" in attributes:
             assert attributes["id"] not in self.ids, f"Doppelte ID: {attributes['id']}"
             self.ids.add(attributes["id"])
@@ -70,6 +74,9 @@ class Page(CrawlPage):
                 self.crawl_links.append(attributes["href"])
             if self.in_main:
                 self.content_links.append(attributes["href"])
+            if self.instructor_index_depth:
+                assert "nofollow" not in (attributes.get("rel") or "").lower().split(), attributes["href"]
+                self.instructor_course_links.append(attributes["href"])
             if "data-cta-position" in attributes:
                 marker = (attributes["data-udemy-course"], attributes["data-cta-position"])
                 assert marker not in self.booking_positions, marker
@@ -122,6 +129,8 @@ class Page(CrawlPage):
         super().handle_endtag(name)
         if name == "main":
             self.in_main = False
+        if name == "section" and self.instructor_index_depth:
+            self.instructor_index_depth -= 1
         if name == "title":
             self.in_title = False
         if name == "h2":
@@ -141,6 +150,17 @@ class Page(CrawlPage):
             self.second_headings[-1] += data
         if self.json_ld is not None:
             self.json_ld.append(data)
+
+
+def check_instructor_course_index(page, courses):
+    assert "alle-kurse" in page.ids and "#alle-kurse" in page.content_links
+    expected = Counter(course_path(course) for course in courses)
+    actual = Counter(page.instructor_course_links)
+    assert actual == expected, (
+        f"Vollständige Kursliste auf der Dozentenseite: "
+        f"fehlend {sorted((expected - actual).elements())}, "
+        f"doppelt oder veraltet {sorted((actual - expected).elements())}"
+    )
 
 
 def check_sitemap_reachability(pages, locations):
@@ -379,6 +399,18 @@ def main():
     assert all(video_descriptions) and len(set(video_descriptions)) == len(video_descriptions), "Mehrdeutige Video-Beschreibungen"
     check_sitemap_reachability(pages, locations)
     instructor_page = pages["/dozent/"]
+    check_instructor_course_index(instructor_page, courses)
+    added_course = {
+        "id": max(int(course["id"]) for course in courses) + 1,
+        "slug": "regressionsprobe-neuer-katalogkurs",
+        "title": "Regressionsprobe für einen neuen Katalogkurs",
+        "topic": courses[0]["topic"],
+        "video": None,
+    }
+    extended_catalog = [*courses, added_course]
+    extended_instructor = Page()
+    extended_instructor.feed(render_instructor(portrait["startseite"], extended_catalog, topics))
+    check_instructor_course_index(extended_instructor, extended_catalog)
     recent = recently_listed(courses)
     if recent:
         newest_day = recent[0]["listedOn"]
