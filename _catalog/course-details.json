@@ -5788,7 +5788,10 @@
       "title": "Teil- und Sammelzahlungen offenen Posten zuordnen",
       "brief": "Vier fiktive Zahlungseingänge treffen auf vier offene Rechnungen. Erstelle eine Zuordnung mit Fundstellen, eine Restliste und eine Rückfrage. Plane rund 12 Minuten ein. Ein Browser und ein Taschenrechner genügen.",
       "input": "Offene Rechnungen (EUR)\nR14 | 480,00\nR15 | 220,00\nR16 | 150,00\nR17 | 90,00\n\nBankzeilen (EUR)\nB01 | 300,00 | Verwendungszweck R14\nB02 | 370,00 | Zahlungsavis A02\nB03 | 90,00 | kein Belegverweis\nB04 | 40,00 | Verwendungszweck R14\n\nZahlungsavis A02 (EUR)\nA02-1 | R15 | 220,00\nA02-2 | R16 | 150,00",
-      "download": ["bankabgleich-arbeitsblatt.txt", "Testdaten und Prüfblatt herunterladen (TXT)"],
+      "download": [
+        "bankabgleich-arbeitsblatt.txt",
+        "Testdaten und Prüfblatt herunterladen (TXT)"
+      ],
       "steps": [
         "Ordne B01 und B04 über den Verwendungszweck R14 zu. Halte beide Bankzeilen fest und berechne, wie viel von R14 offen bleibt.",
         "Vergleiche B02 mit der Summe aus A02. Ordne die zwei Teilbeträge mit ihren Avispositionen R15 und R16 zu.",
@@ -7433,5 +7436,761 @@
     ],
     "lessonCount": 11,
     "durationMinutes": 50
+  },
+  "metabase-fehlerhafte-dashboard-filter-finden-und-beheben": {
+    "seoTitle": "Metabase: Falsche Monatszahlen durch Filter korrigieren",
+    "intro": [
+      "Zwei Karten zeigen denselben Monat, beantworten aber unterschiedliche Fragen. Wenn beide versehentlich nach dem Eingang gefiltert werden, erscheint ein Februarabschluss in der Januarliste.",
+      "Im Kurs korrigierst du nur die betroffene Karte und prüfst am gespeicherten Dashboard zwei Monate, einen leeren Monat und die Anzeige ohne Monatswert. Eine unabhängige Abfrage liefert die Sollzeilen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-datumsrolle",
+        "title": "Datumsrolle je Karte festlegen",
+        "copy": "Leite aus der Fragestellung ab, ob Eingangs- oder Abschlussdatum den Zeitraum bestimmt."
+      },
+      {
+        "anchor": "kursabschnitt-zuordnung",
+        "title": "Falsche Filterzuordnung isolieren",
+        "copy": "Reproduziere einen Monatswechsel und korrigiere die betroffene Zuordnung im Metabase-Editor."
+      },
+      {
+        "anchor": "kursabschnitt-monatsprobe",
+        "title": "Gespeicherte Ergebnisse abnehmen",
+        "copy": "Vergleiche IDs und Zeitgrenzen mit einer unabhängigen CSV- oder SQLite-Probe."
+      }
+    ],
+    "requirements": [
+      "Für ein eigenes Dashboard brauchst du Metabase OSS mit passender Java-Version oder Bearbeitungsrechte in einer Übungsumgebung. SQL ist optional."
+    ],
+    "practice": {
+      "title": "Zwei Karten für Januar prüfen",
+      "brief": "Ein fiktives Dashboard soll Eingänge und Abschlüsse im Januar getrennt zeigen. Prüfe anhand der drei Originalzeilen, welcher Vorgang auf welche Karte gehört.",
+      "input": "Vorgang / Eingang / Abschluss\nM101 / 31.01.2026 / 01.02.2026\nM102 / 15.01.2026 / 20.01.2026\nM103 / 02.02.2026 / offen",
+      "steps": [
+        "Nimm für die Eingangskarte ausschließlich das Eingangsdatum.",
+        "Beziehe die Abschlusskarte auf das Abschlussdatum und lass offene Vorgänge dort außen vor.",
+        "Prüfe zusätzlich zu den Anzahlen die ausgegebenen Vorgangsnummern."
+      ],
+      "result": "Eingänge Januar: M101 und M102. Abschlüsse Januar: nur M102. M101 auf der Abschlusskarte verrät die falsche Datumszuordnung.",
+      "extension": {
+        "task": "Ändere nur den Abschluss von M101 auf den 31. Januar.",
+        "check": "Jetzt sind beide Karten bei zwei Vorgängen. Die Eingangskarte blieb unverändert und die Abschlusskarte gewann genau M101."
+      }
+    },
+    "faq": [
+      {
+        "question": "Kann ich die Arbeitsprobe ohne Metabase lösen?",
+        "answer": "Ja. Die drei Zeilen reichen für die Sollwerte. Im Kurs prüfst du die Korrektur auch am Dashboard."
+      },
+      {
+        "question": "Warum prüfe ich die IDs zusätzlich zur Summe?",
+        "answer": "Zwei Filter können dieselbe Anzahl liefern und trotzdem unterschiedliche Vorgänge auswählen."
+      }
+    ],
+    "lessonCount": 28,
+    "durationMinutes": 42
+  },
+  "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen": {
+    "seoTitle": "Astro: Inhaltsfehler vor der Veröffentlichung stoppen",
+    "intro": [
+      "Eine Markdown-Datei kann sauber aussehen und trotzdem einen kaputten Geräteverweis tragen. Bei einer Veröffentlichung muss außerdem klar sein, welche Entwürfe aus der Ausgabe herausbleiben.",
+      "Du prüfst in Astro zuerst Datenstruktur und Status. Danach vergleichst du die erzeugten Seiten unabhängig mit der Liste der gültigen Veröffentlichungskandidaten."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-quellen",
+        "title": "Inhaltsregeln festlegen",
+        "copy": "Ordne Pflichtfelder, erlaubte Status und gültige Kalenderdaten den Markdown-Inhalten zu."
+      },
+      {
+        "anchor": "kursabschnitt-verweise",
+        "title": "Geräte und Entwürfe prüfen",
+        "copy": "Melde fehlende Querverweise beim Build und halte Entwürfe aus den öffentlichen Routen heraus."
+      },
+      {
+        "anchor": "kursabschnitt-ausgabe",
+        "title": "Statischen Inhalt abnehmen",
+        "copy": "Gleiche die erzeugte Ausgabe mit der erwarteten Liste der Seiten und Verweise ab."
+      }
+    ],
+    "requirements": [
+      "Für die Praxisläufe brauchst du Node.js 24 LTS und pnpm. Grundlagen in Markdown, HTML und Terminal helfen. Die Berichte kannst du ohne Installation lesen."
+    ],
+    "practice": {
+      "title": "Drei Markdown-Seiten für einen Release prüfen",
+      "brief": "In diesem fiktiven Bestand dürfen veröffentlichte Seiten nur mit einem gültigen Datum und einem vorhandenen Geräteverweis in den Release.",
+      "input": "Bekannte Geräte: G1\nkurzanleitung / veröffentlicht / 2026-11-30 / G1\nentwurf-hilfe / Entwurf / 2026-12-01 / G1\nwartung / veröffentlicht / 2026-11-31 / G2",
+      "steps": [
+        "Ordne zuerst nur veröffentlichte Einträge den Kandidaten für öffentliche Routen zu.",
+        "Prüfe bei jedem Kandidaten Datum und Gerät getrennt.",
+        "Halte fest, welche Route erwartet wird und ob der gesamte Build freigegeben werden kann."
+      ],
+      "result": "Nur kurzanleitung ist ein gültiges Ziel. Entwurf-hilfe bleibt intern. Wartung scheitert am Datum und am fehlenden Gerät G2. Der Release bleibt gesperrt.",
+      "extension": {
+        "task": "Setze bei wartung das Datum auf 2026-11-30 und lass G2 unverändert.",
+        "check": "Der Datumsfehler verschwindet. Der fehlende Geräteverweis blockiert den Release weiterhin."
+      }
+    },
+    "faq": [
+      {
+        "question": "Brauche ich für die Arbeitsprobe Node.js?",
+        "answer": "Nein. Du kannst den fiktiven Bestand im Browser prüfen. Node.js und pnpm brauchst du zum Nachbauen des Astro-Projekts."
+      },
+      {
+        "question": "Reicht ein erfolgreicher Build als Nachweis?",
+        "answer": "Eine zusätzliche Prüfung der erzeugten Routen zeigt dir, ob die erwarteten Seiten da sind und Entwürfe draußen bleiben."
+      }
+    ],
+    "lessonCount": 21,
+    "durationMinutes": 44
+  },
+  "alembic-sqlite-schemaanderungen-sicher-proben": {
+    "seoTitle": "Alembic: SQLite-Schemaänderungen sicher proben",
+    "intro": [
+      "Eine Migration kann durchlaufen, obwohl eine fachliche Zuordnung falsch ist. Der Rückweg muss außerdem mit Datensätzen klarkommen, die erst nach dem Versionswechsel entstehen.",
+      "Im Kurs legst du die Sollwerte fest, prüfst den Wechsel in einer Lernkopie und belegst anschließend, ob die erwarteten Daten auch nach einem Rückwechsel erhalten sind."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-ausgang",
+        "title": "Altbestand und Zuordnung festlegen",
+        "copy": "Schreibe Regeln für bekannte Statuswerte und Sollzeilen vor der Migration auf."
+      },
+      {
+        "anchor": "kursabschnitt-schemawechsel",
+        "title": "Vorwärtswechsel und Abbruch prüfen",
+        "copy": "Kontrolliere Fachwerte und neue Schemaanforderungen unabhängig an einer Kopie."
+      },
+      {
+        "anchor": "kursabschnitt-rueckweg",
+        "title": "Neue Zeilen beim Rückwechsel erhalten",
+        "copy": "Prüfe den Rückweg auch mit einem Datensatz, der erst nach dem Upgrade angelegt wurde."
+      }
+    ],
+    "requirements": [
+      "Für Alembic-Läufe brauchst du Python ab 3.10 und eine lokale Paketumgebung. Grundkenntnisse in SQL und SQLite helfen. Die Berichte lassen sich im Texteditor lesen."
+    ],
+    "practice": {
+      "title": "Statusmigration und Rückweg auf Papier prüfen",
+      "brief": "Für eine fiktive Auftragsliste werden die Statuswerte umbenannt. IDs bleiben unverändert. Unbekannte Altwerte sperren die Freigabe.",
+      "input": "Altbestand: 11 offen; 12 geschlossen\nAbbildung: offen = open; geschlossen = closed\nNach dem Upgrade neu erfasst: 13 closed",
+      "steps": [
+        "Wende die bestätigte Abbildung auf die beiden Altzeilen an.",
+        "Füge den späteren Datensatz in der neuen Darstellung hinzu.",
+        "Übersetze für den Rückweg alle drei Werte zurück und vergleiche die IDs."
+      ],
+      "result": "Nach dem Upgrade stehen 11 auf open und 12 auf closed. Nach dem Rückwechsel enthalten die drei Zeilen 11 offen, 12 geschlossen und 13 geschlossen.",
+      "extension": {
+        "task": "Ersetze im Altbestand bei ID 12 den Wert durch unbekannt.",
+        "check": "Die Vorprüfung meldet ID 12 und stoppt die Freigabe. Für unbekannt gibt es keine bestätigte Zuordnung."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum reicht ein Test des Rückwegs direkt nach dem Upgrade nicht?",
+        "answer": "Dann fehlen die Zeilen, die Nutzer erst in der neuen Version anlegen. Genau diese Daten muss die Rückprobe berücksichtigen."
+      },
+      {
+        "question": "Muss ich die Produktionsdatenbank anfassen?",
+        "answer": "Nein. Der Kurs erprobt den Ablauf in einer isolierten SQLite-Lernkopie."
+      }
+    ],
+    "lessonCount": 22,
+    "durationMinutes": 46
+  },
+  "lieferantenstammdaten-dubletten-sicher-entscheiden": {
+    "seoTitle": "Lieferantenstammdaten: Echte Dubletten erkennen",
+    "intro": [
+      "Ähnliche Firmennamen liefern gute Kandidaten für eine Prüfung. Ob sie dieselbe Firma bezeichnen, muss anhand belastbarer Angaben entschieden werden.",
+      "Du belegst eine Paarentscheidung, arbeitest in einer Kopie und vergleichst Bestellbezüge vor und nach der Zuordnung. Offene Fälle bleiben zur Klärung sichtbar."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-kandidaten",
+        "title": "Treffer mit Originalbelegen abgleichen",
+        "copy": "Prüfe Kandidaten anhand bestätigter Stammdaten und markiere fehlende Belege."
+      },
+      {
+        "anchor": "kursabschnitt-bezug",
+        "title": "Bezüge in einer Kopie erhalten",
+        "copy": "Leite eine bestätigte Dublette auf die gewählte ID um und gleiche alle referenzierenden Bestellungen ab."
+      },
+      {
+        "anchor": "kursabschnitt-ruecknahme",
+        "title": "Entscheidung nachvollziehbar machen",
+        "copy": "Dokumentiere alte und neue Zuordnung, damit die Änderung rückgängig gemacht werden kann."
+      }
+    ],
+    "requirements": [
+      "Für die manuelle Aufgabe genügt ein Texteditor. Grundbegriffe zu Einkauf und Listen sind hilfreich. Optionale Berechnungen laufen mit Python ab 3.9."
+    ],
+    "practice": {
+      "title": "Drei ähnliche Lieferantennamen entscheiden",
+      "brief": "Zwei Stammdatensätze haben dieselbe bestätigte Registerkennung. Ein dritter klingt ähnlich, hat aber noch keinen Identitätsbeleg. Prüfe nur diese fiktiven Daten.",
+      "input": "L017 / Nordwerk GmbH / REG-A77 / Bestellung B1 410 EUR\nL042 / Nordwerk G.m.b.H. / REG-A77 / Bestellung B2 283 EUR\nL086 / Nordwerk Handel / kein Beleg / Bestellung B3 95 EUR\nRegel: L017 bleibt bei belegter Identität die Ziel-ID.",
+      "steps": [
+        "Verwende die Namensähnlichkeit nur als Hinweis.",
+        "Ordne bestätigte Paare zusammen und lasse offene Fälle unverändert.",
+        "Prüfe anschließend die Anzahl der Bestellungen und den Betrag je Ziel-ID."
+      ],
+      "result": "B1 und B2 bleiben zwei Bestellungen auf L017, zusammen 693 EUR. B3 bleibt mit 95 EUR auf L086. Die Gesamtsumme bleibt 788 EUR.",
+      "extension": {
+        "task": "Ändere die bestätigte Registerkennung von L042 auf REG-B88.",
+        "check": "Die Belege passen nicht mehr zusammen. L042 und B2 bleiben auf ihrer bisherigen ID, bis der Widerspruch geklärt ist."
+      }
+    },
+    "faq": [
+      {
+        "question": "Ist ein gleicher Name als Beleg ausreichend?",
+        "answer": "Nein. Ein Name hilft bei der Suche. Die Entscheidung braucht einen geeigneten Originalbeleg zur Identität."
+      },
+      {
+        "question": "Was schreibe ich für die Rücknahme auf?",
+        "answer": "Mindestens alte ID, neue ID, die zugeordneten Bestellreferenzen und den verwendeten Identitätsbeleg."
+      }
+    ],
+    "lessonCount": 21,
+    "durationMinutes": 44
+  },
+  "datev-buchungsstapel-vor-der-ubergabe-prufen": {
+    "seoTitle": "DATEV-Buchungsstapel vor der Übergabe prüfen",
+    "intro": [
+      "Eine intakte Gesamtsumme reicht nicht, wenn ein falscher Betrag in einer Einzelzeile durch einen zweiten Fehler ausgeglichen wurde. Auch verschobene Felder müssen vor dem Import auffallen.",
+      "Du kontrollierst zunächst Zeichen und Struktur der fiktiven EXTF-Datei. Danach gehst du vom Fehler im Stapel über die Belegnummer zurück zu den Vergleichsdaten und dokumentierst die Korrektur."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-struktur",
+        "title": "Satzstruktur vorprüfen",
+        "copy": "Erkenne, ob Trennzeichen, erste Zeile und Felder zum erwarteten Aufbau passen."
+      },
+      {
+        "anchor": "kursabschnitt-belegvergleich",
+        "title": "Abweichung am Beleg finden",
+        "copy": "Finde die betroffene Buchungszeile und vergleiche Betrag und Feldposition mit der Quelle."
+      },
+      {
+        "anchor": "kursabschnitt-uebergabe",
+        "title": "Korrigierte Kopie abnehmen",
+        "copy": "Halte Sollwert, Istwert und Ergebnis für die nächste Übergabe fest."
+      }
+    ],
+    "requirements": [
+      "Für die manuelle Prüfung genügen Texteditor und Taschenrechner. Grundlagen in Buchungsdaten und CSV helfen. Optional kannst du Python ab 3.9 verwenden."
+    ],
+    "practice": {
+      "title": "Zwei gleich große Gesamtsummen auseinanderhalten",
+      "brief": "Der folgende didaktische CSV-Auszug enthält nur die für diese Übung nötigen Felder. Vergleiche Originalbelege und Stapel je Belegnummer.",
+      "input": "Quelle: R17 = 119,00 EUR; R18 = 238,00 EUR\nStapel, Spalten Beleg;Betrag;Konto\nR17;118,00;4400\nR18;239,00;4400",
+      "steps": [
+        "Lies die drei Spalten anhand der Kopfzeile.",
+        "Berechne je Belegnummer Stapel minus Belegquelle.",
+        "Kontrolliere auch, warum die Gesamtsumme allein hier unbrauchbar ist."
+      ],
+      "result": "R17 weicht um −1,00 EUR ab, R18 um +1,00 EUR. In beiden Quellen ergibt die Summe 357,00 EUR. Beide Einzelabweichungen gehören ins Protokoll.",
+      "extension": {
+        "task": "Ersetze in der Stapelzeile R18 die 239,00 durch 238,00.",
+        "check": "R18 ist fachlich abgeglichen. R17 bleibt um 1,00 EUR zu niedrig und die Stapelsumme fällt auf 356,00 EUR."
+      }
+    },
+    "faq": [
+      {
+        "question": "Ist das eine vollständige EXTF-Importdatei?",
+        "answer": "Nein. Der kurze Auszug dient zum Rechnen. Im Kurs prüfst du zusätzlich Struktur und Feldposition an fiktiven EXTF-Dateien."
+      },
+      {
+        "question": "Brauche ich dafür Zugang zu DATEV?",
+        "answer": "Für diese Gegenprobe genügen die angegebenen Daten und ein Taschenrechner. Die lokalen Prüfungen arbeiten mit fiktiven Dateien."
+      }
+    ],
+    "lessonCount": 19,
+    "durationMinutes": 40
+  },
+  "monatsabschluss-haupt-und-nebenbuch-abstimmen": {
+    "seoTitle": "Monatsabschluss: Haupt- und Nebenbuch abstimmen",
+    "intro": [
+      "Eine Differenz im Monatsabschluss lässt sich selten aus einer einzigen Gesamtsumme klären. Erst die Verbindung aus Konto, Periode und Beleg grenzt ein, wo der Betrag herkommt.",
+      "Der Kurs führt von der eingegrenzten Saldenprobe über belegte Ausnahmen bis zum Abgleich des Eröffnungssaldos im Folgemonat."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-periode",
+        "title": "Abstimmkonto und Periode festlegen",
+        "copy": "Ziehe für Haupt- und Nebenbuch dieselbe fachliche und zeitliche Grenze."
+      },
+      {
+        "anchor": "kursabschnitt-belege",
+        "title": "Abweichungen bis zur Quelle verfolgen",
+        "copy": "Rechne die beiden Salden nach und identifiziere den zugehörigen Differenzbeleg."
+      },
+      {
+        "anchor": "kursabschnitt-vortrag",
+        "title": "Vortrag gegen den geklärten Stand prüfen",
+        "copy": "Vergleiche den folgenden Eröffnungssaldo mit dem bestätigten Schlusssaldo."
+      }
+    ],
+    "requirements": [
+      "Für die Arbeitsfälle genügen ein Texteditor und ein Taschenrechner. Grundbegriffe rund um Buchungen und Salden helfen. Python ab 3.10 ist optional."
+    ],
+    "practice": {
+      "title": "Eine Differenz von 50 EUR lokalisieren",
+      "brief": "Stimme auf einem fiktiven Forderungskonto zwei Nebenbuchbelege mit Hauptbuch und Folgemonat ab. Der Zusatzposten ist zur Prüfung offen.",
+      "input": "Nebenbuch Oktober: R17 1.000 EUR, R18 150 EUR\nHauptbuch Oktober: Schluss 1.200 EUR, davon F07 manuell erfasst 50 EUR\nFolgemonat November: Eröffnung 1.200 EUR",
+      "steps": [
+        "Berechne die Nebenbuchsumme und vergleiche sie mit dem Hauptbuch.",
+        "Ordne die Differenz dem vorliegenden manuellen Posten zu, ohne dessen Berechtigung zu unterstellen.",
+        "Prüfe, welcher Vortragswert nach bestätigter Korrektur abgeglichen werden müsste."
+      ],
+      "result": "Das Nebenbuch ergibt 1.150 EUR. Die Differenz von 50 EUR entspricht F07. Der November-Vortrag entspricht dem ungeklärten Hauptbuchschluss von 1.200 EUR.",
+      "extension": {
+        "task": "Nimm an, F07 wurde nach Belegprüfung für Oktober bestätigt ausgebucht und der November-Vortrag bleibt 1.200 EUR.",
+        "check": "Der Oktober ist bei 1.150 EUR abgestimmt. Der November-Vortrag weicht jetzt um 50 EUR vom bestätigten Abschluss ab."
+      }
+    },
+    "faq": [
+      {
+        "question": "Beweist die rechnerische Zuordnung, dass F07 falsch ist?",
+        "answer": "Nein. Der gleiche Betrag lokalisiert den Vorgang. Die fachliche Klärung braucht den ursprünglichen Beleg."
+      },
+      {
+        "question": "Warum prüfe ich den Folgemonat separat?",
+        "answer": "Ein nachträglich korrigierter Schlusswert muss auch mit dem übernommenen Eröffnungswert übereinstimmen."
+      }
+    ],
+    "lessonCount": 19,
+    "durationMinutes": 41
+  },
+  "polars-csv-importe-mit-wenig-arbeitsspeicher-prufen": {
+    "seoTitle": "Polars: CSV-Importe mit wenig Arbeitsspeicher prüfen",
+    "intro": [
+      "Ein Import kann schnell laufen und trotzdem Schlüssel oder fehlerhafte Zeilen verschlucken. Die sparsamste Variante ist erst geeignet, wenn auch die Werte erhalten bleiben.",
+      "Du vergleichst im Kurs die fachlichen Ausgaben von Projektion, Streaming und Blockverarbeitung. Eine kleine Gegenprobe zeigt, ob der Vergleich bei einem veränderten Eingabestand noch trägt."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-eingabe",
+        "title": "CSV und Soll-Ausgabe festlegen",
+        "copy": "Lege Schlüsseltypen, fehlerhafte Zeilen und erwartete Ausgabe fest."
+      },
+      {
+        "anchor": "kursabschnitt-varianten",
+        "title": "Lesestrategien vergleichbar ausführen",
+        "copy": "Führe Varianten unter derselben Eingabe und mit denselben Ergebnisanforderungen aus."
+      },
+      {
+        "anchor": "kursabschnitt-speicherprobe",
+        "title": "Inhalt und Speichergrenze gemeinsam prüfen",
+        "copy": "Halte Abweichungen bei Schlüsseln und Fehlerzeilen neben dem gemessenen Höchstwert fest."
+      }
+    ],
+    "requirements": [
+      "Du brauchst Grundlagen in Python und CSV sowie Python ab 3.11 für Polars. Der optionale Speichertest läuft unter macOS oder Linux."
+    ],
+    "practice": {
+      "title": "Welche Importvariante darf weiter?",
+      "brief": "Die folgenden Messwerte sind fiktiv. Wähle den Lauf aus, der das Speicherlimit von 256 MiB einhält und die geprüfte Ausgabe korrekt erhält.",
+      "input": "Soll: Schlüssel 0042 und 42 getrennt, Zeile Z3 als fehlerhaft\nA / 310 MiB / beide Schlüssel getrennt / Z3 protokolliert\nB / 210 MiB / beide Schlüssel getrennt / Z3 protokolliert\nC / 175 MiB / nur Schlüssel 42 / Z3 protokolliert",
+      "steps": [
+        "Filtere die Läufe anhand des Speicherbudgets.",
+        "Vergleiche für die verbleibenden Läufe Schlüssel und Fehlerprotokoll.",
+        "Nenne die freigabefähige Variante und die Ursache jeder Ablehnung."
+      ],
+      "result": "Nur B besteht. A überschreitet die Grenze um 54 MiB, C unterschlägt den eigenständigen Schlüssel 0042.",
+      "extension": {
+        "task": "Bei B wird Z3 jetzt still verworfen und fehlt im Prüfprotokoll.",
+        "check": "Jetzt besteht keiner der drei Läufe. B passt zum Speicherbudget, verletzt aber die Vorgabe für Fehlerzeilen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wie vergleiche ich zwei Läufe sinnvoll?",
+        "answer": "Halte Eingabe, erwartete Zeilen und Messmethode konstant. Prüfe den Inhalt zusätzlich zum Höchstwert des Speichers."
+      },
+      {
+        "question": "Sind die MiB-Werte ein Benchmark für Polars?",
+        "answer": "Nein. Sie sind fiktive Übungswerte. Im Kurs erfährst du, wie du an deinem Datensatz vergleichbar misst."
+      }
+    ],
+    "lessonCount": 19,
+    "durationMinutes": 44
+  },
+  "liefertreue-messen-liefertermine-und-mengen-prufen": {
+    "seoTitle": "Liefertermintreue messen: Zu spät oder unvollständig?",
+    "intro": [
+      "Eine Lieferung kann früh anfangen und trotzdem am vereinbarten Stichtag unvollständig sein. Die Quote ist erst aussagekräftig, wenn je Position Termin und kumulierte Menge feststehen.",
+      "Du setzt im Kurs die Prüfbasis, belegst Terminänderungen und ordnest Mengen den Auftragspositionen zu. Anschließend rechnest du das Ergebnis für einen neuen Stichtag nach."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-lieferfenster",
+        "title": "Gültigen Liefertermin belegen",
+        "copy": "Wähle pro Position den bestätigten Terminstand für die Auswertung."
+      },
+      {
+        "anchor": "kursabschnitt-teilmengen",
+        "title": "Anlieferungen je Position aufaddieren",
+        "copy": "Berücksichtige die bis zum vereinbarten Ende belegten Teilmengen."
+      },
+      {
+        "anchor": "kursabschnitt-quote",
+        "title": "Quote prüfbar ausgeben",
+        "copy": "Lege Zähler und Nenner offen und behalte Belege für die ausgeschlossenen Positionen."
+      }
+    ],
+    "requirements": [
+      "Für die Kursläufe brauchst du Python ab 3.11 und einen Texteditor. Die Übungskennzahlen setzen einfache Prozentrechnung voraus."
+    ],
+    "practice": {
+      "title": "Drei Positionen auf pünktliche Vollständigkeit prüfen",
+      "brief": "Drei fiktive Positionen haben denselben Stichtag. Für diese Übung zählt eine Position nur, wenn ihre komplette Menge bis einschließlich 12. Mai angekommen ist.",
+      "input": "P1 / Soll 20 / 12.05. 20\nP2 / Soll 30 / 11.05. 20 und 13.05. 10\nP3 / Soll 10 / 10.05. 5 und 12.05. 5",
+      "steps": [
+        "Addiere pro Position nur Eingänge bis zum 12. Mai.",
+        "Prüfe, ob die Summe der Sollmenge entspricht.",
+        "Zähle vollständige Positionen und teile durch die drei geprüften Positionen."
+      ],
+      "result": "P1 und P3 sind rechtzeitig vollständig. P2 erreicht bis zum Stichtag nur 20 von 30 Stück. Die Quote beträgt 2 von 3, gerundet 66,7 Prozent.",
+      "extension": {
+        "task": "Verschiebe die zweite Teillieferung von P2 auf den 12. Mai.",
+        "check": "P2 zählt jetzt mit. Alle drei Positionen bestehen, die Quote steigt auf 100 Prozent."
+      }
+    },
+    "faq": [
+      {
+        "question": "Zählt eine pünktliche Teillieferung automatisch als erfüllt?",
+        "answer": "In dieser Quote zählt sie erst, wenn alle Teilmengen zusammen bis zum festgelegten Termin die volle Menge erreichen."
+      },
+      {
+        "question": "Warum sollte ich den Terminstand belegen?",
+        "answer": "Wenn sich ein Termin geändert hat, kann die gleiche Lieferung je nach verwendetem Stand als pünktlich oder verspätet erscheinen."
+      }
+    ],
+    "lessonCount": 18,
+    "durationMinutes": 40
+  },
+  "camt053-kontoauszuge-prufen-und-als-csv-ausgeben": {
+    "seoTitle": "camt.053: Kontoauszüge prüfen und nach CSV exportieren",
+    "intro": [
+      "Ein Kontoauszug kann Sammelpositionen zugleich als ein Bankereignis und mit Einzelheiten ausweisen. Werden beide Ebenen addiert, stimmen die exportierten Bewegungen nicht mehr.",
+      "Der Kurs verbindet die formale XML-Prüfung mit einer unabhängigen Saldenrechnung. Du verfolgst Sammelbeträge bis zu ihren Details und hältst Ausnahmen im Protokoll fest."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-formale-pruefung",
+        "title": "Die Eingabefassung prüfen",
+        "copy": "Lege die erwartete camt-Version und den Schema-Prüfbericht zum Auszug ab."
+      },
+      {
+        "anchor": "kursabschnitt-bewegungen",
+        "title": "Gebuchte Bewegungen nachrechnen",
+        "copy": "Berechne den Saldo aus Anfangswert und gebuchten Beträgen mit ihrem Vorzeichen."
+      },
+      {
+        "anchor": "kursabschnitt-sammler",
+        "title": "Sammelposition kontrolliert exportieren",
+        "copy": "Wähle eine Betragsbasis und gleiche Detailbeträge gegen den Sammler ab."
+      }
+    ],
+    "requirements": [
+      "Für den lokalen Kurslauf brauchst du Python ab 3.11, einen Texteditor und xmllint oder einen vergleichbaren XSD-Validator. Die Saldenprobe nutzt Grundrechenarten."
+    ],
+    "practice": {
+      "title": "Einen Auszug mit Sammelbuchung nachrechnen",
+      "brief": "Prüfe die fiktiven Eurobeträge. Für diese CSV-Ausgabe zählt jede gebuchte Bewegung einmal und Detailbeträge dienen der Kontrolle.",
+      "input": "Anfang: 1.000 EUR\nB1 / DBIT 120 EUR / Details 70 EUR und 50 EUR\nB2 / CRDT 30 EUR\nGemeldeter Schluss: 910 EUR",
+      "steps": [
+        "Ordne DBIT als Abgang und CRDT als Zugang ein.",
+        "Prüfe die Detailsumme von B1 gegen 120 EUR.",
+        "Rechne die Bewegungsebene nach und vergleiche den gemeldeten Schlusssaldo."
+      ],
+      "result": "B1 ist einmal mit −120 EUR zu erfassen. Die Details ergeben ebenfalls 120 EUR. Mit B2 von +30 EUR stimmt der Saldo von 910 EUR.",
+      "extension": {
+        "task": "Erhöhe das zweite Detail von B1 auf 55 EUR. Der gebuchte Betrag bleibt gleich.",
+        "check": "Der gebuchte Saldo bleibt 910 EUR. Die Details ergeben jetzt 125 EUR und müssen wegen der Abweichung von 5 EUR geklärt werden."
+      }
+    },
+    "faq": [
+      {
+        "question": "Ersetzt die Saldenrechnung die Schema-Prüfung?",
+        "answer": "Beide beantworten unterschiedliche Fragen. Eine korrekte Summe bestätigt noch keine gültige XML-Struktur."
+      },
+      {
+        "question": "Kann ich statt Sammlern ausschließlich Details exportieren?",
+        "answer": "Das hängt von der vereinbarten Ausgabe ab. In jedem Fall muss die exportierte Summe mit der gebuchten Bewegung abgeglichen werden."
+      }
+    ],
+    "lessonCount": 18,
+    "durationMinutes": 45
+  },
+  "python-abhangigkeiten-mit-uv-verlasslich-ubergeben": {
+    "seoTitle": "Python mit uv: Reproduzierbare Umgebungen übergeben",
+    "intro": [
+      "Eine vorhandene virtuelle Umgebung kann fehlende Angaben im Projekt verdecken. Eine frische Umgebung zeigt, ob sich der bestätigte Stand auch auf einem anderen Rechner herstellen lässt.",
+      "Im Kurs vergleichst du Deklaration, Sperrdatei und tatsächlich installierte Versionen. Du prüfst Änderungen und fehlende Paketdateien getrennt und dokumentierst den nachstellbaren Übergabeweg."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-arbeitsstand",
+        "title": "Deklaration und Sperrdatei sichern",
+        "copy": "Halte die bestätigte Python-Version und die Paketauflösung fest."
+      },
+      {
+        "anchor": "kursabschnitt-frische-umgebung",
+        "title": "Neuaufbau unter gleichen Bedingungen prüfen",
+        "copy": "Vergleiche die Versionen aus einer frischen Umgebung mit dem bestätigten Ausgangsstand."
+      },
+      {
+        "anchor": "kursabschnitt-fehlerprobe",
+        "title": "Änderung und fehlende Dateien unterscheiden",
+        "copy": "Isoliere widersprüchliche Paketvorgaben und separat fehlende Artefakte im Offline-Lauf."
+      }
+    ],
+    "requirements": [
+      "Du brauchst Python 3.12, Terminal- und Python-Grundlagen. Für die erste Installation von uv und den Paketdownload ist Internetzugang nötig."
+    ],
+    "practice": {
+      "title": "Warum scheitern die zwei Übergaben?",
+      "brief": "In einer fiktiven Übergabe steht Hilfspaket A in der Sperrdatei auf 1.4. Die bestätigte Python-Version ist 3.12. Beurteile beide Berichte getrennt.",
+      "input": "Lauf R1 / Python 3.12 / Projekt fordert A ab 2.0 / Sperrdatei A 1.4\nLauf R2 / Python 3.12 / Projekt erlaubt A 1.4 / Sperrdatei A 1.4 / offline, A fehlt im Cache",
+      "steps": [
+        "Vergleiche beim ersten Lauf zuerst Projektvorgabe und aufgelöste Version.",
+        "Prüfe beim zweiten Lauf die Vereinbarkeit und dann die verfügbare Paketdatei.",
+        "Halte je Lauf fest, welche Ursache vor einer Freigabe behoben werden muss."
+      ],
+      "result": "R1 hat einen Versionskonflikt und braucht eine bestätigte Neuauflösung. R2 hat passende Versionen, kann offline aber die fehlende Paketdatei nicht beziehen.",
+      "extension": {
+        "task": "Stelle R2 die freigegebene Paketdatei für A 1.4 im Cache bereit und lass die Projektdateien unverändert.",
+        "check": "Der dokumentierte Offline-Blocker für R2 ist beseitigt. R1 bleibt wegen der widersprüchlichen Vorgaben offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Belegt die Sperrdatei allein einen erfolgreichen Offline-Aufbau?",
+        "answer": "Nein. Die vorgesehenen Versionen müssen auch für die Zielplattform verfügbar und offline zugänglich sein."
+      },
+      {
+        "question": "Warum teste ich in einer frischen Umgebung?",
+        "answer": "Bereits installierte Pakete können ein fehlendes Artefakt oder eine unvollständige Übergabe verdecken."
+      }
+    ],
+    "lessonCount": 16,
+    "durationMinutes": 42
+  },
+  "process-mining-im-einkauf-wartezeiten-belegen": {
+    "seoTitle": "Process Mining im Einkauf: Wartezeiten belegen",
+    "intro": [
+      "Eine durchschnittliche Freigabezeit ist wenig wert, wenn noch offene Vorgänge als abgeschlossen zählen. Auch doppelte Ereignisse können die Darstellung verschieben.",
+      "Du leitest aus der Prozessfrage eine klare Zeitmessung ab. Dann prüfst du die Eingaben, rechnest Varianten und Wartezeiten nach und übergibst ein prüfbares Ergebnis."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-ereignisse",
+        "title": "Start und Ende festlegen",
+        "copy": "Wähle Fall-ID, Startsignal und Freigabeereignis passend zur Fragestellung."
+      },
+      {
+        "anchor": "kursabschnitt-datenqualitaet",
+        "title": "Dubletten und offene Fälle behandeln",
+        "copy": "Dokumentiere fehlende Endereignisse und prüfe Wiederholungen am Original."
+      },
+      {
+        "anchor": "kursabschnitt-zeiten",
+        "title": "Wartezeiten auswerten",
+        "copy": "Berechne den Median für abgeschlossene Fälle und melde offene Fälle mit eigenem Status."
+      }
+    ],
+    "requirements": [
+      "Für die praktischen Läufe benötigst du Python ab 3.11. Erste Erfahrung mit CSV-Dateien hilft. Der Kurs liefert einen fiktiven Datensatz und den Startbefehl."
+    ],
+    "practice": {
+      "title": "Zwei Freigabezeiten und einen offenen Fall prüfen",
+      "brief": "Alle fiktiven Ereignisse liegen am selben Tag. Der Berichtsstand ist 12:00 Uhr. Berechne den Median abgeschlossener Fälle und die bisherige Wartezeit des offenen Falls.",
+      "input": "E1 / angefordert 09:00 / freigegeben 11:00\nE2 / angefordert 10:00 / freigegeben 10:30\nE3 / angefordert 11:30 / keine Freigabe",
+      "steps": [
+        "Bestimme die Freigabedauer pro abgeschlossenem Fall.",
+        "Berechne den Median dieser beiden Werte.",
+        "Erfasse für E3 den offenen Status und die Wartezeit bis zum Berichtsstand."
+      ],
+      "result": "E1 brauchte 120 Minuten, E2 30. Der Median beträgt 75 Minuten. E3 ist seit 30 Minuten offen und fließt nicht in den Median ein.",
+      "extension": {
+        "task": "Ergänze für E3 eine belegte Freigabe um 11:45 Uhr.",
+        "check": "E3 ist nun nach 15 Minuten abgeschlossen. Der Median der drei Werte 15, 30 und 120 sinkt auf 30 Minuten."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum zähle ich offene Fälle getrennt?",
+        "answer": "Ihre endgültige Dauer ist am Stichtag unbekannt. Der getrennte Status zeigt trotzdem, wie lange sie schon warten."
+      },
+      {
+        "question": "Was muss ich bei doppelten Ereignissen prüfen?",
+        "answer": "Ob es dieselbe Wiederholung mit gleicher Ereignis-ID ist oder ein tatsächlich neuer Prozessschritt."
+      }
+    ],
+    "lessonCount": 18,
+    "durationMinutes": 46
+  },
+  "playwright-veraltete-suchergebnisse-testen": {
+    "seoTitle": "Playwright: Veraltete Suchergebnisse testen",
+    "intro": [
+      "Bei einer Suche kann eine ältere Anfrage nach der neueren abgeschlossen werden. Wenn ihre Antwort die Oberfläche überschreibt, passen sichtbarer Suchbegriff und angezeigte Treffer nicht mehr zusammen.",
+      "Im Kurs steuerst du die Antwortreihenfolge in einer lokalen Übung. Du prüfst Erfolg, Fehler und das Leeren der Suche einzeln anhand des sichtbaren Endzustands."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-reihenfolge",
+        "title": "Antworten gezielt anordnen",
+        "copy": "Lass den später gestarteten Suchauftrag zuerst erfolgreich antworten."
+      },
+      {
+        "anchor": "kursabschnitt-zustand",
+        "title": "Sichtbare Treffer und Meldungen bewerten",
+        "copy": "Vergleiche aktuellen Suchbegriff, Trefferliste und Hinweis für Fehler oder leere Eingabe."
+      },
+      {
+        "anchor": "kursabschnitt-gegenprobe",
+        "title": "Veraltete Ergebnisse reproduzierbar ausschließen",
+        "copy": "Stelle die alte und die korrigierte Darstellung unter derselben Antwortreihenfolge gegenüber."
+      }
+    ],
+    "requirements": [
+      "Für die Testläufe brauchst du JavaScript-Grundkenntnisse, Node.js ab 22 mit npm und ein Terminal. Playwright und Chromium werden einmalig online eingerichtet."
+    ],
+    "practice": {
+      "title": "Zwei Antworten in umgekehrter Reihenfolge prüfen",
+      "brief": "Die fiktive Suche zeigt stets den neuesten Suchauftrag. Entscheide, was nach beiden Antworten sichtbar sein muss.",
+      "input": "A / Suche nach Ordner / Start 0 ms / Antwort bei 350 ms mit Treffer Ordner blau\nB / Suche nach Mappen / Start 100 ms / Antwort bei 180 ms mit Treffer Mappe gelb",
+      "steps": [
+        "Bestimme, welcher Auftrag zuletzt gestartet wurde.",
+        "Bringe die Antworten in Ankunftsreihenfolge.",
+        "Prüfe nach jeder Antwort Eingabewert und sichtbare Treffer."
+      ],
+      "result": "B ist aktuell und zeigt ab 180 ms Mappe gelb. Die spätere Antwort A darf diesen Treffer nicht überschreiben. Das Suchfeld zeigt weiterhin Mappen.",
+      "extension": {
+        "task": "Lass A bei 350 ms mit einem HTTP-Fehler antworten.",
+        "check": "Der ältere Fehler darf weder den Treffer von B entfernen noch eine Fehlermeldung für die aktuelle Suche erzeugen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum reichen zufällige Wartezeiten als Test nicht aus?",
+        "answer": "Sie stellen die kritische Reihenfolge nicht zuverlässig her. Zwei kontrollierte Antworten machen den Fall wiederholbar."
+      },
+      {
+        "question": "Muss ich dafür gegen eine Live-Suche testen?",
+        "answer": "Nein. Die Übung verwendet einen lokalen, kontrollierten Aufbau mit fiktiven Antworten."
+      }
+    ],
+    "lessonCount": 17,
+    "durationMinutes": 46
+  },
+  "duckdb-parquet-lieferungen-prufen-und-freigeben": {
+    "seoTitle": "DuckDB: Parquet-Lieferungen prüfen und freigeben",
+    "intro": [
+      "Eine erfolgreiche Abfrage über vorhandene Dateien zeigt noch nicht, ob der vereinbarte Lieferbestand vollständig ist. Auch zwei gleich benannte Spalten können unterschiedliche Typen tragen.",
+      "Du prüfst im Kurs zunächst die Dateiliste. Danach dokumentierst du Schema und fachliche Gegenproben und liest die erzeugte Ausgabe als eigenen Nachweis wieder ein."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-manifest",
+        "title": "Erwarteten Dateibestand abgleichen",
+        "copy": "Vergleiche gelieferte Dateien mit der abgegrenzten Soll-Liste."
+      },
+      {
+        "anchor": "kursabschnitt-dateischema",
+        "title": "Schema jeder Datei kontrollieren",
+        "copy": "Belege falsche Typen und fehlende Spalten je Datei vor der Zusammenführung."
+      },
+      {
+        "anchor": "kursabschnitt-ruecklesen",
+        "title": "Freigabestand rücklesen",
+        "copy": "Prüfe im erzeugten Stand Zeilen und Werte gegen das erwartete Ergebnis."
+      }
+    ],
+    "requirements": [
+      "Du brauchst SQL-Grundkenntnisse, Python ab 3.11 und ein Terminal. Die einmalige Installation von DuckDB erfordert Internetzugang."
+    ],
+    "practice": {
+      "title": "Drei Parquet-Dateien am Manifest prüfen",
+      "brief": "Der fiktive Liefervertrag erwartet drei Standorte. Artikel-IDs müssen als Text erhalten bleiben, Mengen als Ganzzahl.",
+      "input": "Erwartet: nord.parquet, west.parquet, sued.parquet\nnord.parquet / artikel VARCHAR / menge BIGINT\nwest.parquet / artikel BIGINT / menge BIGINT\nsued.parquet / fehlt",
+      "steps": [
+        "Gleiche zuerst die Dateinamen mit dem Manifest ab.",
+        "Prüfe dann die Spaltentypen der gelieferten Dateien.",
+        "Entscheide, ob der Gesamtstand freigegeben werden kann, und begründe beide Fehler einzeln."
+      ],
+      "result": "Nord besteht einzeln. West verletzt die Textvorgabe für Artikel-IDs. Süd fehlt. Der Gesamtstand bleibt gesperrt.",
+      "extension": {
+        "task": "Liefere sued.parquet mit korrektem Schema nach und lasse west.parquet unverändert.",
+        "check": "Der Dateibestand ist vollständig. Die falsche ID-Spalte in West blockiert die Freigabe weiterhin."
+      }
+    },
+    "faq": [
+      {
+        "question": "Warum reicht die Zeilenanzahl aus der zusammengeführten Tabelle nicht?",
+        "answer": "Sie zeigt weder, welche Dateien fehlen, noch ob die einzelnen Eingangsschemata der Vereinbarung entsprechen."
+      },
+      {
+        "question": "Warum sollte ich nachträgliches Formatieren einer ID prüfen?",
+        "answer": "Eine als Zahl eingelesene ID kann führende Nullen schon verloren haben. Eine sichtbare Formatierung belegt den Originalwert nicht."
+      }
+    ],
+    "lessonCount": 15,
+    "durationMinutes": 42
+  },
+  "e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd": {
+    "seoTitle": "E-Rechnungen prüfen: Fehler in XRechnung und ZUGFeRD",
+    "intro": [
+      "Ein PDF kann auf den ersten Blick plausibel wirken, obwohl sein eingebetteter Datensatz einen anderen Gesamtbetrag enthält. Eine formale Prüfmeldung ist ein zweiter, eigenständiger Befund.",
+      "Du liest im Kurs fiktive Prüfberichte, belegst Widersprüche je Rechnung und hältst fest, mit welcher Information eine Rückfrage geklärt werden kann."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-validator",
+        "title": "Prüfbericht einer XRechnung lesen",
+        "copy": "Ordne Meldung und betroffene Rechnungsdatei dem richtigen Prüfauftrag zu."
+      },
+      {
+        "anchor": "kursabschnitt-sichtteil",
+        "title": "PDF-Angabe und XML vergleichen",
+        "copy": "Belege eine konkrete Feldabweichung mit dem Wert aus beiden Darstellungen."
+      },
+      {
+        "anchor": "kursabschnitt-klaerung",
+        "title": "Rückfrage mit Prüfprotokoll vorbereiten",
+        "copy": "Dokumentiere Datei, Feld, erwarteten Stand und offene Entscheidung getrennt."
+      }
+    ],
+    "requirements": [
+      "Ein Texteditor, ein PDF-Betrachter und einfache Prozentrechnung genügen für die manuellen Fälle. Für einen eigenen Validatorlauf brauchst du Java."
+    ],
+    "practice": {
+      "title": "Zwei Rechnungen für die Klärung vorbereiten",
+      "brief": "Im fiktiven Eingang liegen eine XRechnung mit Fehlerbericht und eine ZUGFeRD-Datei mit widersprüchlichem Gesamtbetrag.",
+      "input": "XR-12 / KoSIT-Bericht: Fehler beim Feld Rechnungsdatum\nZF-24 / PDF-Gesamtbetrag 119,00 EUR / XML-Gesamtbetrag 116,00 EUR",
+      "steps": [
+        "Ordne den formalen Fehler der richtigen Rechnungsdatei zu.",
+        "Vergleiche bei ZF-24 denselben Gesamtbetrag in beiden Darstellungen.",
+        "Schreibe pro Datei den Grund der Klärung und die vorhandenen Nachweise auf."
+      ],
+      "result": "XR-12 bleibt wegen der Fehlermeldung zum Rechnungsdatum offen. ZF-24 bleibt wegen 3,00 EUR Differenz zwischen PDF und XML offen.",
+      "extension": {
+        "task": "Korrigiere in einer neuen Fassung das XML von ZF-24 auf 119,00 EUR.",
+        "check": "Diese Betragsprobe stimmt jetzt überein. XR-12 bleibt offen. Für die neue Fassung von ZF-24 dokumentierst du Quelle und erneuten Vergleich."
+      }
+    },
+    "faq": [
+      {
+        "question": "Ist ein übereinstimmender Betrag der ganze Freigabecheck?",
+        "answer": "Nein. Die Arbeitsprobe belegt ein Feld. Weitere fachliche und technische Kriterien gehören zum jeweiligen Prozess."
+      },
+      {
+        "question": "Muss ich eigene Rechnungen hochladen?",
+        "answer": "Nein. Übung und Kurs verwenden fiktive Belege. Für die Leseaufgabe reichen die hier angegebenen Werte."
+      }
+    ],
+    "lessonCount": 18,
+    "durationMinutes": 44
   }
 }

@@ -1,5 +1,229 @@
 [
   {
+    "id": 7497205,
+    "slug": "metabase-fehlerhafte-dashboard-filter-finden-und-beheben",
+    "topic": "daten",
+    "title": "Metabase: Falsche Monatszahlen durch Filter korrigieren",
+    "referralCode": "03D09F4CCBD4B3C7D342",
+    "description": "Prüfe in Metabase, ob Monatsfilter auf Eingang oder Abschluss wirken. Belege die erwarteten Vorgänge mit CSV- oder SQLite-Daten.",
+    "audience": "Analysten, Berichtsersteller und Verantwortliche für interne Dashboards, die Monatszahlen belegen müssen.",
+    "goals": [
+      "Leite aus der Fragestellung ab, ob Eingangs- oder Abschlussdatum den Zeitraum bestimmt.",
+      "Reproduziere einen Monatswechsel und korrigiere die betroffene Zuordnung im Metabase-Editor.",
+      "Vergleiche IDs und Zeitgrenzen mit einer unabhängigen CSV- oder SQLite-Probe."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7496977,
+    "slug": "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen",
+    "topic": "entwicklung",
+    "title": "Astro: Inhaltsfehler vor der Veröffentlichung stoppen",
+    "referralCode": "539882CB817591F55694",
+    "description": "Stoppe in Astro fehlerhafte Markdown-Inhalte, prüfe Gerätebezüge und bestätige, welche öffentlichen Dateien der Build tatsächlich erzeugt.",
+    "audience": "Entwickler und Website-Redaktionen, die Markdown-Inhalte vor der Veröffentlichung automatisch validieren wollen.",
+    "goals": [
+      "Ordne Pflichtfelder, erlaubte Status und gültige Kalenderdaten den Markdown-Inhalten zu.",
+      "Melde fehlende Querverweise beim Build und halte Entwürfe aus den öffentlichen Routen heraus.",
+      "Gleiche die erzeugte Ausgabe mit der erwarteten Liste der Seiten und Verweise ab."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7496913,
+    "slug": "alembic-sqlite-schemaanderungen-sicher-proben",
+    "topic": "entwicklung",
+    "title": "Alembic: SQLite-Schemaänderungen sicher proben",
+    "referralCode": "B920235E31F360AAB922",
+    "description": "Probe eine Alembic-Migration an einer SQLite-Kopie. Prüfe die Statuszuordnung, einen Abbruchfall und den Rückweg mit später hinzugekommenen Daten.",
+    "audience": "Entwickler mit Python- oder SQL-Grundlagen, die SQLite-Migrationen vor einer Freigabe sicher durchspielen.",
+    "goals": [
+      "Schreibe Regeln für bekannte Statuswerte und Sollzeilen vor der Migration auf.",
+      "Kontrolliere Fachwerte und neue Schemaanforderungen unabhängig an einer Kopie.",
+      "Prüfe den Rückweg auch mit einem Datensatz, der erst nach dem Upgrade angelegt wurde."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7496781,
+    "slug": "lieferantenstammdaten-dubletten-sicher-entscheiden",
+    "topic": "daten",
+    "title": "Lieferantenstammdaten: Echte Dubletten erkennen",
+    "referralCode": "22FABE091A4DAFD09D8A",
+    "description": "Trenne echte Lieferantendubletten von Namensähnlichkeiten und prüfe nach einer Testzusammenführung Belege, Lieferanten-IDs und Rücknahme.",
+    "audience": "Einkauf, Stammdatenpflege und Datenqualität, wenn ähnliche Lieferantennamen zu unklaren Treffern führen.",
+    "goals": [
+      "Prüfe Kandidaten anhand bestätigter Stammdaten und markiere fehlende Belege.",
+      "Leite eine bestätigte Dublette auf die gewählte ID um und gleiche alle referenzierenden Bestellungen ab.",
+      "Dokumentiere alte und neue Zuordnung, damit die Änderung rückgängig gemacht werden kann."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7496651,
+    "slug": "datev-buchungsstapel-vor-der-ubergabe-prufen",
+    "topic": "daten",
+    "title": "DATEV-Buchungsstapel vor der Übergabe prüfen",
+    "referralCode": "DBEB1B273A18BF20A027",
+    "description": "Prüfe einen fiktiven DATEV-Buchungsstapel vor der Übergabe: Satzstruktur lesen, Sollbeträge vergleichen und Abweichungen feldgenau dokumentieren.",
+    "audience": "Buchhaltung und Prozessbetreuung, die CSV-Buchungsdaten vor einer Übergabe abgleichen.",
+    "goals": [
+      "Erkenne, ob Trennzeichen, erste Zeile und Felder zum erwarteten Aufbau passen.",
+      "Finde die betroffene Buchungszeile und vergleiche Betrag und Feldposition mit der Quelle.",
+      "Halte Sollwert, Istwert und Ergebnis für die nächste Übergabe fest."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7495631,
+    "slug": "monatsabschluss-haupt-und-nebenbuch-abstimmen",
+    "topic": "daten",
+    "title": "Monatsabschluss: Haupt- und Nebenbuch abstimmen",
+    "referralCode": "90CB3AB1640C14F64132",
+    "description": "Stimme Haupt- und Nebenbuch je Konto ab. Verfolge einen offenen Differenzposten bis zum Buchungsbeleg und kontrolliere den Vortrag.",
+    "audience": "Finanzbuchhaltung und Controlling, wenn Nebenbuchsummen und Hauptbuchsalden zum Monatsende abweichen.",
+    "goals": [
+      "Ziehe für Haupt- und Nebenbuch dieselbe fachliche und zeitliche Grenze.",
+      "Rechne die beiden Salden nach und identifiziere den zugehörigen Differenzbeleg.",
+      "Vergleiche den folgenden Eröffnungssaldo mit dem bestätigten Schlusssaldo."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7495555,
+    "slug": "polars-csv-importe-mit-wenig-arbeitsspeicher-prufen",
+    "topic": "entwicklung",
+    "title": "Polars: CSV-Importe mit wenig Arbeitsspeicher prüfen",
+    "referralCode": "240D1B7E46AD1ED0BE84",
+    "description": "Vergleiche CSV-Importe mit Polars. Halte Schlüssel als Text, dokumentiere fehlerhafte Zeilen und prüfe Ergebnis und Speichergrenze gemeinsam.",
+    "audience": "Python-Anwender und Datenverantwortliche, die große CSV-Dateien auf begrenztem Arbeitsspeicher zuverlässig prüfen.",
+    "goals": [
+      "Lege Schlüsseltypen, fehlerhafte Zeilen und erwartete Ausgabe fest.",
+      "Führe Varianten unter derselben Eingabe und mit denselben Ergebnisanforderungen aus.",
+      "Halte Abweichungen bei Schlüsseln und Fehlerzeilen neben dem gemessenen Höchstwert fest."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7495489,
+    "slug": "liefertreue-messen-liefertermine-und-mengen-prufen",
+    "topic": "daten",
+    "title": "Liefertermintreue messen: Zu spät oder unvollständig?",
+    "referralCode": "FCE9D9DF6A8B628F99E5",
+    "description": "Rechne Liefertermintreue und vollständige Anlieferung am bestätigten Termin nach. Halte Teilmengen und fehlende Belege im Bericht auseinander.",
+    "audience": "Einkauf und Lieferantensteuerung, wenn Liefertermine, Teillieferungen und vollständige Mengen getrennt zu beurteilen sind.",
+    "goals": [
+      "Wähle pro Position den bestätigten Terminstand für die Auswertung.",
+      "Berücksichtige die bis zum vereinbarten Ende belegten Teilmengen.",
+      "Lege Zähler und Nenner offen und behalte Belege für die ausgeschlossenen Positionen."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7495425,
+    "slug": "camt053-kontoauszuge-prufen-und-als-csv-ausgeben",
+    "topic": "daten",
+    "title": "camt.053: Kontoauszüge prüfen und nach CSV exportieren",
+    "referralCode": "B2E768029859F81C69C9",
+    "description": "Prüfe camt.053.001.08 am fiktiven Kontoauszug, rechne den Schlusssaldo nach und behalte Sammelbuchungen beim CSV-Export im Blick.",
+    "audience": "Buchhaltung und Datenintegration mit bankseitigen XML-Kontoauszügen und nachgelagerten CSV-Importen.",
+    "goals": [
+      "Lege die erwartete camt-Version und den Schema-Prüfbericht zum Auszug ab.",
+      "Berechne den Saldo aus Anfangswert und gebuchten Beträgen mit ihrem Vorzeichen.",
+      "Wähle eine Betragsbasis und gleiche Detailbeträge gegen den Sammler ab."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7495363,
+    "slug": "python-abhangigkeiten-mit-uv-verlasslich-ubergeben",
+    "topic": "entwicklung",
+    "title": "Python mit uv: Reproduzierbare Umgebungen übergeben",
+    "referralCode": "8D75974B0609548F84F1",
+    "description": "Baue mit uv eine Python-Umgebung aus einem bestätigten Stand auf. Prüfe Sperrdatei und Plattform und grenze einen fehlgeschlagenen Aufbau ein.",
+    "audience": "Python-Entwickler und Teamverantwortliche, die Projektumgebungen wiederholbar an andere übergeben möchten.",
+    "goals": [
+      "Halte die bestätigte Python-Version und die Paketauflösung fest.",
+      "Vergleiche die Versionen aus einer frischen Umgebung mit dem bestätigten Ausgangsstand.",
+      "Isoliere widersprüchliche Paketvorgaben und separat fehlende Artefakte im Offline-Lauf."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7495115,
+    "slug": "process-mining-im-einkauf-wartezeiten-belegen",
+    "topic": "daten",
+    "title": "Process Mining im Einkauf: Wartezeiten belegen",
+    "referralCode": "22D401C050891898BDFE",
+    "description": "Berechne Freigabezeiten aus Ereignisdaten. Trenne offene Fälle, erkenne doppelte Ereignisse und dokumentiere Kennzahlen mit Originalbelegen.",
+    "audience": "Einkauf und Prozessanalyse, wenn Wartezeiten von der Anforderung bis zur Freigabe aus Ereignissen hergeleitet werden sollen.",
+    "goals": [
+      "Wähle Fall-ID, Startsignal und Freigabeereignis passend zur Fragestellung.",
+      "Dokumentiere fehlende Endereignisse und prüfe Wiederholungen am Original.",
+      "Berechne den Median für abgeschlossene Fälle und melde offene Fälle mit eigenem Status."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7495009,
+    "slug": "playwright-veraltete-suchergebnisse-testen",
+    "topic": "entwicklung",
+    "title": "Playwright: Veraltete Suchergebnisse testen",
+    "referralCode": "A3E3208E629E4FB1A8B6",
+    "description": "Baue mit Playwright einen reproduzierbaren Test für veraltete Suchtreffer. Prüfe bei verzögerten Antworten die sichtbare Trefferliste und Fehlermeldung.",
+    "audience": "Frontend-Entwickler und Tester, die bei schnell aufeinanderfolgenden Suchanfragen verlässliche UI-Resultate brauchen.",
+    "goals": [
+      "Lass den später gestarteten Suchauftrag zuerst erfolgreich antworten.",
+      "Vergleiche aktuellen Suchbegriff, Trefferliste und Hinweis für Fehler oder leere Eingabe.",
+      "Stelle die alte und die korrigierte Darstellung unter derselben Antwortreihenfolge gegenüber."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7494963,
+    "slug": "duckdb-parquet-lieferungen-prufen-und-freigeben",
+    "topic": "daten",
+    "title": "DuckDB: Parquet-Lieferungen prüfen und freigeben",
+    "referralCode": "244BB2492A327659E764",
+    "description": "Prüfe eine Parquet-Lieferung mit DuckDB auf Vollständigkeit und konsistentes Schema. Belege offene Dateien und lies eine freigegebene Ausgabe unabhängig zurück.",
+    "audience": "Datenverantwortliche und Entwickler, die mehrere Parquet-Dateien vor der Auswertung als einen definierten Stand übernehmen.",
+    "goals": [
+      "Vergleiche gelieferte Dateien mit der abgegrenzten Soll-Liste.",
+      "Belege falsche Typen und fehlende Spalten je Datei vor der Zusammenführung.",
+      "Prüfe im erzeugten Stand Zeilen und Werte gegen das erwartete Ergebnis."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
+    "id": 7494889,
+    "slug": "e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd",
+    "topic": "daten",
+    "title": "E-Rechnungen prüfen: Fehler in XRechnung und ZUGFeRD",
+    "referralCode": "B0C604C44187C2F9C8F6",
+    "description": "Lies KoSIT-Prüfberichte und vergleiche sichtbare PDF-Angaben mit eingebetteten XML-Daten. Dokumentiere Abweichungen im Rechnungseingang.",
+    "audience": "Rechnungseingang und Buchhaltung, die XRechnung und ZUGFeRD technisch prüfen und Fehler nachvollziehbar weitergeben möchten.",
+    "goals": [
+      "Ordne Meldung und betroffene Rechnungsdatei dem richtigen Prüfauftrag zu.",
+      "Belege eine konkrete Feldabweichung mit dem Wert aus beiden Darstellungen.",
+      "Dokumentiere Datei, Feld, erwarteten Stand und offene Entscheidung getrennt."
+    ],
+    "updated": "2026-12-11",
+    "listedOn": "2026-12-11"
+  },
+  {
     "id": 7493817,
     "slug": "bankumsatze-mit-offenen-posten-abgleichen",
     "topic": "daten",

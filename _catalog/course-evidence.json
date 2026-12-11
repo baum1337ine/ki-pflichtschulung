@@ -841,5 +841,117 @@
     "time": "Plane etwa 10 Minuten für Aufgabe und Gegenprobe ein.",
     "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
     "url": "#mitmachbeispiel"
+  },
+  "metabase-fehlerhafte-dashboard-filter-finden-und-beheben": {
+    "label": "Zwei Karten für Januar prüfen",
+    "result": "Eingänge Januar: M101 und M102. Abschlüsse Januar: nur M102. M101 auf der Abschlusskarte verrät die falsche Datumszuordnung.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen": {
+    "label": "Drei Markdown-Seiten für einen Release prüfen",
+    "result": "Nur kurzanleitung ist ein gültiges Ziel. Entwurf-hilfe bleibt intern. Wartung scheitert am Datum und am fehlenden Gerät G2. Der Release bleibt gesperrt.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "alembic-sqlite-schemaanderungen-sicher-proben": {
+    "label": "Statusmigration und Rückweg auf Papier prüfen",
+    "result": "Nach dem Upgrade stehen 11 auf open und 12 auf closed. Nach dem Rückwechsel enthalten die drei Zeilen 11 offen, 12 geschlossen und 13 geschlossen.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "lieferantenstammdaten-dubletten-sicher-entscheiden": {
+    "label": "Drei ähnliche Lieferantennamen entscheiden",
+    "result": "B1 und B2 bleiben zwei Bestellungen auf L017, zusammen 693 EUR. B3 bleibt mit 95 EUR auf L086. Die Gesamtsumme bleibt 788 EUR.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "datev-buchungsstapel-vor-der-ubergabe-prufen": {
+    "label": "Zwei gleich große Gesamtsummen auseinanderhalten",
+    "result": "R17 weicht um −1,00 EUR ab, R18 um +1,00 EUR. In beiden Quellen ergibt die Summe 357,00 EUR. Beide Einzelabweichungen gehören ins Protokoll.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "monatsabschluss-haupt-und-nebenbuch-abstimmen": {
+    "label": "Eine Differenz von 50 EUR lokalisieren",
+    "result": "Das Nebenbuch ergibt 1.150 EUR. Die Differenz von 50 EUR entspricht F07. Der November-Vortrag entspricht dem ungeklärten Hauptbuchschluss von 1.200 EUR.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "polars-csv-importe-mit-wenig-arbeitsspeicher-prufen": {
+    "label": "Welche Importvariante darf weiter?",
+    "result": "Nur B besteht. A überschreitet die Grenze um 54 MiB, C unterschlägt den eigenständigen Schlüssel 0042.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "liefertreue-messen-liefertermine-und-mengen-prufen": {
+    "label": "Drei Positionen auf pünktliche Vollständigkeit prüfen",
+    "result": "P1 und P3 sind rechtzeitig vollständig. P2 erreicht bis zum Stichtag nur 20 von 30 Stück. Die Quote beträgt 2 von 3, gerundet 66,7 Prozent.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "camt053-kontoauszuge-prufen-und-als-csv-ausgeben": {
+    "label": "Einen Auszug mit Sammelbuchung nachrechnen",
+    "result": "B1 ist einmal mit −120 EUR zu erfassen. Die Details ergeben ebenfalls 120 EUR. Mit B2 von +30 EUR stimmt der Saldo von 910 EUR.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "python-abhangigkeiten-mit-uv-verlasslich-ubergeben": {
+    "label": "Warum scheitern die zwei Übergaben?",
+    "result": "R1 hat einen Versionskonflikt und braucht eine bestätigte Neuauflösung. R2 hat passende Versionen, kann offline aber die fehlende Paketdatei nicht beziehen.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "process-mining-im-einkauf-wartezeiten-belegen": {
+    "label": "Zwei Freigabezeiten und einen offenen Fall prüfen",
+    "result": "E1 brauchte 120 Minuten, E2 30. Der Median beträgt 75 Minuten. E3 ist seit 30 Minuten offen und fließt nicht in den Median ein.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "playwright-veraltete-suchergebnisse-testen": {
+    "label": "Zwei Antworten in umgekehrter Reihenfolge prüfen",
+    "result": "B ist aktuell und zeigt ab 180 ms Mappe gelb. Die spätere Antwort A darf diesen Treffer nicht überschreiben. Das Suchfeld zeigt weiterhin Mappen.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "duckdb-parquet-lieferungen-prufen-und-freigeben": {
+    "label": "Drei Parquet-Dateien am Manifest prüfen",
+    "result": "Nord besteht einzeln. West verletzt die Textvorgabe für Artikel-IDs. Süd fehlt. Der Gesamtstand bleibt gesperrt.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
+  },
+  "e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd": {
+    "label": "Zwei Rechnungen für die Klärung vorbereiten",
+    "result": "XR-12 bleibt wegen der Fehlermeldung zum Rechnungsdatum offen. ZF-24 bleibt wegen 3,00 EUR Differenz zwischen PDF und XML offen.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
+    "url": "#mitmachbeispiel"
   }
 }
