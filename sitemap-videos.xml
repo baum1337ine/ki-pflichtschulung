@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/softwarearchitektur-mit-python-ki-dienste-bauen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/python-ki-dienst-wiederanlauf-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Python-KI-Dienst: Nach dem Neustart denselben Auftrag erkennen</video:title>
+      <video:description>Ein fiktiver Werkstattauftrag wird nach einem Absturz erneut zugestellt. Die Vorschau zeigt, wie genau ein Modellvorschlag gespeichert bleibt und wie du zwei verschiedene Aufträge gegenprüfst.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/python-ki-dienst-wiederanlauf-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>41</video:duration>
+      <video:publication_date>2026-12-12</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/modellpaket-manifest-arbeitsprobe.jpg</video:thumbnail_loc>
