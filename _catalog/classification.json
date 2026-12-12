@@ -806,5 +806,12 @@
     "tools": [
       "andere"
     ]
+  },
+  "softwarearchitektur-mit-python-ki-dienste-bauen": {
+    "level": "praxis",
+    "setup": "lokal",
+    "tools": [
+      "andere"
+    ]
   }
 }
