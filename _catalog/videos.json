@@ -875,5 +875,37 @@
     "updatedOn": "2026-12-06",
     "kind": "work_sample",
     "syntheticVoice": true
+  },
+  "softwarearchitektur-mit-python-ki-dienste-bauen": {
+    "file": "python-ki-dienst-wiederanlauf-arbeitsprobe.mp4",
+    "captions": "python-ki-dienst-wiederanlauf-arbeitsprobe.de.vtt",
+    "title": "Python-KI-Dienst: Nach dem Neustart denselben Auftrag erkennen",
+    "description": "Ein fiktiver Werkstattauftrag wird nach einem Absturz erneut zugestellt. Die Vorschau zeigt, wie genau ein Modellvorschlag gespeichert bleibt und wie du zwei verschiedene Aufträge gegenprüfst.",
+    "transcript": "Der Vorschlag ist gespeichert. Dann stürzt der Prozess ab. Nach dem Neustart kommt derselbe Auftrag erneut. Was passiert jetzt?\n\nDie Meldung lautet: Die Presse hält im Leerlauf an. Zu diesem Auftrag liegt schon ein Vorschlag vor. Die zitierte Textstelle passt. Die Freigabe ist noch offen.\n\nBeim Wiederanlauf vergleiche ich die Auftragskennung. Sie ist gleich. Der Dienst nutzt den vorhandenen Vorschlag. Die fachliche Freigabe bleibt offen.\n\nJetzt die Gegenprobe. Zwei verschiedene Auftragskennungen werden jeweils zweimal zugestellt. Am Ende gibt es zwei Vorschläge, einen pro Auftrag. Spiel den Fall in der Arbeitsprobe selbst durch.",
+    "chapters": [
+      {
+        "label": "Gespeichert. Dann Absturz.",
+        "second": 0
+      },
+      {
+        "label": "Was ist schon erledigt?",
+        "second": 8
+      },
+      {
+        "label": "Erneute Zustellung prüfen",
+        "second": 18
+      },
+      {
+        "label": "Gegenprobe mit zwei Aufträgen",
+        "second": 27
+      }
+    ],
+    "durationSeconds": 41.083,
+    "width": 960,
+    "height": 540,
+    "uploadedOn": "2026-12-12",
+    "updatedOn": "2026-12-12",
+    "kind": "work_sample",
+    "syntheticVoice": true
   }
 }
