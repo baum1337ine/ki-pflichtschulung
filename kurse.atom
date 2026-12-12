@@ -4,8 +4,16 @@
   <title>Neue KI-Kurse bei KI-Pflichtschulung</title>
   <link rel="self" href="https://ki-pflichtschulung.online/kurse.atom"/>
   <link href="https://ki-pflichtschulung.online/kurse/neu/"/>
-  <updated>2026-12-11T00:00:00Z</updated>
+  <updated>2026-12-12T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/softwarearchitektur-mit-python-ki-dienste-bauen/</id>
+    <title>Softwarearchitektur mit Python: KI-Dienste bauen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/softwarearchitektur-mit-python-ki-dienste-bauen/"/>
+    <published>2026-12-12T00:00:00Z</published>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>Baue einen Python-KI-Dienst für Werkstattmeldungen. Prüfe lokale Modellvorschläge, Rollen und den Wiederanlauf nach einer Unterbrechung.</summary>
+  </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/kurse/metabase-fehlerhafte-dashboard-filter-finden-und-beheben/</id>
     <title>Metabase: Falsche Monatszahlen durch Filter korrigieren</title>
@@ -317,13 +325,5 @@
     <published>2026-12-09T00:00:00Z</published>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>Reproduziere wechselnde Testbefunde mit kontrollierten Antwortzeiten und prüfe den sichtbaren Zustand statt eines festen Messzeitpunkts.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/ollama-im-browser-antworten-anzeigen-und-abbrechen/</id>
-    <title>Ollama im Browser – Antworten anzeigen und abbrechen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/ollama-im-browser-antworten-anzeigen-und-abbrechen/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Lies Modellantworten stückweise, brich laufende Anfragen ab und halte verspätete Meldungen von der nächsten Anfrage fern.</summary>
   </entry>
 </feed>

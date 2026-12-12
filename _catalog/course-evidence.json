@@ -953,5 +953,13 @@
     "time": "Plane etwa 10 Minuten für die Aufgabe und Gegenprobe ein.",
     "sampleAccess": "Aufgabe und Musterlösung im Browser lesbar.",
     "url": "#mitmachbeispiel"
+  },
+  "softwarearchitektur-mit-python-ki-dienste-bauen": {
+    "label": "Einen unterbrochenen KI-Auftrag einmalig abschließen",
+    "result": "Nach erneuter Zustellung des Auftrags ist ein Modellvorschlag gespeichert. Die fachliche Freigabe bleibt offen.",
+    "tools": "Für die Arbeitsprobe genügen die fiktiven Ausgangsdaten im Browser.",
+    "time": "Plane etwa 10 Minuten für die Aufgabe und die Gegenprobe ein.",
+    "sampleAccess": "Fiktive Eingaben, Musterlösung und Gegenprobe sind direkt auf dieser Seite lesbar.",
+    "url": "#mitmachbeispiel"
   }
 }

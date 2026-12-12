@@ -8192,5 +8192,69 @@
     ],
     "lessonCount": 18,
     "durationMinutes": 44
+  },
+  "softwarearchitektur-mit-python-ki-dienste-bauen": {
+    "seoTitle": "Softwarearchitektur mit Python: KI-Dienste bauen",
+    "intro": [
+      "In der fiktiven Werkstatt schlägt ein lokales Sprachmodell eine Kategorie samt Textstelle vor. Eine berechtigte Person trifft die fachliche Entscheidung. Du baust den Ablauf als Python-Dienst und prüfst die Zuständigkeit jeder Komponente.",
+      "Am selben Fall testest du, was nach einer Unterbrechung mit einem laufenden Auftrag passiert. Du vergleichst zwei Betriebsvarianten unter gleicher Last und prüfst, wie sich Meldungen und Entscheidungen nach einer Wiederherstellung nachvollziehen lassen."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-fachlogik-und-systemgrenzen",
+        "title": "Systemgrenzen am Werkstattfall festlegen",
+        "copy": "Trenne Fachlogik, HTTP-Schnittstelle, Datenhaltung und Modellanbindung an einer Python-Anwendung für Werkstattmeldungen."
+      },
+      {
+        "anchor": "kursabschnitt-modellvorschlag-und-freigabe",
+        "title": "Modellvorschlag anhand der Meldung prüfen",
+        "copy": "Prüfe Struktur, Kategorie und zitierte Textstelle. Halte fest, welche Rolle den Vorschlag fachlich freigeben darf."
+      },
+      {
+        "anchor": "kursabschnitt-wiederanlauf-und-lastprobe",
+        "title": "Unterbrechung und Wiederanlauf erproben",
+        "copy": "Verarbeite Modellaufrufe im Hintergrund. Prüfe doppelte Aufträge, den Wiederanlauf und die Belastung mit einem festen Prüfsatz."
+      },
+      {
+        "anchor": "kursabschnitt-betriebsuebergabe",
+        "title": "Datenbankwechsel und Wiederherstellung nachweisen",
+        "copy": "Prüfe, ob Meldungen und Entscheidungen nach Wiederherstellung und Datenbankwechsel weiter nachvollziehbar sind."
+      }
+    ],
+    "requirements": [
+      "Python-Grundlagen in Funktionen, Dictionaries, Ausnahmen und einfachen Tests. Dazu Grundkenntnisse in HTTP und SQL.",
+      "Das Startpaket enthält fiktive Datensätze und eine Anleitung für den lokalen Einstieg."
+    ],
+    "practice": {
+      "title": "Einen unterbrochenen KI-Auftrag einmalig abschließen",
+      "brief": "Eine fiktive Werkstatt erfasst eine Störmeldung. Der Hintergrundprozess speichert den Modellvorschlag, fällt aber vor der Bestätigung an die Warteschlange aus. Entscheide, was beim Wiederanlauf passieren soll.",
+      "input": "Meldung W-17 · „Presse hält im Leerlauf an.“\nAuftrag A-204 · Kategorie „Maschinenausfall“ · Fundstelle „Presse hält im Leerlauf an.“\nGespeicherter Stand: ein Vorschlag für A-204 · fachliche Freigabe offen\nWiederanlauf: A-204 wird mit derselben Auftrags-ID erneut zugestellt",
+      "steps": [
+        "Vergleiche die Auftrags-ID der erneuten Zustellung mit der ID des gespeicherten Vorschlags.",
+        "Ordne den bestehenden Vorschlag derselben Meldung zu und protokolliere, dass der gespeicherte Schritt bereits abgeschlossen war.",
+        "Prüfe getrennt, ob die zitierte Stelle in der Meldung steht und ob eine berechtigte Person den Vorschlag freigegeben hat."
+      ],
+      "result": "Für A-204 bleibt genau ein gespeicherter Vorschlag. Die Fundstelle steht in W-17. Der Wiederanlauf bestätigt den vorhandenen Verarbeitungsschritt, die fachliche Freigabe bleibt offen.",
+      "extension": {
+        "task": "Ergänze eine neue Meldung W-18 mit derselben Kategorie und einem eigenen Auftrag A-205. Stell A-204 und A-205 je zweimal zu.",
+        "check": "A-204 und A-205 bleiben getrennte Aufträge. Nach der Verarbeitung gibt es je einen Vorschlag pro Auftrags-ID, insgesamt zwei. Die beiden fachlichen Freigaben bleiben offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Welchen Dienst entwickle ich im Kurs?",
+        "answer": "Eine Python-Anwendung für Werkstattmeldungen. Ein lokales Modell liefert Kategorie und Fundstelle. Berechtigte Mitarbeitende prüfen den Vorschlag und dokumentieren ihre Entscheidung."
+      },
+      {
+        "question": "Was prüfe ich beim Wiederanlauf?",
+        "answer": "Du stellst denselben Auftrag erneut zu und prüfst, ob der gespeicherte Vorschlag einmalig bleibt. Die fachliche Freigabe prüfst du separat anhand der berechtigten Rolle und des gespeicherten Zustands."
+      },
+      {
+        "question": "Kann ich die kostenlose Arbeitsprobe im Browser machen?",
+        "answer": "Ja. Die fiktiven Meldungen, Auftrags-IDs und erwarteten Zustände stehen auf dieser Seite. Du kannst den Wiederanlauf anhand dieser Angaben nachvollziehen."
+      }
+    ],
+    "lessonCount": 76,
+    "durationMinutes": 870
   }
 }

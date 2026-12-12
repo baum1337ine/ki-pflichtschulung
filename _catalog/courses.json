@@ -1,5 +1,22 @@
 [
   {
+    "id": 7497373,
+    "slug": "softwarearchitektur-mit-python-ki-dienste-bauen",
+    "topic": "entwicklung",
+    "title": "Softwarearchitektur mit Python: KI-Dienste bauen",
+    "referralCode": "CFA9117AC8A92F78DC94",
+    "description": "Baue einen Python-KI-Dienst für Werkstattmeldungen. Prüfe lokale Modellvorschläge, Rollen und den Wiederanlauf nach einer Unterbrechung.",
+    "audience": "Python-Entwickler und angehende Softwarearchitekten, die eine KI-Anwendung testen und betriebsbereit übergeben wollen.",
+    "goals": [
+      "Trenne Fachlogik, HTTP-Schnittstelle, Datenhaltung und Modellanbindung an einer Python-Anwendung für Werkstattmeldungen.",
+      "Prüfe Struktur, Kategorie und zitierte Textstelle. Halte fest, welche Rolle den Vorschlag fachlich freigeben darf.",
+      "Verarbeite Modellaufrufe im Hintergrund. Prüfe doppelte Aufträge, den Wiederanlauf und die Belastung mit einem festen Prüfsatz.",
+      "Prüfe, ob Meldungen und Entscheidungen nach Wiederherstellung und Datenbankwechsel weiter nachvollziehbar sind."
+    ],
+    "updated": "2026-12-12",
+    "listedOn": "2026-12-12"
+  },
+  {
     "id": 7497205,
     "slug": "metabase-fehlerhafte-dashboard-filter-finden-und-beheben",
     "topic": "daten",
