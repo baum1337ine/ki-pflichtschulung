@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="titel beschreibung" font-family="Arial, Helvetica, sans-serif">
+<title id="titel">Ab wann lohnt sich Tarif B?</title>
+<desc id="beschreibung">Übungsbeispiel. Bei anteiliger Abrechnung kosten beide Beispieltarife für 2.500 Anfragen je 30,50 €. Bei weniger Anfragen ist A günstiger. Über 2.500 Anfragen ist B günstiger. Dominik Schuller · KI-Pflichtschulung</desc>
+<rect x="0" y="0" width="720" height="560" fill="#ffffff" rx="0"/>
+<rect x="0" y="0" width="720" height="114" fill="#11183a" rx="0"/>
+<rect x="30" y="15" width="48" height="33" fill="#ffd850" rx="6"/>
+<text x="54" y="40" font-size="23" font-weight="700" fill="#11183a" text-anchor="middle">12</text>
+<text x="95" y="40" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">KI-Kosten</text>
+<text x="688" y="40" font-size="22" font-weight="400" fill="#ffd850" text-anchor="end">Übungsbeispiel</text>
+<text x="30" y="93" font-size="40" font-weight="700" fill="#ffffff" text-anchor="start">Ab wann lohnt sich Tarif B?</text>
+<text x="34" y="155" font-size="26" font-weight="700" fill="#344caa" text-anchor="start">A · 8 € + 9 € je 1.000</text><text x="369" y="155" font-size="26" font-weight="700" fill="#006858" text-anchor="start">B · 23 € + 3 € je 1.000</text><line x1="79" y1="178" x2="79" y2="368" stroke="#465173" stroke-width="3" stroke-linecap="round"/><line x1="79" y1="368" x2="658" y2="368" stroke="#465173" stroke-width="3" stroke-linecap="round"/><text x="32" y="195" font-size="26" font-weight="700" fill="#465173" text-anchor="start">€</text><text x="80" y="403" font-size="26" font-weight="700" fill="#465173" text-anchor="middle">0</text><text x="365" y="403" font-size="26" font-weight="700" fill="#465173" text-anchor="middle">2.500</text><text x="650" y="403" font-size="26" font-weight="700" fill="#465173" text-anchor="middle">5.000</text><line x1="80" y1="342.4" x2="650" y2="198.4" stroke="#344caa" stroke-width="7" stroke-linecap="round"/><line x1="80" y1="294.4" x2="650" y2="246.4" stroke="#006858" stroke-width="7" stroke-linecap="round"/><line x1="365" y1="270.4" x2="365" y2="368" stroke="#465173" stroke-width="2" stroke-linecap="round"/><circle cx="365" cy="270.4" r="13" fill="#11183a"/><text x="365" y="222" font-size="32" font-weight="700" fill="#11183a" text-anchor="middle">30,50 €</text><text x="667" y="205" font-size="25" font-weight="700" fill="#344caa" text-anchor="start">A</text><text x="667" y="254" font-size="25" font-weight="700" fill="#006858" text-anchor="start">B</text><text x="365" y="428" font-size="20" font-weight="400" fill="#465173" text-anchor="middle">Anfragen pro Monat</text>
+<rect x="28" y="444" width="664" height="58" fill="#ffd850" rx="8"/>
+<text x="360" y="482" font-size="29" font-weight="700" fill="#11183a" text-anchor="middle">Über 2.500 Anfragen ist B günstiger.</text>
+<text x="30" y="540" font-size="21" font-weight="700" fill="#465173" text-anchor="start">Dominik Schuller · KI-Pflichtschulung</text>
+<text x="690" y="540" font-size="21" font-weight="400" fill="#465173" text-anchor="end">ki-pflichtschulung.online</text>
+</svg>

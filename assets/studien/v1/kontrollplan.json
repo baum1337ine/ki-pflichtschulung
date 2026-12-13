@@ -1,0 +1,96 @@
+{
+  "optionen": {
+    "seed": 141226,
+    "temperature": 0,
+    "num_ctx": 1024,
+    "num_predict": 24,
+    "num_thread": 1,
+    "num_gpu": 0
+  },
+  "frei": "Antworte auf die folgende Frage nur mit einem Wort, ja oder nein.\n",
+  "umgekehrt": {
+    "vorspann": "Bearbeite nur die folgende Aufgabe. Antworte im JSON-Format mit dem Feld \"antwort\" und genau einem der Werte \"ja\" oder \"nein\".\n",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "antwort": {
+          "type": "string",
+          "enum": [
+            "nein",
+            "ja"
+          ]
+        }
+      },
+      "required": [
+        "antwort"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "faelle": [
+    "rechnung-01",
+    "rechnung-02",
+    "rechnung-03",
+    "rechnung-04",
+    "rechnung-05",
+    "rechnung-06",
+    "rechnung-07",
+    "rechnung-08",
+    "rechnung-09",
+    "rechnung-10",
+    "rechnung-11",
+    "rechnung-12",
+    "rechnung-13",
+    "rechnung-14",
+    "rechnung-15",
+    "rechnung-16",
+    "schluessel-01",
+    "schluessel-02",
+    "schluessel-03",
+    "schluessel-04",
+    "schluessel-05",
+    "schluessel-06",
+    "schluessel-07",
+    "schluessel-08",
+    "schluessel-09",
+    "schluessel-10",
+    "schluessel-11",
+    "schluessel-12",
+    "schluessel-13",
+    "schluessel-14",
+    "schluessel-15",
+    "schluessel-16",
+    "quellen-01",
+    "quellen-02",
+    "quellen-03",
+    "quellen-04",
+    "quellen-05",
+    "quellen-06",
+    "quellen-07",
+    "quellen-08",
+    "quellen-09",
+    "quellen-10",
+    "quellen-11",
+    "quellen-12",
+    "quellen-13",
+    "quellen-14",
+    "quellen-15",
+    "quellen-16",
+    "bericht-01",
+    "bericht-02",
+    "bericht-03",
+    "bericht-04",
+    "bericht-05",
+    "bericht-06",
+    "bericht-07",
+    "bericht-08",
+    "bericht-09",
+    "bericht-10",
+    "bericht-11",
+    "bericht-12",
+    "bericht-13",
+    "bericht-14",
+    "bericht-15",
+    "bericht-16"
+  ]
+}

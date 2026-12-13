@@ -4,6 +4,18 @@ Kostenlose Übungen mit Musterlösungen
 KI-Unterrichtsmaterial mit Aufgaben und Lösungen
 https://ki-pflichtschulung.online/unterrichtsmaterial/
 
+20 Arbeitsblätter und 15 Schaubilder
+https://ki-pflichtschulung.online/unterrichtsmaterial/arbeitsblaetter/
+
+Messdaten in Excel auswerten
+https://ki-pflichtschulung.online/unterrichtsmaterial/messdaten-mit-excel/
+
+KI-Vergleich mit Daten und Sollwerten
+https://ki-pflichtschulung.online/studien/ki-datenpruefung/
+
+Interaktive Übungen und Werkzeuge
+https://ki-pflichtschulung.online/werkzeuge/
+
 Excel-Listen abgleichen und führende Nullen erhalten
 https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/
 

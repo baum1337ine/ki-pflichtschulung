@@ -13,6 +13,10 @@ from pathlib import Path
 from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo
 
+import lernmaterial as material
+import rechenwerkstatt
+import prueflabor
+from werkzeugquellen import enhance
 from lernangebote import BROWSER_TOOLS, extra_practice, render_browser_tools
 from belegabgleich import BELEG_TOOL, COURSE as BELEG_COURSE, render_beleg_tool
 from covers import source_course_id
@@ -57,13 +61,13 @@ EXCEL_PRACTICE = "excel-listen-fuehrende-nullen-abgleichen"
 EXCEL_PRACTICE_PATH = PRACTICE + EXCEL_PRACTICE + "/"
 EXCEL_COURSE = "mit-chatgpt-zwei-datenlisten-abgleichen"
 CSV_TOOL = "/werkzeuge/csv-abgleich/"
-CSV_TOOL_UPDATED = "2026-12-05"
+CSV_TOOL_UPDATED = material.UPDATED
 COMPETENCE_PLAN = "/artikel/ki-kompetenzplan/"
 COMPETENCE_DOCUMENT = "/assets/uebungen/KI-Kompetenzplan-Vorlage-und-Beispiel.docx"
 MATERIALS = "/unterrichtsmaterial/"
 MATERIAL_DOWNLOAD = "/assets/uebungen/KI-Unterrichtsmaterial.zip"
 MATERIAL_UPDATED = "2026-12-03"
-RESOURCE_LINKS_UPDATED = "2026-12-13"
+RESOURCE_LINKS_UPDATED = material.UPDATED
 MATERIAL_ITEMS = (
     ("excel", "Zwei Excel-Listen abgleichen",
      "Führende Nullen erhalten, Mehrfachtreffer erkennen und die fehlenden Positionen in beiden Listen prüfen.",
@@ -360,7 +364,7 @@ def navigation_links(path):
     section = path
     if path.startswith("/vorschauen/"):
         section = "/kurse/"
-    elif path.startswith(("/videos/", PRACTICE, LEARNING)) or path in BROWSER_TOOLS or path in (GLOSSARY, EDITORIAL, CSV_TOOL, BELEG_TOOL, MATERIALS):
+    elif path.startswith(("/videos/", PRACTICE, LEARNING, material.TOOLS, "/studien/", MATERIALS)) or path in BROWSER_TOOLS or path in (GLOSSARY, EDITORIAL, CSV_TOOL, BELEG_TOOL, MATERIALS):
         section = "/artikel/"
     elif path in ("/ai-act-fristen/", "/selbsttest/"):
         section = "/artikel/"
@@ -1672,7 +1676,7 @@ def render_practice_index(cases, courses, topics):
       <nav class="hero-links" aria-label="Übungen und Material"><a href="#praxisfaelle">Zu den {len(cases)} Praxisfällen</a>
         <a href="{MATERIALS}">Arbeitsblätter herunterladen</a>
         <a href="{BELEG_TOOL}">Rechnungsprüfung üben</a>
-        <a href="#weitere-werkzeuge">n8n und Projektübergabe</a></nav></div></section>
+        <a href="#weitere-werkzeuge">Alle Werkzeuge und KI-Test</a></nav></div></section>
     <section class="wrap section practice-index" aria-label="Praxisfälle">
       <form class="filters practice-filters" id="praxis-filter" role="search" aria-label="Arbeitsproben filtern" hidden>
         <div><label for="praxis-aufgabe">Aufgabe suchen</label><input id="praxis-aufgabe" name="aufgabe" type="search" maxlength="160" placeholder="z. B. Excel-Listen oder Quellen"></div>
@@ -1685,6 +1689,8 @@ def render_practice_index(cases, courses, topics):
       </section>
       <section aria-labelledby="weitere-werkzeuge">
         <h2 id="weitere-werkzeuge">Mit einem kostenlosen Werkzeug weiterarbeiten</h2>
+        <p><a href="{material.TOOLS}">Alle 14 Werkzeuge und Übungen</a> · <a href="{material.STUDY}">Wie gut prüfen kleine KI-Modelle Bürodaten?</a>
+        · <a href="{material.PATH}">20 Arbeitsblätter mit Lösungen</a></p>
         <ul class="text-links">
           <li><a href="/werkzeuge/projektuebergabe/">Projektübergabe mit Belegen erstellen und als Text speichern</a></li>
           <li><a href="/werkzeuge/n8n-wiederanlauf/">n8n nach einem Abbruch ohne Doppelungen neu starten</a></li>
@@ -1792,6 +1798,8 @@ def render_materials(guides):
     <article class="wrap section prose learning-prose">
       <p><a class="button button-dark" href="{MATERIAL_DOWNLOAD}" download>Alle vier Materialien als ZIP laden</a></p>
       <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Sammelpaket vom {visible_date(MATERIAL_UPDATED, include_year=True)}</p>
+      <p>Für den Unterricht gibt es außerdem <a href="{material.PATH}">20 Arbeitsblätter mit separatem Lösungsheft</a>,
+      <a href="{material.PATH}#schaubilder">15 Schaubilder</a> und ein <a href="{material.PHYSICS}">Experiment mit Messdaten in Excel</a>.</p>
       {"".join(sections)}
       <section id="unterricht"><h2>Eine kurze Unterrichtseinheit planen</h2>
         <p>Die folgenden Übungen laufen direkt im Browser. Für eine Partnerarbeit kannst du jeweils 15 Minuten einplanen.</p>
@@ -1811,7 +1819,7 @@ def render_materials(guides):
         <p>Jedes Paket enthält Aufgabenblatt, Testdaten, Musterlösung und den passenden Kurslink.</p>
         {package_links}
       </section>
-      <section id="nutzung"><h2>Material verwenden und weitergeben</h2><p>{escape(MATERIAL_USAGE)}</p>
+      <section id="nutzung"><h2>Material verwenden und weitergeben</h2><p>Für die <a href="{material.PATH}#nutzung">20 Arbeitsblätter und 15 Schaubilder</a> gelten die Hinweise der eigenen Sammlung.</p><p>{escape(MATERIAL_USAGE)}</p>
       <p><a href="/artikel/notebooklm-quellen-pruefen/">Originalseite zum Quellen-Arbeitsblatt</a></p>
       <h3>Die Sammlung verlinken</h3>
       <p>Zitiere die Sammlung als <a href="{ORIGIN}{MATERIALS}">„{title}“ von KI-Pflichtschulung</a>.</p>
@@ -2239,11 +2247,12 @@ def render_practice_case(case, course, start=None):
 
 def render_glossary(cases):
     title = "Prüfbegriffe für KI und Daten"
-    description = "Sechs Begriffe mit Beispielen für Datenabgleich, Quellenprüfung und das Abnehmen von KI-Ausgaben."
+    description = "Elf Prüfbegriffe mit Beispielen für Datenabgleich, Quellenprüfung und Tests von KI-Antworten."
     definitions = []
-    for key, (label, definition, example) in PRACTICE_TERMS.items():
+    terms = {**PRACTICE_TERMS, **material.TERMS}
+    for key, (label, definition, example) in terms.items():
         case = next((case for case in cases if key in case["terms"]), None)
-        task = f'<p><a href="{practice_path(case)}#pruefweg">Im Praxisfall anwenden</a></p>' if case else ""
+        task = f'<p><a href="{practice_path(case)}#pruefweg">Im Praxisfall anwenden</a></p>' if case else (f'<p><a href="{material.PHYSICS if key=="abweichung" else material.STUDY}">Beispiel prüfen</a></p>' if key in material.TERMS else "")
         definitions.append(f'<div id="{key}"><dt><a href="#{key}">{escape(label)}</a></dt>'
                            f'<dd><p>{escape(definition)}</p><p>{escape(example)}</p>{task}</dd></div>')
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Prüfbegriffe")}
@@ -2253,7 +2262,7 @@ def render_glossary(cases):
     return page(title, description, GLOSSARY, body, [
         {"@type": "DefinedTermSet", "@id": ORIGIN + GLOSSARY, "name": title, "inLanguage": "de",
          "hasDefinedTerm": [{"@type": "DefinedTerm", "name": term[0], "description": term[1],
-                             "url": ORIGIN + GLOSSARY + "#" + key} for key, term in PRACTICE_TERMS.items()]},
+                             "url": ORIGIN + GLOSSARY + "#" + key} for key, term in terms.items()]},
         crumb_data([("Startseite", "/"), ("Prüfbegriffe", GLOSSARY)]),
     ])
 
@@ -2264,6 +2273,8 @@ def render_editorial():
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Redaktion")}
       <h1>{title}</h1><p>{description}</p></div></section>
     <article class="wrap section prose learning-prose">
+      <section><h2>Vergleich mit offenen Daten</h2><p>Beim <a href="{material.STUDY}">KI-Test mit 64 Aufgaben</a>
+      legen wir Sollwerte, Rohantworten, Skripte und nachträgliche Gegenproben offen. Das Ergebnis gilt für die dort dokumentierten Modelle und Einstellungen.</p></section>
       <section><h2>Aufgabe und Nachweis</h2><p>Für jeden Fall veröffentlichen wir die fiktiven Ausgangsdaten, das erwartete Ergebnis und den Weg zur Kontrolle.
       Die Musterlösung bezieht sich auf genau die bereitgestellte Fassung. Eine Gegenprobe zeigt, welche Annahme das Ergebnis verändert.</p></section>
       <section><h2>Quellen und Änderungen</h2><p>Bei Produktfunktionen verweisen wir, soweit vorhanden, auf die Dokumentation des Anbieters.
@@ -3071,6 +3082,9 @@ def render_knowledge(guides):
     <section class="wrap section">
       <h2>Selbst weiterlernen</h2>
       <nav class="knowledge-links" aria-label="Lernangebote">
+        <a href="{material.STUDY}">KI im Vergleich mit 64 Testfällen</a>
+        <a href="{material.TOOLS}">Kostenlose Werkzeuge</a>
+        <a href="{material.PATH}">Arbeitsblätter und Schaubilder</a>
         <a href="/vorschauen/">Aufgaben als Video anschauen</a>
         <a href="{PRACTICE}">Praxisfälle mit Musterlösungen</a>
         <a href="{GLOSSARY}">Prüfbegriffe erklärt</a>
@@ -3432,6 +3446,10 @@ def generate(courses, topics, portrait):
         "vorschauen/index.html": render_video_index(courses, topics, demos, article_videos),
         CSV_TOOL.lstrip("/") + "index.html": render_csv_tool(),
         **render_browser_tools(page, breadcrumb, crumb_data, ORIGIN),
+        **material.render(page, breadcrumb, crumb_data, ORIGIN),
+        **material.schaubilder.assets(),
+        rechenwerkstatt.PATH[1:] + "index.html": rechenwerkstatt.render(page, breadcrumb, crumb_data, ORIGIN),
+        prueflabor.PATH[1:] + "index.html": prueflabor.render(page, breadcrumb, crumb_data, ORIGIN),
         **render_beleg_tool(page, breadcrumb, crumb_data, ORIGIN),
         COMPETENCE_PLAN.lstrip("/") + "index.html": render_competence_plan(by_slug[FEATURED[-1]]),
         MATERIALS.lstrip("/") + "index.html": render_materials(guides),
@@ -3439,6 +3457,10 @@ def generate(courses, topics, portrait):
             [f"{INSTRUCTOR} · {BRAND}", "Kostenlose Übungen mit Musterlösungen", ""]
             + [f"{label}\n{ORIGIN}{path}\n" for label, path in [
                 ("KI-Unterrichtsmaterial mit Aufgaben und Lösungen", MATERIALS),
+                ("20 Arbeitsblätter und 15 Schaubilder", material.PATH),
+                ("Messdaten in Excel auswerten", material.PHYSICS),
+                ("KI-Vergleich mit Daten und Sollwerten", material.STUDY),
+                ("Interaktive Übungen und Werkzeuge", material.TOOLS),
                 ("Excel-Listen abgleichen und führende Nullen erhalten", EXCEL_PRACTICE_PATH),
                 ("CSV-Dateien im Browser abgleichen", CSV_TOOL),
                 ("Drei-Wege-Abgleich für Rechnungen", BELEG_TOOL),
@@ -3542,8 +3564,9 @@ def generate(courses, topics, portrait):
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for path in (LEARNING, *(learning_path(way) for way in ways)))
     urls.append(f"  <url><loc>{ORIGIN}{HELP}</loc><lastmod>{OFFER_DETAILS_UPDATED}</lastmod></url>")
-    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
-                for path in (GLOSSARY, COMPETENCE_PLAN))
+    urls.append(f"  <url><loc>{ORIGIN}{COMPETENCE_PLAN}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>")
+    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{material.UPDATED}</lastmod></url>"
+                for path in (GLOSSARY, *material.TITLES, rechenwerkstatt.PATH, prueflabor.PATH))
     urls.append(f"  <url><loc>{ORIGIN}{EDITORIAL}</loc><lastmod>{RESOURCE_LINKS_UPDATED}</lastmod></url>")
     package_dates = [guide_package_updated(guide) for guide in guides if guide.get("package")]
     materials_updated = max([MATERIAL_UPDATED, RESOURCE_LINKS_UPDATED, *package_dates])
@@ -3552,11 +3575,11 @@ def generate(courses, topics, portrait):
                 for slug, updated in area_dates.items())
     practice_dates = {practice_path(case): case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
                       for case in cases}
-    practice_updated = max(PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,
+    practice_updated = max(material.UPDATED, PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,
                            newest, *practice_dates.values())
     urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{practice_updated}</lastmod></url>")
     for tool in BROWSER_TOOLS:
-        urls.append(f"  <url><loc>{ORIGIN}{tool}</loc><lastmod>2026-12-13</lastmod></url>")
+        urls.append(f"  <url><loc>{ORIGIN}{tool}</loc><lastmod>{material.UPDATED}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{BELEG_TOOL}</loc><lastmod>{RESOURCE_LINKS_UPDATED}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{CSV_TOOL}</loc><lastmod>{CSV_TOOL_UPDATED}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
@@ -3586,7 +3609,7 @@ def generate(courses, topics, portrait):
     urls.append(f'  <url><loc>{ORIGIN}/vorschauen/</loc><lastmod>{video_index_updated}</lastmod></url>')
     urls.extend(f'  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>'
                 for path, updated in (*article_video_dates.items(), *demo_dates.items()))
-    knowledge_updated = max(["2026-12-13", *(guide["updated"] for guide in guides)])
+    knowledge_updated = max([material.UPDATED, *(guide["updated"] for guide in guides)])
     sitemap = re.sub(r"(<loc>" + re.escape(ORIGIN) + r"/artikel/</loc><lastmod>)[0-9-]+",
                      lambda match: match[1] + knowledge_updated, sitemap)
     outputs["sitemap.xml"] = replace_generated(
@@ -3602,6 +3625,8 @@ def generate(courses, topics, portrait):
         f"- [Freie KI-Übungen und Lernwege]({ORIGIN}{LEARNING}): Aufgaben, Musterlösungen und Kursfolgen.",
         f"- [Arbeitsproben zu allen Kursen]({ORIGIN}{PRACTICE}): Nach Aufgabe, Werkzeug und Niveau filterbare Übungen mit Testdaten und Musterlösungen.",
         f"- [KI-Unterrichtsmaterial]({ORIGIN}{MATERIALS}): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.",
+        *(f"- [{label}]({ORIGIN}{path}): {description}" for path, (label, description) in material.TITLES.items()),
+        *(f"- [{tool.TITLE}]({ORIGIN}{tool.PATH}): {tool.DESCRIPTION}" for tool in (rechenwerkstatt, prueflabor)),
         *(f"- [{label}]({ORIGIN}{path}): {description}" for path, (label, description) in BROWSER_TOOLS.items()),
         f"- [Drei-Wege-Abgleich für Rechnungen]({ORIGIN}{BELEG_TOOL}): Übe mit Bestellung, Wareneingang und Rechnung. Mit CSV, Lösung und Gegenprobe.",
         f"- [CSV-Dateien im Browser abgleichen]({ORIGIN}{CSV_TOOL}): Lokaler Vergleich nach Schlüsseln und Mengen.",
@@ -3639,6 +3664,9 @@ def generate(courses, topics, portrait):
     outputs["llms.txt"] = replace_generated(
         llms, "<!-- Kurskatalog Start -->", "<!-- Kurskatalog Ende -->", "\n".join(course_links)
     )
+    for name in list(outputs):
+        if re.fullmatch(r"werkzeuge/[^/]+/index\.html", name):
+            outputs[name] = enhance(outputs[name], name.split("/")[1])
     return {name: "\n".join(line.rstrip() for line in content.split("\n"))
             for name, content in outputs.items()}
 
@@ -3660,6 +3688,7 @@ def main():
             path.write_text(content, encoding="utf-8")
     packages = make_downloads(ROOT / "assets" / "uebungen")
     binary_outputs = {
+        **material.downloads(),
         MATERIAL_DOWNLOAD.lstrip("/"): material_zip(),
         **{f"assets/uebungen/{name}": content for name, content in packages.items()},
         **{guide_package_path(guide).lstrip("/"): guide_package(guide)

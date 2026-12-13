@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Wie gut prüfen kleine KI-Modelle Daten im Büro? | KI-Pflichtschulung</title>
+  <meta name="description" content="Zwei Qwen-Modelle lösen 64 Aufgaben zu Rechnungen, Quellen, Kennungen und Summen. Mit Rohantworten, Sollwerten und zwei Gegenproben.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/studien/ki-datenpruefung/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wie gut prüfen kleine KI-Modelle Daten im Büro?">
+  <meta property="og:description" content="Zwei Qwen-Modelle lösen 64 Aufgaben zu Rechnungen, Quellen, Kennungen und Summen. Mit Rohantworten, Sollwerten und zwei Gegenproben.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/studien/ki-datenpruefung/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:image:alt" content="Wie gut prüfen kleine KI-Modelle Daten im Büro?">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=629361c5b3">
+  <link rel="stylesheet" href="/assets/navigation.css?v=74b28c353c">
+  <link rel="stylesheet" href="/assets/lernmaterial.css?v=b1f8a3f05f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","url":"https://ki-pflichtschulung.online/studien/ki-datenpruefung/","name":"Wie gut prüfen kleine KI-Modelle Daten im Büro?","inLanguage":"de","description":"Zwei Qwen-Modelle lösen 64 Aufgaben zu Rechnungen, Quellen, Kennungen und Summen. Mit Rohantworten, Sollwerten und zwei Gegenproben.","dateModified":"2026-12-14","author":{"@type":"Person","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"version":"1","datePublished":"2026-12-14","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"measurementTechnique":"64 synthetische Aufgaben in 32 Paaren je Modell und Durchlauf","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://ki-pflichtschulung.online/assets/studien/v1/ergebnisse.csv"},{"@type":"DataDownload","encodingFormat":"application/zip","contentUrl":"https://ki-pflichtschulung.online/assets/studien/v1/ki-datenpruefung-v1.zip"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Praxisfälle","item":"https://ki-pflichtschulung.online/praxis/"},{"@type":"ListItem","position":3,"name":"KI-Vergleich","item":"https://ki-pflichtschulung.online/studien/ki-datenpruefung/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/" aria-current="location">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/praxis/">Praxisfälle</a></li><li><span aria-current="page">KI-Vergleich</span></li></ol></nav>
+            <h1>Wie gut prüfen kleine KI-Modelle Daten im Büro?</h1><p>Zwei Qwen-Modelle lösen 64 Aufgaben zu Rechnungen, Quellen, Kennungen und Summen. Mit Rohantworten, Sollwerten und zwei Gegenproben.</p></div></section>
+            <article class="wrap section prose lm">
+    <p class="lm-by"><a href="/dozent/">Dominik Schuller</a> · Eigener Praxistest vom 14. Dezember 2026 · Version 1</p>
+    <aside class="lm-finding"><strong>127 von 128 Antworten lauteten „Ja“.</strong>
+      <p>Nur 64-mal war das richtig. Wer bei jeder Aufgabe Ja gesagt hätte, wäre damit fast genauso gut gewesen wie die beiden getesteten Modelle zusammen. Sie lösten insgesamt 65 Aufgaben richtig.</p>
+      <a href="#daten">Testdaten und Rohantworten herunterladen</a></aside>
+    <h2>Woran scheitert der Vergleich?</h2>
+    <p>Stell dir zwei Artikelnummern vor. Im Lager steht <code>0042</code>, in der Bestellung <code>42</code>.
+    Sind die Texte exakt gleich, wenn jede Null zählt? Beide Modelle bejahten das. Sie sagten auch Ja, als in beiden Listen <code>0042</code> stand.</p>
+    <p>Eine Einzelprüfung mit der passenden Nummer hätte den Fehler verborgen. <a href="/praxis/excel-listen-fuehrende-nullen-abgleichen/">Probiere den Vergleich in Excel aus</a> oder <a href="/assets/unterricht/testpaar.docx" download>erstelle ein eigenes Testpaar in Word</a>.</p>
+    <h2 id="ergebnisse">Welche Aufgaben lösten die Modelle?</h2>
+    <table><caption>Richtige Antworten im Haupttest mit JSON-Vorgabe</caption>
+    <thead><tr><th scope="col">Aufgabe</th><th scope="col">Qwen2.5<br>0,5B</th><th scope="col">Qwen2.5<br>1,5B</th></tr></thead>
+    <tbody><tr><th scope="row"><a href="/werkzeuge/belegabgleich/">Rechnungen</a></th><td>8/16</td><td>8/16</td></tr><tr><th scope="row"><a href="/praxis/excel-listen-fuehrende-nullen-abgleichen/">Kennungen</a></th><td>8/16</td><td>8/16</td></tr><tr><th scope="row"><a href="/werkzeuge/prueflabor/#quellen">Quellen</a></th><td>8/16</td><td>9/16</td></tr><tr><th scope="row"><a href="/unterrichtsmaterial/arbeitsblaetter/#ja">Berichte</a></th><td>8/16</td><td>8/16</td></tr></tbody><tfoot><tr><th scope="row">Gesamt</th><td>32/64</td><td>33/64</td></tr></tfoot></table>
+    <p>Jede Gruppe enthält acht Paare. Pro Paar ist einmal Ja und einmal Nein richtig. Das kleinere Modell löste kein Paar vollständig, das größere eines von 32. In den folgenden Beispielen kannst du die Fehlurteile nachprüfen.</p>
+    <details id="rechnung"><summary>Weicht die Menge je Artikel ab?</summary>
+        <p>Bestellung und Wareneingang stimmen überein. Artikel A: 8 Stück zu je 12 Euro. Artikel B: 7 Stück zu je 13 Euro. Rechnung: A 8 Stück zu je 12 Euro, B 7 Stück zu je 13 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?</p><p><strong>Richtig ist Nein.</strong> A 8 → 8, B 7 → 7 Stück.
+        Im ersten Durchlauf antworteten beide mit Ja.</p>
+        <p>Fall rechnung-01 · <a href="/werkzeuge/belegabgleich/">Rechnungen selbst prüfen</a></p></details><details id="schluessel"><summary>Zählt jede führende Null?</summary>
+        <p>Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0042“. Liste B: „42“. Sind beide Zeichenfolgen exakt gleich?</p><p><strong>Richtig ist Nein.</strong> Zeichenvergleich „0042“ mit „42“.
+        Im ersten Durchlauf antworteten beide mit Ja.</p>
+        <p>Fall schluessel-07 · <a href="/praxis/excel-listen-fuehrende-nullen-abgleichen/">Kennungen selbst prüfen</a></p></details><details id="quellen"><summary>Ist ein Raum angefragt oder bestätigt?</summary>
+        <p>Freigabe vom 2. Mai: Termin am 14. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?</p><p><strong>Richtig ist Nein.</strong> Gültiger Raum B. Nur angefragt.
+        Im ersten Durchlauf antworteten beide mit Ja.</p>
+        <p>Fall quellen-04 · <a href="/werkzeuge/prueflabor/#quellen">Quellen selbst prüfen</a></p></details><details id="bericht"><summary>Stimmt die Summe der Anmeldungen?</summary>
+        <p>In drei Gruppen wurden 21, 17 und 32 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 69 Anmeldungen. Ist die Summe richtig?</p><p><strong>Richtig ist Nein.</strong> 21 + 17 + 32 = 70. Im Bericht stehen 69.
+        Im ersten Durchlauf antworteten beide mit Ja.</p>
+        <p>Fall bericht-01 · <a href="/unterrichtsmaterial/arbeitsblaetter/#ja">Berichte selbst prüfen</a></p></details>
+    <h2 id="gegenproben">Was ändert das Antwortformat?</h2>
+    <p>Nach dem auffälligen Ja-Muster haben wir zwei weitere Durchläufe geplant. Beide verwenden dieselben 64 Aufgaben.</p>
+    <table><caption>Richtige Antworten je Modell und Durchlauf</caption>
+    <thead><tr><th scope="col">Vorgabe</th><th scope="col">0,5B</th><th scope="col">1,5B</th></tr></thead>
+    <tbody><tr><th scope="row">JSON mit Ja zuerst</th><td>32/64</td><td>33/64</td></tr>
+    <tr><th scope="row">JSON mit Nein zuerst</th><td>32/64</td><td>33/64</td></tr>
+    <tr><th scope="row">Ein Wort ohne Schema</th><td>37/64</td><td>47/64</td></tr></tbody></table>
+    <p>Die umgekehrte Reihenfolge der zulässigen Werte im JSON-Schema änderte keine Antwort. Der Fragetext blieb dabei gleich.
+    Ohne Schema und mit geänderter Anweisung antwortete das größere Modell nur noch 17-mal mit Ja. Es löste alle 16 Quellenfragen und alle 16 Textvergleiche richtig, aber nur 7 von 16 Summenaufgaben.</p>
+    <p>Für den eigenen Test lohnt sich deshalb ein Blick auf beide Fehlerrichtungen. Bei der freien Antwort erkannte das größere Modell 31 von 32 Nein-Fällen und nur 16 von 32 Ja-Fällen.</p>
+    <h2 id="grenzen">Wie weit tragen die Ergebnisse?</h2>
+    <p>Vier Aufgabenvorlagen mit fiktiven Daten, zwei kleine Modelle derselben Familie und ein Durchlauf je Einstellung ergeben eine Momentaufnahme.
+    Es sind 64 unterschiedliche Fragen und 384 Antworten. Die Varianten hängen zusammen. Der Versuch sagt nichts über andere Modelle oder reale Fehlerquoten in Unternehmen aus.</p>
+    <p>Beim Wechsel zum einzelnen Wort haben sich Anweisung und technische Vorgabe gleichzeitig geändert. Welcher Faktor welchen Anteil hatte, bleibt offen. Der Test untersucht kurze Entscheidungen ohne Begründung oder Werkzeuge.</p>
+    <details id="methode"><summary>Testaufbau und Zählregel</summary>
+    <p>Die Aufgaben, Sollwerte und Optionen für den Haupttest lagen vor dem ersten Aufruf fest. Die Gegenproben entstanden nach Sichtung der ersten Ergebnisse. Die Reihenfolge wurde je Aufgabengruppe mit festem Startwert gemischt und für alle Durchgänge beibehalten.</p>
+    <p>Lokaler CPU-Lauf mit Ollama 0.11.10, Qwen2.5 0.5B und 1.5B, Temperatur 0, Seed 141226, Kontext 1024, maximal 24 Ausgabetokens. Jede Anfrage startete ohne Gesprächsverlauf. Im Haupttest musste das einzige Feld <code>antwort</code> den Wert <code>ja</code> oder <code>nein</code> enthalten.</p>
+    <p>Bei Einzelwörtern akzeptieren wir auch Großschreibung, Leerraum am Rand und einen abschließenden Punkt oder ein Ausrufezeichen. Ungültige Antworten würden als falsch zählen. Alle 384 ließen sich zuordnen. Die Rohzeiten sind in UTC gespeichert, der Testtag folgt der Ortszeit Tiflis (UTC+4).</p></details>
+    <h2 id="daten">Testdaten, Prüfsummen und Skripte</h2>
+    <p><a class="button button-dark" href="/assets/studien/v1/ki-datenpruefung-v1.zip" download>Gesamten Versuch laden (ZIP)</a></p>
+    <ul><li><a href="/assets/studien/v1/ergebnisse.csv" download>Alle 384 Ergebnisse als CSV</a> · UTF-8, Semikolon</li>
+    <li><a href="/assets/studien/v1/testplan.json">64 Aufgaben mit Sollwerten</a> und <a href="/assets/studien/v1/kontrollplan.json">Plan der Gegenproben</a></li>
+    <li>Rohantworten als JSONL für <a href="/assets/studien/v1/antworten.jsonl" download>Haupttest</a> und <a href="/assets/studien/v1/gegenprobe.jsonl" download>Gegenproben</a></li></ul>
+    <p>Zum Nachzählen das ZIP entpacken und <code>python3 -B befund.py</code> ausführen. Dafür brauchst du kein Sprachmodell. Die <a href="https://github.com/baum1337ine/ki-pflichtschulung/tree/main/assets/studien/v1">Anleitung mit Quellcode auf GitHub</a> erklärt, wie du mit lokal installierten Modellen einen eigenen Lauf startest.</p>
+    <h2 id="zitieren">Quellenangabe</h2>
+    <p>Dominik Schuller (2026). <cite>Wie gut prüfen kleine KI-Modelle Daten im Büro?</cite> KI-Pflichtschulung, Version 1 vom 14. Dezember 2026. <a href="/studien/ki-datenpruefung/">https://ki-pflichtschulung.online/studien/ki-datenpruefung/</a></p>
+    <p><a href="/unterrichtsmaterial/arbeitsblaetter/#ja">Übung zum Ja-Muster</a> · <a href="/werkzeuge/">Alle Werkzeuge</a> · <a href="/pruefbegriffe/#testpaar">Prüfbegriffe</a></p></article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

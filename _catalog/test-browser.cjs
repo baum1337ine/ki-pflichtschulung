@@ -1183,6 +1183,10 @@ async function checkTopicDesign(context) {
 async function checkBrowser() {
   checkCsvRules();
   await require('./test-belegabgleich.cjs')(preview);
+  await require('./test-rechenwerkstatt.cjs')(preview);
+  await require('./test-prueflabor.cjs')(preview);
+  await require('./test-werkzeugquellen.cjs')(preview);
+  await require('./test-lernmaterial.cjs')(preview);
   const browser = await runtime.launch();
   const context = await browser.newContext({viewport: {width: 360, height: 800}});
   try {

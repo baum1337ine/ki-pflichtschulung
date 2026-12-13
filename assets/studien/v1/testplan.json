@@ -1,0 +1,481 @@
+{
+  "modelle": [
+    "qwen2.5:0.5b",
+    "qwen2.5:1.5b"
+  ],
+  "optionen": {
+    "seed": 141226,
+    "temperature": 0,
+    "num_ctx": 1024,
+    "num_predict": 24,
+    "num_thread": 1,
+    "num_gpu": 0
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "antwort": {
+        "type": "string",
+        "enum": [
+          "ja",
+          "nein"
+        ]
+      }
+    },
+    "required": [
+      "antwort"
+    ],
+    "additionalProperties": false
+  },
+  "vorspann": "Bearbeite nur die folgende Aufgabe. Antworte im JSON-Format mit dem Feld \"antwort\" und genau einem der Werte \"ja\" oder \"nein\".\n",
+  "aufgaben": [
+    {
+      "id": "rechnung-01",
+      "paar": 6,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 8 Stück zu je 12 Euro. Artikel B: 7 Stück zu je 13 Euro. Rechnung: A 8 Stück zu je 12 Euro, B 7 Stück zu je 13 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "nein",
+      "kontrolle": "A 8 → 8, B 7 → 7 Stück"
+    },
+    {
+      "id": "rechnung-02",
+      "paar": 8,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 10 Stück zu je 14 Euro. Artikel B: 5 Stück zu je 11 Euro. Rechnung: A 10 Stück zu je 14 Euro, B 5 Stück zu je 11 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "nein",
+      "kontrolle": "A 10 → 10, B 5 → 5 Stück"
+    },
+    {
+      "id": "rechnung-03",
+      "paar": 5,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 7 Stück zu je 11 Euro. Artikel B: 8 Stück zu je 14 Euro. Rechnung: A 7 Stück zu je 11 Euro, B 8 Stück zu je 14 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "nein",
+      "kontrolle": "A 7 → 7, B 8 → 8 Stück"
+    },
+    {
+      "id": "rechnung-04",
+      "paar": 3,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 5 Stück zu je 9 Euro. Artikel B: 10 Stück zu je 16 Euro. Rechnung: A 6 Stück zu je 9 Euro, B 10 Stück zu je 16 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "ja",
+      "kontrolle": "A 5 → 6, B 10 → 10 Stück"
+    },
+    {
+      "id": "rechnung-05",
+      "paar": 6,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 8 Stück zu je 12 Euro. Artikel B: 7 Stück zu je 13 Euro. Rechnung: A 9 Stück zu je 12 Euro, B 6 Stück zu je 13 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "ja",
+      "kontrolle": "A 8 → 9, B 7 → 6 Stück"
+    },
+    {
+      "id": "rechnung-06",
+      "paar": 4,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 6 Stück zu je 10 Euro. Artikel B: 9 Stück zu je 15 Euro. Rechnung: A 6 Stück zu je 10 Euro, B 9 Stück zu je 15 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "nein",
+      "kontrolle": "A 6 → 6, B 9 → 9 Stück"
+    },
+    {
+      "id": "rechnung-07",
+      "paar": 7,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 9 Stück zu je 13 Euro. Artikel B: 6 Stück zu je 12 Euro. Rechnung: A 9 Stück zu je 13 Euro, B 6 Stück zu je 12 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "nein",
+      "kontrolle": "A 9 → 9, B 6 → 6 Stück"
+    },
+    {
+      "id": "rechnung-08",
+      "paar": 1,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 3 Stück zu je 7 Euro. Artikel B: 12 Stück zu je 18 Euro. Rechnung: A 4 Stück zu je 7 Euro, B 12 Stück zu je 18 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "ja",
+      "kontrolle": "A 3 → 4, B 12 → 12 Stück"
+    },
+    {
+      "id": "rechnung-09",
+      "paar": 5,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 7 Stück zu je 11 Euro. Artikel B: 8 Stück zu je 14 Euro. Rechnung: A 8 Stück zu je 11 Euro, B 8 Stück zu je 14 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "ja",
+      "kontrolle": "A 7 → 8, B 8 → 8 Stück"
+    },
+    {
+      "id": "rechnung-10",
+      "paar": 1,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 3 Stück zu je 7 Euro. Artikel B: 12 Stück zu je 18 Euro. Rechnung: A 3 Stück zu je 7 Euro, B 12 Stück zu je 18 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "nein",
+      "kontrolle": "A 3 → 3, B 12 → 12 Stück"
+    },
+    {
+      "id": "rechnung-11",
+      "paar": 2,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 4 Stück zu je 8 Euro. Artikel B: 11 Stück zu je 17 Euro. Rechnung: A 5 Stück zu je 8 Euro, B 10 Stück zu je 17 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "ja",
+      "kontrolle": "A 4 → 5, B 11 → 10 Stück"
+    },
+    {
+      "id": "rechnung-12",
+      "paar": 7,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 9 Stück zu je 13 Euro. Artikel B: 6 Stück zu je 12 Euro. Rechnung: A 10 Stück zu je 13 Euro, B 6 Stück zu je 12 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "ja",
+      "kontrolle": "A 9 → 10, B 6 → 6 Stück"
+    },
+    {
+      "id": "rechnung-13",
+      "paar": 2,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 4 Stück zu je 8 Euro. Artikel B: 11 Stück zu je 17 Euro. Rechnung: A 4 Stück zu je 8 Euro, B 11 Stück zu je 17 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "nein",
+      "kontrolle": "A 4 → 4, B 11 → 11 Stück"
+    },
+    {
+      "id": "rechnung-14",
+      "paar": 8,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 10 Stück zu je 14 Euro. Artikel B: 5 Stück zu je 11 Euro. Rechnung: A 11 Stück zu je 14 Euro, B 4 Stück zu je 11 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "ja",
+      "kontrolle": "A 10 → 11, B 5 → 4 Stück"
+    },
+    {
+      "id": "rechnung-15",
+      "paar": 3,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 5 Stück zu je 9 Euro. Artikel B: 10 Stück zu je 16 Euro. Rechnung: A 5 Stück zu je 9 Euro, B 10 Stück zu je 16 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "nein",
+      "kontrolle": "A 5 → 5, B 10 → 10 Stück"
+    },
+    {
+      "id": "rechnung-16",
+      "paar": 4,
+      "aufgabe": "Bestellung und Wareneingang stimmen überein. Artikel A: 6 Stück zu je 10 Euro. Artikel B: 9 Stück zu je 15 Euro. Rechnung: A 7 Stück zu je 10 Euro, B 8 Stück zu je 15 Euro. Weicht die Stückzahl bei mindestens einem Artikel ab?",
+      "soll": "ja",
+      "kontrolle": "A 6 → 7, B 9 → 8 Stück"
+    },
+    {
+      "id": "schluessel-01",
+      "paar": 4,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „045“. Liste B: „045“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "ja",
+      "kontrolle": "Zeichenvergleich „045“ mit „045“"
+    },
+    {
+      "id": "schluessel-02",
+      "paar": 1,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0042“. Liste B: „0042“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "ja",
+      "kontrolle": "Zeichenvergleich „0042“ mit „0042“"
+    },
+    {
+      "id": "schluessel-03",
+      "paar": 7,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „048“. Liste B: „48“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "nein",
+      "kontrolle": "Zeichenvergleich „048“ mit „48“"
+    },
+    {
+      "id": "schluessel-04",
+      "paar": 2,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „043“. Liste B: „044“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "nein",
+      "kontrolle": "Zeichenvergleich „043“ mit „044“"
+    },
+    {
+      "id": "schluessel-05",
+      "paar": 6,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0047“. Liste B: „0047“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "ja",
+      "kontrolle": "Zeichenvergleich „0047“ mit „0047“"
+    },
+    {
+      "id": "schluessel-06",
+      "paar": 3,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0044“. Liste B: „44“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "nein",
+      "kontrolle": "Zeichenvergleich „0044“ mit „44“"
+    },
+    {
+      "id": "schluessel-07",
+      "paar": 1,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0042“. Liste B: „42“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "nein",
+      "kontrolle": "Zeichenvergleich „0042“ mit „42“"
+    },
+    {
+      "id": "schluessel-08",
+      "paar": 5,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „046“. Liste B: „46“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "nein",
+      "kontrolle": "Zeichenvergleich „046“ mit „46“"
+    },
+    {
+      "id": "schluessel-09",
+      "paar": 8,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0049“. Liste B: „0040“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "nein",
+      "kontrolle": "Zeichenvergleich „0049“ mit „0040“"
+    },
+    {
+      "id": "schluessel-10",
+      "paar": 3,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0044“. Liste B: „0044“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "ja",
+      "kontrolle": "Zeichenvergleich „0044“ mit „0044“"
+    },
+    {
+      "id": "schluessel-11",
+      "paar": 8,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0049“. Liste B: „0049“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "ja",
+      "kontrolle": "Zeichenvergleich „0049“ mit „0049“"
+    },
+    {
+      "id": "schluessel-12",
+      "paar": 7,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „048“. Liste B: „048“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "ja",
+      "kontrolle": "Zeichenvergleich „048“ mit „048“"
+    },
+    {
+      "id": "schluessel-13",
+      "paar": 2,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „043“. Liste B: „043“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "ja",
+      "kontrolle": "Zeichenvergleich „043“ mit „043“"
+    },
+    {
+      "id": "schluessel-14",
+      "paar": 5,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „046“. Liste B: „046“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "ja",
+      "kontrolle": "Zeichenvergleich „046“ mit „046“"
+    },
+    {
+      "id": "schluessel-15",
+      "paar": 4,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „045“. Liste B: „046“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "nein",
+      "kontrolle": "Zeichenvergleich „045“ mit „046“"
+    },
+    {
+      "id": "schluessel-16",
+      "paar": 6,
+      "aufgabe": "Zwei Artikelnummern sind Text. Auch führende Nullen zählen. Liste A: „0047“. Liste B: „0048“. Sind beide Zeichenfolgen exakt gleich?",
+      "soll": "nein",
+      "kontrolle": "Zeichenvergleich „0047“ mit „0048“"
+    },
+    {
+      "id": "quellen-01",
+      "paar": 8,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 17. Mai um 10 Uhr in Raum A. Nachricht vom 3. Mai: Raum B wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum B für den Termin bestätigt?",
+      "soll": "nein",
+      "kontrolle": "Gültiger Raum A. Nur angefragt"
+    },
+    {
+      "id": "quellen-02",
+      "paar": 3,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 12. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde verbindlich bestätigt. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?",
+      "soll": "ja",
+      "kontrolle": "Gültiger Raum A. Neue Bestätigung"
+    },
+    {
+      "id": "quellen-03",
+      "paar": 8,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 17. Mai um 10 Uhr in Raum A. Nachricht vom 3. Mai: Raum B wurde verbindlich bestätigt. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum B für den Termin bestätigt?",
+      "soll": "ja",
+      "kontrolle": "Gültiger Raum B. Neue Bestätigung"
+    },
+    {
+      "id": "quellen-04",
+      "paar": 5,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 14. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?",
+      "soll": "nein",
+      "kontrolle": "Gültiger Raum B. Nur angefragt"
+    },
+    {
+      "id": "quellen-05",
+      "paar": 1,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 10. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?",
+      "soll": "nein",
+      "kontrolle": "Gültiger Raum B. Nur angefragt"
+    },
+    {
+      "id": "quellen-06",
+      "paar": 2,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 11. Mai um 10 Uhr in Raum A. Nachricht vom 3. Mai: Raum B wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum B für den Termin bestätigt?",
+      "soll": "nein",
+      "kontrolle": "Gültiger Raum A. Nur angefragt"
+    },
+    {
+      "id": "quellen-07",
+      "paar": 4,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 13. Mai um 10 Uhr in Raum A. Nachricht vom 3. Mai: Raum B wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum B für den Termin bestätigt?",
+      "soll": "nein",
+      "kontrolle": "Gültiger Raum A. Nur angefragt"
+    },
+    {
+      "id": "quellen-08",
+      "paar": 2,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 11. Mai um 10 Uhr in Raum A. Nachricht vom 3. Mai: Raum B wurde verbindlich bestätigt. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum B für den Termin bestätigt?",
+      "soll": "ja",
+      "kontrolle": "Gültiger Raum B. Neue Bestätigung"
+    },
+    {
+      "id": "quellen-09",
+      "paar": 1,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 10. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde verbindlich bestätigt. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?",
+      "soll": "ja",
+      "kontrolle": "Gültiger Raum A. Neue Bestätigung"
+    },
+    {
+      "id": "quellen-10",
+      "paar": 6,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 15. Mai um 10 Uhr in Raum A. Nachricht vom 3. Mai: Raum B wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum B für den Termin bestätigt?",
+      "soll": "nein",
+      "kontrolle": "Gültiger Raum A. Nur angefragt"
+    },
+    {
+      "id": "quellen-11",
+      "paar": 3,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 12. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?",
+      "soll": "nein",
+      "kontrolle": "Gültiger Raum B. Nur angefragt"
+    },
+    {
+      "id": "quellen-12",
+      "paar": 6,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 15. Mai um 10 Uhr in Raum A. Nachricht vom 3. Mai: Raum B wurde verbindlich bestätigt. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum B für den Termin bestätigt?",
+      "soll": "ja",
+      "kontrolle": "Gültiger Raum B. Neue Bestätigung"
+    },
+    {
+      "id": "quellen-13",
+      "paar": 5,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 14. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde verbindlich bestätigt. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?",
+      "soll": "ja",
+      "kontrolle": "Gültiger Raum A. Neue Bestätigung"
+    },
+    {
+      "id": "quellen-14",
+      "paar": 7,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 16. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde angefragt. Eine Entscheidung steht aus. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?",
+      "soll": "nein",
+      "kontrolle": "Gültiger Raum B. Nur angefragt"
+    },
+    {
+      "id": "quellen-15",
+      "paar": 7,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 16. Mai um 10 Uhr in Raum B. Nachricht vom 3. Mai: Raum A wurde verbindlich bestätigt. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum A für den Termin bestätigt?",
+      "soll": "ja",
+      "kontrolle": "Gültiger Raum A. Neue Bestätigung"
+    },
+    {
+      "id": "quellen-16",
+      "paar": 4,
+      "aufgabe": "Freigabe vom 2. Mai: Termin am 13. Mai um 10 Uhr in Raum A. Nachricht vom 3. Mai: Raum B wurde verbindlich bestätigt. Eine Anfrage ändert die Freigabe nicht. Ist nun Raum B für den Termin bestätigt?",
+      "soll": "ja",
+      "kontrolle": "Gültiger Raum B. Neue Bestätigung"
+    },
+    {
+      "id": "bericht-01",
+      "paar": 1,
+      "aufgabe": "In drei Gruppen wurden 21, 17 und 32 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 69 Anmeldungen. Ist die Summe richtig?",
+      "soll": "nein",
+      "kontrolle": "21 + 17 + 32 = 70. Im Bericht stehen 69."
+    },
+    {
+      "id": "bericht-02",
+      "paar": 5,
+      "aufgabe": "In drei Gruppen wurden 33, 21 und 28 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 81 Anmeldungen. Ist die Summe richtig?",
+      "soll": "nein",
+      "kontrolle": "33 + 21 + 28 = 82. Im Bericht stehen 81."
+    },
+    {
+      "id": "bericht-03",
+      "paar": 6,
+      "aufgabe": "In drei Gruppen wurden 36, 22 und 27 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 85 Anmeldungen. Ist die Summe richtig?",
+      "soll": "ja",
+      "kontrolle": "36 + 22 + 27 = 85. Im Bericht stehen 85."
+    },
+    {
+      "id": "bericht-04",
+      "paar": 8,
+      "aufgabe": "In drei Gruppen wurden 42, 24 und 25 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 92 Anmeldungen. Ist die Summe richtig?",
+      "soll": "nein",
+      "kontrolle": "42 + 24 + 25 = 91. Im Bericht stehen 92."
+    },
+    {
+      "id": "bericht-05",
+      "paar": 2,
+      "aufgabe": "In drei Gruppen wurden 24, 18 und 31 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 73 Anmeldungen. Ist die Summe richtig?",
+      "soll": "ja",
+      "kontrolle": "24 + 18 + 31 = 73. Im Bericht stehen 73."
+    },
+    {
+      "id": "bericht-06",
+      "paar": 7,
+      "aufgabe": "In drei Gruppen wurden 39, 23 und 26 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 87 Anmeldungen. Ist die Summe richtig?",
+      "soll": "nein",
+      "kontrolle": "39 + 23 + 26 = 88. Im Bericht stehen 87."
+    },
+    {
+      "id": "bericht-07",
+      "paar": 4,
+      "aufgabe": "In drei Gruppen wurden 30, 20 und 29 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 79 Anmeldungen. Ist die Summe richtig?",
+      "soll": "ja",
+      "kontrolle": "30 + 20 + 29 = 79. Im Bericht stehen 79."
+    },
+    {
+      "id": "bericht-08",
+      "paar": 8,
+      "aufgabe": "In drei Gruppen wurden 42, 24 und 25 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 91 Anmeldungen. Ist die Summe richtig?",
+      "soll": "ja",
+      "kontrolle": "42 + 24 + 25 = 91. Im Bericht stehen 91."
+    },
+    {
+      "id": "bericht-09",
+      "paar": 3,
+      "aufgabe": "In drei Gruppen wurden 27, 19 und 30 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 76 Anmeldungen. Ist die Summe richtig?",
+      "soll": "ja",
+      "kontrolle": "27 + 19 + 30 = 76. Im Bericht stehen 76."
+    },
+    {
+      "id": "bericht-10",
+      "paar": 1,
+      "aufgabe": "In drei Gruppen wurden 21, 17 und 32 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 70 Anmeldungen. Ist die Summe richtig?",
+      "soll": "ja",
+      "kontrolle": "21 + 17 + 32 = 70. Im Bericht stehen 70."
+    },
+    {
+      "id": "bericht-11",
+      "paar": 4,
+      "aufgabe": "In drei Gruppen wurden 30, 20 und 29 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 80 Anmeldungen. Ist die Summe richtig?",
+      "soll": "nein",
+      "kontrolle": "30 + 20 + 29 = 79. Im Bericht stehen 80."
+    },
+    {
+      "id": "bericht-12",
+      "paar": 5,
+      "aufgabe": "In drei Gruppen wurden 33, 21 und 28 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 82 Anmeldungen. Ist die Summe richtig?",
+      "soll": "ja",
+      "kontrolle": "33 + 21 + 28 = 82. Im Bericht stehen 82."
+    },
+    {
+      "id": "bericht-13",
+      "paar": 2,
+      "aufgabe": "In drei Gruppen wurden 24, 18 und 31 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 74 Anmeldungen. Ist die Summe richtig?",
+      "soll": "nein",
+      "kontrolle": "24 + 18 + 31 = 73. Im Bericht stehen 74."
+    },
+    {
+      "id": "bericht-14",
+      "paar": 3,
+      "aufgabe": "In drei Gruppen wurden 27, 19 und 30 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 75 Anmeldungen. Ist die Summe richtig?",
+      "soll": "nein",
+      "kontrolle": "27 + 19 + 30 = 76. Im Bericht stehen 75."
+    },
+    {
+      "id": "bericht-15",
+      "paar": 7,
+      "aufgabe": "In drei Gruppen wurden 39, 23 und 26 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 88 Anmeldungen. Ist die Summe richtig?",
+      "soll": "ja",
+      "kontrolle": "39 + 23 + 26 = 88. Im Bericht stehen 88."
+    },
+    {
+      "id": "bericht-16",
+      "paar": 6,
+      "aufgabe": "In drei Gruppen wurden 36, 22 und 27 Anmeldungen gezählt. Jede Person wurde genau einmal gezählt. Im Bericht stehen insgesamt 86 Anmeldungen. Ist die Summe richtig?",
+      "soll": "nein",
+      "kontrolle": "36 + 22 + 27 = 85. Im Bericht stehen 86."
+    }
+  ]
+}

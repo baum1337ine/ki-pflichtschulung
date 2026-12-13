@@ -1,0 +1,31 @@
+.lm { max-width: 52rem; overflow-wrap: anywhere; padding-top: .75rem; }
+.lm > h2 { margin: 2.3rem 0 .8rem; text-wrap: balance; }
+.lm p, .lm li { line-height: 1.65; }
+.lm :is(h2, details, .lm-sheet, figure) { scroll-margin-top: 6rem; }
+.lm .button { margin: .25rem .3rem .25rem 0; white-space: normal; }
+.lm-by { color: #405073; font-weight: 600; font-size: .95rem; }
+.lm-finding { padding: clamp(1rem,4vw,2rem); color: #11183a; border-left: 4px solid #006858; background: #edf7f3; border-radius: 0 .6rem .6rem 0; }
+.lm-finding strong { font-size: clamp(1.35rem,3vw,1.85rem); line-height: 1.2; }
+.lm table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: clamp(.87rem, 2.4vw, 1rem); font-variant-numeric: tabular-nums; }
+.lm caption { text-align: left; color: #405073; margin: 0 0 .65rem; }
+.lm th, .lm td { text-align: right; padding: .7rem clamp(.16rem,2vw,.85rem); border-bottom: 1px solid #c7d0df; }
+.lm tr > :first-child { text-align: left; }
+.lm thead, .lm tfoot { background: #edf1fa; color: #11183a; font-weight: 700; }
+.lm code { background: #edf1fa; color: #19284c; padding: .1em .25em; }
+.lm details { margin: .65rem 0; border: 1px solid #bdcadc; border-radius: .55rem; }
+.lm summary { cursor: pointer; padding: .85rem; font-weight: 700; color: #172c67; }
+.lm details[open] > summary { background: #edf1fa; }
+.lm details > p { padding-inline: .85rem; }
+.lm-sheet { padding: 1.1rem 0; border-top: 1px solid #bdcadc; }
+.lm.prose .lm-sheet + .lm-sheet { margin-top: 0; }
+.lm-sheet h3 { font-size: 1.25rem; margin: .3rem 0; }
+.lm-links, .lm-grid, .bildraster { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem),1fr)); }
+.lm-grid a, .lm-links a { border: 1px solid #bdcadc; padding: 1rem; border-radius: .7rem; text-decoration: none; }
+.lm-grid strong, .lm-links a { text-decoration: underline; text-underline-offset: .2em; }
+.lm-grid a:hover, .lm-links a:hover, .lm summary:hover { background: #edf7f3; }
+.lm-grid span { display: block; color: #283653; font-size: .97rem; margin-top: .4rem; }
+.lm :is(a,summary):focus-visible { outline: 3px solid #184fbc; outline-offset: 3px; }
+.bildraster figure { margin: 0; padding-block: .7rem; }
+.bildraster img { display: block; width: 100%; height: auto; border: 1px solid #d1dae9; border-radius: .65rem; }
+.bildraster figcaption { line-height: 1.5; padding-top: .65rem; }
+@media print { .lm-sheet, .lm table, .bildraster figure { break-inside: avoid; } }

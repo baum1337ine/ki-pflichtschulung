@@ -435,6 +435,14 @@ def main():
     assert len({page.title for page in pages.values()}) == len(pages), "Mehrdeutige Seitentitel"
     video_descriptions = [record.description.strip() for route, record in pages.items() if ORIGIN + route in videos]
     assert all(video_descriptions) and len(set(video_descriptions)) == len(video_descriptions), "Mehrdeutige Video-Beschreibungen"
+    # Offline regression check. The models are never invoked in CI.
+    subprocess.run([sys.executable, "-B", str(ROOT / "assets/studien/v1/befund.py")], check=True)
+    from lernmaterial import PATH, TOOLS, STUDY, PHYSICS, LESSONS
+    assert len({lesson[0] for lesson in LESSONS}) == 20
+    assert all(lesson[0] in pages[PATH].ids for lesson in LESSONS)
+    for route in (PATH, TOOLS, STUDY, PHYSICS):
+        assert ORIGIN + route in locations
+        assert "analytics.js" not in expected[route[1:] + "index.html"]
     check_sitemap_reachability(pages, locations)
     check_portal_paths(pages, courses, topics)
     from lernangebote import BROWSER_TOOLS

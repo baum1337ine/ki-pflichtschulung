@@ -1,0 +1,61 @@
+.rw-hero { padding-block: clamp(1.6rem, 4vw, 3rem); }
+.rw-hero .wrap h1 { font-size: clamp(2rem, 5vw, 3.9rem); line-height: 1.08; }
+.rw-hero .rw-menu { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+.rw-hero .rw-menu a {
+  display: inline-flex; align-items: center; min-height: 2.8rem; padding: .5rem .8rem;
+  color: white; text-decoration: none; font-weight: 650; border-radius: .5rem; border: 1px solid #9ba4cb;
+}
+.rw-hero .rw-menu a:is(:hover, :focus-visible) {
+  background: var(--gold); color: var(--navy); border-color: var(--gold);
+}
+.rw-workshop { max-width: 68rem; overflow-wrap: anywhere; }
+.rw-privacy { margin-block: 1.6rem; font-size: .95rem; color: var(--muted); }
+.rw-block { padding-block: clamp(1.5rem, 3.8vw, 2.8rem); border-block-start: 1px solid var(--line); scroll-margin-top: 6rem; }
+.rw-block h2 { display: flex; align-items: baseline; gap: .7rem; line-height: 1.18; font-size: clamp(1.4rem, 3vw, 2rem); }
+.rw-block h2 span { flex-shrink: 0; white-space: nowrap; background: var(--gold); color: var(--navy); font-size: 1rem; border-radius: .3rem; padding: .28rem .45rem; }
+.rw-block > p { margin-block: .8rem 1.2rem; max-width: 75ch; }
+.rw-panel { display: grid; gap: 1.2rem; grid-template-columns: 1fr; align-items: start; }
+.rw-panel fieldset { margin: 0; border: none; min-width: 0; padding: 0; display: grid; gap: .8rem; }
+.rw-fields, .rw-pairs fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rw-fields > :is(.rw-pairs, .rw-ratings, button), #formelcheck label { grid-column: 1 / -1; }
+.rw-pairs { display: grid; gap: 1rem; }
+.rw-fields .rw-ratings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rw-ratings legend, .rw-pairs legend { padding: 0 0 .2rem; font-weight: 750; }
+.rw-fields label {
+  display: flex; flex-direction: column; justify-content: end; gap: .35rem;
+  font-weight: 620; line-height: 1.4; font-size: .95rem; color: var(--ink);
+}
+.rw-fields :is(input, textarea) {
+  min-width: 0; width: 100%; min-height: 2.9rem; padding: .55rem .65rem;
+  border: 1px solid var(--control-border); border-radius: .45rem; color: var(--navy); background: white;
+  font: inherit; font-size: 1.05rem; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.rw-fields :is(input, textarea):disabled { opacity: 1; -webkit-text-fill-color: var(--navy); background: var(--soft); }
+.rw-fields textarea { font-family: ui-monospace, monospace; resize: vertical; }
+.rw-fields [aria-invalid=true] { border-color: #a93413; box-shadow: inset 0 0 0 1px #a93413; }
+.rw-fields .rw-reset {
+  justify-self: start; min-height: 2.8rem; font: inherit; font-weight: 650; color: var(--navy);
+  padding: .55rem .85rem; border: 1px solid var(--control-border); border-radius: .45rem; background: white; cursor: pointer;
+}
+.rw-fields .rw-reset:hover { background: var(--soft); border-color: var(--navy); }
+.rw-output { min-width: 0; padding: clamp(1rem, 2.6vw, 1.6rem); background: var(--soft); border-radius: .8rem; }
+.rw-output strong { display: block; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.3; color: var(--navy); }
+.rw-output p { margin-top: .6rem; }
+.rw-output .rw-check strong { color: #862e11; font-size: 1.15rem; }
+.rw-output ul { padding: 0; margin: 1.1rem 0 0; list-style: none; }
+.rw-output li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; margin-top: .75rem; }
+.rw-output li span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rw-output progress { width: 100%; min-width: 0; height: .85rem; accent-color: #3654ac; }
+.rw-output .rw-note { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid #ccd1e2; color: var(--muted); font-size: .95rem; }
+.rw-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1.1rem; margin-top: 1rem; }
+.rw-links a { padding-block: .55rem; min-height: 2.8rem; font-weight: 650; }
+.rw-links a:last-child { color: var(--muted); font-size: .92rem; }
+.rw-links a:hover { text-decoration-thickness: 2px; }
+@media (min-width: 52rem) {
+  .rw-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 3rem); }
+}
+@media (max-width: 25rem) {
+  .rw-fields, .rw-pairs fieldset { grid-template-columns: minmax(0, 1fr); }
+  .rw-fields .rw-ratings { gap: .45rem; }
+  .rw-ratings label { font-size: .875rem; }
+}

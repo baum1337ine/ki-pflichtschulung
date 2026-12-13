@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="titel beschreibung" font-family="Arial, Helvetica, sans-serif">
+<title id="titel">Eine Zahlung, zwei Rechnungen</title>
+<desc id="beschreibung">Übungsbeispiel. Das Avis A02 ordnet 370 € aus Bankzeile B02 den Rechnungen R15 und R16 zu. 220 € + 150 € ergeben den Eingang. Dominik Schuller · KI-Pflichtschulung</desc>
+<rect x="0" y="0" width="720" height="560" fill="#ffffff" rx="0"/>
+<rect x="0" y="0" width="720" height="114" fill="#11183a" rx="0"/>
+<rect x="30" y="15" width="48" height="33" fill="#ffd850" rx="6"/>
+<text x="54" y="40" font-size="23" font-weight="700" fill="#11183a" text-anchor="middle">07</text>
+<text x="95" y="40" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">Datenabgleich</text>
+<text x="688" y="40" font-size="22" font-weight="400" fill="#ffd850" text-anchor="end">Übungsbeispiel</text>
+<text x="30" y="93" font-size="40" font-weight="700" fill="#ffffff" text-anchor="start">Eine Zahlung, zwei Rechnungen</text>
+<text x="162" y="164" font-size="27" font-weight="700" fill="#465173" text-anchor="middle">Bankzeile B02</text><text x="532" y="164" font-size="27" font-weight="700" fill="#465173" text-anchor="middle">Zahlungsavis A02</text><rect x="28" y="229" width="263" height="124" fill="#11183a" rx="12"/><text x="159" y="309" font-size="54" font-weight="700" fill="#ffffff" text-anchor="middle">370 €</text><line x1="297" y1="290" x2="346" y2="290" stroke="#465173" stroke-width="4" stroke-linecap="round"/><line x1="346" y1="234" x2="346" y2="351" stroke="#465173" stroke-width="4" stroke-linecap="round"/><line x1="346" y1="234" x2="392" y2="234" stroke="#465173" stroke-width="5" stroke-linecap="round"/><line x1="382" y1="224" x2="392" y2="234" stroke="#465173" stroke-width="5" stroke-linecap="round"/><line x1="382" y1="244" x2="392" y2="234" stroke="#465173" stroke-width="5" stroke-linecap="round"/><line x1="346" y1="351" x2="392" y2="351" stroke="#465173" stroke-width="5" stroke-linecap="round"/><line x1="382" y1="341" x2="392" y2="351" stroke="#465173" stroke-width="5" stroke-linecap="round"/><line x1="382" y1="361" x2="392" y2="351" stroke="#465173" stroke-width="5" stroke-linecap="round"/><rect x="404" y="184" width="288" height="99" fill="#d8f4e9" rx="12"/><text x="426" y="246" font-size="30" font-weight="700" fill="#006858" text-anchor="start">R15</text><text x="670" y="246" font-size="38" font-weight="700" fill="#006858" text-anchor="end">220 €</text><rect x="404" y="302" width="288" height="99" fill="#d8f4e9" rx="12"/><text x="426" y="365" font-size="30" font-weight="700" fill="#006858" text-anchor="start">R16</text><text x="670" y="365" font-size="38" font-weight="700" fill="#006858" text-anchor="end">150 €</text>
+<rect x="28" y="444" width="664" height="58" fill="#ffd850" rx="8"/>
+<text x="360" y="482" font-size="29" font-weight="700" fill="#11183a" text-anchor="middle">220 € + 150 € ergeben den Eingang.</text>
+<text x="30" y="540" font-size="21" font-weight="700" fill="#465173" text-anchor="start">Dominik Schuller · KI-Pflichtschulung</text>
+<text x="690" y="540" font-size="21" font-weight="400" fill="#465173" text-anchor="end">ki-pflichtschulung.online</text>
+</svg>

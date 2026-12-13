@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>KI-Prüflabor für den Büroalltag | KI-Pflichtschulung</title>
+  <meta name="description" content="Prüfe CSV-Daten, KI-Aussagen und Prompts. Finde die Fehler in einer Rechnung und wähle passende Übungen für deine KI-Kenntnisse.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/werkzeuge/prueflabor/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KI-Prüflabor für den Büroalltag">
+  <meta property="og:description" content="Prüfe CSV-Daten, KI-Aussagen und Prompts. Finde die Fehler in einer Rechnung und wähle passende Übungen für deine KI-Kenntnisse.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/werkzeuge/prueflabor/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:image:alt" content="KI-Prüflabor für den Büroalltag">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=629361c5b3">
+  <link rel="stylesheet" href="/assets/navigation.css?v=74b28c353c">
+  <link rel="stylesheet" href="/assets/prueflabor.css?v=39d8740512">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://ki-pflichtschulung.online/werkzeuge/prueflabor/#werkzeug","url":"https://ki-pflichtschulung.online/werkzeuge/prueflabor/","name":"KI-Prüflabor für den Büroalltag","description":"Prüfe CSV-Daten, KI-Aussagen und Prompts. Finde die Fehler in einer Rechnung und wähle passende Übungen für deine KI-Kenntnisse.","inLanguage":"de","featureList":["CSV-Check","Quellen","Prompt-Check","Kompetenzprofil","Rechnungsspiel"],"applicationCategory":"EducationalApplication","operatingSystem":"Browser","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Werkzeuge","item":"https://ki-pflichtschulung.online/werkzeuge/"},{"@type":"ListItem","position":3,"name":"Prüflabor","item":"https://ki-pflichtschulung.online/werkzeuge/prueflabor/"}]}]}</script>
+  <script src="/assets/csv-abgleich-core.js?v=e7a8317a39" defer></script>
+  <script src="/assets/prueflabor.js?v=a49dd8d4e6" defer></script>
+  <link rel="stylesheet" href="/assets/werkzeugquellen.css?v=6d1b799dc3">
+  <script src="/assets/werkzeugquellen.js?v=5c80268c93" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/" aria-current="location">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+<section class="page-hero pl-hero"><div class="wrap">
+      <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/werkzeuge/">Werkzeuge</a></li><li><span aria-current="page">Prüflabor</span></li></ol></nav>
+      <h1>KI-Prüflabor für den Büroalltag</h1>
+      <p>Ein falscher Termin, eine verschwundene Null und 24 € zu viel auf der Rechnung.
+      Finde die Fehler und prüfe deine Lösung in fünf kostenlosen Übungen.</p>
+      <nav class="pl-menu" aria-label="Die fünf Übungen"><a href="#daten">CSV-Check</a><a href="#quellen">Quellen</a><a href="#prompt">Prompt-Check</a><a href="#profil">Kompetenzprofil</a><a href="#rechnung">Rechnungsspiel</a></nav>
+    </div></section>
+    <div class="wrap pl-lab">
+      <p class="pl-hint">Nutze nur erfundene Daten. Deine Eingaben bleiben im Browser und sind in den Direktlinks nicht enthalten.</p>
+      <noscript><p>Lies die Beispiele und klappe die Lösungen auf. Für die interaktiven Prüfungen brauchst du JavaScript.</p></noscript>
+      <section class="pl-block" id="daten" tabindex="-1" aria-labelledby="pl-daten">
+      <h2 id="pl-daten"><span aria-hidden="true">01</span>Wie sauber sind die CSV-Daten?</h2>
+      <p>Vergleiche die Artikelnummern 0017 und 17. Die erste Spalte dient als Kennung. Prüfe leere Felder, doppelte Zeilen, die Spaltenzahl und führende Nullen, bevor du Daten importierst.</p>
+      <div class="pl-panel">
+        <fieldset disabled>
+          <legend class="sr-only">CSV-Check</legend>
+          <label>CSV-Tabelle mit Kopfzeile
+        <textarea rows="8" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">Artikel;Regal;Bestand
+0017;A;4
+17;A;4
+0023;B;
+0023;B;
+0088;C;8
+0088;D;8</textarea>
+      </label>
+      <label>Trennzeichen
+        <select autocomplete="off"><option value="semicolon">Semikolon</option><option value="comma">Komma</option><option value="tab">Tabulator</option></select>
+      </label>
+      <p>Bis 50.000 Zeichen. Für den Spaltentest füge in Zeile 2 am Ende ein weiteres Semikolon ein.</p>
+          <div class="pl-actions" hidden>
+            <button class="button button-dark" type="button" data-check>Tabelle prüfen</button>
+            <button class="reset-button" type="button" data-reset>Zurücksetzen</button>
+          </div>
+        </fieldset>
+        <div class="pl-review">
+          <div class="pl-result" tabindex="-1" role="status" aria-atomic="true"></div>
+          <details><summary>Beispiel erklärt</summary><div class="pl-solution">In Zeile 4 und 5 fehlt der Bestand. Zeile 5 wiederholt Zeile 4 vollständig. Auch 0088 kommt zweimal vor, aber in zwei Regalen. Kläre, ob die Artikelnummer allein eindeutig sein soll. Fünf Felder beginnen mit einer Null. Importiere die Nummern als Text, damit 0017 und 17 unterscheidbar bleiben.</div></details>
+          <a class="action-link" href="/praxis/excel-listen-fuehrende-nullen-abgleichen/">Zwei Excel-Listen abgleichen</a>
+          <a href="#daten">Direktlink zur Übung „CSV-Check“</a>
+        </div>
+      </div>
+    </section><section class="pl-block" id="quellen" tabindex="-1" aria-labelledby="pl-quellen">
+      <h2 id="pl-quellen"><span aria-hidden="true">02</span>Was wurde wirklich beschlossen?</h2>
+      <p>Ordne vier KI-Aussagen anhand der beiden Notizen ein. Eine Behauptung ohne Beleg bleibt offen, solange keine Quelle ihr ausdrücklich widerspricht.</p>
+      <div class="pl-panel">
+        <fieldset disabled>
+          <legend class="sr-only">Quellen</legend>
+          <div class="pl-proof">
+        <p><strong>A · Planung vom 2. Mai</strong> „Wir testen zwölf Geräte. Startvorschlag ist der 4. Juni.“</p>
+        <p><strong>B · Beschluss vom 8. Mai</strong> „Der 4. Juni entfällt. Der neue Termin ist offen. Die Freigabe steht noch aus.“</p>
+      </div><label>1. Die Testphase umfasst zwölf Geräte.<select data-answer="belegt" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="belegt">Belegt</option><option value="widerspruch">Widersprochen</option><option value="offen">Offen</option>
+        </select></label><label>2. Der Start am 4. Juni wurde bestätigt.<select data-answer="widerspruch" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="belegt">Belegt</option><option value="widerspruch">Widersprochen</option><option value="offen">Offen</option>
+        </select></label><label>3. Am 11. Juni beginnt der Test.<select data-answer="offen" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="belegt">Belegt</option><option value="widerspruch">Widersprochen</option><option value="offen">Offen</option>
+        </select></label><label>4. Das Team wartet noch auf eine Freigabe.<select data-answer="belegt" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="belegt">Belegt</option><option value="widerspruch">Widersprochen</option><option value="offen">Offen</option>
+        </select></label>
+          <div class="pl-actions" hidden>
+            <button class="button button-dark" type="button" data-check>Aussagen prüfen</button>
+            <button class="reset-button" type="button" data-reset>Zurücksetzen</button>
+          </div>
+        </fieldset>
+        <div class="pl-review">
+          <div class="pl-result" tabindex="-1" role="status" aria-atomic="true"></div>
+          <details><summary>Lösung mit Begründung</summary><div class="pl-solution"><ol><li>Belegt. A nennt ausdrücklich zwölf Geräte.</li><li>Widersprochen. B schließt den vorgeschlagenen Termin aus.</li><li>Offen. B nennt keinen neuen Termin. Der 11. Juni ist eine Vermutung.</li><li>Belegt. B hält fest, dass die Freigabe aussteht.</li></ol></div></details>
+          <a class="action-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/">Antworten mit Fundstellen prüfen</a>
+          <a href="#quellen">Direktlink zur Übung „Quellen“</a>
+        </div>
+      </div>
+    </section><section class="pl-block" id="prompt" tabindex="-1" aria-labelledby="pl-prompt">
+      <h2 id="pl-prompt"><span aria-hidden="true">03</span>Was fehlt in deinem Prompt?</h2>
+      <p>Teste eine Anweisung für die Notizen aus der Quellenübung. Ergänze eine Regel für fehlende Angaben. Der Wortvergleich läuft ohne KI.</p>
+      <div class="pl-panel">
+        <fieldset disabled>
+          <legend class="sr-only">Prompt-Check</legend>
+          <label>Dein Übungsprompt
+        <textarea rows="4" autocomplete="off" autocorrect="off" spellcheck="false">Fasse die Notizen als Tabelle zusammen.</textarea>
+      </label>
+      <p>Der Check zählt Signalwörter für Aufgabe, Material, Ausgabeform und Unsicherheit.
+      Er liest keine Bedeutung und prüft weder die Wahrheit noch die Qualität der Antwort.
+      Auch „keine Tabelle“ enthält das Wort „Tabelle“.</p>
+          <div class="pl-actions" hidden>
+            <button class="button button-dark" type="button" data-check>Signalwörter prüfen</button>
+            <button class="reset-button" type="button" data-reset>Zurücksetzen</button>
+          </div>
+        </fieldset>
+        <div class="pl-review">
+          <div class="pl-result" tabindex="-1" role="status" aria-atomic="true"></div>
+          <details><summary>Vorschlag zum Ausprobieren</summary><div class="pl-solution">„Fasse die Notizen als Tabelle zusammen. Nenne pro Aussage die Fundstelle. Markiere fehlende Angaben als offen.“ Probiere beide Fassungen anschließend mit den Notizen A und B aus. Bleibt der neue Termin wirklich offen?</div></details>
+          <a class="action-link" href="/kurse/chatgpt-antworten-testen-und-prompts-messbar-verbessern/">Kurs zum Testen von Prompts</a>
+          <a href="#prompt">Direktlink zur Übung „Prompt-Check“</a>
+        </div>
+      </div>
+    </section><section class="pl-block" id="profil" tabindex="-1" aria-labelledby="pl-profil">
+      <h2 id="pl-profil"><span aria-hidden="true">04</span>Welche Übung passt zu dir?</h2>
+      <p>Schätze dich anhand von vier Aufgaben ein. Das Profil dient deiner persönlichen Lernplanung. Es gibt keine Prüfung und kein Zertifikat.</p>
+      <div class="pl-panel">
+        <fieldset disabled>
+          <legend class="sr-only">Kompetenzprofil</legend>
+          <label>Ich erkenne doppelte Kennungen vor dem Import.<select data-skill="daten" data-title="CSV-Daten prüfen" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="0">Das ist neu für mich</option><option value="1">Mit etwas Hilfe</option><option value="2">Selbstständig</option>
+        </select></label><label>Ich kann eine KI-Aussage am Original belegen.<select data-skill="quellen" data-title="Fundstellen vergleichen" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="0">Das ist neu für mich</option><option value="1">Mit etwas Hilfe</option><option value="2">Selbstständig</option>
+        </select></label><label>Ich beschreibe, wie die KI mit Lücken umgehen soll.<select data-skill="prompt" data-title="Prompt überarbeiten" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="0">Das ist neu für mich</option><option value="1">Mit etwas Hilfe</option><option value="2">Selbstständig</option>
+        </select></label><label>Ich prüfe die Positionen einer Rechnung einzeln.<select data-skill="rechnung" data-title="Rechnungsfehler finden" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="0">Das ist neu für mich</option><option value="1">Mit etwas Hilfe</option><option value="2">Selbstständig</option>
+        </select></label>
+          <div class="pl-actions" hidden>
+            <button class="button button-dark" type="button" data-check>Übungen auswählen</button>
+            <button class="reset-button" type="button" data-reset>Zurücksetzen</button>
+          </div>
+        </fieldset>
+        <div class="pl-review">
+          <div class="pl-result" tabindex="-1" role="status" aria-atomic="true"></div>
+          <details><summary>Wie entsteht die Empfehlung?</summary><div class="pl-solution">Beginne dort, wo du am meisten Unterstützung brauchst. Bei Gleichstand gilt die Reihenfolge der Fragen. Du erhältst höchstens zwei Übungen. Wenn dir alles leichtfällt, kombiniere zwei Aufgaben im Monatsbericht.</div></details>
+          <a class="action-link" href="/praxis/pdf-monatsbericht-anhand-csv-pruefen/">Monatsbericht mit Rohdaten prüfen</a>
+          <a href="#profil">Direktlink zur Übung „Kompetenzprofil“</a>
+        </div>
+      </div>
+    </section><section class="pl-block" id="rechnung" tabindex="-1" aria-labelledby="pl-rechnung">
+      <h2 id="pl-rechnung"><span aria-hidden="true">05</span>Woher kommen 24 € zu viel?</h2>
+      <p>Die Rechnung beträgt 90 € statt 66 €. Jede Bestellposition darf nur einmal erscheinen. Vergleiche je Zeile Stückzahl und Einzelpreis. Markiere bei einer Wiederholung nur das zweite Vorkommen.</p>
+      <div class="pl-panel">
+        <fieldset disabled>
+          <legend class="sr-only">Rechnungsspiel</legend>
+          <label><strong>1. A10 · Hefte</strong><span>Bestellt und geliefert 4 × 10 €</span><span>Berechnet 5 × 10 €</span><select data-answer="menge" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="passt">Passt</option><option value="menge">Falsche Menge</option><option value="preis">Falscher Einzelpreis</option><option value="doppelt">Doppelte Position</option>
+        </select></label><label><strong>2. A20 · Mappen</strong><span>Bestellt und geliefert 3 × 6 €</span><span>Berechnet 3 × 8 €</span><select data-answer="preis" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="passt">Passt</option><option value="menge">Falsche Menge</option><option value="preis">Falscher Einzelpreis</option><option value="doppelt">Doppelte Position</option>
+        </select></label><label><strong>3. A30 · Stifte</strong><span>Bestellt und geliefert 2 × 4 €</span><span>Berechnet 2 × 4 €</span><select data-answer="passt" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="passt">Passt</option><option value="menge">Falsche Menge</option><option value="preis">Falscher Einzelpreis</option><option value="doppelt">Doppelte Position</option>
+        </select></label><label><strong>4. A30 · Stifte</strong><span>Bestellt und geliefert 2 × 4 €</span><span>Berechnet 2 × 4 €</span><select data-answer="doppelt" autocomplete="off">
+          <option value="">Bitte wählen</option><option value="passt">Passt</option><option value="menge">Falsche Menge</option><option value="preis">Falscher Einzelpreis</option><option value="doppelt">Doppelte Position</option>
+        </select></label>
+          <div class="pl-actions" hidden>
+            <button class="button button-dark" type="button" data-check>Rechnung prüfen</button>
+            <button class="reset-button" type="button" data-reset>Zurücksetzen</button>
+          </div>
+        </fieldset>
+        <div class="pl-review">
+          <div class="pl-result" tabindex="-1" role="status" aria-atomic="true"></div>
+          <details><summary>Lösung mit Begründung</summary><div class="pl-solution"><ol><li>Menge. Ein Heft zu viel erhöht den Betrag um 10 €.</li><li>Einzelpreis. Drei Mappen kosten je 2 € zu viel, zusammen 6 €.</li><li>Passt. A30 stimmt beim ersten Auftreten mit der Bestellung überein.</li><li>Doppelt. A30 wurde bereits in Zeile 3 berechnet. Das sind weitere 8 €.</li></ol><p>Vereinbart sind 66 €. Berechnet wurden 90 €, also 24 € zu viel.</p></div></details>
+          <a class="action-link" href="/werkzeuge/belegabgleich/">Drei-Wege-Abgleich selbst durchführen</a>
+          <a href="#rechnung">Direktlink zur Übung „Rechnungsspiel“</a>
+        </div>
+      </div>
+    </section>
+    </div>
+      <section class="wrap werkzeugquelle" aria-labelledby="werkzeugquelle">
+      <h2 id="werkzeugquelle">Teilen und zitieren</h2>
+      <p>Der Link öffnet die gesamte Seite oder eine einzelne Übung. Eigene Eingaben bleiben privat.</p><label class="wq-picker" hidden>Was möchtest du teilen oder zitieren?
+        <select data-wq-picker autocomplete="off"><option value="" data-title="KI-Prüflabor für den Büroalltag">Gesamte Seite</option><option value="#daten" data-title="Wie sauber sind die CSV-Daten?">CSV-Check</option><option value="#quellen" data-title="Was wurde wirklich beschlossen?">Quellen</option><option value="#prompt" data-title="Was fehlt in deinem Prompt?">Prompt-Check</option><option value="#profil" data-title="Welche Übung passt zu dir?">Kompetenzprofil</option><option value="#rechnung" data-title="Woher kommen 24 € zu viel?">Rechnungsspiel</option></select>
+      </label>
+      <div class="wq-actions">
+        <a data-wq-link href="/werkzeuge/prueflabor/" target="_blank" rel="noopener noreferrer">Link öffnen <span class="sr-only">(neuer Tab)</span><span aria-hidden="true">↗</span></a>
+        <button type="button" class="reset-button" data-wq-copy="link" hidden>Link kopieren</button>
+      </div>
+      <p class="wq-citation" data-wq-source>Dominik Schuller. <cite>KI-Prüflabor für den Büroalltag</cite><span data-wq-stop>.</span> KI-Pflichtschulung. <span data-wq-url>https://ki-pflichtschulung.online/werkzeuge/prueflabor/</span><span data-wq-date></span></p>
+      <button type="button" class="reset-button" data-wq-copy="source" hidden>Quelle kopieren</button>
+      <p role="status" data-wq-status></p>
+      <textarea rows="4" aria-label="Text zum manuellen Kopieren" readonly hidden data-wq-manual></textarea>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

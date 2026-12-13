@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="titel beschreibung" font-family="Arial, Helvetica, sans-serif">
+<title id="titel">Was fehlt im Prompt?</title>
+<desc id="beschreibung">Übungsbeispiel. Die überarbeitete Anweisung verlangt Tag, Zeit und Raum aus drei benannten Quellen und markiert offene Anfragen. Aufgabe, Belege und Grenzen nennen. Dominik Schuller · KI-Pflichtschulung</desc>
+<rect x="0" y="0" width="720" height="560" fill="#ffffff" rx="0"/>
+<rect x="0" y="0" width="720" height="114" fill="#11183a" rx="0"/>
+<rect x="30" y="15" width="48" height="33" fill="#ffd850" rx="6"/>
+<text x="54" y="40" font-size="23" font-weight="700" fill="#11183a" text-anchor="middle">08</text>
+<text x="95" y="40" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">Auftrag an die KI</text>
+<text x="688" y="40" font-size="22" font-weight="400" fill="#ffd850" text-anchor="end">Übungsbeispiel</text>
+<text x="30" y="93" font-size="40" font-weight="700" fill="#ffffff" text-anchor="start">Was fehlt im Prompt?</text>
+<rect x="28" y="131" width="664" height="65" fill="#ffebe4" rx="12"/><text x="360" y="174" font-size="31" font-weight="700" fill="#a2351d" text-anchor="middle">„Fasse den Termin kurz zusammen.“</text><text x="43" y="253" font-size="27" font-weight="700" fill="#344caa" text-anchor="start">Aufgabe</text><text x="211" y="253" font-size="30" font-weight="700" fill="#11183a" text-anchor="start">Nenne Tag, Zeit und Raum.</text><text x="43" y="319" font-size="27" font-weight="700" fill="#344caa" text-anchor="start">Belege</text><text x="211" y="319" font-size="30" font-weight="700" fill="#11183a" text-anchor="start">Nutze nur P1, E2 und R3.</text><text x="43" y="385" font-size="27" font-weight="700" fill="#344caa" text-anchor="start">Grenze</text><text x="211" y="385" font-size="30" font-weight="700" fill="#11183a" text-anchor="start">Markiere offene Anfragen.</text>
+<rect x="28" y="444" width="664" height="58" fill="#ffd850" rx="8"/>
+<text x="360" y="482" font-size="29" font-weight="700" fill="#11183a" text-anchor="middle">Aufgabe, Belege und Grenzen nennen.</text>
+<text x="30" y="540" font-size="21" font-weight="700" fill="#465173" text-anchor="start">Dominik Schuller · KI-Pflichtschulung</text>
+<text x="690" y="540" font-size="21" font-weight="400" fill="#465173" text-anchor="end">ki-pflichtschulung.online</text>
+</svg>
