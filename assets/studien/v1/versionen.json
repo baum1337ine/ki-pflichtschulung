@@ -1,0 +1,8 @@
+{
+  "testplan_sha256": "99e552cae16c3ce1fd7c9f59f15980e0ec7ddc4ad1f5b4625ebcfe9783bf9f34",
+  "ollama": "0.11.10",
+  "modell_sha256": {
+    "qwen2.5:0.5b": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "qwen2.5:1.5b": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  }
+}

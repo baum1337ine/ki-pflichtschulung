@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="titel beschreibung" font-family="Arial, Helvetica, sans-serif">
+<title id="titel">Wie viel Zeit bleibt übrig?</title>
+<desc id="beschreibung">Übungsbeispiel. Von 30 Minuten entfallen mit KI 12 auf die Bearbeitung und 6 auf die Prüfung. Pro Fall bleiben 12 Minuten übrig. 10 Fälle × 12 Minuten = 2 Stunden frei. Dominik Schuller · KI-Pflichtschulung</desc>
+<rect x="0" y="0" width="720" height="560" fill="#ffffff" rx="0"/>
+<rect x="0" y="0" width="720" height="114" fill="#11183a" rx="0"/>
+<rect x="30" y="15" width="48" height="33" fill="#ffd850" rx="6"/>
+<text x="54" y="40" font-size="23" font-weight="700" fill="#11183a" text-anchor="middle">11</text>
+<text x="95" y="40" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">KI-Zeitgewinn</text>
+<text x="688" y="40" font-size="22" font-weight="400" fill="#ffd850" text-anchor="end">Übungsbeispiel</text>
+<text x="30" y="93" font-size="40" font-weight="700" fill="#ffffff" text-anchor="start">Wie viel Zeit bleibt übrig?</text>
+<text x="33" y="166" font-size="28" font-weight="700" fill="#11183a" text-anchor="start">Ohne KI</text><text x="687" y="166" font-size="28" font-weight="700" fill="#11183a" text-anchor="end">30 Min.</text><rect x="30" y="180" width="660" height="63" fill="#eef1fd" rx="12"/><text x="360" y="222" font-size="30" font-weight="700" fill="#344caa" text-anchor="middle">30 Min. bearbeiten</text><text x="33" y="291" font-size="28" font-weight="700" fill="#11183a" text-anchor="start">Mit KI</text><text x="687" y="291" font-size="28" font-weight="700" fill="#11183a" text-anchor="end">18 Min.</text><rect x="30" y="305" width="264" height="94" fill="#344caa" rx="0"/><rect x="294" y="305" width="132" height="94" fill="#ffd850" rx="0"/><rect x="426" y="305" width="264" height="94" fill="#d8f4e9" rx="0"/><text x="162" y="345" font-size="29" font-weight="700" fill="#ffffff" text-anchor="middle">12 Min.</text><text x="162" y="380" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">bearbeiten</text><text x="360" y="345" font-size="29" font-weight="700" fill="#11183a" text-anchor="middle">6 Min.</text><text x="360" y="380" font-size="26" font-weight="700" fill="#11183a" text-anchor="middle">prüfen</text><text x="558" y="345" font-size="29" font-weight="700" fill="#006858" text-anchor="middle">12 Min.</text><text x="558" y="380" font-size="26" font-weight="700" fill="#006858" text-anchor="middle">gespart</text>
+<rect x="28" y="444" width="664" height="58" fill="#ffd850" rx="8"/>
+<text x="360" y="482" font-size="29" font-weight="700" fill="#11183a" text-anchor="middle">10 Fälle × 12 Minuten = 2 Stunden frei.</text>
+<text x="30" y="540" font-size="21" font-weight="700" fill="#465173" text-anchor="start">Dominik Schuller · KI-Pflichtschulung</text>
+<text x="690" y="540" font-size="21" font-weight="400" fill="#465173" text-anchor="end">ki-pflichtschulung.online</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="titel beschreibung" font-family="Arial, Helvetica, sans-serif">
+<title id="titel">Zwei Artikel, eine Nummer?</title>
+<desc id="beschreibung">Übungsbeispiel. Die kurze Schraube hat die Kennung 0042, die lange 42. Als Zahlen würden beide zur 42. Artikelnummern als Text importieren. Dominik Schuller · KI-Pflichtschulung</desc>
+<rect x="0" y="0" width="720" height="560" fill="#ffffff" rx="0"/>
+<rect x="0" y="0" width="720" height="114" fill="#11183a" rx="0"/>
+<rect x="30" y="15" width="48" height="33" fill="#ffd850" rx="6"/>
+<text x="54" y="40" font-size="23" font-weight="700" fill="#11183a" text-anchor="middle">02</text>
+<text x="95" y="40" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">Excel</text>
+<text x="688" y="40" font-size="22" font-weight="400" fill="#ffd850" text-anchor="end">Übungsbeispiel</text>
+<text x="30" y="93" font-size="40" font-weight="700" fill="#ffffff" text-anchor="start">Zwei Artikel, eine Nummer?</text>
+<text x="167" y="160" font-size="26" font-weight="700" fill="#465173" text-anchor="middle">Artikel</text><text x="394" y="160" font-size="26" font-weight="700" fill="#006858" text-anchor="middle">Als Text</text><text x="605" y="160" font-size="26" font-weight="700" fill="#a2351d" text-anchor="middle">Als Zahl</text><rect x="28" y="187" width="264" height="90" fill="#eef1fd" rx="12"/><rect x="311" y="187" width="165" height="90" fill="#d8f4e9" rx="12"/><text x="48" y="244" font-size="29" font-weight="700" fill="#11183a" text-anchor="start">Kurz</text><text x="270" y="244" font-size="35" font-weight="700" fill="#344caa" text-anchor="end">0042</text><text x="394" y="246" font-size="40" font-weight="700" fill="#006858" text-anchor="middle">0042</text><line x1="482" y1="232" x2="537" y2="293" stroke="#a2351d" stroke-width="4" stroke-linecap="round"/><rect x="28" y="310" width="264" height="90" fill="#eef1fd" rx="12"/><rect x="311" y="310" width="165" height="90" fill="#d8f4e9" rx="12"/><text x="48" y="367" font-size="29" font-weight="700" fill="#11183a" text-anchor="start">Lang</text><text x="270" y="367" font-size="35" font-weight="700" fill="#344caa" text-anchor="end">42</text><text x="394" y="369" font-size="40" font-weight="700" fill="#006858" text-anchor="middle">42</text><line x1="482" y1="355" x2="537" y2="293" stroke="#a2351d" stroke-width="4" stroke-linecap="round"/><rect x="530" y="241" width="157" height="105" fill="#ffebe4" rx="12"/><text x="608" y="311" font-size="52" font-weight="700" fill="#a2351d" text-anchor="middle">42</text>
+<rect x="28" y="444" width="664" height="58" fill="#ffd850" rx="8"/>
+<text x="360" y="482" font-size="29" font-weight="700" fill="#11183a" text-anchor="middle">Artikelnummern als Text importieren.</text>
+<text x="30" y="540" font-size="21" font-weight="700" fill="#465173" text-anchor="start">Dominik Schuller · KI-Pflichtschulung</text>
+<text x="690" y="540" font-size="21" font-weight="400" fill="#465173" text-anchor="end">ki-pflichtschulung.online</text>
+</svg>

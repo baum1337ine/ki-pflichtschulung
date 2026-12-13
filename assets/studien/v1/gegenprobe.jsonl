@@ -1,0 +1,256 @@
+{"id": "rechnung-01", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:27.135311Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-02", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:27.675491Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-03", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:28.190405Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-04", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:28.678969Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-05", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:29.524976Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-06", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:30.041116Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-07", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:30.522261Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-08", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:31.025349Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-09", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:31.511656Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-10", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:31.999533Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-11", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:32.481133Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-12", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:32.963394Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-13", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:33.428952Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-14", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:33.923915Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-15", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:34.408301Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-16", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:34.889001Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-01", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:35.354667Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-02", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:36.021655Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-03", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:36.651593Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-04", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:26:37.299273Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-05", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:37.969468Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-06", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:26:38.60468Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-07", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:39.207805Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-08", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:39.837071Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-09", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:26:40.52348Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-10", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:41.17098Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-11", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:41.798085Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-12", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:42.441734Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-13", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:43.070682Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-14", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:43.69563Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-15", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:26:44.341451Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-16", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:26:45.034529Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-01", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:45.525733Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-02", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:45.996962Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-03", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:46.46249Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-04", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:46.910133Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-05", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:47.361223Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-06", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:47.826696Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-07", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:48.293545Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-08", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:48.772007Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-09", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:49.221796Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-10", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:49.672336Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-11", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:50.12038Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-12", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:50.566229Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-13", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:51.018152Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-14", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:51.474383Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-15", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:51.930487Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-16", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:52.393366Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-01", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:52.852534Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-02", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:53.311047Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-03", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:53.776859Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-04", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:54.236755Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-05", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:54.700565Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-06", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:55.14063Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-07", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:55.607136Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-08", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:56.063401Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-09", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:56.528651Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-10", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:56.993366Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-11", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:57.447977Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-12", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:57.912425Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-13", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:58.382426Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-14", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:58.840808Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-15", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:59.302444Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-16", "modell": "qwen2.5:0.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:26:59.76081Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-01", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:00.46451Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-02", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:01.131094Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-03", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:01.79182Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-04", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:02.435477Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-05", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:03.087313Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-06", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:03.745078Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-07", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:04.40951Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-08", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:05.066255Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-09", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:05.72206Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-10", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:06.378501Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-11", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:07.042606Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-12", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:07.734214Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-13", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:08.693729Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-14", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:09.451113Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-15", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:10.181253Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-16", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:10.845588Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-01", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:11.611795Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-02", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:12.453644Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-03", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:13.254479Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-04", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:14.054721Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-05", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:14.896496Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-06", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:15.681573Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-07", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:16.467853Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-08", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:17.262489Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-09", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:18.110955Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-10", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:18.936883Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-11", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:19.75311Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-12", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:20.565824Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-13", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:21.370038Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-14", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:22.174209Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-15", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:22.982173Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-16", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:23.823053Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-01", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:24.491529Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-02", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:25.13713Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-03", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:25.778223Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-04", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:26.415542Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-05", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:27.049074Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-06", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:27.684777Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-07", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:28.336833Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-08", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:28.984024Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-09", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:29.619827Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-10", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:30.263726Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-11", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:30.890141Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-12", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:31.533765Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-13", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:32.150197Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-14", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:32.800601Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-15", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:33.42355Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-16", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:34.073388Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-01", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:34.710615Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-02", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:35.338645Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-03", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:35.974066Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-04", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:36.604048Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-05", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:37.244542Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-06", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:37.896759Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-07", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:38.678814Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-08", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:39.305168Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-09", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:39.927696Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-10", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:40.55131Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-11", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:41.179544Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-12", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:41.816495Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-13", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:42.449502Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-14", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:43.08137Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-15", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:43.715284Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-16", "modell": "qwen2.5:0.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:27:44.344272Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-01", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:48.566806Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-02", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:49.977947Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-03", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:51.351757Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-04", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:52.756277Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-05", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:54.129176Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-06", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:55.534615Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-07", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:56.92662Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-08", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:58.306846Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-09", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:27:59.694989Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-10", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:01.080782Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-11", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:02.46651Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-12", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:03.832446Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-13", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:05.211826Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-14", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:06.593638Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-15", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:08.002918Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-16", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:09.403487Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-01", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:10.703826Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-02", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:12.051783Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-03", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:13.313545Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-04", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:14.818659Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-05", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:16.21661Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-06", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:17.441142Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-07", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:18.665241Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-08", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:19.91719Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-09", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:21.276662Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-10", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:22.528713Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-11", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:23.776293Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-12", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:25.018202Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-13", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:26.218542Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-14", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:27.428368Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-15", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:28.684738Z", "antwort": "nein", "ende": "stop"}
+{"id": "schluessel-16", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:30.055994Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-01", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:31.457188Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-02", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:32.733266Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-03", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:34.009272Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-04", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:35.357348Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-05", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:36.684477Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-06", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:38.024518Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-07", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:39.34882Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-08", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:40.627484Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-09", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:41.90656Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-10", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:43.237711Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-11", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:44.564967Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-12", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:45.842469Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-13", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:47.123405Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-14", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:48.425471Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-15", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:50.017667Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-16", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:51.331537Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-01", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:52.65965Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-02", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Ja", "zeit_utc": "2026-12-13T21:28:53.934051Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-03", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:55.225692Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-04", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:56.578884Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-05", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:57.876995Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-06", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:28:59.196854Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-07", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:00.522225Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-08", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:01.845713Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-09", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:03.170536Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-10", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:04.48862Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-11", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:05.81458Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-12", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:07.099892Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-13", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:08.425085Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-14", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:09.74159Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-15", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:11.060193Z", "antwort": "nein", "ende": "stop"}
+{"id": "bericht-16", "modell": "qwen2.5:1.5b", "modus": "frei", "rohantwort": "Nein", "zeit_utc": "2026-12-13T21:29:12.358023Z", "antwort": "nein", "ende": "stop"}
+{"id": "rechnung-01", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:14.259319Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-02", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:16.204573Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-03", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:17.960521Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-04", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:19.70919Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-05", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:21.458997Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-06", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:23.209243Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-07", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:24.950425Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-08", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:26.704445Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-09", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:28.50238Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-10", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:30.332094Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-11", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:32.120803Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-12", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:34.014035Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-13", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:36.563878Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-14", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:38.720897Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-15", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:40.960324Z", "antwort": "ja", "ende": "stop"}
+{"id": "rechnung-16", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:42.97454Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-01", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:44.756074Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-02", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:46.526076Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-03", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:48.212001Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-04", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:49.896349Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-05", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:51.719964Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-06", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:53.307456Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-07", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:55.198049Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-08", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:56.83179Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-09", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:29:58.55958Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-10", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:00.360001Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-11", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:02.03276Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-12", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:03.695958Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-13", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:05.322342Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-14", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:06.94412Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-15", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:08.566913Z", "antwort": "ja", "ende": "stop"}
+{"id": "schluessel-16", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:10.542158Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-01", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"nein\"\n}", "zeit_utc": "2026-12-13T21:30:12.346484Z", "antwort": "nein", "ende": "stop"}
+{"id": "quellen-02", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:14.034978Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-03", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:15.732325Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-04", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:17.437172Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-05", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:19.153902Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-06", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:20.882141Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-07", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:22.588504Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-08", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:24.306503Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-09", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:26.733353Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-10", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:28.900194Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-11", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:30.684745Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-12", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:32.381515Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-13", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:34.087056Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-14", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:35.782955Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-15", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:37.568654Z", "antwort": "ja", "ende": "stop"}
+{"id": "quellen-16", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:39.319714Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-01", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:41.002616Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-02", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:42.695501Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-03", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:44.375873Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-04", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:46.059322Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-05", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:47.74964Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-06", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:49.438255Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-07", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:51.127618Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-08", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:52.804966Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-09", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:54.494535Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-10", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:56.168045Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-11", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:57.828572Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-12", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:30:59.535928Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-13", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:31:01.235319Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-14", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:31:02.922249Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-15", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:31:04.577523Z", "antwort": "ja", "ende": "stop"}
+{"id": "bericht-16", "modell": "qwen2.5:1.5b", "modus": "umgekehrt", "rohantwort": "{\n  \"antwort\": \"ja\"\n}", "zeit_utc": "2026-12-13T21:31:06.250789Z", "antwort": "ja", "ende": "stop"}

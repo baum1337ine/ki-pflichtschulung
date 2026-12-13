@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Messdaten mit Excel auswerten und im Diagramm prüfen</title>
+  <meta name="description" content="Vergleiche den Weg eines Wagens mit einem Modell in Excel. Finde die größte Abweichung in sieben Messpunkten. Mit XLSX, CSV und Lösung.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/unterrichtsmaterial/messdaten-mit-excel/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Messdaten mit Excel auswerten und im Diagramm prüfen">
+  <meta property="og:description" content="Vergleiche den Weg eines Wagens mit einem Modell in Excel. Finde die größte Abweichung in sieben Messpunkten. Mit XLSX, CSV und Lösung.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/unterrichtsmaterial/messdaten-mit-excel/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:image:alt" content="Messdaten mit Excel auswerten und im Diagramm prüfen">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=629361c5b3">
+  <link rel="stylesheet" href="/assets/navigation.css?v=74b28c353c">
+  <link rel="stylesheet" href="/assets/lernmaterial.css?v=b1f8a3f05f">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","url":"https://ki-pflichtschulung.online/unterrichtsmaterial/messdaten-mit-excel/","name":"Messdaten mit Excel auswerten und im Diagramm prüfen","inLanguage":"de","description":"Vergleiche den Weg eines Wagens mit einem Modell in Excel. Finde die größte Abweichung in sieben Messpunkten. Mit XLSX, CSV und Lösung.","dateModified":"2026-12-14","author":{"@type":"Person","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Unterrichtsmaterial","item":"https://ki-pflichtschulung.online/unterrichtsmaterial/"},{"@type":"ListItem","position":3,"name":"Excel und Physik","item":"https://ki-pflichtschulung.online/unterrichtsmaterial/messdaten-mit-excel/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/" aria-current="location">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/unterrichtsmaterial/">Unterrichtsmaterial</a></li><li><span aria-current="page">Excel und Physik</span></li></ol></nav>
+            <h1>Messdaten mit Excel auswerten und im Diagramm prüfen</h1><p>Vergleiche den Weg eines Wagens mit einem Modell in Excel. Finde die größte Abweichung in sieben Messpunkten. Mit XLSX, CSV und Lösung.</p></div></section>
+            <article class="wrap section prose lm"><p><a class="button button-dark" href="/assets/unterricht/messdaten.csv" download>Messreihe als CSV</a>
+      <a class="button button-dark" href="/assets/unterricht/messdaten.xlsx" download>Excel mit Diagramm</a></p>
+    <p>Für Mathematik und Physik ab der Sekundarstufe I · etwa 20 Minuten · fiktive Messwerte</p>
+    <h2>Fährt der Wagen mit gleichbleibender Geschwindigkeit?</h2>
+    <p>Ein Wagen startet am Nullpunkt. Ein Modell sagt für jede Sekunde weitere 0,80 Meter voraus.
+    Die letzte Messung liegt nur einen Zentimeter neben der Vorhersage. Genügt das, um die ganze Fahrt zu beurteilen?</p>
+    <ol><li>Importiere die CSV als UTF-8, mit Semikolon als Trennzeichen und Dezimalkomma. Prüfe zuerst die sieben Wertepaare.</li>
+    <li>Schreibe die Geschwindigkeit 0,8 in F2. Ergänze zu Zeit in A und Weg in B zwei Spalten für Modellweg und Abweichung.</li>
+    <li>Berechne in C2 mit <code>=A2*$F$2</code> den Modellweg und in D2 mit <code>=B2-C2</code> die Abweichung. Kopiere beide Formeln bis Zeile 8.</li>
+    <li>Zeichne ein XY-Punktdiagramm mit der Zeit in Sekunden auf der waagerechten Achse und der Strecke in Metern auf der senkrechten. Zeige das Modell als Linie und die Messung als Punkte.</li>
+    <li>Vergleiche in einer weiteren Spalte mit <code>=ABS(D2)</code> die Beträge der Abweichungen. Bei welcher Zeit würdest du erneut messen?</li></ol>
+    <details id="loesung"><summary>Rechenweg und Ergebnis vergleichen</summary>
+    <table><caption>Messung minus Modell, gerundet auf Zentimeter</caption><thead><tr><th scope="col">Zeit<br>(s)</th>
+    <th scope="col">Weg<br>(m)</th><th scope="col">Modell<br>(m)</th><th scope="col">Differenz<br>(m)</th></tr></thead><tbody><tr><th scope="row">0</th><td>0,00</td><td>0,00</td><td>0,00</td></tr><tr><th scope="row">1</th><td>0,81</td><td>0,80</td><td>+0,01</td></tr><tr><th scope="row">2</th><td>1,58</td><td>1,60</td><td>-0,02</td></tr><tr><th scope="row">3</th><td>2,40</td><td>2,40</td><td>0,00</td></tr><tr><th scope="row">4</th><td>3,35</td><td>3,20</td><td>+0,15</td></tr><tr><th scope="row">5</th><td>4,01</td><td>4,00</td><td>+0,01</td></tr><tr><th scope="row">6</th><td>4,79</td><td>4,80</td><td>-0,01</td></tr></tbody></table>
+    <p>Nach 4 Sekunden erwartet das Modell 3,20 m. Die Messung ergibt 3,35 m. Die Differenz von +0,15 m ist im Betrag am größten.
+    Wiederhole diesen Messpunkt. Aus den Daten allein lässt sich die Ursache noch nicht erkennen.</p></details>
+    <h2>Wie verändert sich das Ergebnis bei einem anderen Tempo?</h2>
+    <p>In der fertigen Excel-Datei steht die Geschwindigkeit in C6. Setze sie auf 1 m/s. Das Modell liegt nach sechs Sekunden bei 6 m und der Messwert bei 4,79 m. Die größte Abweichung beträgt jetzt −1,21 m. Stelle danach 0,8 m/s wieder her.</p>
+    <p>Quelle · Dominik Schuller, KI-Pflichtschulung, 14. Dezember 2026 · <a href="/unterrichtsmaterial/arbeitsblaetter/#messung">Kurzfassung als Arbeitsblatt 5</a> · <a href="/werkzeuge/rechenwerkstatt/#formelcheck">Formel prüfen</a></p></article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
