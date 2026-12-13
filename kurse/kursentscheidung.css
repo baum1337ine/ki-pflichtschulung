@@ -1,5 +1,5 @@
 .course-hero { padding-block: clamp(1.05rem, 3.5vw, 2.8rem); }
-.course-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+.course-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 32%); gap: clamp(1rem, 4vw, 3rem); align-items: start; row-gap: .4rem; }
 .course-hero h1 { font-size: clamp(1.7rem, 4.1vw, 3.2rem); max-width: 24ch; overflow-wrap: anywhere; }
 .course-hero .hero-outcome { color: #fff; line-height: 1.45; margin-block: .9rem .3rem; max-width: 56ch; }
 .hero-outcome strong { display: block; font-size: .86em; color: #e2e8ff; }
@@ -52,3 +52,35 @@
   }
   .course-hero .hero-booking > p { grid-column: 1 / -1; }
 }
+
+.course-hero .hero-outcome {
+  border-inline-start: .18rem solid var(--gold);
+  padding-inline-start: .8rem;
+  margin-block: 1.15rem;
+}
+.hero-outcome strong { margin-bottom: .18rem; }
+.course-hero .facts { gap: .38rem .9rem; align-items: baseline; }
+.course-hero .facts li + li { border: 0; padding-left: 0; }
+.course-hero .facts li { display: inline-block; }
+.course-hero .hero-booking .button { text-align: center; }
+.course-hero .hero-prerequisites { line-height: 1.55; }
+.course-hero .course-jump { align-items: center; }
+.course-hero .course-jump .topic-label { margin: 0; }
+.prose [data-instructor-note] { background: var(--soft); padding: .75rem 1rem; border-radius: .6rem; color: #202f58; }
+.prose :is([data-instructor-note], [data-udemy-rating]) .hero-text-link { color: #203774; font-weight: 650; }
+.course-cover { box-shadow: 0 8px 25px #080e3040; }
+.course-cover span { justify-content: space-between; gap: .4rem; }
+.course-cover span::after { content: "↓"; font-size: 1.15rem; }
+@media(max-width: 47.5rem) {
+  .course-hero-grid { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .course-proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .course-hero-grid :is(.facts, .hero-outcome, .hero-prerequisites) { margin-block: 0; }
+  .course-hero-grid .course-jump { gap: .35rem .85rem; }
+}
+@media (min-width: 761px) {
+  .course-hero-grid .course-cover { grid-column: 2; grid-row: 1 / span 2; }
+  .course-proof { grid-column: 1; }
+}
+.course-proof .hero-prerequisites:not([data-udemy-rating]) strong { display: block; }
+.course-hero-copy .hero-booking { margin-top: .8rem; }
+.course-hero-copy [data-purchase-lead] { margin-top: .6rem; }

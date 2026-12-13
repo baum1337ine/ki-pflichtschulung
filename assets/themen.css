@@ -207,3 +207,9 @@
   .topic-directory .theme-card a:focus-visible,
   .topic-area-links a:focus-visible { outline-color: Highlight; }
 }
+
+.topic-more { margin-top: 1rem; background: white; border: 1px solid var(--line); border-radius: .75rem; padding: .75rem 1rem; }
+.topic-more summary { color: #243373; }
+.topic-more .text-links { list-style: none; padding: 0; display: grid; gap: .3rem 1.8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.topic-more .text-links li { margin: 0; border-top: 1px solid var(--line); }
+.topic-more a { display: flex; align-items: center; min-height: 44px; line-height: 1.45; padding-block: .55rem; }

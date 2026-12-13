@@ -30,3 +30,19 @@
   .practice-hero h1 { font-size: clamp(1.4rem, 6vw, 2rem); }
   .practice-index { padding-block-start: 1rem; }
 }
+.practice-hero .hero-links { margin-top: .55rem; gap: .25rem 1.45rem; font-weight: 660; }
+.practice-hero .hero-links a:hover { color: var(--gold); }
+.practice-index { padding-top: clamp(1rem, 3vw, 2rem); }
+.practice-cases { margin-block: 1.5rem; scroll-margin-top: .8rem; }
+.practice-cases h2 { font-size: 1.55rem; }
+.example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); padding: 0; margin: .9rem 0; gap: .55rem; list-style: none; }
+.example-grid a { padding: .8rem 1rem; color: #1c346b; min-height: 44px; display: flex; align-items: center; height: 100%; background: #f2f5fb; border-radius: .55rem; line-height: 1.38; font-weight: 650; text-decoration-thickness: 1px; }
+.example-grid a:hover { background: #e6edfb; }
+.practice-library li a { display: inline-flex; min-height: 44px; align-items: center; line-height: 1.45; }
+@media(max-width: 39rem) {
+  .practice-hero .wrap > p { font-size: 1rem; margin-top: .5rem; }
+  .practice-filters:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem .65rem; }
+  .practice-filters > :first-child, .practice-filters .reset-button { grid-column: 1 / -1; }
+  .practice-filters select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .example-grid a { padding: .55rem .75rem; }
+}

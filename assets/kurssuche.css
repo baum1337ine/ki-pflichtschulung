@@ -59,3 +59,15 @@
 @media (min-width: 651px) {
   .page-hero.catalog-hero { padding-block: clamp(1.25rem, 3.2vw, 2.8rem); }
 }
+
+.catalog .course-card h2 a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
+.catalog .course-card h2 a:hover { color: #204ca1; }
+.catalog .course-card:focus-within { border-color: #534bc0; }
+.catalog .card-content > p { line-height: 1.48; }
+.catalog .card-content .card-outcome { padding-inline-start: .7rem; border-inline-start: 3px solid #acbcdf; }
+.catalog-hero .wrap > p a:hover { color: var(--gold); }
+@media(max-width: 40rem) {
+  .page-hero.catalog-hero { padding-block: .9rem 1.05rem; }
+  .catalog-hero .wrap h1 { font-size: clamp(1.65rem, 7.3vw, 2.1rem); }
+  .catalog-hero .wrap > p { font-size: 1rem; line-height: 1.5; }
+}

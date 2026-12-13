@@ -272,6 +272,43 @@ def report_catalog_gaps(courses, evidence):
             print(f'Ähnliche Kursaufgaben prüfen: {course_path(a)} und {course_path(b)}.')
 
 
+def check_portal_paths(pages, courses, topics):
+    """Check direct links, not only global reachability through the instructor index."""
+    by_id = {int(course["id"]): course_path(course) for course in courses}
+    all_course_paths = set(by_id.values())
+    for key, topic in topics.items():
+        path = f'/themen/{topic["slug"]}/'
+        expected = {course_path(c) for c in courses if c["topic"] == key}
+        visible = set(pages[path].content_links) & all_course_paths
+        listing, = [d for d in pages[path].structured_data if d["@type"] == "ItemList"]
+        items = listing["itemListElement"]
+        assert [item["position"] for item in items] == list(range(1, len(expected) + 1)), path
+        assert {item["url"] for item in items} == {ORIGIN + url for url in expected}, path
+        assert visible == expected, f"{path}: Themenauswahl stimmt nicht mit Kursen überein: {visible ^ expected}"
+    for source, pair in read_json("kursverweise.json").items():
+        page = pages[by_id[int(source)]]
+        assert {by_id[target] for target in pair} <= set(page.content_links), source
+    for slug, links in read_json("weiterlesen.json").items():
+        page = pages[f"/artikel/{slug}/"]
+        assert all(f"/artikel/{target}/" in page.content_links for target, _ in links), slug
+    for path in ("/themen/", LEARNING, "/artikel/", "/vorschauen/", PRACTICE):
+        collection, = [d for d in pages[path].structured_data if d["@type"] == "CollectionPage"]
+        entries = collection["mainEntity"]["itemListElement"]
+        targets = [entry["url"] for entry in entries]
+        visible = {urljoin(ORIGIN + path, link).partition("#")[0] for link in pages[path].content_links}
+        assert targets and len(set(targets)) == len(targets) and set(targets) <= visible, path
+    for way in read_json("lernwege.json"):
+        page = pages[learning_path(way)]
+        resource, = [d for d in page.structured_data if d["@type"] == "LearningResource"]
+        url = "/assets/uebungen/" + way["file"]
+        assert resource["isAccessibleForFree"] is True and resource["url"] == page.canonical
+        assert resource["associatedMedia"]["contentUrl"] == ORIGIN + url and url in page.content_links
+    for case in read_json("praxisfaelle.json"):
+        quiz = case["quickCheck"]
+        assert len(quiz["choices"]) == 2 and quiz["prompt"].strip() and quiz["title"].strip()
+        assert all(option["question"].strip() and option["answer"].strip() for option in quiz["choices"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", help="Git-Referenz zur Prüfung bestehender Kursadressen")
@@ -398,6 +435,7 @@ def main():
     video_descriptions = [record.description.strip() for route, record in pages.items() if ORIGIN + route in videos]
     assert all(video_descriptions) and len(set(video_descriptions)) == len(video_descriptions), "Mehrdeutige Video-Beschreibungen"
     check_sitemap_reachability(pages, locations)
+    check_portal_paths(pages, courses, topics)
     instructor_page = pages["/dozent/"]
     check_instructor_course_index(instructor_page, courses)
     added_course = {

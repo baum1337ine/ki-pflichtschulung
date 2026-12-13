@@ -146,6 +146,14 @@
     "guide": "/artikel/datenlisten-mit-chatgpt-abgleichen/",
     "learning": "daten-pruefen",
     "related": "Im Udemy-Kurs übst du, wie du aus geprüften CSV-Daten einen Monatsbericht mit belegbaren Kennzahlen aufbaust.",
+    "quickCheck": {
+      "title": "Was zählt für den Novemberbericht?",
+      "prompt": "Die KI summiert alle verbuchten Belege auf 275 €. Darin steckt RE-05 über 15 € vom 1. Dezember. Welche Summe übernimmst du für November?",
+      "choices": [
+        {"question": "275 € übernehmen", "answer": "RE-05 ist zwar verbucht, gehört aber in den Dezember. Prüfe neben dem Status auch das Belegdatum."},
+        {"question": "260 € übernehmen", "answer": "Richtig. Ohne RE-05 bleiben für November drei verbuchte Belege mit 125,40 €, 74,60 € und 60 €."}
+      ]
+    },
     "image": "/assets/datenkompetenz-vergleich.png",
     "terms": [
       "soll-ergebnis",
@@ -214,7 +222,7 @@
       "summary": "Prüfe sechs Belege und rechne nach, welche Beträge in den Novemberbericht gehören.",
       "outcome": "Aus CSV-Daten einen Monatsbericht erstellen"
     },
-    "updated": "2026-12-05"
+    "updated": "2026-12-13"
   },
   {
     "slug": "ki-antworten-mit-fundstellen-pruefen",
@@ -330,6 +338,14 @@
     "guide": "/artikel/codex-regressionstest-python-unittest/",
     "learning": "python-aenderungen-testen",
     "related": "Im Udemy-Kurs baust du den Wareneingangsprüfer als Python-Projekt und nutzt eigene Tests für die Abnahme des Releases.",
+    "quickCheck": {
+      "title": "Drei Zeilen importiert. Alles richtig?",
+      "prompt": "In der CSV steht bei Artikel B2 die Menge 0. Bei C3 ist das Feld leer. Nach dem Python-Import steht bei beiden eine 0. Gibst du den Import frei?",
+      "choices": [
+        {"question": "Nein, das leere Feld muss erkennbar bleiben", "answer": "Richtig. Für B2 sind null Stück erfasst. Bei C3 fehlt die Angabe. Teste beide Werte getrennt."},
+        {"question": "Ja, alle drei Zeilen sind angekommen", "answer": "Die Zeilenzahl stimmt. Der Import hat aber für C3 eine Menge eingetragen, die in der Datei fehlt."}
+      ]
+    },
     "image": "/assets/codex-regression-gegenproben.png",
     "terms": [
       "soll-ergebnis",
@@ -412,7 +428,7 @@
       "summary": "Teste einen Import an vier Sollwerten, darunter einer echten Null und einem fehlenden Wert.",
       "outcome": "Mit Codex einen Python-Prüfer bis zum Release bauen"
     },
-    "updated": "2026-12-05"
+    "updated": "2026-12-13"
   },
   {
     "slug": "ki-einsatz-freigabe-pruefen",
@@ -425,6 +441,14 @@
     "course": "eu-ai-act-ki-schulung-pflichtwissen-praxis",
     "guide": "/artikel/kundendaten-in-chatgpt/",
     "related": "Im Udemy-Kurs prüfst du an einer fiktiven Kundenanfrage, welche Eingaben für einen sicheren KI-Test geeignet sind. Du hältst Verwendungszweck und nächste Prüfschritte in einem Vermerk fest.",
+    "quickCheck": {
+      "title": "Darf die Kundennummer in den KI-Entwurf?",
+      "prompt": "Dein Team testet mit erfundenen oder freigegebenen Daten. Der Entwurf bleibt intern. Ob die echte Kundennummer für den Test freigegeben ist, weißt du noch nicht. Was gibst du ein?",
+      "choices": [
+        {"question": "Die echte Nummer, weil der Entwurf intern bleibt", "answer": "Die Teamregel gilt schon für die Eingabe. Im Testfall T2 musst du die Freigabe der echten Nummer zuerst klären."},
+        {"question": "Eine erfundene Nummer für den Test", "answer": "Richtig. So kannst du den Entwurf nach der Übungsregel R1 testen, während die Freigabe der echten Nummer noch offen ist."}
+      ]
+    },
     "image": "/artikel/ist-ki-schulung-pflicht/video-vorschau.jpg",
     "terms": [
       "soll-ergebnis",
@@ -488,7 +512,7 @@
       "summary": "Entscheide bei drei fiktiven Kundenanfragen, wann das Team starten kann und was es zuerst klären muss.",
       "outcome": "KI-Risiken einordnen und einen Prüfvermerk schreiben"
     },
-    "updated": "2026-12-05"
+    "updated": "2026-12-13"
   },
   {
     "slug": "lieferantenangebote-auf-100-stueck-umrechnen",
@@ -501,6 +525,14 @@
     "course": "mit-chatgpt-lieferantenangebote-vergleichbar-machen",
     "guide": "/artikel/datenlisten-mit-chatgpt-abgleichen/",
     "related": "Im Udemy-Kurs baust du eine Angebotsmatrix für drei Originalbelege und dokumentierst die offenen Rückfragen für den Einkauf.",
+    "quickCheck": {
+      "title": "Sind die 100 Mappen rechtzeitig da?",
+      "prompt": "Du brauchst die Mappen bis 9. Mai. A bestätigt die Ankunft am 8. Mai. B ist 2 € günstiger und nennt den 6. Mai als Versandtag. Bei wem ist die Frist bestätigt?",
+      "choices": [
+        {"question": "Nur bei A", "answer": "Richtig. A bestätigt den 8. Mai als Ankunftstag. Frag B, ob die Mappen spätestens am 9. Mai bei dir eintreffen."},
+        {"question": "Bei beiden", "answer": "Am 6. Mai gehen die Mappen bei B auf die Reise. Wie lange sie unterwegs sind, steht im Angebot nicht."}
+      ]
+    },
     "image": "/assets/datenkompetenz-vergleich.png",
     "terms": [
       "fundstelle",
@@ -570,7 +602,7 @@
       "summary": "Berechne den Preis für 100 Stück mit Fracht und Skonto und prüfe die bestätigte Ankunft.",
       "outcome": "Mit ChatGPT eine Angebotsmatrix erstellen"
     },
-    "updated": "2026-12-05"
+    "updated": "2026-12-13"
   },
   {
     "slug": "pdf-monatsbericht-anhand-csv-pruefen",
@@ -583,6 +615,14 @@
     "course": "mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen",
     "guide": "/artikel/codex-regressionstest-python-unittest/",
     "related": "Im Udemy-Kurs baust du einen ausführlicheren A4-Bericht und prüfst Belegkennungen, Beträge sowie Tabellenköpfe über mehrere Seiten.",
+    "quickCheck": {
+      "title": "Stimmt die Summe auf Seite 1?",
+      "prompt": "Im PDF stehen 120 € netto als Novemberergebnis. Die CSV enthält für November zweimal denselben freigegebenen Beleg über 120 € und eine freigegebene Gutschrift über −20 €. Jeder Beleg zählt einmal. Was meldest du zurück?",
+      "choices": [
+        {"question": "Die 120 € stimmen", "answer": "Die 120 € entsprechen der Servicepauschale M-01. In der Summe fehlt die Gutschrift M-02."},
+        {"question": "Die Summe ist 20 € zu hoch", "answer": "Richtig. M-01 zählt einmal mit 120 €. Nach Abzug der Gutschrift M-02 bleiben 100 € netto."}
+      ]
+    },
     "image": "/assets/codex-python-pruefbericht.jpg",
     "terms": [
       "soll-ergebnis",
@@ -656,6 +696,6 @@
       "summary": "Vergleiche fünf CSV-Zeilen mit dem PDF und prüfe den Einfluss von Gutschrift und Dublette.",
       "outcome": "Mit Codex einen A4-Bericht bauen und abnehmen"
     },
-    "updated": "2026-12-05"
+    "updated": "2026-12-13"
   }
 ]
