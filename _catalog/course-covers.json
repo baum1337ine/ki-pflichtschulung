@@ -7,6 +7,14 @@
     "source": "https://img-c.udemycdn.com/course/480x270/7496913_ec41_2.jpg",
     "width": 480
   },
+  "apache-kafka-mit-python-datenstrome-bauen-und-prufen": {
+    "file": "apache-kafka-mit-python-datenstrome-bauen-und-prufen.jpg",
+    "height": 270,
+    "small": "apache-kafka-mit-python-datenstrome-bauen-und-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7498423_9fbd.jpg",
+    "width": 480
+  },
   "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen": {
     "file": "astro-inhaltsfehler-vor-der-veroffentlichung-stoppen.jpg",
     "height": 270,
@@ -222,6 +230,14 @@
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7472417_0f6a.jpg",
     "width": 750
+  },
+  "datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen": {
+    "file": "datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen.jpg",
+    "height": 270,
+    "small": "datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7501463_3e16.jpg",
+    "width": 480
   },
   "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen": {
     "file": "datenverschiebungen-erkennen-und-ki-modelle-neu-prufen.jpg",
@@ -1118,6 +1134,14 @@
     "smallWidth": 360,
     "source": "https://img-c.udemycdn.com/course/750x422/7480181_d429_2.jpg",
     "width": 750
+  },
+  "spring-boot-mit-java-webdienste-bauen-und-migrieren": {
+    "file": "spring-boot-mit-java-webdienste-bauen-und-migrieren.jpg",
+    "height": 270,
+    "small": "spring-boot-mit-java-webdienste-bauen-und-migrieren-360.jpg",
+    "smallWidth": 360,
+    "source": "https://img-c.udemycdn.com/course/480x270/7499219_4b92_2.jpg",
+    "width": 480
   },
   "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern": {
     "file": "tabellenimporte-mit-ki-gegen-schemaanderungen-absichern.jpg",

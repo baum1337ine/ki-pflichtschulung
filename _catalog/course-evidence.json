@@ -1094,5 +1094,29 @@
     "time": "Plane etwa 10 bis 15 Minuten für den Raumvergleich und die Verschiebung von Termin C ein.",
     "url": "#mitmachbeispiel",
     "label": "Zwei Überschneidungen im Raumkalender berechnen"
+  },
+  "apache-kafka-mit-python-datenstrome-bauen-und-prufen": {
+    "label": "Wie viele Kisten sind nach dem Neustart verladen?",
+    "result": "Du trennst wiederholte Lesevorgänge von echten Verladungen und erkennst, wann die Stückzahl ungeklärt bleiben muss.",
+    "tools": "Zum Mitrechnen genügen die Beispieldaten auf dieser Seite.",
+    "time": "Plane fünf bis zehn Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Ohne Anmeldung direkt im Browser lösbar. Die Software brauchst du erst für die eigenen Versuche im Kurs.",
+    "url": "#mitmachbeispiel"
+  },
+  "spring-boot-mit-java-webdienste-bauen-und-migrieren": {
+    "label": "Ist die Fehlerantwort noch mit dem bisherigen Client kompatibel?",
+    "result": "Du belegst an einer doppelten Reservierung, ob Fehlerantwort und Datenbestand zum bisherigen Vertrag passen.",
+    "tools": "Zum Mitrechnen genügen die Beispieldaten auf dieser Seite.",
+    "time": "Plane fünf bis zehn Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Ohne Anmeldung direkt im Browser lösbar. Die Software brauchst du erst für die eigenen Versuche im Kurs.",
+    "url": "#mitmachbeispiel"
+  },
+  "datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen": {
+    "label": "Warum macht der SQL-Join aus 100 Euro plötzlich 130 Euro?",
+    "result": "Du findest die doppelt gezählte Bestellung und prüfst deine Lösung mit zwei gleich hohen Beträgen.",
+    "tools": "Zum Mitrechnen genügen die Beispieldaten auf dieser Seite.",
+    "time": "Plane fünf bis zehn Minuten für Aufgabe und Gegenprobe ein.",
+    "sampleAccess": "Ohne Anmeldung direkt im Browser lösbar. Die Software brauchst du erst für die eigenen Versuche im Kurs.",
+    "url": "#mitmachbeispiel"
   }
 }

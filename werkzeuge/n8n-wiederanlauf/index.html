@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>n8n nach einem Abbruch ohne Dubletten neu starten</title>
+  <meta name="description" content="Übe an vier Aufträgen, welche Daten nach einem Fehler erneut übertragen werden dürfen. Mit zweitem Durchlauf, CSV und Anleitung für n8n.">
+  <link rel="canonical" href="https://ki-pflichtschulung.online/werkzeuge/n8n-wiederanlauf/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#11183a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="n8n nach einem Abbruch ohne Dubletten neu starten">
+  <meta property="og:description" content="Übe an vier Aufträgen, welche Daten nach einem Fehler erneut übertragen werden dürfen. Mit zweitem Durchlauf, CSV und Anleitung für n8n.">
+  <meta property="og:url" content="https://ki-pflichtschulung.online/werkzeuge/n8n-wiederanlauf/">
+  <meta property="og:image" content="https://ki-pflichtschulung.online/og-bild.jpg">
+  <meta property="og:image:alt" content="n8n nach einem Abbruch ohne Dubletten neu starten">
+  <meta property="og:site_name" content="KI-Pflichtschulung">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=629361c5b3">
+  <link rel="stylesheet" href="/assets/navigation.css?v=74b28c353c">
+  <link rel="stylesheet" href="/assets/n8n-wiederanlauf.css?v=ce9bf61cb2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","url":"https://ki-pflichtschulung.online/werkzeuge/n8n-wiederanlauf/","name":"n8n nach einem Abbruch ohne Dubletten neu starten","applicationCategory":"EducationalApplication","inLanguage":"de","description":"Übe an vier Aufträgen, welche Daten nach einem Fehler erneut übertragen werden dürfen. Mit zweitem Durchlauf, CSV und Anleitung für n8n.","operatingSystem":"Browser","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Praxisfälle","item":"https://ki-pflichtschulung.online/praxis/"},{"@type":"ListItem","position":3,"name":"n8n nach einem Abbruch ohne Dubletten neu starten","item":"https://ki-pflichtschulung.online/werkzeuge/n8n-wiederanlauf/"}]}]}</script>
+  <script src="/assets/n8n-wiederanlauf.js?v=5468018b97" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/" aria-current="location">Wissen</a><a href="/dozent/">Dozent</a></nav>
+    </div>
+  </header>
+  <main id="inhalt">
+<div class="lernpfad"><div class="wrap"><nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><a href="/praxis/">Praxisfälle</a></li><li><span aria-current="page">n8n-Wiederanlauf</span></li></ol></nav></div></div><div id="lernwerkzeug"><div class="tool-main">
+<div class="tool-top"><span class="logo">Wiederanlauf üben</span><span class="tag">n8n &nbsp; / &nbsp; 3 Minuten &nbsp; / &nbsp; Ohne Anmeldung</span></div>
+<div class="eyebrow">Deine Entscheidung nach einem Abbruch</div>
+<h1>n8n nach einem Abbruch neu starten</h1>
+<p class="ex">Ein n8n-Ablauf überträgt die Plätze für vier Workshops in eine Anmeldeliste. Dann bricht die Verbindung ab. Das Zielsystem bestätigt dir seinen vollständigen, aktuellen Stand. Bis zur Klärung schreibt niemand sonst in die Liste.</p>
+<p>Jede Kennung darf genau einmal vorkommen. Gleiche die Plätze im Auftrag mit der Liste ab. Übertrage fehlende Aufträge, überspringe identische Einträge und halte Abweichungen zur Klärung an.</p>
+<form id="form" autocomplete="off">
+<div class="head"><strong>Werkstatt West · Anmeldeliste</strong><span id="round">Runde 1 von 2</span></div>
+<div id="rows"></div>
+<div class="bar"><div role="status" aria-live="polite" class="result" id="res"></div><div class="actions"><button type="submit" class="primary" id="check">Entscheidung prüfen</button><button type="button" id="restart">Neu starten</button></div></div>
+</form>
+<noscript>Für die interaktive Prüfung bitte JavaScript im Browser aktivieren. Die vier Entscheidungen stehen unten unter „Vier Aufträge mit Lösung zum Nachlesen“.</noscript>
+<section id="finish" class="last" hidden><h2>Die Wiederholung fügt nichts mehr hinzu.</h2><p>Der fehlende Eintrag ist da. Die abweichende Zahl bleibt zur Klärung offen. Genau deshalb muss sich die nächste Entscheidung am tatsächlichen Zielbestand orientieren. Dieselbe Eingabe hat nach dem erfolgreichen Schreiben eine andere Ausgangslage.</p></section>
+<section id="ablauf">
+<h2>Wie wiederhole ich eine fehlgeschlagene n8n-Ausführung?</h2>
+<ol>
+<li><strong>Den letzten Schreibvorgang suchen.</strong> Öffne in n8n die Ausführungen des Workflows und wähle den fehlgeschlagenen Lauf. Notiere die Kennung des Datensatzes, die angeforderte Menge und die letzte eindeutige Bestätigung.</li>
+<li><strong>Die Gegenseite fragen.</strong> Prüfe direkt im Zielsystem, welche Kennungen mit welchen Werten vorliegen. Bei einer Zeitüberschreitung kann eine Speicherung erfolgreich gewesen sein. Ist der Bestand unvollständig, warte auf einen belastbaren Abgleich.</li>
+<li><strong>Die Wiederholung eingrenzen.</strong> Der unveränderte Ablauf kann bereits erledigte Schritte erneut ausführen. Prüfe an einer Kopie mit Testdaten, ob er passende Einträge überspringt und abweichende Werte anhält. Für einen korrigierten Ablauf wählst du in n8n die aktuell gespeicherte Fassung. Wenn du den alten Ablauf reproduzieren möchtest, steht die ursprüngliche Fassung zur Wahl. Beide Optionen verwenden die früheren Eingabedaten.</li>
+<li><strong>Erneut vergleichen.</strong> Kontrolliere pro Kennung die Anzahl der Zielzeilen und die gespeicherten Werte. Bei einem zweiten identischen Durchlauf darf keine neue Zeile entstehen.</li>
+</ol>
+<details><summary>Vier Aufträge mit Lösung zum Nachlesen</summary>
+<p>Bei W-71 stimmen 12 Plätze überein, bei W-74 sind es 9. W-72 fehlt und darf einmal mit 8 Plätzen ergänzt werden. W-73 bleibt offen, weil der Auftrag 15 und die Liste 13 Plätze ausweist. Nach der Ergänzung darf auch W-72 übersprungen werden.</p></details>
+</section><details><summary>Warum reicht das Entfernen von Duplikaten allein nicht?</summary>
+<p>Der <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.removeduplicates/" rel="noreferrer">n8n-Schritt Remove Duplicates</a> kann eingehende Daten mit früher gesehenen Werten vergleichen. Daraus geht noch nicht hervor, welche Zeilen in der Anmeldeliste angekommen sind.</p>
+<p>Bei einem Fehler kann die Gegenstelle die Änderung bereits gespeichert haben. Ein Neustart mit den früheren Eingaben allein beantwortet diese Frage nicht. Prüfe die fachliche Kennung, die erwarteten Werte und eine Bestätigung aus dem Zielsystem.</p>
+<p>Bei parallelen Abläufen können zwei Prüfungen dieselbe Lücke finden. Im echten System brauchst du dann zusätzlich eine verbindliche Eindeutigkeitsregel am Ziel oder einen Schreibvorgang, der bei gleicher Kennung gefahrlos wiederholt werden kann. Ist das Ziel nicht erreichbar oder unvollständig, halte die Übertragung an.</p>
+<p><a href="https://docs.n8n.io/workflows/executions/single-workflow-executions/" rel="noreferrer">n8n-Dokumentation zu Ausführungen und Wiederholungen</a></p></details>
+<div class="end"><button id="csv" type="button">Übungsdaten als CSV</button><small>Fiktive Daten · Download enthält die erste Runde</small></div>
+<section class="last"><h2>Willst du den Wiederanlauf selbst in n8n testen?</h2><p>Im Kurs prüfst du einen abgebrochenen Lauf in einer lokalen Testumgebung. Auf der Kursseite gibt es einen zweiten Übungsfall mit Musterlösung.</p><p><a href="/kurse/n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen/#mitmachbeispiel" rel="noreferrer">Zum zweiten Fall und zum Kurs von Dominik Schuller</a></p></section>
+<div class="tool-note">Diese eigenständige Lernsimulation läuft lokal im Browser. Sie stellt keine Verbindung zu n8n oder einem Zielsystem her. Erst wenn du einen Link öffnest, verlässt du die Übung.</div>
+</div>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
+      <nav aria-label="Fußnavigation">
+        <a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a>
+        <a href="/lernwege/">Lernwege</a><a href="/praxis/">Praxisfälle</a><a href="/vorschauen/">Videos</a><a href="/hilfe/">Hilfe</a>
+        <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+        <button type="button" data-analytics-settings hidden>Statistik-Einstellungen</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

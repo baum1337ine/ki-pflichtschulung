@@ -8256,5 +8256,188 @@
     ],
     "lessonCount": 76,
     "durationMinutes": 870
+  },
+  "apache-kafka-mit-python-datenstrome-bauen-und-prufen": {
+    "seoTitle": "Apache Kafka mit Python – Ausfälle und Neustarts testen",
+    "intro": [
+      "Der Versand meldet drei verladene Kisten. Nach einem Neustart zeigt der Bericht fünf. Eine Meldung wurde zweimal gelesen. Woran siehst du, ob auch das Lager zweimal gezählt hat?",
+      "Im Kurs arbeitest du mit einem lokalen Kafka-System. Zwei Teams nutzen denselben Datenstrom für unterschiedliche Aufgaben. Du vergleichst gespeicherte Ergebnisse mit den Ereignissen und hältst pro Abweichung fest, was zum jeweiligen Prüfzeitpunkt bekannt war."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-verlauf",
+        "title": "Nachrichten wiederfinden",
+        "copy": "Richte Kafka mit KRaft ein. Sende mit Python die ersten Ereignisse und verfolge, wo sie in einer Partition landen."
+      },
+      {
+        "anchor": "kursabschnitt-neustart",
+        "title": "Einen Leselauf unterbrechen",
+        "copy": "Beobachte die Gruppe vor dem Abbruch. Vergleiche die gespeicherte Zielzeile mit der Position, an der die Gruppe nach dem Neustart weiterliest."
+      },
+      {
+        "anchor": "kursabschnitt-ausfall",
+        "title": "Den Ausfall eines Knotens untersuchen",
+        "copy": "Teste im Labor mit drei Knoten, welche neuen Nachrichten der Versand bei einem Ausfall noch bestätigt bekommt."
+      },
+      {
+        "anchor": "kursabschnitt-versand",
+        "title": "Den Versandbericht abnehmen",
+        "copy": "Erstelle einen unabhängigen Sollstand für Farnkai. Erkläre, warum zwei gleich lange Berichte unterschiedliche Aussagen über einen Auftrag machen können."
+      }
+    ],
+    "requirements": [
+      "Python-Grundlagen und etwas Erfahrung im Terminal. Der Kurs führt dich in Kafka ein.",
+      "Für das lokale Labor brauchst du Java 21, Python 3.12 und eine Umgebung für Unix-Startskripte. Die Vorführungen laufen auf macOS."
+    ],
+    "practice": {
+      "title": "Wie viele Kisten sind nach dem Neustart verladen?",
+      "brief": "In der fiktiven Versandliste steht jede Ereignis-ID für genau eine Verladung. Der Leser schreibt E7 ins Ziel, stürzt vor der Bestätigung ab und liest dieselbe Nachricht erneut. Die Zeilen unten zeigen Lesevorgänge in derselben Partition.",
+      "input": "Vorher   · Offset 41 · E7 · Auftrag K9 · +2 Kisten · gespeichert\nNeustart · Offset 41 · E7 · Auftrag K9 · +2 Kisten\nDanach   · Offset 42 · E8 · Auftrag K9 · +1 Kiste",
+      "steps": [
+        "Addiere zuerst alle drei beobachteten Mengen. Prüfe dann je Ereignis-ID, ob die Daten mit einem bereits gespeicherten Vorgang übereinstimmen.",
+        "Schreibe für jede weitere Zeile auf, wie viele Kisten tatsächlich neu zum Auftrag gehören. Auch bei gleichem Auftrag können zwei verschiedene Verladungen vorliegen.",
+        "Vergleiche die Summe der Lesevorgänge mit der Zahl der tatsächlich verladenen Kisten. Belege den Unterschied mit der betroffenen ID."
+      ],
+      "result": "Die drei Lesevorgänge ergeben rechnerisch 5. E7 ist bereits mit 2 Kisten gespeichert. Nur E8 bringt 1 weitere Kiste. Für K9 sind damit 3 Kisten belegt.",
+      "extension": {
+        "task": "Eine weitere Nachricht mit Offset 43 trägt erneut E7, diesmal mit 4 Kisten. Würdest du sie kommentarlos überspringen?",
+        "check": "Die Kennung E7 enthält nun widersprüchliche Mengen. Halte die Abweichung fest und stelle die Freigabe zurück. Die neue Zahl ersetzt den bisherigen Eintrag erst nach fachlicher Klärung."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wozu dienen die zwei Verbrauchergruppen?",
+        "answer": "Ein Team verfolgt aktuelle Aufträge, das andere wertet den Verlauf später aus. Du prüfst getrennt, bis wohin jede Gruppe gelesen hat und welche Ergebnisse vorliegen."
+      },
+      {
+        "question": "Was belegt ein Rückstand von null?",
+        "answer": "Die Gruppe hat den betrachteten Datenstrom bis zur gemessenen Position aufgeholt. Ob das Ziel jeden Vorgang fachlich richtig enthält, prüfst du separat an den gespeicherten Zeilen."
+      }
+    ],
+    "durationMinutes": 426,
+    "lessonCount": 60,
+    "requirementSummary": "Grundlagen in Python und Erfahrung im Terminal. Die Arbeit mit Kafka lernst du im Kurs."
+  },
+  "spring-boot-mit-java-webdienste-bauen-und-migrieren": {
+    "seoTitle": "Spring Boot 3 auf 4 migrieren – REST-APIs mit Java testen",
+    "intro": [
+      "Die Reservierungsanwendung startet nach dem Wechsel auf Spring Boot 4. Der erste Fehlerfall zeigt, dass das Frontend den Hinweis zur Doppelbuchung verloren hat. Der HTTP-Status ist gleich geblieben.",
+      "Du baust einen Dienst für einen Gerätepool, dokumentierst unter Spring Boot 3.5 die bisherigen Antworten und wiederholst die Anfragen nach der Umstellung. Du kontrollierst auch, was nach einem abgebrochenen Schreibvorgang in der Datenbank steht."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-referenz",
+        "title": "Das bisherige Verhalten festhalten",
+        "copy": "Reserviere ein Gerät und fordere es ein zweites Mal an. Halte erfolgreiche und abgelehnte Anfragen als wiederholbare Prüfbeispiele fest."
+      },
+      {
+        "anchor": "kursabschnitt-daten",
+        "title": "Fehler beim Schreiben auslösen",
+        "copy": "Überprüfe, ob ein Teil der Reservierung gespeichert bleibt, wenn der zweite Schreibvorgang scheitert."
+      },
+      {
+        "anchor": "kursabschnitt-umstieg",
+        "title": "Schrittweise auf Spring Boot 4 wechseln",
+        "copy": "Vergleiche die JSON-Antworten Feld für Feld. Korrigiere den Fehlerfall und führe denselben Test noch einmal aus."
+      },
+      {
+        "anchor": "kursabschnitt-rueckweg",
+        "title": "Datenübernahme und Rückweg erproben",
+        "copy": "Prüfe Kennungen und Abholtermine nach dem Wechsel. Probe an einer Kopie, wie sich der bisherige Stand wiederherstellen lässt."
+      }
+    ],
+    "requirements": [
+      "Java-Grundkenntnisse, Java 21, Maven und Python ab Version 3.11.",
+      "Für den ersten Bezug der Abhängigkeiten brauchst du Internet. Ein lokales Modell brauchst du nur für den freiwilligen Zusatzversuch mit Ollama."
+    ],
+    "practice": {
+      "title": "Ist die Fehlerantwort noch mit dem bisherigen Client kompatibel?",
+      "brief": "Ein fiktiver Client liest bei einer Doppelbuchung zwingend das Feld code. Nur die Zeichenfolge BELEGT löst die Auswahl eines Ersatzgeräts aus. Weitere JSON-Felder ignoriert er. Eine abgewiesene Anfrage darf keine Reservierung hinzufügen.",
+      "input": "Vorher  · HTTP 409 · {\"code\":\"BELEGT\"} · 1 Reservierung\nNachher · HTTP 409 · {\"grund\":\"BELEGT\"} · 1 Reservierung",
+      "steps": [
+        "Prüfe den HTTP-Status und zähle die gespeicherten Reservierungen vor und nach der zweiten Anfrage.",
+        "Lies in beiden Antworten ausschließlich den vereinbarten Feldnamen code aus. Was bekommt der bisherige Client jeweils zurück?",
+        "Formuliere eine Abnahmebedingung, die alle drei Beobachtungen getrennt kontrolliert."
+      ],
+      "result": "Status 409 und eine Reservierung passen. In der neuen Antwort fehlt code. Der Client kann den Ersatzdialog nicht öffnen. Der Test muss am Feld code scheitern.",
+      "extension": {
+        "task": "Die neue Antwort enthält jetzt {\"code\":\"BELEGT\",\"grund\":\"belegt\"}. Der Bestand zeigt zwei Reservierungen. Ist der Fehler vollständig behoben?",
+        "check": "Der Client findet jetzt den vereinbarten Wert. Die abgewiesene Anfrage hat aber eine zweite Reservierung erzeugt. Der Datentest scheitert und die Freigabe bleibt offen."
+      }
+    },
+    "faq": [
+      {
+        "question": "Ist der geänderte Feldname ein allgemeines Verhalten von Spring Boot 4?",
+        "answer": "Die Arbeitsprobe zeigt einen fiktiven Anwendungsvertrag. Wie sich dein eigener Dienst verhält, ermittelst du mit derselben Anfrage vor und nach dem Wechsel."
+      },
+      {
+        "question": "Was übe ich selbst?",
+        "answer": "Du arbeitest am lokalen Dienst und löst 16 Java-Übungen. 13 Quizze helfen dir, die einzelnen Prüfentscheidungen nachzuvollziehen."
+      }
+    ],
+    "durationMinutes": 424,
+    "lessonCount": 103,
+    "requirementSummary": "Java-Grundkenntnisse, Java 21, Maven und Python ab 3.11."
+  },
+  "datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen": {
+    "seoTitle": "dbt und DuckDB – SQL-Modelle für verlässliche Berichte",
+    "intro": [
+      "Drei Bestellungen über 20, 30 und 50 Euro ergeben 100 Euro. Nach der Verknüpfung mit der Pakettabelle meldet der Bericht plötzlich 130 Euro. Die Rechnung lässt sich an vier Zeilen aufklären.",
+      "Im Kurs untersuchst du in einer fiktiven Werkstatt, wie Auftragspositionen und Lieferungen zusammengehören. Für jede Kennzahl hältst du eine unabhängige Vergleichsrechnung fest. In dbt machst du daraus Tests, die beim nächsten Modelllauf wieder nutzbar sind."
+    ],
+    "outline": [
+      {
+        "anchor": "kursabschnitt-zeilen",
+        "title": "Die Bedeutung einer Zeile bestimmen",
+        "copy": "Markiere pro Tabelle, was eindeutig sein muss. Rechne die gelieferte Menge aus den Quelldaten nach, bevor du das Modell startest."
+      },
+      {
+        "anchor": "kursabschnitt-verknuepfung",
+        "title": "Mehrfachtreffer in DuckDB aufspüren",
+        "copy": "Vergleiche Schlüssel und Häufigkeiten vor und nach dem Join. Baue die korrigierte Regel als Test in das dbt-Projekt ein."
+      },
+      {
+        "anchor": "kursabschnitt-korrekturen",
+        "title": "Eine ältere Fassung erneut einspielen",
+        "copy": "Eine verspätete Korrektur und die erneute Zustellung einer älteren Meldung treffen nacheinander ein. Begründe, welche Revision zählt."
+      },
+      {
+        "anchor": "kursabschnitt-abnahme",
+        "title": "Zwei Modellstände vergleichen",
+        "copy": "Prüfe die Auswirkung einer Änderung auf die Kennzahlen und dokumentiere Abweichungen bis zur einzelnen Lieferung."
+      }
+    ],
+    "requirements": [
+      "Du solltest SELECT, JOIN und GROUP BY lesen und schreiben können.",
+      "Das lokale Projekt nutzt Python 3.13, dbt Core und DuckDB. Die acht eingebauten SQL-Übungen laufen in SQLite. Du brauchst kein Cloudkonto."
+    ],
+    "practice": {
+      "title": "Warum macht der SQL-Join aus 100 Euro plötzlich 130 Euro?",
+      "brief": "Jede Bestellung hat einen Gesamtbetrag. Ein Paket gehört zu genau einer Bestellung. Nach dem Join steht der gesamte Bestellwert auf jeder Paketzeile. Gesucht ist der Umsatz aller Bestellungen.",
+      "input": "Bestellungen · 1 = 20 € · 2 = 30 € · 3 = 50 €\nPakete · P1 → 1 · P2 → 2 · P3 → 2 · P4 → 3",
+      "steps": [
+        "Berechne den Umsatz direkt aus den Bestellungen. Schreibe danach den Betrag für jedes der vier Pakete auf.",
+        "Finde die Bestellung, deren Wert zweimal vorkommt. Erkläre, warum trotzdem alle Paketnummern korrekt sein können.",
+        "Zähle die Pakete zuerst je Bestellnummer. Verbinde das Ergebnis von den Bestellungen aus mit einem LEFT JOIN und summiere die drei Bestellwerte."
+      ],
+      "result": "Die Paketzeilen enthalten 20 + 30 + 30 + 50 = 130 €. Bestellung 2 liefert zwei Treffer. Nach dem Zusammenfassen der Pakete bleibt jede Bestellung einmal erhalten. Der Umsatz beträgt 100 €.",
+      "extension": {
+        "task": "Bestellung 4 über ebenfalls 30 € hat noch kein Paket. Was liefern jetzt die richtige Rechnung und SUM(DISTINCT betrag)?",
+        "check": "Alle vier Bestellungen ergeben 130 €. SUM(DISTINCT betrag) zählt den Betrag 30 nur einmal und meldet 100 €. Ein innerer Join mit der zusammengefassten Pakettabelle würde Bestellung 4 ebenfalls verlieren."
+      }
+    },
+    "faq": [
+      {
+        "question": "Wieso reicht eine richtige Gesamtsumme als Test nicht aus?",
+        "answer": "Eine fehlende Bestellung kann eine gleich hohe Doppelzählung verdecken. Vergleiche je Schlüssel, wie oft er vorkommt, und prüfe seinen Betrag separat."
+      },
+      {
+        "question": "Muss ich bereits dbt verwenden?",
+        "answer": "SQL-Grundlagen genügen. Im mitgelieferten Projekt baust du Modelle und Tests lokal auf. Acht Quizze ergänzen die praktischen SQL-Übungen."
+      }
+    ],
+    "durationMinutes": 540,
+    "lessonCount": 48,
+    "requirementSummary": "Kenntnisse in SELECT, JOIN und GROUP BY. Du arbeitest lokal mit Python 3.13, dbt Core und DuckDB."
   }
 }

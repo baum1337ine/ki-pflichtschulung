@@ -1,5 +1,53 @@
 [
   {
+    "id": 7501463,
+    "slug": "datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen",
+    "topic": "entwicklung",
+    "title": "dbt und DuckDB – SQL-Modelle für verlässliche Berichte",
+    "referralCode": "76A0FE51A54BE3488991",
+    "description": "Finde mit dbt und DuckDB heraus, warum ein SQL-Join den Umsatz erhöht. Prüfe Schlüssel, verspätete Korrekturen und die Zuordnung bis zur einzelnen Lieferung.",
+    "audience": "Menschen mit SQL-Grundkenntnissen, die Berichte erstellen und die Zahlen mit ihren Quelldaten belegen möchten.",
+    "goals": [
+      "Lege fest, wofür eine Zeile im Modell steht. Finde beim Verknüpfen von Tabellen mehrfach gezählte Beträge.",
+      "Vergleiche ein schrittweise aktualisiertes Modell mit einem vollständigen Neuaufbau.",
+      "Prüfe einzelne Zuordnungen auch dann, wenn die Gesamtsumme stimmt."
+    ],
+    "updated": "2026-12-13",
+    "listedOn": "2026-12-13"
+  },
+  {
+    "id": 7499219,
+    "slug": "spring-boot-mit-java-webdienste-bauen-und-migrieren",
+    "topic": "entwicklung",
+    "title": "Spring Boot 3 auf 4 migrieren – REST-APIs mit Java testen",
+    "referralCode": "4F2EF7C856DC3C8DF6B9",
+    "description": "Migriere einen Java-Dienst von Spring Boot 3.5 auf 4. Vergleiche REST-Antworten und gespeicherte Reservierungen vor dem Wechsel und probe den Rückweg.",
+    "audience": "Java-Entwicklerinnen und Entwickler, die beim Versionswechsel das Verhalten ihrer REST-API belegen möchten.",
+    "goals": [
+      "Halte das Verhalten des bisherigen Dienstes mit lokalen Anfragen fest.",
+      "Prüfe nach der Migration Status, JSON-Felder und die Wirkung auf gespeicherte Daten.",
+      "Erprobe die Rückkehr zum vorherigen Stand mit einer separaten Kopie."
+    ],
+    "updated": "2026-12-13",
+    "listedOn": "2026-12-13"
+  },
+  {
+    "id": 7498423,
+    "slug": "apache-kafka-mit-python-datenstrome-bauen-und-prufen",
+    "topic": "entwicklung",
+    "title": "Apache Kafka mit Python – Ausfälle und Neustarts testen",
+    "referralCode": "5157A1FEBCE2914D6211",
+    "description": "Teste mit Apache Kafka und Python, was nach dem Neustart doppelt ankommt. Prüfe den Versandbericht mit Ereignis-ID, Offset und einem unabhängigen Sollstand.",
+    "audience": "Python-Entwickler und Datenanalystinnen, die einen Datenstrom nach einem Ausfall nachvollziehbar prüfen wollen.",
+    "goals": [
+      "Verfolge Nachrichten in einer Partition und vergleiche zwei Verbrauchergruppen.",
+      "Unterbrich einen Schreibvorgang zwischen Speicherung und Bestätigung und rekonstruiere den Neustart.",
+      "Vergleiche zwei Versandberichte je Auftrag und trenne verspätete Meldungen vom früheren Wissensstand."
+    ],
+    "updated": "2026-12-13",
+    "listedOn": "2026-12-13"
+  },
+  {
     "id": 7497373,
     "slug": "softwarearchitektur-mit-python-ki-dienste-bauen",
     "topic": "entwicklung",

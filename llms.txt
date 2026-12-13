@@ -12,6 +12,8 @@
 - [Freie KI-Übungen und Lernwege](https://ki-pflichtschulung.online/lernwege/): Aufgaben, Musterlösungen und Kursfolgen.
 - [Arbeitsproben zu allen Kursen](https://ki-pflichtschulung.online/praxis/): Nach Aufgabe, Werkzeug und Niveau filterbare Übungen mit Testdaten und Musterlösungen.
 - [KI-Unterrichtsmaterial](https://ki-pflichtschulung.online/unterrichtsmaterial/): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.
+- [n8n nach einem Abbruch ohne Dubletten neu starten](https://ki-pflichtschulung.online/werkzeuge/n8n-wiederanlauf/): Übe an vier Aufträgen, welche Daten nach einem Fehler erneut übertragen werden dürfen. Mit zweitem Durchlauf, CSV und Anleitung für n8n.
+- [Projektübergabe mit ChatGPT vorbereiten und prüfen](https://ki-pflichtschulung.online/werkzeuge/projektuebergabe/): Was ist beschlossen, was noch offen? Übe den Quellenvergleich oder schreibe deine eigene Projektübergabe mit Belegen und speichere sie als Text.
 - [Drei-Wege-Abgleich für Rechnungen](https://ki-pflichtschulung.online/werkzeuge/belegabgleich/): Übe mit Bestellung, Wareneingang und Rechnung. Mit CSV, Lösung und Gegenprobe.
 - [CSV-Dateien im Browser abgleichen](https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/): Lokaler Vergleich nach Schlüsseln und Mengen.
 - [KI-Kompetenzplan](https://ki-pflichtschulung.online/artikel/ki-kompetenzplan/): Bearbeitbare Word-Vorlage mit ausgefülltem Beispiel.
@@ -42,6 +44,9 @@
 
 ### Kurse und Praxisbeispiele
 
+- [dbt und DuckDB – SQL-Modelle für verlässliche Berichte](https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/): Finde mit dbt und DuckDB heraus, warum ein SQL-Join den Umsatz erhöht. Prüfe Schlüssel, verspätete Korrekturen und die Zuordnung bis zur einzelnen Lieferung.
+- [Spring Boot 3 auf 4 migrieren – REST-APIs mit Java testen](https://ki-pflichtschulung.online/kurse/spring-boot-mit-java-webdienste-bauen-und-migrieren/): Migriere einen Java-Dienst von Spring Boot 3.5 auf 4. Vergleiche REST-Antworten und gespeicherte Reservierungen vor dem Wechsel und probe den Rückweg.
+- [Apache Kafka mit Python – Ausfälle und Neustarts testen](https://ki-pflichtschulung.online/kurse/apache-kafka-mit-python-datenstrome-bauen-und-prufen/): Teste mit Apache Kafka und Python, was nach dem Neustart doppelt ankommt. Prüfe den Versandbericht mit Ereignis-ID, Offset und einem unabhängigen Sollstand.
 - [Softwarearchitektur mit Python: KI-Dienste bauen](https://ki-pflichtschulung.online/kurse/softwarearchitektur-mit-python-ki-dienste-bauen/): Baue einen Python-KI-Dienst für Werkstattmeldungen. Prüfe lokale Modellvorschläge, Rollen und den Wiederanlauf nach einer Unterbrechung.
 - [Metabase: Falsche Monatszahlen durch Filter korrigieren](https://ki-pflichtschulung.online/kurse/metabase-fehlerhafte-dashboard-filter-finden-und-beheben/): Prüfe in Metabase, ob Monatsfilter auf Eingang oder Abschluss wirken. Belege die erwarteten Vorgänge mit CSV- oder SQLite-Daten.
 - [Astro: Inhaltsfehler vor der Veröffentlichung stoppen](https://ki-pflichtschulung.online/kurse/astro-inhaltsfehler-vor-der-veroffentlichung-stoppen/): Stoppe in Astro fehlerhafte Markdown-Inhalte, prüfe Gerätebezüge und bestätige, welche öffentlichen Dateien der Build tatsächlich erzeugt.

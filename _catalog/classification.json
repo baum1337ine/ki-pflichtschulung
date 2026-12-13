@@ -813,5 +813,17 @@
     "tools": [
       "andere"
     ]
+  },
+  "apache-kafka-mit-python-datenstrome-bauen-und-prufen": {
+    "level": "praxis",
+    "setup": "lokal"
+  },
+  "spring-boot-mit-java-webdienste-bauen-und-migrieren": {
+    "level": "praxis",
+    "setup": "lokal"
+  },
+  "datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen": {
+    "level": "praxis",
+    "setup": "lokal"
   }
 }

@@ -437,6 +437,16 @@ def main():
     assert all(video_descriptions) and len(set(video_descriptions)) == len(video_descriptions), "Mehrdeutige Video-Beschreibungen"
     check_sitemap_reachability(pages, locations)
     check_portal_paths(pages, courses, topics)
+    from lernangebote import BROWSER_TOOLS
+    course_urls = {int(c["id"]): course_path(c) for c in courses}
+    for path, number in (("/werkzeuge/projektuebergabe/", 7466313), ("/werkzeuge/n8n-wiederanlauf/", 7481017)):
+        assert path in BROWSER_TOOLS and path in pages[PRACTICE].content_links, path
+        assert path in pages[course_urls[number]].content_links, number
+        assert any(url.partition("#")[0] == course_urls[number] for url in pages[path].content_links), path
+        source = expected[path.lstrip("/") + "index.html"]
+        assert "connect-src 'none'" in source and "analytics.js" not in source, path
+    for number, package in ((7501463, "sql-umsatzpruefung"), (7469273, "git-ruecknahme")):
+        assert f"/assets/uebungen/{package}.zip" in pages[course_urls[number]].content_links, number
     from belegabgleich import BELEG_TOOL, COURSE as BELEG_COURSE, DOWNLOAD as BELEG_DOWNLOAD
     for source in (PRACTICE, MATERIALS, BELEG_COURSE, "/themen/ki-in-der-buchhaltung/", "/themen/ki-im-einkauf/"):
         assert BELEG_TOOL in pages[source].content_links, source
