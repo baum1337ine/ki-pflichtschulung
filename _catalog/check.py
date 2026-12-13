@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 
 from build import (
     CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX, COURSE_FEED,
-    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, MATERIALS, MATERIAL_UPDATED,
+    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, MATERIALS, MATERIAL_UPDATED, RESOURCE_LINKS_UPDATED,
     NEW_COURSES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT, VIDEO_SITEMAP_PATH,
     article_video_path, course_booking_positions, course_path, demo_path, generate,
     guide_package_updated, learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
@@ -417,6 +417,7 @@ def main():
         assert contents.count('aria-label="Hauptnavigation"') == 1 and site_header(route) in contents, filename
         assert contents.count('aria-label="Fußnavigation"') == 1, filename
         assert page.headlines == 1 and page.title.strip(), filename
+        assert len(page.title.strip()) < 70, f"Seitentitel redaktionell kürzen: {route} · {page.title}"
         definitions = [record["@id"] for record in page.structured_data if "@id" in record and "@type" in record]
         assert len(definitions) == len(set(definitions)), f"JSON-LD definiert eine Entität mehrfach: {route}"
         for item in page.structured_data:
@@ -436,6 +437,17 @@ def main():
     assert all(video_descriptions) and len(set(video_descriptions)) == len(video_descriptions), "Mehrdeutige Video-Beschreibungen"
     check_sitemap_reachability(pages, locations)
     check_portal_paths(pages, courses, topics)
+    from belegabgleich import BELEG_TOOL, COURSE as BELEG_COURSE, DOWNLOAD as BELEG_DOWNLOAD
+    for source in (PRACTICE, MATERIALS, BELEG_COURSE, "/themen/ki-in-der-buchhaltung/", "/themen/ki-im-einkauf/"):
+        assert BELEG_TOOL in pages[source].content_links, source
+    assert BELEG_COURSE in pages[BELEG_TOOL].content_links
+    assert BELEG_DOWNLOAD in pages[BELEG_TOOL].content_links
+    assert "connect-src 'none'" in expected[BELEG_TOOL.lstrip("/") + "index.html"]
+    assert "analytics.js" not in expected[BELEG_TOOL.lstrip("/") + "index.html"]
+    for line in expected["assets/uebungen/unterricht-quellen.txt"].splitlines():
+        if line.startswith("https:"):
+            assert line.partition("#")[0] in locations, line
+    assert "import-kontrolle" in pages["/praxis/excel-listen-fuehrende-nullen-abgleichen/"].ids
     instructor_page = pages["/dozent/"]
     check_instructor_course_index(instructor_page, courses)
     added_course = {
@@ -466,7 +478,7 @@ def main():
         "Die Praxisübersicht ist älter datiert als ein verlinkter Praxisfall."
     )
     package_dates = [guide_package_updated(guide) for guide in read_json("guides.json") if guide.get("package")]
-    assert lastmod_by_url[ORIGIN + MATERIALS] == max([MATERIAL_UPDATED, *package_dates]), (
+    assert lastmod_by_url[ORIGIN + MATERIALS] == max([MATERIAL_UPDATED, RESOURCE_LINKS_UPDATED, *package_dates]), (
         "Das Änderungsdatum der Materialübersicht weicht von ihren Übungspaketen ab."
     )
     practice_copy = {item["url"]: (item["headline"], item["description"])

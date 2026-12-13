@@ -1,0 +1,14 @@
+﻿Belegart;Zeilenkennung;Bestellposition;Stück;Nettopreis je Stück in EUR
+Bestellung;B80/10;B80/10;8;5,00
+Bestellung;B80/20;B80/20;10;12,00
+Bestellung;B80/30;B80/30;4;8,00
+Bestellung;B80/40;B80/40;2;14,00
+Wareneingang;WE3/10;B80/10;8;
+Wareneingang;WE3/20;B80/20;6;
+Wareneingang;WE3/20;B80/20;6;
+Wareneingang;WE3/30;B80/30;4;
+Wareneingang;WE3/40;B81/40;2;
+Rechnung;R91/10;B80/10;8;5,00
+Rechnung;R91/20;B80/20;8;13,00
+Rechnung;R91/30;B80/30;4;12,00
+Rechnung;R91/40;B80/40;2;14,00

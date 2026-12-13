@@ -13,6 +13,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://ki-pflichtschulung.online/vorschauen/bankumsatze-mit-offenen-posten-abgleichen/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/bankabgleich-beleg-arbeitsprobe.jpg</video:thumbnail_loc>
+      <video:title>Bankabgleich mit 90 Euro ohne Rechnungsnummer</video:title>
+      <video:description>Eine Überweisung und eine offene Rechnung haben denselben Betrag. Prüfe an fiktiven Daten, wie ein nachgereichtes Zahlungsavis die Zuordnung und die beiden Kontrollsummen verändert.</video:description>
+      <video:content_loc>https://ki-pflichtschulung.online/assets/vorschauen/bankabgleich-beleg-arbeitsprobe.mp4</video:content_loc>
+      <video:duration>43</video:duration>
+      <video:publication_date>2026-12-13</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://ki-pflichtschulung.online/vorschauen/ki-modelle-paketieren-modellkarten-lizenzen-und-prufsummen/</loc>
     <video:video>
       <video:thumbnail_loc>https://ki-pflichtschulung.online/assets/vorschauen/modellpaket-manifest-arbeitsprobe.jpg</video:thumbnail_loc>
