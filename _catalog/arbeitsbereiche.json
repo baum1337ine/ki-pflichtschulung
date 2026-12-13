@@ -1,4 +1,61 @@
 {
+  "ki-in-der-buchhaltung": {
+    "label": "Buchhaltung",
+    "title": "KI in der Buchhaltung lernen: Bank und Buchungen abgleichen",
+    "description": "Übe einen Bankabgleich für den Monatsabschluss mit fiktiven CSV-Daten. Finde Dubletten, fehlende Buchungen und unklare Zahlungen. Dazu passende KI-Kurse.",
+    "published": "2026-12-13",
+    "updated": "2026-12-13",
+    "scenario": "Bank und Buchungsliste zeigen beide 570,00 €. Warum solltest du den Monatsabschluss trotzdem noch nicht freigeben?",
+    "intro": "Summen eignen sich als erste Kontrolle. Für einen belastbaren Abgleich brauchst du die einzelne Bankzeile, die Buchung und den Belegbezug. In dieser kostenlosen Übung prüfst du drei Fälle, die eine reine Summenprüfung übersieht.",
+    "taskTitle": "Bankumsätze und Buchungen für den Monatsabschluss abgleichen",
+    "task": "Vergleiche vier Zahlungseingänge mit vier Buchungen. Rechne beide Summen nach. Prüfe dann jede Zeile über ihre Belegnummer und halte fest, bei welchen Zuordnungen ein weiterer Nachweis nötig ist.",
+    "access": "Direkt im Browser oder mit der CSV-Datei üben. Ein KI-Konto ist optional.",
+    "file": "buchhaltung-bank-und-buchungen.csv",
+    "columns": ["Zeile", "Quelle", "Beleg", "Betrag"],
+    "inputs": [
+      ["B-01", "Bank", "RE-410", "240,00 €"],
+      ["B-02", "Bank", "RE-411", "125,00 €"],
+      ["B-03", "Bank", "RE-412", "125,00 €"],
+      ["B-04", "Bank", "—", "80,00 €"],
+      ["J-01", "Buchung", "RE-410", "240,00 €"],
+      ["J-02", "Buchung", "RE-411", "125,00 €"],
+      ["J-03", "Buchung", "RE-411", "125,00 €"],
+      ["J-04", "Buchung", "RE-413", "80,00 €"]
+    ],
+    "steps": [
+      "Addiere Bank und Buchungsliste separat. Kontrolliere anschließend die Belegnummern und die Zahl der Buchungen je Beleg.",
+      "Halte zu jeder Abweichung die betroffenen Zeilen fest. Prüfe bei B-04, welche zusätzliche Information eine Zuordnung belegen würde.",
+      "Trenne im Abschlussvermerk bestätigte Zuordnungen von offenen Fällen. Gib Dubletten und fehlende Nachweise zur Prüfung weiter."
+    ],
+    "prompt": "Vergleiche die fiktiven Bankzeilen und Buchungszeilen der CSV. Rechne die Summe je Quelle aus. Liefere eine Tabelle mit Beleg, Bankzeile, Buchungszeilen, Prüfstatus und nächster Rückfrage. Unterscheide eindeutige Treffer, doppelte und fehlende Buchungen sowie Zahlungseingänge ohne Beleg. Ordne eine Zahlung ohne Belegverweis niemals allein anhand ihres Betrags zu. Nenne zu jeder Aussage die Zeilenkennungen aus der Datei.",
+    "solutionColumns": ["Prüfpunkt", "Ergebnis", "Was der Beleg zeigt"],
+    "solutionSummary": "Beide Summen betragen 570,00 €. RE-410 ist eindeutig. Drei weitere Fälle brauchen Klärung.",
+    "results": [
+      ["Gesamtsummen", "Je 570,00 €", "Die Summenkontrolle verdeckt eine doppelte und eine fehlende Buchung."],
+      ["RE-410", "Bestätigt", "B-01 und J-01 stimmen in Belegnummer und Betrag überein."],
+      ["RE-411", "Doppelt gebucht", "Zu B-02 stehen zwei Buchungen mit RE-411 in der Liste (J-02 und J-03)."],
+      ["RE-412", "Buchung fehlt", "B-03 nennt RE-412. In der Buchungsliste findet sich dafür kein Eintrag."],
+      ["B-04 und RE-413", "Zuordnung offen", "B-04 und J-04 lauten auf 80,00 €. B-04 nennt keinen Beleg. Ein Zahlungsavis könnte die Zuordnung klären."]
+    ],
+    "check": "Ersetze in J-03 die Belegnummer RE-411 durch RE-412. Die Summen bleiben bei je 570,00 €. Die Dublette und die fehlende Buchung sind in den Daten behoben. Die Zuordnung von B-04 bleibt offen.",
+    "courses": {
+      "bankumsatze-mit-offenen-posten-abgleichen": "Übe, Zahlungseingänge und offene Posten auch bei Teil- und Sammelzahlungen belegt zuzuordnen.",
+      "monatsabschluss-haupt-und-nebenbuch-abstimmen": "Prüfe Abweichungen zwischen Haupt- und Nebenbuch und halte offene Beträge für den Abschluss fest.",
+      "e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd": "Prüfe Pflichtfelder, Beträge und die Fehlerausgabe an fiktiven E-Rechnungen."
+    },
+    "related": [
+      ["Einen Monatsbericht anhand der CSV nachrechnen", "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"],
+      ["Führende Nullen im Excel-Abgleich erhalten", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test"],
+      ["Plan und Ist im Controlling prüfen", "/themen/ki-im-controlling/#aufgabe"]
+    ],
+    "image": "/assets/ergebnis-belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten.png",
+    "followUp": {
+      "title": "Zahlungsavis zu B-04 nachreichen",
+      "data": "B-04 | 80,00 EUR | bisher ohne Belegverweis\nZahlungsavis | nennt B-04 und Beleg RE-413 | 80,00 EUR\nJ-04 | RE-413 | 80,00 EUR",
+      "task": "Prüfe, was sich durch das neue Zahlungsavis nachweisen lässt und welche Fälle aus der Ausgangsdatei weiter offen bleiben.",
+      "result": "B-04 lässt sich jetzt anhand des Zahlungsavis J-04 zuordnen. Die Dublette RE-411 und die fehlende Buchung RE-412 aus der ursprünglichen Datei bleiben zu klären."
+    }
+  },
   "ki-im-einkauf": {
     "label": "Einkauf",
     "title": "KI im Einkauf lernen und Angebote prüfen",

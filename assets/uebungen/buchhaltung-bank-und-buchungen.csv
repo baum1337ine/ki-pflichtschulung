@@ -1,0 +1,9 @@
+zeile;quelle;beleg;betrag_cent
+B-01;Bank;RE-410;24000
+B-02;Bank;RE-411;12500
+B-03;Bank;RE-412;12500
+B-04;Bank;;8000
+J-01;Buchung;RE-410;24000
+J-02;Buchung;RE-411;12500
+J-03;Buchung;RE-411;12500
+J-04;Buchung;RE-413;8000

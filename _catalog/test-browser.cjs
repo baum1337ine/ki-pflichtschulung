@@ -75,6 +75,8 @@ async function checkSearchCoverage(page) {
     ['zwei Excel-Listen mit Artikelnummern vergleichen', 'mit-chatgpt-zwei-datenlisten-abgleichen'],
     ['PDF gegen Excel prüfen', 'mit-codex-pdf-berichte-aus-tabellen-bauen-und-prufen'],
     ['Bankumsätze mit offenen Posten abgleichen', 'bankumsatze-mit-offenen-posten-abgleichen'],
+    ['E-Rechnung prüfen', 'e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd'],
+    ['XRechnung prüfen', 'e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd'],
     ['Was muss ich bei KI im Einkauf beachten', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
     ['Lieferkosten und Skonto vergleichen', 'mit-chatgpt-lieferantenangebote-vergleichbar-machen'],
     ['ChatGPT Kurs für absolute Anfänger', 'chatgpt-fur-einsteiger-10-alltagsaufgaben-mit-mitmachheft'],
@@ -415,6 +417,22 @@ async function checkWorkAreas(context, page) {
   } finally {
     await trip.close();
   }
+  const bank = areas['ki-in-der-buchhaltung'];
+  const slug = Object.keys(bank.courses)[0];
+  const course = require('./courses.json').find(item => item.slug === slug);
+  const target = 'https://www.udemy.com/course/' + (course.udemySlug || slug)
+    + '/?referralCode=' + course.referralCode;
+  await page.goto(origin + '/kurse/?q=' + encodeURIComponent('KI in der Buchhaltung'));
+  const bankExercise = page.locator('[data-search-practice="ki-in-der-buchhaltung"]')
+    .getByRole('link', {name: 'Kostenlose Arbeitsprobe starten'});
+  await bankExercise.click();
+  await page.waitForURL(origin + '/themen/ki-in-der-buchhaltung/#aufgabe');
+  await page.getByRole('link', {name: 'Zur Musterlösung', exact: true}).click();
+  await page.waitForURL(/#loesung$/);
+  assert.match(await page.locator('#loesung').innerText(), /570,00 €.*Doppelt gebucht.*Zuordnung offen/s);
+  await page.locator('#loesung').getByRole('link', {name: /^Mit „.*“ weiterüben$/}).click();
+  await page.waitForURL(origin + '/kurse/' + slug + '/');
+  assert.equal(await page.locator('[data-cta-position="hero"]').getAttribute('href'), target);
 }
 
 async function checkFinderPracticeLinks(page) {
@@ -868,9 +886,11 @@ async function checkPrioritySearchAndPracticeLinks(context) {
     const bookkeeping = 'belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten';
     const practicePath = '/kurse/' + bookkeeping + '/#mitmachbeispiel';
     assert.equal(await matches.first().locator('[data-catalog-practice]').getAttribute('href'), practicePath);
+    assert.ok(await page.locator('[data-search-practice="ki-in-der-buchhaltung"]').isVisible());
     const genericPractice = page.locator('#suchtreffer-arbeitsprobe [data-result-practice]');
     await search.fill('Belege mit ChatGPT für die Buchhaltung vorbereiten');
     assert.equal(await matches.count(), 1);
+    assert.ok(await page.locator('[data-search-practice="ki-in-der-buchhaltung"]').isHidden());
     assert.equal(await genericPractice.getAttribute('href'), practicePath);
     await search.fill('MS Copilot im Büro');
     assert.equal(await matches.count(), 0);

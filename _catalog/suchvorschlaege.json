@@ -1,5 +1,26 @@
 [
   {
+    "queries": ["KI in der Buchhaltung", "KI für Finanzbuchhaltung", "Bankumsätze mit Buchungen abgleichen", "Monatsabschluss Bank abgleichen"],
+    "terms": [
+      ["buchhaltung", "finanzbuchhaltung", "rechnungswesen", "monatsabschluss", "bankumsatz", "bankumsaetze", "bank"],
+      ["ki", "chatgpt", "abgleichen", "abgleich", "buchung", "buchungen", "kurs", "lernen", "pruefen"]
+    ],
+    "exclude": ["erechnung", "erechnungen", "xrechnung", "zugferd", "datev", "camt", "camt053", "pdf", "belege", "vorbereiten", "posten", "nebenbuch"],
+    "courses": ["bankumsatze-mit-offenen-posten-abgleichen", "monatsabschluss-haupt-und-nebenbuch-abstimmen"],
+    "resources": [
+      ["Monatsabschluss mit fiktiven Bankdaten prüfen", "/themen/ki-in-der-buchhaltung/#aufgabe"]
+    ],
+    "practice": "ki-in-der-buchhaltung"
+  },
+  {
+    "queries": ["E-Rechnung prüfen", "XRechnung prüfen", "ZUGFeRD Fehler finden"],
+    "terms": [["erechnung", "erechnungen", "xrechnung", "zugferd"]],
+    "courses": ["e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd"],
+    "resources": [
+      ["Fiktive E-Rechnung auf Pflichtfelder und Fehler prüfen", "/kurse/e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd/#mitmachbeispiel"]
+    ]
+  },
+  {
     "queries": ["Doppelte Artikel finden", "Doppelte Artikelnummern in der Inventur finden", "Artikeldubletten prüfen", "Fehlende Artikel in SQLite finden"],
     "terms": [
       ["artikel", "inventur", "artikelliste", "artikelnummer", "artikelnummern"],
