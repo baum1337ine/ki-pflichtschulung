@@ -40,7 +40,7 @@ CATALOG_PAGE_SIZE = 24
 CATALOG_INDEX = "/kurse/suchindex.json"
 COMPARISON_INDEX = "/kurse/vergleichsdaten.json"
 SITE_STRUCTURE_UPDATED = "2026-12-02"
-HOME_UPDATED = "2026-12-04"
+HOME_UPDATED = "2026-12-13"
 INSTRUCTOR_UPDATED = "2026-12-11"
 COURSE_PRESENTATION_UPDATED = "2026-12-05"
 TOPIC_PRESENTATION_UPDATED = "2026-12-05"
@@ -646,8 +646,8 @@ def render_home(courses, topics, portrait, starts, areas):
     </section>
 """
     description = (
-        "Deutschsprachige Udemy-Kurse zu ChatGPT, NotebookLM, OpenAI Codex und KI-Kompetenz. "
-        "Finde den Kurs für deine Aufgabe und probiere ein Praxisbeispiel aus."
+        "KI-Kurse auf Deutsch für Büro, Buchhaltung und Entwicklung. "
+        "Prüfe Excel-Listen, Quellen und KI-Entwürfe kostenlos mit Testdaten und Musterlösung."
     )
     shortcuts = "".join(
         f'<a href="{path}" data-journey="resource_open" data-journey-course="{slug}">{label}</a>'
@@ -662,20 +662,20 @@ def render_home(courses, topics, portrait, starts, areas):
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1>KI-Kurse auf Deutsch <em>für deinen Berufsalltag</em></h1>
-          <p class="hero-benefit"><strong>„Woher kommt diese Zahl?“</strong> Übe, KI-Ergebnisse zu prüfen und deine Entscheidung zu erklären.</p>
+          <p class="hero-benefit"><strong>„Woher kommt diese Zahl?“</strong> Prüfe Tabellen, Dokumente und KI-Antworten an fiktiven Aufgaben mit Musterlösung.</p>
           <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get">
             <label class="sr-only" for="startsuche">Kurs oder Thema suchen</label>
             <input id="startsuche" name="q" type="search" placeholder="Kurs oder Aufgabe" maxlength="160">
             <button type="submit" class="button">Suchen</button>
           </form>
           <div class="hero-links hero-main-actions">
+            <a class="hero-link" href="#kurs">Kostenlos ausprobieren</a>
             <a class="hero-link" data-journey="finder_open" href="/kurse/#kurswahl">Passenden Kurs finden</a>
-            <a class="hero-link" href="/kurse/">Alle {len(courses)} Kurse ansehen</a>
           </div>
           <nav class="course-shortcuts" aria-label="Kurse nach Aufgabe">
             {shortcuts}
           </nav>
-          <p class="hero-buying-note">Arbeitsproben sind kostenlos. Kurse buchst du auf Udemy.
+          <p class="hero-buying-note"><a href="/kurse/">{len(courses)} Kurse</a> mit kostenlosen Arbeitsproben. Onlinebuchung über Udemy.
             <a href="{HELP}#anbieter">Anbieter und Buchung</a></p>
         </div>
         <figure class="hero-portrait">
@@ -823,7 +823,7 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
     index_url = versioned_generated_asset(CATALOG_INDEX, index)
     featured = {suggestion.get("practice") for suggestion in suggestions}
     sample_access = {course["slug"]: course["sample_access"] for course in courses}
-    practice_cards = "\n".join(search_practice_card(resource, href, sample_access[resource["course"]])
+    practice_cards = "\n".join(search_practice_card(resource, href, resource.get("access", sample_access[resource["course"]]))
                                for slug, (resource, href) in practice_resources.items() if slug in featured)
     body = f"""    <section class="page-hero catalog-hero">
       <div class="wrap">
@@ -1020,6 +1020,8 @@ def render_area(slug, area, by_slug):
     canonical = ORIGIN + path
     ancestors = [("Startseite", "/"), ("Themen", "/themen/")]
     title, description = area["title"], area["description"]
+    published = area.get("published", PRACTICE_PUBLISHED)
+    updated = area.get("updated", AREA_PRESENTATION_UPDATED)
     data_file = "/assets/uebungen/" + area["file"]
     selected = [by_slug[key] for key in area["courses"]]
     courses = as_list([
@@ -1027,7 +1029,8 @@ def render_area(slug, area, by_slug):
         f'href="{course_path(course)}">{escape(course["title"])}</a></h3>'
         f'<p>{escape(area["courses"][course["slug"]])}</p>{practice_course_format(course)}'
         f'<p><strong>Fürs Mitmachen</strong> '
-        f'{escape(course["detail"].get("requirementSummary") or course["detail"]["requirements"][0])}</p></div>'
+        f'{escape(course["detail"].get("requirementSummary") or course["detail"]["requirements"][0])}</p>'
+        f'<p><a class="action-link" href="{absolute_sample_path(course, course["evidence"])}">Arbeitsprobe zum Kurs</a></p></div>'
         for course in selected
     ], css="course-grid")
     related = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in area["related"]], css="text-links")
@@ -1037,6 +1040,17 @@ def render_area(slug, area, by_slug):
         preferred = selected[0]
         course_next_step = (f'<p><a class="action-link" href="{course_path(preferred)}">'
                             f'Mit „{escape(preferred["title"])}“ weiterüben</a></p>')
+    steps = plain_list(area["steps"], "ol", "goals") if area.get("steps") else ""
+    prompt = (
+        '<details><summary>Prüfauftrag für einen KI-Assistenten</summary>'
+        + copyable_data(area["prompt"], "pruefauftrag", label="Prüfauftrag")
+        + '</details>'
+    ) if area.get("prompt") else ""
+    solution_summary = (
+        f'<p class="guide-summary"><strong>{escape(area["solutionSummary"])}</strong></p>'
+        if area.get("solutionSummary") else ""
+    )
+    access = f'<p class="sample-access">{escape(area["access"])}</p>' if area.get("access") else ""
 
     def exercise_table(columns, rows, caption, *, arrival_status=None):
         head = "".join(f'<th scope="col">{escape(label)}</th>' for label in columns)
@@ -1062,15 +1076,18 @@ def render_area(slug, area, by_slug):
     </div></section>
     <article class="wrap section prose learning-prose" id="artikel">
       <p class="guide-byline">Arbeitsprobe der <a href="{EDITORIAL}">Redaktion von {BRAND}</a>
-        · Datenprüfung am {visible_date(PRACTICE_PUBLISHED, include_year=True)}.</p>
+        · Datenstand {visible_date(updated, include_year=True)}.</p>
       <p>{escape(area["intro"])}</p>
       <section class="topic-task" id="aufgabe"><h2>{escape(area["taskTitle"])}</h2><p>{escape(area["task"])}</p>
+        {access}
         <p><a href="{data_file}" class="action-link" download>Fiktive Quelldaten als CSV herunterladen</a></p>
         <p class="area-scroll-note">Scrolle die Tabellen seitlich, um weitere Spalten zu sehen.</p>
         {exercise_table(area["columns"], area["inputs"], "Fiktive Ausgangsdaten")}
+        {steps}{prompt}
         <p><a href="#loesung">Zur Musterlösung</a></p>
       </section>
       <section class="topic-solution" id="loesung"><h2>Musterlösung</h2>
+        {solution_summary}
         {exercise_table(area["solutionColumns"], area["results"], "Erwartetes Ergebnis", arrival_status=area.get("arrivalStatus"))}
         <h3 id="gegenprobe">Gegenprobe</h3><p>{escape(area["check"])}</p>
         {course_next_step}
@@ -1091,11 +1108,11 @@ def render_area(slug, area, by_slug):
          "name": area["taskTitle"], "description": area["task"], "inLanguage": "de",
          "isAccessibleForFree": True, "learningResourceType": "Übungsaufgabe",
          "author": {"@type": "Organization", "@id": ORG, "name": BRAND},
-         "datePublished": PRACTICE_PUBLISHED, "dateModified": AREA_PRESENTATION_UPDATED,
+         "datePublished": published, "dateModified": updated,
          "associatedMedia": {"@type": "MediaObject", "contentUrl": ORIGIN + data_file, "encodingFormat": "text/csv"}},
         item_list(selected), crumb_data([*ancestors, (area["label"], path)]),
     ], image=area["image"], styles=("/assets/arbeitsbereiche.css", "/assets/themen.css"), script="/assets/uebung.js",
-        article_dates=(PRACTICE_PUBLISHED, AREA_PRESENTATION_UPDATED))
+        article_dates=(published, updated))
 
 
 def render_topic(key, topic, courses, topics):
@@ -1228,10 +1245,10 @@ def article_video_player_url(video):
     return "https://www.youtube-nocookie.com/embed/" + video["id"]
 
 
-def copyable_data(data, target_id):
+def copyable_data(data, target_id, *, label="Ausgangsdaten"):
     return (
-        f'<pre id="{target_id}" class="sample" tabindex="0" aria-label="Ausgangsdaten">{escape(data)}</pre>'
-        f'<button type="button" class="reset-button copy-data" data-copy="{target_id}" hidden>Ausgangsdaten kopieren</button>'
+        f'<pre id="{target_id}" class="sample" tabindex="0" aria-label="{escape(label)}">{escape(data)}</pre>'
+        f'<button type="button" class="reset-button copy-data" data-copy="{target_id}" hidden>{escape(label)} kopieren</button>'
         f'<span id="{target_id}-status" class="data-status" role="status"></span>'
     )
 
@@ -3156,6 +3173,11 @@ def generate(courses, topics, portrait):
             raise ValueError(f"Ungültige Kurswahl-Aufgabe: {key}")
     practice_resources = [(case, practice_path(case) + "#aufgabe") for case in cases]
     practice_resources.extend((guide, f'/artikel/{guide["slug"]}/#ausgangsdaten') for guide in guides)
+    practice_resources.extend(
+        ({"slug": slug, "course": next(iter(area["courses"])), "access": area["access"],
+          "journey": {"title": area["taskTitle"], "summary": area["scenario"]}}, area_path(slug) + "#aufgabe")
+        for slug, area in areas.items() if area.get("access")
+    )
     practice_resources = {resource["slug"]: (resource, href)
                           for resource, href in practice_resources if resource.get("journey")}
     practice_titles = {href: resource["journey"]["title"] for resource, href in practice_resources.values()}
@@ -3171,7 +3193,7 @@ def generate(courses, topics, portrait):
         if practice:
             owner = practice_owners[practice]
             target = EXCEL_PRACTICE_PATH + "#import-test" if practice == EXCEL_PRACTICE else practice_resources[practice][1]
-            if absolute_sample_path(by_slug[owner], evidence.get(owner)) != target:
+            if practice not in areas and absolute_sample_path(by_slug[owner], evidence.get(owner)) != target:
                 raise ValueError(f"Kurssuche und Kurskopf brauchen dieselbe Arbeitsprobe: {owner}")
     for course in courses:
         course["tasks"] = {key: task for key, task in tasks.items() if course["slug"] in task["courses"]}
@@ -3304,8 +3326,10 @@ def generate(courses, topics, portrait):
     }
     instructor_updated = max(INSTRUCTOR_UPDATED, latest_course, newest, last_course_video_change, OFFER_DETAILS_UPDATED)
     comparison_updated = max(latest, newest, COURSE_PRESENTATION_UPDATED)
+    area_dates = {slug: area.get("updated", AREA_PRESENTATION_UPDATED) for slug, area in areas.items()}
+    topics_updated = max(*last_topic_change.values(), *area_dates.values())
     urls.extend([
-        f"  <url><loc>{ORIGIN}/themen/</loc><lastmod>{max(last_topic_change.values())}</lastmod></url>",
+        f"  <url><loc>{ORIGIN}/themen/</loc><lastmod>{topics_updated}</lastmod></url>",
         f"  <url><loc>{ORIGIN}/dozent/</loc><lastmod>{instructor_updated}</lastmod></url>",
     ])
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
@@ -3319,8 +3343,8 @@ def generate(courses, topics, portrait):
     package_dates = [guide_package_updated(guide) for guide in guides if guide.get("package")]
     materials_updated = max([MATERIAL_UPDATED, *package_dates])
     urls.append(f"  <url><loc>{ORIGIN}{MATERIALS}</loc><lastmod>{materials_updated}</lastmod></url>")
-    urls.extend(f"  <url><loc>{ORIGIN}{area_path(slug)}</loc><lastmod>{AREA_PRESENTATION_UPDATED}</lastmod></url>"
-                for slug in areas)
+    urls.extend(f"  <url><loc>{ORIGIN}{area_path(slug)}</loc><lastmod>{updated}</lastmod></url>"
+                for slug, updated in area_dates.items())
     practice_dates = {practice_path(case): case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
                       for case in cases}
     practice_updated = max(PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,

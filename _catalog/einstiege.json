@@ -21,6 +21,16 @@
   },
   {
     "order": 3,
+    "entry": "Ich prüfe eine KI-Antwort",
+    "label": "Antwort an der Originalquelle prüfen",
+    "outcome": "Finde heraus, welche Freigabe gilt, wenn sich zwei Dokumente widersprechen.",
+    "proof": "Fiktive Dokumente mit Fundstellen und einer überprüfbaren Musterlösung.",
+    "case": "ki-antworten-mit-fundstellen-pruefen",
+    "course": "widerspruchliche-dokumente-mit-chatgpt-am-original-prufen",
+    "next": "/lernwege/quellen-pruefen/"
+  },
+  {
+    "order": 4,
     "entry": "Ich entwickle mit KI",
     "label": "Python mit Codex testen",
     "outcome": "Baue einen Wareneingangsprüfer und nimm den Release anhand eigener Tests ab.",

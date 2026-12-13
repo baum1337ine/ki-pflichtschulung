@@ -21,6 +21,7 @@
 
 ### Themen
 
+- [Buchhaltung](https://ki-pflichtschulung.online/themen/ki-in-der-buchhaltung/): Übe einen Bankabgleich für den Monatsabschluss mit fiktiven CSV-Daten. Finde Dubletten, fehlende Buchungen und unklare Zahlungen. Dazu passende KI-Kurse.
 - [Einkauf](https://ki-pflichtschulung.online/themen/ki-im-einkauf/): Rechne drei Lieferangebote auf denselben Bedarf um. Prüfe Packungsgrößen, Fracht und Ankunft und finde den passenden KI-Kurs für den Einkauf.
 - [Personal](https://ki-pflichtschulung.online/themen/ki-im-personal/): Berechne den Lernzeitbedarf von drei fiktiven Teams, dokumentiere eine Freigabe und finde Kurse für Personalplanung und interne Schulung.
 - [Controlling](https://ki-pflichtschulung.online/themen/ki-im-controlling/): Rechne Plan und Ist für drei Kostenpositionen nach, halte eine offene Rechnung separat fest und finde Kurse für Controlling mit KI.
@@ -34,6 +35,7 @@
 
 - [Excel-Listen abgleichen](https://ki-pflichtschulung.online/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe): Erstelle aus zwei Listen ein Prüfblatt mit gleichen Mengen, Abweichungen und offenen Fällen.
 - [KI sicher im Beruf einsetzen](https://ki-pflichtschulung.online/praxis/ki-einsatz-freigabe-pruefen/#aufgabe): Prüfe, welche Angaben in einen KI-Auftrag gehören, und halte die nächste Freigabeentscheidung fest.
+- [Antwort an der Originalquelle prüfen](https://ki-pflichtschulung.online/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe): Finde heraus, welche Freigabe gilt, wenn sich zwei Dokumente widersprechen.
 - [Python mit Codex testen](https://ki-pflichtschulung.online/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe): Baue einen Wareneingangsprüfer und nimm den Release anhand eigener Tests ab.
 
 ### Kurse und Praxisbeispiele

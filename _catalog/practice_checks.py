@@ -2,7 +2,7 @@
 
 import csv
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal
 from zipfile import ZipFile
 
@@ -191,3 +191,30 @@ def check_area_material(directory, areas):
     total = sum(differences)
     actual = [*differences, total, total + sum(int(row["offen_eur"]) for row in lines)]
     assert [f"{value:+} €".replace("-", "−") for value in actual] == expected
+
+    book_slug = "ki-in-der-buchhaltung"
+    book_area = areas[book_slug]
+    book_result = result_rows(book_slug)
+    journal = csv_rows(directory, book_area["file"], delimiter=";")
+    assert book_area["inputs"] == [
+        [row["zeile"], row["quelle"], row["beleg"] or "—", euros(Decimal(row["betrag_cent"]) / 100)]
+        for row in journal
+    ]
+    totals = Counter()
+    for row in journal:
+        totals[row["quelle"]] += int(row["betrag_cent"])
+    assert totals == {"Bank": 57000, "Buchung": 57000}
+    assert book_result["Gesamtsummen"][0] == f'Je {euros(Decimal(totals["Bank"]) / 100)}'
+    bank = {row["beleg"]: row for row in journal if row["quelle"] == "Bank" and row["beleg"]}
+    postings = Counter(row["beleg"] for row in journal if row["quelle"] == "Buchung")
+    assert bank["RE-410"]["betrag_cent"] == next(row["betrag_cent"] for row in journal if row["zeile"] == "J-01")
+    assert postings["RE-410"] == 1 and book_result["RE-410"][0] == "Bestätigt"
+    assert postings["RE-411"] == 2 and book_result["RE-411"][0] == "Doppelt gebucht"
+    assert postings["RE-412"] == 0 and book_result["RE-412"][0] == "Buchung fehlt"
+    without_reference = [row for row in journal if row["quelle"] == "Bank" and not row["beleg"]]
+    assert len(without_reference) == 1 and without_reference[0]["zeile"] == "B-04"
+    assert without_reference[0]["betrag_cent"] == next(row["betrag_cent"] for row in journal if row["zeile"] == "J-04")
+    assert book_result["B-04 und RE-413"][0] == "Zuordnung offen"
+    corrected = Counter(row["beleg"] if row["zeile"] != "J-03" else "RE-412"
+                        for row in journal if row["quelle"] == "Buchung")
+    assert all(corrected[reference] == 1 for reference in bank)

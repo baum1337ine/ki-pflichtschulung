@@ -75,6 +75,7 @@ async function initializeCatalog() {
       .replace(/\btabellendatei(?:en)?\b|\btabellenkalkulation\b/g, 'csv')
       .replace(/\bexcel datei(?:en)?\b/g, 'excel')
       .replace(/\bregression test\b/g, 'regressionstest')
+      .replace(/\be rechnung(en)?\b/g, 'erechnung$1')
       .replace(/\bpdf bericht\b/g, 'pdfbericht')
       .replace(/\bartikeldubletten\b|\bdoppelte artikelnummern\b/g, 'doppelte artikel')
       .replace(/\bs verweis\b/g, 'sverweis')
