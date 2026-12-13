@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo
 
+from belegabgleich import BELEG_TOOL, COURSE as BELEG_COURSE, render_beleg_tool
 from covers import source_course_id
 from excel_package import CSV_FILES, PACKAGE, POWER_QUERY, XLOOKUP, make_downloads, split_csv
 from practice_checks import csv_rows
@@ -41,7 +42,7 @@ CATALOG_INDEX = "/kurse/suchindex.json"
 COMPARISON_INDEX = "/kurse/vergleichsdaten.json"
 SITE_STRUCTURE_UPDATED = "2026-12-02"
 HOME_UPDATED = "2026-12-13"
-INSTRUCTOR_UPDATED = "2026-12-11"
+INSTRUCTOR_UPDATED = "2026-12-13"
 COURSE_PRESENTATION_UPDATED = "2026-12-05"
 TOPIC_PRESENTATION_UPDATED = "2026-12-13"
 COURSE_LINKS_UPDATED = "2026-12-13"
@@ -61,6 +62,7 @@ COMPETENCE_DOCUMENT = "/assets/uebungen/KI-Kompetenzplan-Vorlage-und-Beispiel.do
 MATERIALS = "/unterrichtsmaterial/"
 MATERIAL_DOWNLOAD = "/assets/uebungen/KI-Unterrichtsmaterial.zip"
 MATERIAL_UPDATED = "2026-12-03"
+RESOURCE_LINKS_UPDATED = "2026-12-13"
 MATERIAL_ITEMS = (
     ("excel", "Zwei Excel-Listen abgleichen",
      "Führende Nullen erhalten, Mehrfachtreffer erkennen und die fehlenden Positionen in beiden Listen prüfen.",
@@ -357,7 +359,7 @@ def navigation_links(path):
     section = path
     if path.startswith("/vorschauen/"):
         section = "/kurse/"
-    elif path.startswith(("/videos/", PRACTICE, LEARNING)) or path in (GLOSSARY, EDITORIAL, CSV_TOOL, MATERIALS):
+    elif path.startswith(("/videos/", PRACTICE, LEARNING)) or path in (GLOSSARY, EDITORIAL, CSV_TOOL, BELEG_TOOL, MATERIALS):
         section = "/artikel/"
     elif path in ("/ai-act-fristen/", "/selbsttest/"):
         section = "/artikel/"
@@ -406,6 +408,12 @@ def versioned_generated_asset(path, contents):
     return f"{path}?v={digest}"
 
 
+def search_title(title):
+    """Keep the task intact. Omit the site suffix if it would exceed Bing’s advisory."""
+    branded = f"{title} | {BRAND}"
+    return branded if len(branded) < 70 else title
+
+
 def page(title, description, path, body, data, *, script="", styles=(), image="", image_alt="", article_dates=None, feed=False,
          local_tool=False):
     canonical = ORIGIN + path
@@ -440,7 +448,7 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-{local_policy}  <title>{escape(title)} | {BRAND}</title>
+{local_policy}  <title>{escape(search_title(title))}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1083,6 +1091,9 @@ def render_area(slug, area, by_slug):
         for course in selected
     ], css="course-grid")
     related = as_list([f'<a href="{escape(url)}">{escape(label)}</a>' for label, url in area["related"]], css="text-links")
+    if slug in {"ki-in-der-buchhaltung", "ki-im-einkauf"}:
+        related += (f'<p><a href="{BELEG_TOOL}">Drei-Wege-Abgleich im Browser üben</a> · '
+                    'Gleiche Rechnung, Bestellung und Wareneingang ab. Wo stecken trotz gleicher Gesamtsumme die Fehler?</p>')
     follow_up = area["followUp"]
     course_next_step = ""
     if selected:
@@ -1658,7 +1669,8 @@ def render_practice_index(cases, courses, topics):
     body = f"""<section class="page-hero practice-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Praxisfälle")}
       <h1>{title}</h1><p>Übe ohne Anmeldung mit Beispieldaten und vergleiche dein Ergebnis mit der Musterlösung.</p>
       <nav class="hero-links" aria-label="Übungen und Material"><a href="#praxisfaelle">Zu den {len(cases)} Praxisfällen</a>
-        <a href="{MATERIALS}">Arbeitsblätter herunterladen</a></nav></div></section>
+        <a href="{MATERIALS}">Arbeitsblätter herunterladen</a>
+        <a href="{BELEG_TOOL}">Rechnungsprüfung üben</a></nav></div></section>
     <section class="wrap section practice-index" aria-label="Praxisfälle">
       <form class="filters practice-filters" id="praxis-filter" role="search" aria-label="Arbeitsproben filtern" hidden>
         <div><label for="praxis-aufgabe">Aufgabe suchen</label><input id="praxis-aufgabe" name="aufgabe" type="search" maxlength="160" placeholder="z. B. Excel-Listen oder Quellen"></div>
@@ -1672,6 +1684,7 @@ def render_practice_index(cases, courses, topics):
       <p class="result-count" id="praxis-anzahl" role="status">{len(courses)} Arbeitsproben</p>
       <div class="practice-library" id="praxis-aufgaben">{"".join(groups)}</div>
       <p><a href="{CSV_TOOL}">Eigene CSV-Dateien im Browser abgleichen</a>
+      · <a href="{BELEG_TOOL}">Rechnung mit Bestellung und Wareneingang abgleichen</a>
       · <a href="{MATERIALS}">Arbeitsblätter für Unterricht und Weiterbildung</a>
       · <a href="{GLOSSARY}">Prüfbegriffe nachschlagen</a> · <a href="{EDITORIAL}">So prüfen wir die Beispiele</a>
       · <a href="{PRACTICE_FEED}">Neue Fälle als Atom-Feed abonnieren</a></p>
@@ -1771,13 +1784,29 @@ def render_materials(guides):
       <p><a class="button button-dark" href="{MATERIAL_DOWNLOAD}" download>Alle vier Materialien als ZIP laden</a></p>
       <p class="guide-byline">Von <a href="/dozent/">{INSTRUCTOR}</a> · Sammelpaket vom {visible_date(MATERIAL_UPDATED, include_year=True)}</p>
       {"".join(sections)}
+      <section id="unterricht"><h2>Eine kurze Unterrichtseinheit planen</h2>
+        <p>Die folgenden Übungen laufen direkt im Browser. Für eine Partnerarbeit kannst du jeweils 15 Minuten einplanen.</p>
+        <ol class="steps">
+          <li><strong>3 Minuten allein.</strong> Jede Person notiert, ob sie den vermeintlichen Treffer bestätigen würde.</li>
+          <li><strong>8 Minuten zu zweit.</strong> Eine Person prüft die Daten, die andere sucht eine Zeile, die das Ergebnis widerlegen könnte.</li>
+          <li><strong>4 Minuten gemeinsam.</strong> Zeigt die Fundstelle und sagt, welcher Beleg für eine Entscheidung noch fehlt.</li>
+        </ol>
+        <ul class="text-links">
+          <li><a href="{EXCEL_PRACTICE_PATH}#import-test">Tabellenkalkulation</a> · Was passiert, wenn aus 0042 die Zahl 42 wird?</li>
+          <li><a href="{BELEG_TOOL}">Rechnungswesen</a> · Wie kann sich ein Preisfehler in der Gesamtsumme verstecken?</li>
+          <li><a href="{CSV_TOOL}">Datenprüfung</a> · Was verrät eine doppelte Artikelnummer über die Lieferung?</li>
+        </ul>
+        <p>Für eine nachvollziehbare Lösung nennt jedes Paar die betroffene Zeile, den Vergleichswert und die nächste Rückfrage.</p>
+      </section>
       <section id="uebungspakete"><h2>Übungspakete nach Thema</h2>
         <p>Jedes Paket enthält Aufgabenblatt, Testdaten, Musterlösung und den passenden Kurslink.</p>
         {package_links}
       </section>
       <section id="nutzung"><h2>Material verwenden und weitergeben</h2><p>{escape(MATERIAL_USAGE)}</p>
       <p><a href="/artikel/notebooklm-quellen-pruefen/">Originalseite zum Quellen-Arbeitsblatt</a></p>
-      <p>Zitiere die Sammlung als <a href="{ORIGIN}{MATERIALS}">„{title}“ von KI-Pflichtschulung</a>.</p></section>
+      <h3>Die Sammlung verlinken</h3>
+      <p>Zitiere die Sammlung als <a href="{ORIGIN}{MATERIALS}">„{title}“ von KI-Pflichtschulung</a>.</p>
+      <p><a href="/assets/uebungen/unterricht-quellen.txt" download>Quellenangaben für Kursplan und Lernplattform herunterladen (TXT)</a></p></section>
     </article>"""
     return page(title, description, MATERIALS, body, [
         {"@type": "CollectionPage", "name": title, "url": ORIGIN + MATERIALS, "inLanguage": "de",
@@ -1924,10 +1953,20 @@ def render_excel_methods():
         <h2>Drei Methoden mit denselben Testdaten</h2>
         <p>Alle drei Wege vergleichen dieselben neun Zeilen. Die fünf Ergebnisse unter <a href="#loesung">Musterlösung</a> sind deine Kontrolle.</p>
         <ul class="text-links">
+          <li><a href="#import-kontrolle">Zellwert und Anzeige unterscheiden</a></li>
           <li><a href="#xverweis">XVERWEIS in Excel testen</a></li>
           <li><a href="#power-query">Power Query in Excel verwenden</a></li>
           <li><a href="#csv-werkzeug">Im Browser abgleichen</a></li>
         </ul>
+        <section id="import-kontrolle">
+          <h3>Hat Excel die führenden Nullen nur ausgeblendet?</h3>
+          <p>Klicke in die Zelle und prüfe den Wert in der Bearbeitungsleiste. Bei einer Kennung in A2 helfen zwei Formeln.</p>
+          <ul>
+            <li><code>=ISTTEXT(A2)</code> ergibt bei der Textkennung <code>0042</code> WAHR. Bei der Zahl <code>42</code> mit vierstelligem Anzeigeformat ergibt es FALSCH.</li>
+            <li><code>=LÄNGE(A2)</code> liefert im ersten Fall 4 und im zweiten Fall 2. Prüfe zusätzlich den Originalwert in der CSV-Datei.</li>
+          </ul>
+          <p>Ist die Kennung schon zu einer Zahl geworden, importiere die Originaldatei erneut und wähle für die Spalte den Datentyp Text. Pauschales Auffüllen würde hier den langen Schrauben ebenfalls die Nummer der kurzen geben.</p>
+        </section>
         <section id="xverweis">
           <h3>XVERWEIS für eindeutige Treffer</h3>
           <p>Öffne die Arbeitsmappe im Blatt „Abgleich“. Die Felder in E und F enthalten bereits die geprüften Mengen. Kopiere diese zusätzliche Formel in J8 und ziehe sie bis J12. Verwende eine Excel-Version mit XVERWEIS.</p>
@@ -2220,7 +2259,11 @@ def render_editorial():
       Die Musterlösung bezieht sich auf genau die bereitgestellte Fassung. Eine Gegenprobe zeigt, welche Annahme das Ergebnis verändert.</p></section>
       <section><h2>Quellen und Änderungen</h2><p>Bei Produktfunktionen verweisen wir, soweit vorhanden, auf die Dokumentation des Anbieters.
       Fiktive Regeln und Daten markieren wir als solche. Das Änderungsdatum bezieht sich auf Änderungen an der veröffentlichten Aufgabe oder ihren Belegen.</p></section>
-      <section><h2>Wer dahintersteht</h2><p>Verantwortlich ist {BRAND}. Informationen zu Dominik Schuller und den Kursen findest du auf der
+      <section id="beispiel"><h2>Ein Ergebnis selbst nachprüfen</h2>
+        <p>Die <a href="{EXCEL_PRACTICE_PATH}#import-kontrolle">Excel-Übung</a> beginnt mit neun Datenzeilen. Für <code>42</code> stehen 3 Stück im Bestand und 4 in der Lieferung. Die Differenz ist +1. Bei <code>7A</code> stehen zwei Lieferzeilen mit je 3 Stück. Die Summe passt, aber ohne Beleg bleibt offen, ob beide Zeilen gültig sind.</p>
+        <p>Vergleiche die <a href="/assets/uebungen/excel-schluesselvergleich.csv" download>Originalzeilen (CSV)</a> mit der <a href="{EXCEL_PRACTICE_PATH}#loesung">Musterlösung</a>. So kannst du jede Entscheidung nachvollziehen.</p>
+      </section>
+      <section><h2>Wer dahintersteht</h2><p>{INSTRUCTOR} betreibt {BRAND} und unterrichtet die verlinkten Udemy-Kurse. Mehr über die Arbeitsweise findest du auf der
       <a href="/dozent/">Dozentenseite</a>. Einen konkreten Fehler kannst du über den <a href="/impressum.html">Kontakt im Impressum</a> melden.
       Nenne die Seitenadresse, die betroffene Stelle und den erwarteten Wert.</p></section>
       <p><a href="{PRACTICE}">Zu den Praxisfällen und Testdaten</a></p>
@@ -2478,6 +2521,12 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
           {practice_followup}
           <p><strong>Im vollständigen Kurs geht es weiter.</strong> {course_goal}</p>
           {open_tasks}
+        </section>"""
+    if course_path(course) == BELEG_COURSE:
+        practice_example += f"""
+        <section><h2>Gleiche Summe, andere Fehler</h2>
+          <p>Bestellung und Rechnung ergeben je 220 Euro. Prüfe vier Positionen einzeln und speichere deine Differenzliste.</p>
+          <a class="action-link" href="{BELEG_TOOL}">Drei-Wege-Abgleich im Browser starten</a>
         </section>"""
     body = f"""    <section class="page-hero course-hero">
       <div class="wrap">
@@ -2877,6 +2926,12 @@ def render_instructor(portrait, courses, topics):
           <p><a href="{PROFILE}">Dozentenprofil auf Udemy</a> · <a href="{YOUTUBE_CHANNEL}">Kursdemos auf YouTube</a>
             · <a href="{HELP}#anbieter">Anbieter und Kontakt</a></p>
         </section>
+        <section id="arbeitsweise"><h2>Woran du meine Arbeitsweise erkennst</h2>
+          <p>Bei einer passenden Summe frage ich zuerst, welche Zeilen sie erklären. In meiner Excel-Übung ergibt zweimal drei genau sechs. Trotzdem lasse ich den Fall offen. Denn eine Zeile könnte beim Export doppelt entstanden sein.</p>
+          <p><a href="{EDITORIAL}#beispiel">Die neun Originalzeilen und meinen Prüfweg ansehen</a></p>
+          <p>Ich betreibe ki-pflichtschulung.online. Die Beispiele kannst du hier ohne Konto ausprobieren. Bei einer Buchung über meine Empfehlungslinks erhalte ich eine Provision von Udemy. <a href="/impressum.html">Impressum und Kontakt</a></p>
+          <p>Für den Unterricht findest du <a href="{MATERIALS}#unterricht">einen Ablauf für 15 Minuten</a> und zugehörige Quellenangaben.</p>
+        </section>
         {newest_section}
         <section><h2>So sehen die Kursaufgaben aus</h2>
           <ul class="text-links">
@@ -2901,8 +2956,13 @@ def render_instructor(portrait, courses, topics):
       <ul class="theme-grid">{theme_items(topics, courses)}</ul>
     </div></section>"""
     data = instructor_data(portrait)
+    data.update({"jobTitle": "Dozent für KI-Kurse", "description": description,
+                 "subjectOf": {"@id": ORIGIN + path + "#profil"}})
     return page(INSTRUCTOR + " – Dozent für KI-Kurse", description, path, body,
-                [data, {"@type": "ProfilePage", "mainEntity": {"@id": PERSON}},
+                [data, {"@type": "ProfilePage", "@id": ORIGIN + path + "#profil", "url": ORIGIN + path,
+                         "name": INSTRUCTOR + " – Dozent für KI-Kurse", "inLanguage": "de",
+                         "mainEntity": {"@id": PERSON},
+                         "relatedLink": [PROFILE, YOUTUBE_CHANNEL, ORIGIN + EDITORIAL, ORIGIN + MATERIALS]},
                  crumb_data([*ancestors, ("Dozent", path)])],
                 image="/assets/" + portrait["file"])
 
@@ -2916,6 +2976,8 @@ def replace_generated(text, start, end, content):
 def legacy_page(filename, route):
     source = (ROOT / filename).read_text(encoding="utf-8")
     source = replace_generated(source, HEADER_START, HEADER_END, site_header(route))
+    source = re.sub(r"<title>([^<]+) \| KI-Pflichtschulung</title>",
+                    lambda match: "<title>" + search_title(match[1]) + "</title>", source, count=1)
     assets = ("/assets/uebung.js", "/assets/navigation.css")
     if route not in ("/datenschutz.html", "/impressum.html"):
         assets += ("/assets/analytics.js", "/assets/analytics.css")
@@ -3359,8 +3421,19 @@ def generate(courses, topics, portrait):
         "praxis/index.html": render_practice_index(cases, courses, topics),
         "vorschauen/index.html": render_video_index(courses, topics, demos, article_videos),
         CSV_TOOL.lstrip("/") + "index.html": render_csv_tool(),
+        **render_beleg_tool(page, breadcrumb, crumb_data, ORIGIN),
         COMPETENCE_PLAN.lstrip("/") + "index.html": render_competence_plan(by_slug[FEATURED[-1]]),
         MATERIALS.lstrip("/") + "index.html": render_materials(guides),
+        "assets/uebungen/unterricht-quellen.txt": "\n".join(
+            [f"{INSTRUCTOR} · {BRAND}", "Kostenlose Übungen mit Musterlösungen", ""]
+            + [f"{label}\n{ORIGIN}{path}\n" for label, path in [
+                ("KI-Unterrichtsmaterial mit Aufgaben und Lösungen", MATERIALS),
+                ("Excel-Listen abgleichen und führende Nullen erhalten", EXCEL_PRACTICE_PATH),
+                ("CSV-Dateien im Browser abgleichen", CSV_TOOL),
+                ("Drei-Wege-Abgleich für Rechnungen", BELEG_TOOL),
+                ("KI-Antworten an Fundstellen prüfen", PRACTICE + "ki-antworten-mit-fundstellen-pruefen/")]]
+            + ["Hinweise zur Weitergabe der Materialien", ORIGIN + MATERIALS + "#nutzung", ""]),
+
         "pruefbegriffe/index.html": render_glossary(cases),
         "redaktion/index.html": render_editorial(),
         PRACTICE_FEED.lstrip("/"): render_practice_feed(cases),
@@ -3459,9 +3532,10 @@ def generate(courses, topics, portrait):
                 for path in (LEARNING, *(learning_path(way) for way in ways)))
     urls.append(f"  <url><loc>{ORIGIN}{HELP}</loc><lastmod>{OFFER_DETAILS_UPDATED}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>"
-                for path in (GLOSSARY, EDITORIAL, COMPETENCE_PLAN))
+                for path in (GLOSSARY, COMPETENCE_PLAN))
+    urls.append(f"  <url><loc>{ORIGIN}{EDITORIAL}</loc><lastmod>{RESOURCE_LINKS_UPDATED}</lastmod></url>")
     package_dates = [guide_package_updated(guide) for guide in guides if guide.get("package")]
-    materials_updated = max([MATERIAL_UPDATED, *package_dates])
+    materials_updated = max([MATERIAL_UPDATED, RESOURCE_LINKS_UPDATED, *package_dates])
     urls.append(f"  <url><loc>{ORIGIN}{MATERIALS}</loc><lastmod>{materials_updated}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{area_path(slug)}</loc><lastmod>{updated}</lastmod></url>"
                 for slug, updated in area_dates.items())
@@ -3470,6 +3544,7 @@ def generate(courses, topics, portrait):
     practice_updated = max(PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,
                            newest, *practice_dates.values())
     urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{practice_updated}</lastmod></url>")
+    urls.append(f"  <url><loc>{ORIGIN}{BELEG_TOOL}</loc><lastmod>{RESOURCE_LINKS_UPDATED}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{CSV_TOOL}</loc><lastmod>{CSV_TOOL_UPDATED}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
                 for path, updated in practice_dates.items())
@@ -3514,6 +3589,7 @@ def generate(courses, topics, portrait):
         f"- [Freie KI-Übungen und Lernwege]({ORIGIN}{LEARNING}): Aufgaben, Musterlösungen und Kursfolgen.",
         f"- [Arbeitsproben zu allen Kursen]({ORIGIN}{PRACTICE}): Nach Aufgabe, Werkzeug und Niveau filterbare Übungen mit Testdaten und Musterlösungen.",
         f"- [KI-Unterrichtsmaterial]({ORIGIN}{MATERIALS}): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.",
+        f"- [Drei-Wege-Abgleich für Rechnungen]({ORIGIN}{BELEG_TOOL}): Übe mit Bestellung, Wareneingang und Rechnung. Mit CSV, Lösung und Gegenprobe.",
         f"- [CSV-Dateien im Browser abgleichen]({ORIGIN}{CSV_TOOL}): Lokaler Vergleich nach Schlüsseln und Mengen.",
         f"- [KI-Kompetenzplan]({ORIGIN}{COMPETENCE_PLAN}): Bearbeitbare Word-Vorlage mit ausgefülltem Beispiel.",
         f"- [Prüfbegriffe]({ORIGIN}{GLOSSARY}): Definitionen anhand der Beispiele.",

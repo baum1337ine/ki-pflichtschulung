@@ -37,6 +37,11 @@ Die Praxisübersicht übernimmt dieselben Übungsziele wie der Katalog. Unter `s
 
 ## Indexierung und laufende Prüfung
 
+- Die technische URL-Prüfung von Google und Bing von Leistungsberichten trennen. Als Nachweis für ChatGPT eine frische Gastanfrage mit Websuche protokollieren und die verlinkten Ziele vergleichen. „Nicht zugänglich“ aus einem einzelnen Suchwerkzeug allein belegt keine Crawler-Sperre. Eine erfolgreiche Gastanfrage sagt nichts über die Häufigkeit von Empfehlungen aus.
+- Der Seitentitel behält die volle Aufgabe. Wenn der Markenname den Titel auf 70 Zeichen oder mehr verlängern würde, entfällt er im Titel. Die 69 Zeichen sind eine redaktionelle Vorgabe auf Grundlage der Bing-Rückmeldung. Überlange oder doppelte Titel meldet der Build. Die Rubrik oder das Lernziel beim Kürzen erhalten.
+- Für den Drei-Wege-Abgleich in `belegabgleich.py` werden HTML und CSV aus denselben fiktiven Belegen gebaut. `node _catalog/test-belegabgleich.cjs` prüft die Berechnung. Der vorhandene Browsertest prüft zusätzlich die Bedienung mit und ohne Skripte, die lokale Ausgabe und die CSV-Datei.
+
+
 - Für Ergebnisansichten in `result-figures.json` eine Überschrift und die belegten Paare aus Bezeichnung und Sollwert der zugehörigen Arbeitsprobe erfassen. Mit installiertem Playwright und Chromium erzeugt `node _catalog/render-result-figures.cjs` die PNG-Dateien und Einträge in `media.json`. Prüfe, dass Bild, Alternativtext und aufklappbare Textfassung dieselben Ausgänge zeigen.
 - `udemy-ratings.json` enthält den auf der öffentlichen Udemy-Kurskarte bestätigten Wert in Zehnteln, die genaue Anzahl, das Prüfdatum, die Kurs-ID und die Quelle. Bei einer Aktualisierung Wert und Anzahl gemeinsam am selben Kurs bestätigen. Auch Einzelbewertungen erscheinen mit ihrer Anzahl. Die sichtbaren Quellenangaben bleiben außerhalb des Review-Snippet-Markups für Google. [Google Search Central zu Review-Snippets](https://developers.google.com/search/docs/appearance/structured-data/review-snippet/)
 

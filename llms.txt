@@ -12,6 +12,7 @@
 - [Freie KI-Übungen und Lernwege](https://ki-pflichtschulung.online/lernwege/): Aufgaben, Musterlösungen und Kursfolgen.
 - [Arbeitsproben zu allen Kursen](https://ki-pflichtschulung.online/praxis/): Nach Aufgabe, Werkzeug und Niveau filterbare Übungen mit Testdaten und Musterlösungen.
 - [KI-Unterrichtsmaterial](https://ki-pflichtschulung.online/unterrichtsmaterial/): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.
+- [Drei-Wege-Abgleich für Rechnungen](https://ki-pflichtschulung.online/werkzeuge/belegabgleich/): Übe mit Bestellung, Wareneingang und Rechnung. Mit CSV, Lösung und Gegenprobe.
 - [CSV-Dateien im Browser abgleichen](https://ki-pflichtschulung.online/werkzeuge/csv-abgleich/): Lokaler Vergleich nach Schlüsseln und Mengen.
 - [KI-Kompetenzplan](https://ki-pflichtschulung.online/artikel/ki-kompetenzplan/): Bearbeitbare Word-Vorlage mit ausgefülltem Beispiel.
 - [Prüfbegriffe](https://ki-pflichtschulung.online/pruefbegriffe/): Definitionen anhand der Beispiele.
