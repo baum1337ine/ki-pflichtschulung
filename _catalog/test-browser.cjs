@@ -886,9 +886,11 @@ async function checkPrioritySearchAndPracticeLinks(context) {
     const bookkeeping = 'belege-mit-chatgpt-fur-die-buchhaltung-vorbereiten';
     const practicePath = '/kurse/' + bookkeeping + '/#mitmachbeispiel';
     assert.equal(await matches.first().locator('[data-catalog-practice]').getAttribute('href'), practicePath);
+    assert.ok(await page.locator('[data-search-practice="ki-in-der-buchhaltung"]').isVisible());
     const genericPractice = page.locator('#suchtreffer-arbeitsprobe [data-result-practice]');
     await search.fill('Belege mit ChatGPT für die Buchhaltung vorbereiten');
     assert.equal(await matches.count(), 1);
+    assert.ok(await page.locator('[data-search-practice="ki-in-der-buchhaltung"]').isHidden());
     assert.equal(await genericPractice.getAttribute('href'), practicePath);
     await search.fill('MS Copilot im Büro');
     assert.equal(await matches.count(), 0);

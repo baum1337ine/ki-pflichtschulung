@@ -5,7 +5,7 @@
       ["buchhaltung", "finanzbuchhaltung", "rechnungswesen", "monatsabschluss", "bankumsatz", "bankumsaetze", "bank"],
       ["ki", "chatgpt", "abgleichen", "abgleich", "buchung", "buchungen", "kurs", "lernen", "pruefen"]
     ],
-    "exclude": ["erechnung", "erechnungen", "xrechnung", "zugferd", "datev", "camt", "camt053", "pdf"],
+    "exclude": ["erechnung", "erechnungen", "xrechnung", "zugferd", "datev", "camt", "camt053", "pdf", "belege", "vorbereiten", "posten", "nebenbuch"],
     "courses": ["bankumsatze-mit-offenen-posten-abgleichen", "monatsabschluss-haupt-und-nebenbuch-abstimmen"],
     "resources": [
       ["Monatsabschluss mit fiktiven Bankdaten prüfen", "/themen/ki-in-der-buchhaltung/#aufgabe"]
