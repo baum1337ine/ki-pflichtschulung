@@ -659,9 +659,9 @@ async function checkExcelBookingJourney(context, viewport = {width: 320, height:
 
 async function checkPurchaseDecisionJourneys(context) {
   const examples = [
-    ['Zwei Listen stimmen nicht überein', '#import-test', /0042 und 42/, /zwei verschiedene Artikel/, /in beiden Listen Menge 8/,
+    ['Import selbst testen', '#import-test', /0042 und 42/, /zwei verschiedene Artikel/, /in beiden Listen Menge 8/,
       'mit-chatgpt-zwei-datenlisten-abgleichen', /Prüfprotokoll/],
-    ['Zwei Dokumente widersprechen sich', '#aufgabe', /Fünf Leute\. Falscher Raum\./, /Die Freigabe fehlt/, /B2 bestätigt Freitag, 15:30 Uhr und Raum A/,
+    ['Quellen vergleichen', '#aufgabe', /Fünf Leute\. Falscher Raum\./, /Die Freigabe fehlt/, /B2 bestätigt Freitag, 15:30 Uhr und Raum A/,
       'widerspruchliche-dokumente-mit-chatgpt-am-original-prufen', /Belegregister/],
   ];
   const page = await context.newPage();
@@ -670,8 +670,12 @@ async function checkPurchaseDecisionJourneys(context) {
     await page.setViewportSize({width: 320, height: 640});
     for (const [label, fragment, title, wrongAnswer, rightAnswer, slug, outcome] of examples) {
       await page.goto(origin + '/?analytics_test=1');
-      assert.match(await page.locator('.hero-benefit').innerText(), /Woher kommt diese Zahl/);
-      const action = page.locator('.course-shortcuts').getByRole('link', {name: label});
+      assert.match(await page.locator('.hero-benefit').innerText(), /kostenlose Übung/);
+      const sheet = page.locator('.sample-sheet');
+      assert.deepEqual(await sheet.locator('tbody code').allTextContents(), ['0042', '42', '42', '42']);
+      await sheet.locator('summary').press('Enter');
+      assert.match(await sheet.locator('details p').innerText(), /Spalte als Text/);
+      const action = page.getByRole('link', {name: label, exact: true});
       const practice = await action.getAttribute('href');
       await action.press('Enter');
       await page.waitForURL(origin + practice);
@@ -1012,6 +1016,20 @@ async function checkDiamondJourneys(context) {
     await page.goto(origin + '/praxis/');
     const library = page.locator('[data-practice-library-course]');
     assert.equal(await library.count(), require('./courses.json').length);
+    const examples = page.locator('#praxisfaelle a');
+    assert.equal(await examples.count(), require('./praxisfaelle.json').length);
+    const taskQuery = page.getByLabel('Aufgabe suchen', {exact: true});
+    for (const term of ['führende Nullen', '0042', 'XVERWEIS', 'Power Query', 'fuehrende Nullen', 'Excel-Listen']) {
+      await taskQuery.fill(term);
+      assert.ok(await page.locator('[data-practice-library-course="mit-chatgpt-zwei-datenlisten-abgleichen"]').isVisible(), term);
+    }
+    await taskQuery.fill('Fundstellen');
+    assert.ok(await page.locator('[data-practice-library-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen"]').isVisible());
+    await taskQuery.fill('zzqqqqxxx');
+    assert.match(await page.locator('#praxis-anzahl').innerText(), /Keine passende/);
+    await page.locator('a[href="#praxisfaelle"]').click();
+    await examples.first().waitFor();
+    assert.equal(await taskQuery.inputValue(), '');
     await page.getByLabel('Werkzeug', {exact: true}).selectOption('gemini-notebook');
     await page.getByLabel('Niveau', {exact: true}).selectOption('einstieg');
     await page.getByLabel('Aufgabe suchen', {exact: true}).fill('NotebookLM');
@@ -1105,6 +1123,16 @@ async function checkTopicDesign(context) {
       assert.equal(await primary.getAttribute('href'), await page.locator('.topic-path .topic-task a').getAttribute('href'));
       assert.equal(await secondary.getAttribute('href'), '#themen-kurse');
       assert.ok(await page.locator('#themen-kurse h2').isVisible());
+      const extra = page.locator('.topic-more');
+      if (await extra.count()) {
+        await extra.locator('summary').press('Enter');
+        assert.ok(await extra.getByRole('link').last().isVisible(), topic.slug);
+      }
+      const allLinks = await page.locator('#alle-themenkurse .course-card h3 a, .topic-more a')
+        .evaluateAll(links => links.map(a => a.getAttribute('href')));
+      const coursePaths = require('./courses.json').filter(course => course.topic === key)
+        .map(course => '/kurse/' + course.slug + '/');
+      assert.deepEqual(allLinks.sort(), coursePaths.sort(), topic.slug);
       assert.ok(await fits(), topic.slug);
     }
 
@@ -1240,7 +1268,7 @@ async function checkBrowser() {
     assert.match(await page.locator('[data-cta-position="practice_end"]').getAttribute('href'),
       /^https:\/\/www\.udemy\.com\/course\/mit-chatgpt-zwei-datenlisten-abgleichen\/\?referralCode=/);
     await page.goBack();
-    await page.getByRole('link', {name: 'Passenden Kurs finden'}).click();
+    await page.getByRole('link', {name: 'Kurs finden', exact: true}).click();
     await page.locator('#kurswahl-aufgabe').selectOption('listen-abgleichen');
     await page.getByRole('button', {name: 'Kurse vorschlagen'}).click();
     assert.match(await page.locator('#kurswahl-status').innerText(), /passend zu deiner Auswahl/);
@@ -1378,8 +1406,8 @@ async function checkBrowser() {
       assert.match(await video.getAttribute('poster'), /\/assets\/vorschauen\/.+\.jpg$/);
     }
     await page.goto(origin + '/praxis/');
-    await page.getByText('Ausführliche Praxisfälle und Musterlösungen', {exact: true}).click();
-    await page.getByRole('link', {name: 'Zwei Excel-Listen mit uneinheitlichen IDs abgleichen', exact: true}).click();
+    assert.ok(await page.locator('#praxisfaelle').isVisible());
+    await page.locator('#praxisfaelle').getByRole('link', {name: 'Zwei Excel-Listen abgleichen und führende Nullen erhalten', exact: true}).click();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('link', {name: 'Beide Excel-Listen als CSV laden', exact: true}).click()
@@ -1577,6 +1605,19 @@ async function checkBrowser() {
     const plain = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 800}});
     const withoutScripts = await plain.newPage();
     await checkInstructorCourseIndex(withoutScripts);
+    await withoutScripts.goto(preview + '/praxis/');
+    for (const entry of require('./praxisfaelle.json')) {
+      const path = '/praxis/' + entry.slug + '/';
+      await withoutScripts.locator('#praxisfaelle a[href="' + path + '"]').press('Enter');
+      await withoutScripts.waitForURL(preview + path);
+      const choices = withoutScripts.locator('[data-quick-check] details');
+      assert.equal(await choices.count(), 2, path);
+      for (const choice of await choices.all()) {
+        await choice.locator('summary').press('Enter');
+        assert.ok(await choice.locator('p').isVisible(), path);
+      }
+      await withoutScripts.goBack();
+    }
     await withoutScripts.goto(preview + '/artikel/');
     const finderLink = withoutScripts.getByRole('link', {name: 'Wie finde ich einen passenden Kurs?'});
     await finderLink.focus();

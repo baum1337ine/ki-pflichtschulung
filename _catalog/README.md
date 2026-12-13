@@ -16,6 +16,10 @@ Für den täglichen Stapel zuerst die vollständige Dozentenübersicht über all
 
 Der Katalog liefert 24 Kurskarten pro statischer Seite. Die Suche lädt die weiteren Karten aus einem versionierten Suchindex und zeigt passende Treffer in Blöcken. Die Seitenlinks bieten Zugriff auf den gesamten Katalog, auch wenn der Index vorübergehend fehlt oder JavaScript deaktiviert ist. Jede Katalogkarte verlinkt direkt zur Arbeitsprobe ihres Kurses. Danach führen Musterlösung und Kursabschnitt zum bestätigten Udemy-Empfehlungslink. Der Generator prüft die Arbeitsprobendaten und erzeugt diesen Weg automatisch. Er übernimmt die vorhandenen Übungen aus `lesson-examples.json` und baut Übungen bei neuen Kursen direkt aus `course-details.json`. Für ausgewählte Übungen aus Praxisfällen und Anleitungen kann `suchvorschlaege.json` zusätzlich eine passende Suchabsicht hinterlegen. Die Vergleichsseite lädt ihre vollständige Kursliste separat. Themen- und Katalogseiten verlinken auf die kanonischen Kursseiten.
 
+Die Themenübersicht zählt jeden Kurs. Die Themenseiten zeigen nach den ersten 24 Karten eine kompakte Liste mit allen weiteren Kursen. HTML und strukturierte Daten werden aus derselben Auswahl erstellt. Für neue Kurse nach der Prüfung des Inhalts in `kursverweise.json` zwei fachlich passende Kurs-IDs angeben und auch eine sinnvolle Rückverlinkung prüfen. Bis zur redaktionellen Auswahl nutzt die Seite Aufgaben, Titelbegriffe und Werkzeuge. Die Empfehlungen müssen die eigene Aufgabe sinnvoll ergänzen.
+
+Für Anleitungen enthält `weiterlesen.json` die Ziele und die konkrete Folgeaufgabe. Bei neuen Praxisfällen in `praxisfaelle.json` eine Frage und zwei nachvollziehbar begründete Optionen für `quickCheck` aus den Beispieldaten ableiten. Die Arbeitsprobensuche nutzt die sichtbaren Kurstexte und zusätzlich die zu derselben Zielseite gehörenden Übungsdaten und Fachbegriffe aus `suchmaterial.json`. Prüfe den genauen Suchbegriff im Browser und die Aufgabe ohne JavaScript.
+
 Die Praxisübersicht übernimmt dieselben Übungsziele wie der Katalog. Unter `sampleAccess` in `course-evidence.json` lassen sich geprüfte Zugangshinweise zur Arbeitsprobe hinterlegen. Nenne benötigte Konten, Programme oder lokale Einrichtung für eigene Durchläufe. Die Kursvoraussetzungen stehen separat in `course-details.json`. Ausführliche Demos in `demo-videos.json` verwenden den tatsächlichen Übungslink unter `exercise`, deutsche Untertitel, Kapitel und ein Transkript. Optionale Teilungsbilder unter `assets/teilung/arbeitsprobe-<kurs-slug>.jpg` zeigen das Musterergebnis der eingebetteten Übung. Für den verlinkten externen Praxisfall oder die Anleitung verwendet die Website die Variante mit dem Suffix `-extern`.
 
 ## SEO und Erfolg messen
@@ -73,7 +77,7 @@ Für den rollierenden Bericht sind die letzten 30 vollständigen Tage zu verwend
 
 Der Vergleichswert von 20.000 bezieht sich auf Suchklicks zur eigenen Domain. Für Entscheidungen zuerst die Beobachtungen zu Suchanfragen, Kaufhindernissen und Lernproblemen festhalten. Je Woche je eine prüfbare Änderung auswählen. Vor der Änderung den Ausgangswert und das Ziel notieren. Kleine Stichproben mit freiwilligen Aufgaben-Tests ergänzen. Ein Vergleich bei gleicher Reichweite ist ein Szenario, kein Rankingversprechen.
 
-Die drei Startwege in `einstiege.json` verbinden Arbeitsprobe, Kursseite und offizielle Udemy-Buchung. Die Fortschritte für 100.000 EUR und 500.000 EUR verwenden den Dozentenerlös nach Erstattungen. GA4 misst Sitzungen und Abgänge. Bestätigte Verkäufe und Erlöse stammen aus dem Udemy-Bericht und werden nach Währung ausgewertet.
+Die Startwege in `einstiege.json` verbinden Arbeitsprobe, Kursseite und offizielle Udemy-Buchung. Die Fortschritte für 100.000 EUR und 500.000 EUR verwenden den Dozentenerlös nach Erstattungen. GA4 misst Sitzungen und Abgänge. Bestätigte Verkäufe und Erlöse stammen aus dem Udemy-Bericht und werden nach Währung ausgewertet.
 
 ## Veröffentlichung und Fehlerbehandlung
 

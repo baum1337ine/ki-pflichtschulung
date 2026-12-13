@@ -1,27 +1,89 @@
-.hero-portrait img {
-  object-position: 34% center;
+/* Startseite: Aufgabe und Suche bleiben auch ohne Skript bedienbar. */
+.home-hero { background: radial-gradient(ellipse at 85% 45%, #223165, transparent 60%), var(--navy); }
+.hero-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  padding-block: clamp(2rem, 4.2vw, 3.9rem);
+  gap: clamp(2rem, 6.4vw, 6rem);
 }
-
-.hero-copy .hero-buying-note {
-  margin-block: .4rem .8rem;
-  font-size: .925rem;
+.hero-copy .hero-label, .sheet-label {
+  font-size: .86rem;
+  font-weight: 680;
+  letter-spacing: .035em;
+  margin: 0 0 .8rem;
 }
-
-.hero-copy .hero-benefit { margin-block: .65rem 0; }
-
-.hero-portrait .portrait-proof {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 32px;
-  font-size: .875rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+.hero-copy h1 { font-size: clamp(3.15rem, 5.6vw, 4.7rem); line-height: 1.01; letter-spacing: -.05em; }
+.hero-copy .hero-benefit { max-width: 48ch; font-size: clamp(1.02rem, 1.5vw, 1.18rem); line-height: 1.52; }
+.hero-copy .hero-search { margin: 1.4rem 0 .15rem; }
+.hero-copy .hero-main-actions { gap: .1rem 1.35rem; margin: 0; }
+.hero-main-actions a:hover { color: var(--gold); }
+.teacher { display: flex; align-items: center; gap: .9rem; margin-top: 1rem; }
+.teacher img { width: 68px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 34% center; }
+.teacher figcaption { color: #e0e5ff; font-size: .94rem; line-height: 1.5; margin: 0; }
+.teacher a { color: white; font-weight: 720; }
+.teacher .teacher-info { font-weight: 480; display: block; width: fit-content; padding-block: .24rem; color: inherit; }
+.sample-sheet {
+  background: white;
+  color: var(--ink);
+  border-radius: 1.25rem;
+  padding: clamp(1.2rem, 2.65vw, 2.25rem);
+  box-shadow: 0 16px 36px #070d263d;
+  line-height: 1.48;
+  max-width: 32rem;
+  width: 100%;
+  justify-self: end;
 }
-
-@media (max-width: 560px) {
-  .hero-portrait img {
-    width: 72px;
-    flex-shrink: 0;
-  }
+.sample-sheet :focus-visible { outline-color: #453988; }
+.sheet-label { display: flex; gap: .5rem; align-items: center; color: #125e50; }
+.sheet-label::before { content: ""; width: .9rem; height: .9rem; border: 2px solid; border-radius: .15rem;
+  background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat; }
+.sample-sheet h2 { font-size: clamp(1.5rem, 2.35vw, 2rem); margin-bottom: .6rem; }
+.sample-sheet p:not(.sheet-label) { color: #3e465d; }
+.sample-sheet table { width: 100%; margin: 1.15rem 0 .4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sample-sheet th, .sample-sheet td { padding: .6rem .7rem; text-align: left; border-block-end: 1px solid #d8dfed; }
+.sample-sheet th { background: #f0f3f9; font-size: .88rem; }
+.sample-sheet td:last-child { background: #fff5d3; color: #653c02; }
+.sample-sheet code { font-size: 1.04em; font-weight: 680; }
+.sample-sheet details { border: none; padding: 0; }
+.sample-sheet summary, .sheet-action { color: #233e86; cursor: pointer; min-height: 44px; font-weight: 690; padding: .65rem 0; }
+.sample-sheet summary:hover, .sheet-action:hover { text-decoration: underline; }
+.sample-sheet details p { padding-block: .25rem .9rem; }
+.sheet-action { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); text-decoration: none; }
+.sheet-action span { font-size: 1.38rem; line-height: 1; }
+#kurs .course-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#kurs .section-head { align-items: center; }
+#kurs .section-head h2 { max-width: none; }
+#kurs .section-head p { margin-top: .43rem; color: var(--muted); }
+#kurs .resource-card { display: flex; flex-direction: column; align-items: flex-start; padding: 1.25rem; line-height: 1.45; }
+#kurs .resource-card h3 { margin-top: 1rem; font-size: 1.32rem; }
+#kurs .resource-card p { margin-block: .6rem .9rem; }
+#kurs .resource-card a { display: flex; align-items: center; padding-block: .45rem; min-height: 44px; }
+#kurs .task-link { margin-top: auto; color: #253f87; font-weight: 700; }
+#kurs .follow-course { font-size: .94rem; color: var(--muted); }
+#kurs .section, #arbeitsbereiche .section, .wrap.section { padding-block: clamp(2rem, 4vw, 3.5rem); }
+#arbeitsbereiche { background: white; }
+#warum, .recent, #checkliste, #faq { border-top: 1px solid var(--line); }
+#warum .theme-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+@media (max-width: 65rem) {
+  #kurs .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 52rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-block: 1.45rem 1.85rem; }
+  .hero-copy, .sample-sheet { width: 100%; max-width: 34rem; justify-self: center; }
+  .teacher img { width: 52px; }
+  .teacher { margin-top: .5rem; }
+  .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3.4rem); }
+  .hero-copy .hero-benefit { margin-top: .75rem; }
+  .hero-copy .hero-label { margin-bottom: .6rem; }
+  .hero-copy .hero-search { margin-top: 1rem; }
+  .hero-search input { padding-inline: .4rem; }
+  .hero-main-actions .hero-link { padding: 0; }
+}
+@media (max-width: 39rem) {
+  #kurs .course-grid, #warum .theme-grid { grid-template-columns: minmax(0, 1fr); }
+  #kurs .resource-card { display: block; padding: 1rem; }
+  #kurs .resource-card h3 { margin-top: .7rem; }
+  #kurs .resource-card a { display: inline-flex; margin-right: .8rem; }
+  #kurs .resource-card p { margin-block: .45rem; }
+  .sample-sheet { padding: 1rem; }
+  .sample-sheet th, .sample-sheet td { padding: .5rem .35rem; font-size: .9rem; }
 }

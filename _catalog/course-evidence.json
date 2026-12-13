@@ -961,5 +961,138 @@
     "time": "Plane etwa 10 Minuten für die Aufgabe und die Gegenprobe ein.",
     "sampleAccess": "Fiktive Eingaben, Musterlösung und Gegenprobe sind direkt auf dieser Seite lesbar.",
     "url": "#mitmachbeispiel"
+  },
+  "ki-release-kommunikation-aus-git-wird-ein-anderungsblatt": {
+    "result": "Der CSV-Download ist im Desktop-Browser getestet. Der Dunkelmodus wurde zurückgenommen, für Android fehlt der Testbeleg.",
+    "tools": "Die drei Aussagen prüfst du im Browser. Für den Nachbau brauchst du Git und Python 3, für eigene KI-Entwürfe einen ChatGPT-Zugang.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Vergleich von Entwurf, Versionsstand und Testbericht ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Drei Aussagen zum CSV-Export und zur neuen Version prüfen"
+  },
+  "chatgpt-fur-umfragen-offene-antworten-sauber-codieren": {
+    "result": "Zeit und Beispiele kommen jeweils in zwei von vier Antworten vor. U3 zählt für beide Themen, U4 für keines.",
+    "tools": "Für die vier Antworten reicht der Browser. Für eigene Durchläufe nutzt du einen Texteditor und ChatGPT, für die optionale Kontrolle Python ab 3.10.",
+    "time": "Plane etwa 10 bis 15 Minuten für das Zuordnen und Nachzählen der vier Antworten ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Vier Umfrageantworten zwei Themen zuordnen"
+  },
+  "ki-produktdaten-shoptexte-und-produktversprechen-belegen": {
+    "result": "Laut Datenblatt R2 trägt Variante B 8 kg. Für die Spülmaschinenfestigkeit fehlt ein Beleg.",
+    "tools": "Den Entwurf prüfst du im Browser. Für eigene Texte brauchst du einen Texteditor und ChatGPT. Python ab 3.10 ist optional.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Abgleich von Traglast und Pflegehinweis ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Zwei Produktversprechen für Variante B prüfen"
+  },
+  "mit-lokaler-ki-flachen-in-fotos-messen": {
+    "result": "100 mm² auf 400 Pixel ergeben 0,25 mm² je Pixel. Die 120 Objektpixel entsprechen 30 mm² und liegen damit 2 mm² unter dem Kontrollwert.",
+    "tools": "Die Rechnung kannst du im Browser nachvollziehen. Für eigene Bildmessungen brauchst du Python, NumPy und Pillow.",
+    "time": "Plane etwa 10 bis 15 Minuten für die Flächenrechnung mit 120 und 128 Pixeln ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Die Fläche einer Bildmaske nachrechnen"
+  },
+  "mit-codex-eine-wcag-konforme-epub-ausgabe-prufen": {
+    "result": "Der Link zur Aufgabe muss auf kap1.xhtml#aufgabe zeigen. Der Ergebnisgrafik in Kapitel 2 fehlt weiterhin ein beschreibender Alternativtext.",
+    "tools": "Beide Befunde prüfst du im Browser. Für den Nachbau sind HTML-Grundlagen, ein EPUB-Reader, Java, EPUBCheck, Ace, Python und Codex vorgesehen.",
+    "time": "Plane etwa 10 bis 15 Minuten für die Prüfung von Sprungziel und Grafik ein.",
+    "url": "#mitmachbeispiel",
+    "label": "EPUB-Verweis und Alternativtext prüfen"
+  },
+  "ein-ki-audiomodell-fur-die-gerauschprufung-einsetzen": {
+    "result": "Bei einer Schwelle von 0,75 markierst du nur F2 mit 0,87. Sinkt F2 auf 0,74, bleibt kein Fenster markiert.",
+    "tools": "Die drei Messwerte prüfst du im Browser. Für einen eigenen Modelllauf brauchst du Python und das YAMNet-Modell aus der Kursanleitung.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Schwellenvergleich und die Wiederholung mit geändertem Wert ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Drei Audiofenster auf Auffälligkeiten prüfen"
+  },
+  "n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen": {
+    "result": "Nur R2 fehlt. Nach der gezielten Wiederholung stehen drei eindeutige Einträge im Ziel. Ein geändertes R3 bleibt zur Klärung offen.",
+    "tools": "Die Auftragsschlüssel vergleichst du im Browser. Für den Wiederanlauf im Testsystem brauchst du eine lokale n8n-Instanz und Python 3.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Bestandsabgleich und den Konfliktfall R3 ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Den fehlenden Auftrag im n8n-Stapel finden"
+  },
+  "ki-modelle-lokal-mit-mlflow-verwalten": {
+    "result": "Der Alias bleibt bei V1. V2 erreicht 90 % Recall, verfehlt aber mit 80 % Präzision den Mindestwert von 85 %.",
+    "tools": "Die Kennzahlen vergleichst du im Browser. Für das lokale Modellregister brauchst du Python 3.12, MLflow und grundlegende Terminalkenntnisse.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Vergleich beider Modelle mit den Mindestwerten ein.",
+    "url": "#mitmachbeispiel",
+    "label": "V1 und V2 auf ihre Freigabe prüfen"
+  },
+  "comfyui-reproduzierbare-produktbilder-mit-vorlagen": {
+    "result": "A lässt alle Produktpixel unverändert. Bei B haben sich acht Pixel am Logo geändert. Die Maske braucht eine Korrektur.",
+    "tools": "Die Pixelzahlen vergleichst du im Browser. Für eigene Bilder brauchst du ComfyUI und das im Kurs verlinkte lokale Modell.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Maskenvergleich vor und nach der Korrektur ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Zwei Produktbilder auf Veränderungen am Logo prüfen"
+  },
+  "ki-bildnachweise-mit-c2pa-lesen-und-prufen": {
+    "result": "Bei A sind Signatur und Dateibindung gültig. Bei B ist die Bindung ungültig, bei C fehlt der Nachweis. Die Bildaussage bleibt jeweils zu prüfen.",
+    "tools": "Die drei Befunde liest du im Browser. Eigene Prüfungen erfordern Python 3.12 und die Kommandozeile. Die Übungsdateien lädst du einmal online.",
+    "time": "Plane etwa 10 bis 15 Minuten für die Einordnung der drei Bildnachweise ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Drei C2PA-Befunde unterscheiden"
+  },
+  "trainiere-mit-hugging-face-einen-kleinen-bildklassifizierer": {
+    "result": "Drei von vier Bildern sind richtig zugeordnet. Bei P2 meldet das Modell Karton für ein Holzbild. Das ergibt 75 % Treffer in dieser Probe.",
+    "tools": "Die Vorhersagen vergleichst du im Browser. Zum Trainieren brauchst du Python 3.12, Grundlagen der Kommandozeile und Internet für den ersten Download.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Abgleich der vier Bilder und die Trefferquote ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Holz und Karton in vier Vorhersagen abgleichen"
+  },
+  "spring-ai-lokal-eine-robuste-java-app-anbinden": {
+    "result": "A liefert belegten Text. B bleibt trotz Erfolgsmeldung leer und braucht eine Rückfrage. Bei C ist das Zeitlimit überschritten.",
+    "tools": "Die Fälle liest du im Browser. Zum Nachbauen brauchst du Java 21, Maven und Ollama sowie Python 3 für die Fehlertests.",
+    "time": "Plane etwa 10 bis 15 Minuten für die Zuordnung der drei Antworten und die Gegenprobe ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Leere Modellantwort und Zeitüberschreitung unterscheiden"
+  },
+  "ki-fur-scan-pdfs-lesereihenfolge-und-tabellen-retten": {
+    "result": "Auf die Anfrage folgt die Antwort, dann die Tabelle. Die zweite Kennung lautet R-19. Mit R-18 ergeben sich 2 + 5 = 7 Stück.",
+    "tools": "Die Abschrift vergleichst du im Browser. Für eigene Scans brauchst du Node.js, Python 3, ein PDF-Rasterwerkzeug und das einmalig geladene Modell.",
+    "time": "Plane etwa 10 bis 15 Minuten für die Prüfung von Leserichtung, Kennungen und Mengen ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Vertauschte Spalten und eine falsche Kennung finden"
+  },
+  "qdrant-fur-katalogsuche-trefferqualitat-messen": {
+    "result": "Lauf 1 findet mit A einen von zwei relevanten Artikeln. Lauf 2 findet C und A. Damit steigt die Trefferquote in den ersten zwei Positionen von 50 % auf 100 %.",
+    "tools": "Die Treffer zählst du im Browser. Zum Nachbauen brauchst du Python, JSON-Grundkenntnisse, den lokalen Qdrant-Client und einen einmaligen Modelldownload.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Vergleich der beiden Trefferlisten und der geänderten Rangfolge ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Zwei Suchläufe an den Solltreffern A und C messen"
+  },
+  "lokale-ki-schreibt-untertitel-fur-deutsche-videos": {
+    "result": "Ab Sekunde 3 muss der Untertitel „Beginn um zehn Uhr.“ lauten. Startet er schon bei 2,5 Sekunden, überlappt er den ersten um eine halbe Sekunde.",
+    "tools": "Für den Text- und Zeitvergleich reicht der Browser. Eigene Untertitel erstellst du mit Whisper.cpp und einem Sprachmodell auf PC oder Mac. Python ab 3.10 ist optional.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Textvergleich und die Kontrolle der Zeitmarken ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Uhrzeit und Einblendung zweier Untertitel prüfen"
+  },
+  "mit-codex-eine-excel-formelprufung-bauen": {
+    "result": "In Zeile 2 ergibt 5 × 2 den Sollwert 10. Das Blatt zeigt 15. Nur diese Zeile liegt um 5 zu hoch.",
+    "tools": "Die drei Zeilen rechnest du im Browser nach. Für den Nachbau nutzt du Excel oder eine XLSX-kompatible Anwendung und für eigene KI-Läufe Codex. Python ab 3.10 ist optional.",
+    "time": "Plane etwa 10 bis 15 Minuten für die Kontrollrechnung und eine geänderte Menge ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Die falsche Excel-Formel in drei Zeilen finden"
+  },
+  "llm-anwendungen-mit-opentelemetry-messen": {
+    "result": "T-01 mit 320 ms und T-02 mit 710 ms bleiben unter 800 ms. T-03 bricht nach 1.500 ms ab und zählt gesondert als Timeout.",
+    "tools": "Die drei Laufzeiten prüfst du im Browser. Zum Nachbauen brauchst du Node.js, ein lokales Ollama-Modell und Grundlagen in JavaScript und Terminalbedienung.",
+    "time": "Plane etwa 10 bis 15 Minuten für die Trennung von erfolgreichen Aufrufen und Zeitüberschreitungen ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Drei Modellaufrufe am Zeitbudget messen"
+  },
+  "mit-chatgpt-anfragen-sortieren-und-fehlzuordnungen-messen": {
+    "result": "Drei von vier Zuordnungen stimmen. B fragt nach dem Bestand vorhandener Kartons. D bleibt zur manuellen Prüfung.",
+    "tools": "Die vier Antworten prüfst du im Browser. Für eigene Modellläufe brauchst du ChatGPT. Die optionale Auswertung nutzt Python ab 3.9.",
+    "time": "Plane etwa 10 bis 15 Minuten für das Sortieren der vier Anfragen und die Berechnung der Trefferquote ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Die falsch zugeordnete Anfrage finden"
+  },
+  "mit-codex-einen-kalender-konfliktprufer-bauen": {
+    "result": "In Raum R1 überschneidet sich C mit A und B jeweils zehn Minuten. A und B schließen direkt aneinander an. D liegt in Raum R2.",
+    "tools": "Die Termine vergleichst du im Browser. Für den lokalen Prüfer brauchst du Python ab 3.11, für eigene KI-Läufe die Codex-CLI mit eingerichtetem Zugang.",
+    "time": "Plane etwa 10 bis 15 Minuten für den Raumvergleich und die Verschiebung von Termin C ein.",
+    "url": "#mitmachbeispiel",
+    "label": "Zwei Überschneidungen im Raumkalender berechnen"
   }
 }

@@ -1,0 +1,70 @@
+{
+  "notebooklm-quellen-pruefen": [
+    ["chatgpt-notebooklm-quellen-vergleich", "Prüfe mit ChatGPT und NotebookLM, wie viele Plätze bestätigt sind"],
+    ["ki-dokumentversionen-pruefen", "Finde heraus, für welche Räume die neue Anweisung gilt"]
+  ],
+  "codex-python-mit-tests": [
+    ["json-chatgpt-datentypen-pruefen", "Prüfe Stückzahlen und Datentypen in vier JSON-Antworten"],
+    ["codex-regressionstest-python-unittest", "Schreibe mit Codex einen Test für stornierte Buchungen"]
+  ],
+  "datenlisten-mit-chatgpt-abgleichen": [
+    ["excel-csv-sqlite-dubletten-fehlende-ids", "Finde doppelte und fehlende IDs in Excel und SQLite"],
+    ["pdf-bericht-csv-nachrechnen", "Rechne nach, wie eine Dublette den PDF-Bericht verfälscht"]
+  ],
+  "chatgpt-antworten-mit-gegenproben-pruefen": [
+    ["json-chatgpt-datentypen-pruefen", "Entdecke die falsche Stückzahl in einer gültigen JSON-Ausgabe"],
+    ["ki-pilot-zeit-qualitaet-auswerten", "Werte Zeitgewinn und Fehler im KI-Pilotversuch getrennt aus"]
+  ],
+  "codex-regressionstest-python-unittest": [
+    ["bestehendes-python-projekt-pruefen", "Teste die Datumsgrenze in einem Python-Monatsbericht"],
+    ["codex-python-mit-tests", "Baue einen CSV-Prüfer und teste ihn mit sechs Belegen"]
+  ],
+  "ollama-dokumente-lokal-quellen-version-pruefen": [
+    ["ki-dokumentversionen-pruefen", "Kläre, wo die ältere Anweisung noch gilt"],
+    ["ollama-lokal-dokumente-lernen", "Teste Ollama mit einem Entwurf als einziger Quelle"]
+  ],
+  "chatgpt-notebooklm-quellen-vergleich": [
+    ["chatgpt-notebooklm-lokale-suche-vergleichen", "Vergleiche beide Werkzeuge mit einer lokalen Suche"],
+    ["notebooklm-quellen-pruefen", "Belege einen Raumwechsel mit vier Quellen in NotebookLM"]
+  ],
+  "chatgpt-im-buero-lernen": [
+    ["wissensuebergabe-chatgpt-belege", "Erstelle aus drei Sitzungsnotizen eine Übergabe"],
+    ["chatgpt-antworten-mit-gegenproben-pruefen", "Teste, wie ChatGPT mit einer fehlenden Zahl umgeht"]
+  ],
+  "ki-dokumentversionen-pruefen": [
+    ["ollama-dokumente-lokal-quellen-version-pruefen", "Prüfe mit Ollama, welche Frist am Stichtag gilt"],
+    ["notebooklm-quellen-pruefen", "Unterscheide in NotebookLM Raumanfrage und Bestätigung"]
+  ],
+  "excel-csv-sqlite-dubletten-fehlende-ids": [
+    ["datenlisten-mit-chatgpt-abgleichen", "Gleiche Artikelnummern und Mengen mit ChatGPT ab"],
+    ["pdf-bericht-csv-nachrechnen", "Spüre den doppelt gezählten Beleg im Monatsbericht auf"]
+  ],
+  "pdf-bericht-csv-nachrechnen": [
+    ["excel-csv-sqlite-dubletten-fehlende-ids", "Finde die fehlende ID trotz korrekter Zeilenzahl"],
+    ["bestehendes-python-projekt-pruefen", "Teste, ob der Bericht den ersten Tag des Monats erfasst"]
+  ],
+  "wissensuebergabe-chatgpt-belege": [
+    ["chatgpt-im-buero-lernen", "Formuliere eine Terminänderung mit ChatGPT"],
+    ["notebooklm-quellen-pruefen", "Prüfe in NotebookLM, ob der neue Raum bestätigt ist"]
+  ],
+  "ollama-lokal-dokumente-lernen": [
+    ["ollama-dokumente-lokal-quellen-version-pruefen", "Ändere Ort und Stichtag und prüfe die Frist erneut"],
+    ["chatgpt-notebooklm-lokale-suche-vergleichen", "Vergleiche lokale Suche, ChatGPT und NotebookLM an denselben Texten"]
+  ],
+  "chatgpt-notebooklm-lokale-suche-vergleichen": [
+    ["chatgpt-notebooklm-quellen-vergleich", "Bewerte die Quellenbelege von ChatGPT und NotebookLM"],
+    ["ollama-lokal-dokumente-lernen", "Gleiche eine Frist aus einer Ollama-Antwort mit dem Original ab"]
+  ],
+  "json-chatgpt-datentypen-pruefen": [
+    ["codex-python-mit-tests", "Fange ungültige Mengen beim CSV-Import mit Python ab"],
+    ["chatgpt-antworten-mit-gegenproben-pruefen", "Prüfe, ob ChatGPT trotz fehlender Angabe eine Summe nennt"]
+  ],
+  "bestehendes-python-projekt-pruefen": [
+    ["codex-regressionstest-python-unittest", "Prüfe die Korrektur eines Stornofehlers mit drei Python-Tests"],
+    ["pdf-bericht-csv-nachrechnen", "Vergleiche die Summe im PDF mit den CSV-Belegen"]
+  ],
+  "ki-pilot-zeit-qualitaet-auswerten": [
+    ["chatgpt-antworten-mit-gegenproben-pruefen", "Teste zwei Prompts mit denselben drei Prüffragen"],
+    ["chatgpt-notebooklm-lokale-suche-vergleichen", "Bewerte drei Suchwege mit denselben Kriterien"]
+  ]
+}
