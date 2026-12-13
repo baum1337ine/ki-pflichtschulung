@@ -1,0 +1,32 @@
+<div class="tool-main">
+<div class="tool-top"><span class="logo">Wiederanlauf üben</span><span class="tag">n8n &nbsp; / &nbsp; 3 Minuten &nbsp; / &nbsp; Ohne Anmeldung</span></div>
+<div class="eyebrow">Deine Entscheidung nach einem Abbruch</div>
+<h1>n8n nach einem Abbruch neu starten</h1>
+<p class="ex">Ein n8n-Ablauf überträgt die Plätze für vier Workshops in eine Anmeldeliste. Dann bricht die Verbindung ab. Das Zielsystem bestätigt dir seinen vollständigen, aktuellen Stand. Bis zur Klärung schreibt niemand sonst in die Liste.</p>
+<p>Jede Kennung darf genau einmal vorkommen. Gleiche die Plätze im Auftrag mit der Liste ab. Übertrage fehlende Aufträge, überspringe identische Einträge und halte Abweichungen zur Klärung an.</p>
+<form id="form" autocomplete="off">
+<div class="head"><strong>Werkstatt West · Anmeldeliste</strong><span id="round">Runde 1 von 2</span></div>
+<div id="rows"></div>
+<div class="bar"><div role="status" aria-live="polite" class="result" id="res"></div><div class="actions"><button type="submit" class="primary" id="check">Entscheidung prüfen</button><button type="button" id="restart">Neu starten</button></div></div>
+</form>
+<noscript>Für die interaktive Prüfung bitte JavaScript im Browser aktivieren. Die vier Entscheidungen stehen unten unter „Vier Aufträge mit Lösung zum Nachlesen“.</noscript>
+<section id="finish" class="last" hidden><h2>Die Wiederholung fügt nichts mehr hinzu.</h2><p>Der fehlende Eintrag ist da. Die abweichende Zahl bleibt zur Klärung offen. Genau deshalb muss sich die nächste Entscheidung am tatsächlichen Zielbestand orientieren. Dieselbe Eingabe hat nach dem erfolgreichen Schreiben eine andere Ausgangslage.</p></section>
+<section id="ablauf">
+<h2>Wie wiederhole ich eine fehlgeschlagene n8n-Ausführung?</h2>
+<ol>
+<li><strong>Den letzten Schreibvorgang suchen.</strong> Öffne in n8n die Ausführungen des Workflows und wähle den fehlgeschlagenen Lauf. Notiere die Kennung des Datensatzes, die angeforderte Menge und die letzte eindeutige Bestätigung.</li>
+<li><strong>Die Gegenseite fragen.</strong> Prüfe direkt im Zielsystem, welche Kennungen mit welchen Werten vorliegen. Bei einer Zeitüberschreitung kann eine Speicherung erfolgreich gewesen sein. Ist der Bestand unvollständig, warte auf einen belastbaren Abgleich.</li>
+<li><strong>Die Wiederholung eingrenzen.</strong> Der unveränderte Ablauf kann bereits erledigte Schritte erneut ausführen. Prüfe an einer Kopie mit Testdaten, ob er passende Einträge überspringt und abweichende Werte anhält. Für einen korrigierten Ablauf wählst du in n8n die aktuell gespeicherte Fassung. Wenn du den alten Ablauf reproduzieren möchtest, steht die ursprüngliche Fassung zur Wahl. Beide Optionen verwenden die früheren Eingabedaten.</li>
+<li><strong>Erneut vergleichen.</strong> Kontrolliere pro Kennung die Anzahl der Zielzeilen und die gespeicherten Werte. Bei einem zweiten identischen Durchlauf darf keine neue Zeile entstehen.</li>
+</ol>
+<details><summary>Vier Aufträge mit Lösung zum Nachlesen</summary>
+<p>Bei W-71 stimmen 12 Plätze überein, bei W-74 sind es 9. W-72 fehlt und darf einmal mit 8 Plätzen ergänzt werden. W-73 bleibt offen, weil der Auftrag 15 und die Liste 13 Plätze ausweist. Nach der Ergänzung darf auch W-72 übersprungen werden.</p></details>
+</section><details><summary>Warum reicht das Entfernen von Duplikaten allein nicht?</summary>
+<p>Der <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.removeduplicates/" rel="noreferrer">n8n-Schritt Remove Duplicates</a> kann eingehende Daten mit früher gesehenen Werten vergleichen. Daraus geht noch nicht hervor, welche Zeilen in der Anmeldeliste angekommen sind.</p>
+<p>Bei einem Fehler kann die Gegenstelle die Änderung bereits gespeichert haben. Ein Neustart mit den früheren Eingaben allein beantwortet diese Frage nicht. Prüfe die fachliche Kennung, die erwarteten Werte und eine Bestätigung aus dem Zielsystem.</p>
+<p>Bei parallelen Abläufen können zwei Prüfungen dieselbe Lücke finden. Im echten System brauchst du dann zusätzlich eine verbindliche Eindeutigkeitsregel am Ziel oder einen Schreibvorgang, der bei gleicher Kennung gefahrlos wiederholt werden kann. Ist das Ziel nicht erreichbar oder unvollständig, halte die Übertragung an.</p>
+<p><a href="https://docs.n8n.io/workflows/executions/single-workflow-executions/" rel="noreferrer">n8n-Dokumentation zu Ausführungen und Wiederholungen</a></p></details>
+<div class="end"><button id="csv" type="button">Übungsdaten als CSV</button><small>Fiktive Daten · Download enthält die erste Runde</small></div>
+<section class="last"><h2>Willst du den Wiederanlauf selbst in n8n testen?</h2><p>Im Kurs prüfst du einen abgebrochenen Lauf in einer lokalen Testumgebung. Auf der Kursseite gibt es einen zweiten Übungsfall mit Musterlösung.</p><p><a href="/kurse/n8n-im-betrieb-fehlgeschlagene-laufe-wiederherstellen/#mitmachbeispiel" rel="noreferrer">Zum zweiten Fall und zum Kurs von Dominik Schuller</a></p></section>
+<div class="tool-note">Diese eigenständige Lernsimulation läuft lokal im Browser. Sie stellt keine Verbindung zu n8n oder einem Zielsystem her. Erst wenn du einen Link öffnest, verlässt du die Übung.</div>
+</div>

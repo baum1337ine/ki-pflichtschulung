@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo
 
+from lernangebote import BROWSER_TOOLS, extra_practice, render_browser_tools
 from belegabgleich import BELEG_TOOL, COURSE as BELEG_COURSE, render_beleg_tool
 from covers import source_course_id
 from excel_package import CSV_FILES, PACKAGE, POWER_QUERY, XLOOKUP, make_downloads, split_csv
@@ -359,7 +360,7 @@ def navigation_links(path):
     section = path
     if path.startswith("/vorschauen/"):
         section = "/kurse/"
-    elif path.startswith(("/videos/", PRACTICE, LEARNING)) or path in (GLOSSARY, EDITORIAL, CSV_TOOL, BELEG_TOOL, MATERIALS):
+    elif path.startswith(("/videos/", PRACTICE, LEARNING)) or path in BROWSER_TOOLS or path in (GLOSSARY, EDITORIAL, CSV_TOOL, BELEG_TOOL, MATERIALS):
         section = "/artikel/"
     elif path in ("/ai-act-fristen/", "/selbsttest/"):
         section = "/artikel/"
@@ -1670,7 +1671,8 @@ def render_practice_index(cases, courses, topics):
       <h1>{title}</h1><p>Übe ohne Anmeldung mit Beispieldaten und vergleiche dein Ergebnis mit der Musterlösung.</p>
       <nav class="hero-links" aria-label="Übungen und Material"><a href="#praxisfaelle">Zu den {len(cases)} Praxisfällen</a>
         <a href="{MATERIALS}">Arbeitsblätter herunterladen</a>
-        <a href="{BELEG_TOOL}">Rechnungsprüfung üben</a></nav></div></section>
+        <a href="{BELEG_TOOL}">Rechnungsprüfung üben</a>
+        <a href="#weitere-werkzeuge">n8n und Projektübergabe</a></nav></div></section>
     <section class="wrap section practice-index" aria-label="Praxisfälle">
       <form class="filters practice-filters" id="praxis-filter" role="search" aria-label="Arbeitsproben filtern" hidden>
         <div><label for="praxis-aufgabe">Aufgabe suchen</label><input id="praxis-aufgabe" name="aufgabe" type="search" maxlength="160" placeholder="z. B. Excel-Listen oder Quellen"></div>
@@ -1680,6 +1682,13 @@ def render_practice_index(cases, courses, topics):
       </form>
       <section class="practice-cases" id="praxisfaelle">
         <h2>Mit einem Praxisfall starten</h2>{cards}
+      </section>
+      <section aria-labelledby="weitere-werkzeuge">
+        <h2 id="weitere-werkzeuge">Mit einem kostenlosen Werkzeug weiterarbeiten</h2>
+        <ul class="text-links">
+          <li><a href="/werkzeuge/projektuebergabe/">Projektübergabe mit Belegen erstellen und als Text speichern</a></li>
+          <li><a href="/werkzeuge/n8n-wiederanlauf/">n8n nach einem Abbruch ohne Doppelungen neu starten</a></li>
+        </ul>
       </section>
       <p class="result-count" id="praxis-anzahl" role="status">{len(courses)} Arbeitsproben</p>
       <div class="practice-library" id="praxis-aufgaben">{"".join(groups)}</div>
@@ -2528,6 +2537,7 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
           <p>Bestellung und Rechnung ergeben je 220 Euro. Prüfe vier Positionen einzeln und speichere deine Differenzliste.</p>
           <a class="action-link" href="{BELEG_TOOL}">Drei-Wege-Abgleich im Browser starten</a>
         </section>"""
+    practice_example += extra_practice(int(course["id"]))
     body = f"""    <section class="page-hero course-hero">
       <div class="wrap">
         {breadcrumb(ancestors, course["title"])}
@@ -3421,6 +3431,7 @@ def generate(courses, topics, portrait):
         "praxis/index.html": render_practice_index(cases, courses, topics),
         "vorschauen/index.html": render_video_index(courses, topics, demos, article_videos),
         CSV_TOOL.lstrip("/") + "index.html": render_csv_tool(),
+        **render_browser_tools(page, breadcrumb, crumb_data, ORIGIN),
         **render_beleg_tool(page, breadcrumb, crumb_data, ORIGIN),
         COMPETENCE_PLAN.lstrip("/") + "index.html": render_competence_plan(by_slug[FEATURED[-1]]),
         MATERIALS.lstrip("/") + "index.html": render_materials(guides),
@@ -3544,6 +3555,8 @@ def generate(courses, topics, portrait):
     practice_updated = max(PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,
                            newest, *practice_dates.values())
     urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{practice_updated}</lastmod></url>")
+    for tool in BROWSER_TOOLS:
+        urls.append(f"  <url><loc>{ORIGIN}{tool}</loc><lastmod>2026-12-13</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{BELEG_TOOL}</loc><lastmod>{RESOURCE_LINKS_UPDATED}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{CSV_TOOL}</loc><lastmod>{CSV_TOOL_UPDATED}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
@@ -3589,6 +3602,7 @@ def generate(courses, topics, portrait):
         f"- [Freie KI-Übungen und Lernwege]({ORIGIN}{LEARNING}): Aufgaben, Musterlösungen und Kursfolgen.",
         f"- [Arbeitsproben zu allen Kursen]({ORIGIN}{PRACTICE}): Nach Aufgabe, Werkzeug und Niveau filterbare Übungen mit Testdaten und Musterlösungen.",
         f"- [KI-Unterrichtsmaterial]({ORIGIN}{MATERIALS}): Vier Aufgaben mit Testdaten, Lösungen und Vorlagen.",
+        *(f"- [{label}]({ORIGIN}{path}): {description}" for path, (label, description) in BROWSER_TOOLS.items()),
         f"- [Drei-Wege-Abgleich für Rechnungen]({ORIGIN}{BELEG_TOOL}): Übe mit Bestellung, Wareneingang und Rechnung. Mit CSV, Lösung und Gegenprobe.",
         f"- [CSV-Dateien im Browser abgleichen]({ORIGIN}{CSV_TOOL}): Lokaler Vergleich nach Schlüsseln und Mengen.",
         f"- [KI-Kompetenzplan]({ORIGIN}{COMPETENCE_PLAN}): Bearbeitbare Word-Vorlage mit ausgefülltem Beispiel.",

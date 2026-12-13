@@ -4,8 +4,32 @@
   <title>Neue KI-Kurse bei KI-Pflichtschulung</title>
   <link rel="self" href="https://ki-pflichtschulung.online/kurse.atom"/>
   <link href="https://ki-pflichtschulung.online/kurse/neu/"/>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-13T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/</id>
+    <title>dbt und DuckDB – SQL-Modelle für verlässliche Berichte</title>
+    <link href="https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/"/>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Finde mit dbt und DuckDB heraus, warum ein SQL-Join den Umsatz erhöht. Prüfe Schlüssel, verspätete Korrekturen und die Zuordnung bis zur einzelnen Lieferung.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/spring-boot-mit-java-webdienste-bauen-und-migrieren/</id>
+    <title>Spring Boot 3 auf 4 migrieren – REST-APIs mit Java testen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/spring-boot-mit-java-webdienste-bauen-und-migrieren/"/>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Migriere einen Java-Dienst von Spring Boot 3.5 auf 4. Vergleiche REST-Antworten und gespeicherte Reservierungen vor dem Wechsel und probe den Rückweg.</summary>
+  </entry>
+  <entry>
+    <id>https://ki-pflichtschulung.online/kurse/apache-kafka-mit-python-datenstrome-bauen-und-prufen/</id>
+    <title>Apache Kafka mit Python – Ausfälle und Neustarts testen</title>
+    <link href="https://ki-pflichtschulung.online/kurse/apache-kafka-mit-python-datenstrome-bauen-und-prufen/"/>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary>Teste mit Apache Kafka und Python, was nach dem Neustart doppelt ankommt. Prüfe den Versandbericht mit Ereignis-ID, Offset und einem unabhängigen Sollstand.</summary>
+  </entry>
   <entry>
     <id>https://ki-pflichtschulung.online/kurse/softwarearchitektur-mit-python-ki-dienste-bauen/</id>
     <title>Softwarearchitektur mit Python: KI-Dienste bauen</title>
@@ -301,29 +325,5 @@
     <published>2026-12-09T00:00:00Z</published>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>Stelle eine SQLite-Sicherung getrennt wieder her und prüfe Dateiprüfsumme, Beziehungen und fachliche Sollwerte.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/codex-software-stucklisten-aus-abhangigkeiten-bauen/</id>
-    <title>Codex – Software-Stücklisten aus Abhängigkeiten bauen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/codex-software-stucklisten-aus-abhangigkeiten-bauen/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Erzeuge eine Software-Stückliste aus tatsächlich aufgelösten npm-Abhängigkeiten und vergleiche sie mit dem Produktivgraphen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen/</id>
-    <title>LangGraph – KI-Rollen parallel ausführen und abgleichen</title>
-    <link href="https://ki-pflichtschulung.online/kurse/langgraph-ki-rollen-parallel-ausfuhren-und-abgleichen/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Führe zwei Rollen parallel aus und prüfe, wann ihre Ergebnisse eine Entscheidung erlauben oder zur Klärung führen.</summary>
-  </entry>
-  <entry>
-    <id>https://ki-pflichtschulung.online/kurse/codex-unzuverlassige-browsertests-eingrenzen-und-beheben/</id>
-    <title>Codex – unzuverlässige Browsertests eingrenzen und beheben</title>
-    <link href="https://ki-pflichtschulung.online/kurse/codex-unzuverlassige-browsertests-eingrenzen-und-beheben/"/>
-    <published>2026-12-09T00:00:00Z</published>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>Reproduziere wechselnde Testbefunde mit kontrollierten Antwortzeiten und prüfe den sichtbaren Zustand statt eines festen Messzeitpunkts.</summary>
   </entry>
 </feed>
