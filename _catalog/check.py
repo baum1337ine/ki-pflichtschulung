@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 
 from build import (
     CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX, COURSE_FEED,
-    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, MATERIALS, MATERIAL_UPDATED, RESOURCE_LINKS_UPDATED,
+    EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, MATERIALS, MATERIAL_UPDATED, RESOURCE_UPDATED,
     NEW_COURSES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT, VIDEO_SITEMAP_PATH,
     article_video_path, course_booking_positions, course_path, demo_path, generate,
     guide_package_updated, learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
@@ -23,6 +23,7 @@ from build import (
 )
 from practice_checks import check_area_material, check_bank_material, check_practice_material
 from crawl_checks import CRAWLERS, NOINDEX_ROUTES, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
+from lernmaterial import LESSONS, PATH, PHYSICS, STUDY, STUDY_PUBLISHED, TOOLS
 
 IMAGE_NAMESPACE = {"image": "http://www.google.com/schemas/sitemap-image/1.1"}
 
@@ -309,6 +310,26 @@ def check_portal_paths(pages, courses, topics):
         assert all(option["question"].strip() and option["answer"].strip() for option in quiz["choices"])
 
 
+def check_resource_dates(catalog, baseline, expected):
+    """Exercise the real generator in memory. No simulated date is written to disk."""
+    for changed in (TOOLS, STUDY):
+        stamp = (date.fromisoformat(baseline[ORIGIN + changed]) + timedelta(days=1)).isoformat()
+        result = generate(*catalog, resource_dates={**RESOURCE_UPDATED, changed: stamp})
+        dates = {url: entry.findtext("s:lastmod", namespaces=SITEMAP)
+                 for url, entry in sitemap_entries(result["sitemap.xml"]).items()}
+        assert dates == {**baseline, ORIGIN + changed: stamp}, f"Fremde Sitemap-Daten verändert durch {changed}"
+        differences = {name for name in result.keys() | expected.keys() if result.get(name) != expected.get(name)}
+        assert differences == {"sitemap.xml", changed[1:] + "index.html"}, (changed, differences)
+        for route in (TOOLS, STUDY, PATH, PHYSICS):
+            page = Page()
+            page.feed(result[route[1:] + "index.html"])
+            item, = (record for record in page.structured_data if record.get("url") == ORIGIN + route
+                     and "dateModified" in record)
+            assert item["dateModified"] == dates[ORIGIN + route], f"JSON-LD weicht von Sitemap ab: {route}"
+            if route == STUDY:
+                assert item["datePublished"] == STUDY_PUBLISHED <= item["dateModified"], route
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", help="Git-Referenz zur Prüfung bestehender Kursadressen")
@@ -437,7 +458,7 @@ def main():
     assert all(video_descriptions) and len(set(video_descriptions)) == len(video_descriptions), "Mehrdeutige Video-Beschreibungen"
     # Offline regression check. The models are never invoked in CI.
     subprocess.run([sys.executable, "-B", str(ROOT / "assets/studien/v1/befund.py")], check=True)
-    from lernmaterial import PATH, TOOLS, STUDY, PHYSICS, LESSONS
+    check_resource_dates((courses, topics, portrait), lastmod_by_url, expected)
     assert len({lesson[0] for lesson in LESSONS}) == 20
     assert all(lesson[0] in pages[PATH].ids for lesson in LESSONS)
     for route in (PATH, TOOLS, STUDY, PHYSICS):
@@ -496,7 +517,7 @@ def main():
         "Die Praxisübersicht ist älter datiert als ein verlinkter Praxisfall."
     )
     package_dates = [guide_package_updated(guide) for guide in read_json("guides.json") if guide.get("package")]
-    assert lastmod_by_url[ORIGIN + MATERIALS] == max([MATERIAL_UPDATED, RESOURCE_LINKS_UPDATED, *package_dates]), (
+    assert lastmod_by_url[ORIGIN + MATERIALS] == max([MATERIAL_UPDATED, RESOURCE_UPDATED[MATERIALS], *package_dates]), (
         "Das Änderungsdatum der Materialübersicht weicht von ihren Übungspaketen ab."
     )
     practice_copy = {item["url"]: (item["headline"], item["description"])
