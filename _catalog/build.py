@@ -61,13 +61,11 @@ EXCEL_PRACTICE = "excel-listen-fuehrende-nullen-abgleichen"
 EXCEL_PRACTICE_PATH = PRACTICE + EXCEL_PRACTICE + "/"
 EXCEL_COURSE = "mit-chatgpt-zwei-datenlisten-abgleichen"
 CSV_TOOL = "/werkzeuge/csv-abgleich/"
-CSV_TOOL_UPDATED = material.UPDATED
 COMPETENCE_PLAN = "/artikel/ki-kompetenzplan/"
 COMPETENCE_DOCUMENT = "/assets/uebungen/KI-Kompetenzplan-Vorlage-und-Beispiel.docx"
 MATERIALS = "/unterrichtsmaterial/"
 MATERIAL_DOWNLOAD = "/assets/uebungen/KI-Unterrichtsmaterial.zip"
 MATERIAL_UPDATED = "2026-12-03"
-RESOURCE_LINKS_UPDATED = material.UPDATED
 MATERIAL_ITEMS = (
     ("excel", "Zwei Excel-Listen abgleichen",
      "Führende Nullen erhalten, Mehrfachtreffer erkennen und die fehlenden Positionen in beiden Listen prüfen.",
@@ -91,6 +89,24 @@ MATERIAL_USAGE = (
 )
 GLOSSARY = "/pruefbegriffe/"
 EDITORIAL = "/redaktion/"
+# Only advance the pages whose content changed. Package and publication dates are independent.
+RESOURCE_UPDATED = {
+    material.STUDY: "2026-12-14",
+    material.TOOLS: "2026-12-14",
+    material.PATH: "2026-12-14",
+    material.PHYSICS: "2026-12-14",
+    rechenwerkstatt.PATH: "2026-12-14",
+    prueflabor.PATH: "2026-12-14",
+    "/werkzeuge/n8n-wiederanlauf/": "2026-12-14",
+    "/werkzeuge/projektuebergabe/": "2026-12-14",
+    CSV_TOOL: "2026-12-14",
+    BELEG_TOOL: "2026-12-14",
+    GLOSSARY: "2026-12-14",
+    EDITORIAL: "2026-12-14",
+    MATERIALS: "2026-12-14",
+    PRACTICE: "2026-12-14",
+    "/artikel/": "2026-12-14",
+}
 PRACTICE_FEED = "/praxis.xml"
 PRACTICE_PUBLISHED = "2026-12-03"
 LEARNING_UPDATED = "2026-12-03"
@@ -3337,7 +3353,9 @@ def render_video_sitemap(courses, article_videos, demos):
     )
 
 
-def generate(courses, topics, portrait):
+def generate(courses, topics, portrait, *, resource_dates=None):
+    if resource_dates is None:
+        resource_dates = RESOURCE_UPDATED
     tasks = read_json("kurswahl.json")
     suggestions = read_json("suchvorschlaege.json")
     areas = read_json("arbeitsbereiche.json")
@@ -3417,6 +3435,8 @@ def generate(courses, topics, portrait):
     for start in starts:
         if case_courses.get(start["case"]) != start["course"] or start["course"] not in by_slug:
             raise ValueError(f'Kurs und Praxisfall stimmen für den Einstieg {start["label"]} nicht überein')
+    # Repeated renders with the same catalog must not accumulate links to exercises.
+    topics = {key: {**topic, "resources": list(topic["resources"])} for key, topic in topics.items()}
     for guide in guides:
         guide["chapter"] = guide_chapters.get(guide["slug"])
         guide["demo"] = demos_by_guide.get(guide["slug"])
@@ -3446,7 +3466,7 @@ def generate(courses, topics, portrait):
         "vorschauen/index.html": render_video_index(courses, topics, demos, article_videos),
         CSV_TOOL.lstrip("/") + "index.html": render_csv_tool(),
         **render_browser_tools(page, breadcrumb, crumb_data, ORIGIN),
-        **material.render(page, breadcrumb, crumb_data, ORIGIN),
+        **material.render(page, breadcrumb, crumb_data, ORIGIN, resource_dates),
         **material.schaubilder.assets(),
         rechenwerkstatt.PATH[1:] + "index.html": rechenwerkstatt.render(page, breadcrumb, crumb_data, ORIGIN),
         prueflabor.PATH[1:] + "index.html": prueflabor.render(page, breadcrumb, crumb_data, ORIGIN),
@@ -3565,23 +3585,20 @@ def generate(courses, topics, portrait):
                 for path in (LEARNING, *(learning_path(way) for way in ways)))
     urls.append(f"  <url><loc>{ORIGIN}{HELP}</loc><lastmod>{OFFER_DETAILS_UPDATED}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{COMPETENCE_PLAN}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>")
-    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{material.UPDATED}</lastmod></url>"
-                for path in (GLOSSARY, *material.TITLES, rechenwerkstatt.PATH, prueflabor.PATH))
-    urls.append(f"  <url><loc>{ORIGIN}{EDITORIAL}</loc><lastmod>{RESOURCE_LINKS_UPDATED}</lastmod></url>")
+    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{resource_dates[path]}</lastmod></url>"
+                for path in (GLOSSARY, *material.TITLES, rechenwerkstatt.PATH, prueflabor.PATH, EDITORIAL))
     package_dates = [guide_package_updated(guide) for guide in guides if guide.get("package")]
-    materials_updated = max([MATERIAL_UPDATED, RESOURCE_LINKS_UPDATED, *package_dates])
+    materials_updated = max([MATERIAL_UPDATED, resource_dates[MATERIALS], *package_dates])
     urls.append(f"  <url><loc>{ORIGIN}{MATERIALS}</loc><lastmod>{materials_updated}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{area_path(slug)}</loc><lastmod>{updated}</lastmod></url>"
                 for slug, updated in area_dates.items())
     practice_dates = {practice_path(case): case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
                       for case in cases}
-    practice_updated = max(material.UPDATED, PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,
+    practice_updated = max(resource_dates[PRACTICE], PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,
                            newest, *practice_dates.values())
     urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{practice_updated}</lastmod></url>")
-    for tool in BROWSER_TOOLS:
-        urls.append(f"  <url><loc>{ORIGIN}{tool}</loc><lastmod>{material.UPDATED}</lastmod></url>")
-    urls.append(f"  <url><loc>{ORIGIN}{BELEG_TOOL}</loc><lastmod>{RESOURCE_LINKS_UPDATED}</lastmod></url>")
-    urls.append(f"  <url><loc>{ORIGIN}{CSV_TOOL}</loc><lastmod>{CSV_TOOL_UPDATED}</lastmod></url>")
+    for tool in (*BROWSER_TOOLS, BELEG_TOOL, CSV_TOOL):
+        urls.append(f"  <url><loc>{ORIGIN}{tool}</loc><lastmod>{resource_dates[tool]}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
                 for path, updated in practice_dates.items())
     for course in courses:
@@ -3609,7 +3626,7 @@ def generate(courses, topics, portrait):
     urls.append(f'  <url><loc>{ORIGIN}/vorschauen/</loc><lastmod>{video_index_updated}</lastmod></url>')
     urls.extend(f'  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>'
                 for path, updated in (*article_video_dates.items(), *demo_dates.items()))
-    knowledge_updated = max([material.UPDATED, *(guide["updated"] for guide in guides)])
+    knowledge_updated = max([resource_dates["/artikel/"], *(guide["updated"] for guide in guides)])
     sitemap = re.sub(r"(<loc>" + re.escape(ORIGIN) + r"/artikel/</loc><lastmod>)[0-9-]+",
                      lambda match: match[1] + knowledge_updated, sitemap)
     outputs["sitemap.xml"] = replace_generated(

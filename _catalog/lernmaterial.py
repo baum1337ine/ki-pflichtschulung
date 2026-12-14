@@ -10,7 +10,7 @@ from arbeitsblaetter import CALC, EXCEL, GROUPS, INVOICE, LAB, LESSONS, PATH, PH
 import schaubilder
 
 ROOT = Path(__file__).resolve().parents[1]
-UPDATED = "2026-12-14"
+STUDY_PUBLISHED = "2026-12-14"
 TOOLS = "/werkzeuge/"
 DATA = "/assets/studien/v1/"
 FILES = "/assets/unterricht/"
@@ -212,7 +212,7 @@ def directory():
     <p><a href="{PATH}">Arbeitsblätter mit Lösungen</a> · <a href="{STUDY}">Vergleichstest mit offenen Daten</a> · <a href="/praxis/">Alle Praxisfälle</a></p>"""
 
 
-def render(page, breadcrumb, crumb_data, origin):
+def render(page, breadcrumb, crumb_data, origin, resource_dates):
     pages = {}
     for route, text in [(STUDY,study(origin)), (TOOLS,directory()), (PATH,lessons()), (PHYSICS,physics())]:
         title, desc = TITLES[route]
@@ -224,9 +224,9 @@ def render(page, breadcrumb, crumb_data, origin):
             <article class="wrap section prose lm">{text}</article>"""
         kind = {STUDY:"Dataset", PHYSICS:"LearningResource"}.get(route,"CollectionPage")
         schema = {"@type":kind,"url":origin+route,"name":title,"inLanguage":"de","description":desc,
-                  "dateModified":UPDATED,"author":{"@type":"Person","name":"Dominik Schuller","url":origin+"/dozent/"}}
+                  "dateModified":resource_dates[route],"author":{"@type":"Person","name":"Dominik Schuller","url":origin+"/dozent/"}}
         if route == STUDY:
-            schema.update({"version":"1","datePublished":UPDATED,"isAccessibleForFree":True,
+            schema.update({"version":"1","datePublished":STUDY_PUBLISHED,"isAccessibleForFree":True,
                            "creator":schema["author"],"measurementTechnique":"64 synthetische Aufgaben in 32 Paaren je Modell und Durchlauf",
                            "distribution":[{"@type":"DataDownload","encodingFormat":mime,"contentUrl":origin+url}
                                            for mime,url in [("text/csv",DATA+"ergebnisse.csv"),("application/zip",STUDY_ZIP)]]})
