@@ -28,6 +28,13 @@ module.exports = async function checkCourseComfort(context) {
       await jump.press('Enter');
       await page.waitForURL(origin + path + '#praxis-ergebnis');
       await page.locator('#praxis-ergebnis[open] > p').first().waitFor();
+      // Simuliere die verspätete Zustellung nach dem ersten Tab in die Lösung.
+      const next = page.locator('#praxis-ergebnis a[href="#nach-arbeitsprobe"]');
+      assert.equal(await next.evaluate(link => {
+        link.focus();
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+        return document.activeElement === link;
+      }), true);
       await page.locator('#praxis-ergebnis summary').press('Enter');
     }
     await page.goto(origin + path + '#mitmach-ergebnis');
