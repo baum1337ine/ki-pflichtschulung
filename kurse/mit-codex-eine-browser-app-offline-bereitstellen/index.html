@@ -20,12 +20,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
   <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
-  <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=485d075ec8">
+  <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=e6d136d1ab">
+  <link rel="stylesheet" href="/assets/kurskomfort.css?v=3fb0f85944">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-browser-app-offline-bereitstellen/#kurs","name":"Mit Codex eine Browser-App offline bereitstellen","description":"Mache eine Wartungsliste mit Service Worker und IndexedDB offline verfügbar und teste einen Versionswechsel mit gespeicherten Aufgaben.","url":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-browser-app-offline-bereitstellen/","inLanguage":"de","sameAs":"https://www.udemy.com/course/mit-codex-eine-browser-app-offline-bereitstellen/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Einen echten Offline-Neuaufruf nach dem Stopp des lokalen Servers nachweisen","Aufgabenänderungen mit IndexedDB speichern und beim Neustart kontrollieren","Eine neue App-Version übernehmen und den bestehenden Arbeitsstand prüfen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT63M"},"educationalLevel":"Praxis mit Vorkenntnissen","coursePrerequisites":["Moderner Browser mit Service Worker und IndexedDB","Zugang zu OpenAI Codex für eigene Codex-Aufträge","Python 3 für den lokalen Übungsserver"],"isPartOf":{"@type":"WebPage","url":"https://ki-pflichtschulung.online/themen/codex-und-python/","name":"OpenAI-Codex-Kurse und Python-Praxisprojekte"},"mainEntityOfPage":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-browser-app-offline-bereitstellen/","image":["https://ki-pflichtschulung.online/assets/kurscover/mit-codex-eine-browser-app-offline-bereitstellen.jpg","https://ki-pflichtschulung.online/assets/ergebnis-mit-codex-eine-browser-app-offline-bereitstellen.png"],"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/mit-codex-eine-browser-app-offline-bereitstellen/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Mit Codex eine Browser-App offline bereitstellen","item":"https://ki-pflichtschulung.online/kurse/mit-codex-eine-browser-app-offline-bereitstellen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
   <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/kurse/buchung.js?v=551c696ce3" defer></script>
   <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/kurskomfort.js?v=38658ace24" defer></script>
   <script src="/assets/uebung.js?v=47d6ed962f" defer></script>
 </head>
 <body>
@@ -34,7 +36,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Hauptnavigation"><a href="/kurse/" aria-current="location">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
-      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
+      <a data-saved-link href="/kurse/#merkliste" hidden>Merkliste</a><a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="inhalt">
@@ -44,6 +46,7 @@
         <div class="course-hero-grid">
           <div class="course-hero-copy">
             <h1>Mit Codex eine Browser-App offline bereitstellen</h1>
+            <p class="hero-prerequisites" data-purchase-lead>Mache eine Wartungsliste mit Service Worker und IndexedDB offline verfügbar und teste einen Versionswechsel mit gespeicherten Aufgaben.</p>
             <div class="hero-booking" data-inline-booking>
               <a class="button button-outline" data-practice-course="mit-codex-eine-browser-app-offline-bereitstellen" data-practice-position="hero" href="#mitmachbeispiel">Arbeitsprobe starten</a>
               <a class="button buy" href="https://www.udemy.com/course/mit-codex-eine-browser-app-offline-bereitstellen/?referralCode=1013A57F049FB8BCEC60" rel="sponsored" data-udemy-course="mit-codex-eine-browser-app-offline-bereitstellen" data-cta-position="hero">Kurs &amp; Preis auf Udemy</a>
@@ -55,18 +58,38 @@
             <span>Videovorschau ansehen · 25 Sek.</span>
           </a>
           <div class="course-proof">
-            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> A und B bleiben an derselben vorbereiteten Adresse als erledigt gespeichert. Die Anzeige nennt zwei erledigte Aufgaben.</p>
-
             <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>1 Std. 3 Min. Video</li><li>31 Lektionen</li></ul>
-            <p class="hero-prerequisites"><strong>Was du brauchst</strong> Moderner Browser mit Service Worker und IndexedDB <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+
+            <div class="fit-check">
+              <p><strong>Für wen?</strong> Webentwickelnde, die mit Codex eine lokal funktionierende Browser-App bauen und prüfen.</p>
+              <p class="hero-prerequisites"><strong>Was du brauchst</strong> Moderner Browser mit Service Worker und IndexedDB <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+            </div>
+            <details class="hero-outcome"><summary>Ergebnis der Arbeitsprobe</summary><p>A und B bleiben an derselben vorbereiteten Adresse als erledigt gespeichert. Die Anzeige nennt zwei erledigte Aufgaben.</p></details>
             <div class="course-jump">
               <a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a>
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>
+          <div class="course-sample-info">
+            <h2>Kostenlos ausprobieren</h2>
+            <p>Aufgabe und Musterlösung im Browser lesbar.</p>
+            <p>Etwa 12–18 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.</p>
+            <div class="course-save">
+              <button type="button" data-save-course="mit-codex-eine-browser-app-offline-bereitstellen" aria-pressed="false" hidden>Kurs merken</button>
+              <span class="save-status" role="status"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    <nav class="wrap course-map" aria-label="In diesem Kurs">
+      <a href="#vorschau">Vorschau</a>
+      <a href="#arbeitsprobe">Arbeitsprobe</a>
+      <a href="#lernziele">Lernziele</a>
+      <a href="#kursaufbau">Kursinhalt</a>
+      <a href="#fragen">Häufige Fragen</a>
+      <a href="#alternativen">Ähnliche Kurse</a>
+    </nav>
     <div class="wrap detail">
       <div class="prose">
         <section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/browser-app-offline-origin-arbeitsprobe.jpg" aria-label="Eine Aufgabenliste bei gestopptem Server prüfen"><source src="/assets/vorschauen/browser-app-offline-origin-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/browser-app-offline-origin-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/mit-codex-eine-browser-app-offline-bereitstellen/">Vorschau mit Transkript · 25 Sek.</a></p></section><section class="exercise" id="arbeitsprobe">
@@ -106,16 +129,15 @@ Offline-Aktion: B als erledigt speichern und dieselbe Adresse neu öffnen</pre><
             <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/mit-codex-eine-browser-app-offline-bereitstellen/?referralCode=1013A57F049FB8BCEC60" rel="sponsored" data-udemy-course="mit-codex-eine-browser-app-offline-bereitstellen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
           </section>
         </section>
-        <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Die fiktive Werkstatt Hohenrain braucht eine Wartungsliste, die auch bei einem Serverausfall geöffnet werden kann. Mit Codex legst du fest, welche App-Dateien verfügbar sein müssen und wie du prüfst, ob der Server in diesem Moment erreichbar ist.</p>
+        <section id="lernziele"><h2>Was du aus dem Kurs mitnimmst</h2><p>Die fiktive Werkstatt Hohenrain braucht eine Wartungsliste, die auch bei einem Serverausfall geöffnet werden kann. Mit Codex legst du fest, welche App-Dateien verfügbar sein müssen und wie du prüfst, ob der Server in diesem Moment erreichbar ist.</p>
 <p>Du hakst eine Aufgabe ab, änderst eine zweite offline und überprüfst beide nach einem Neuaufruf. Anschließend übernimmst du die nächste App-Version an derselben Adresse und prüfst, ob die gespeicherten Aufgaben erhalten bleiben.</p><ul class="goals"><li>Einen echten Offline-Neuaufruf nach dem Stopp des lokalen Servers nachweisen</li><li>Aufgabenänderungen mit IndexedDB speichern und beim Neustart kontrollieren</li><li>Eine neue App-Version übernehmen und den bestehenden Arbeitsstand prüfen</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>Webentwickelnde, die mit Codex eine lokal funktionierende Browser-App bauen und prüfen.</p></section>
         <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Moderner Browser mit Service Worker und IndexedDB</li><li>Zugang zu OpenAI Codex für eigene Codex-Aufträge</li><li>Python 3 für den lokalen Übungsserver</li></ul></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-offline-neuaufruf-pruefen"><a class="chapter-link" href="#kursabschnitt-offline-neuaufruf-pruefen">Die App ohne Server neu öffnen</a></h3><p>Bereite die App-Dateien per Service Worker vor. Stoppe den lokalen Server und prüfe den Neuaufruf sowie eine separate Serverabfrage.</p></li><li><h3 id="kursabschnitt-aufgaben-lokal-speichern"><a class="chapter-link" href="#kursabschnitt-aufgaben-lokal-speichern">Aufgabenänderungen im Browser erhalten</a></h3><p>Ändere den Status einer Aufgabe offline. Prüfe nach einem Neuaufruf die konkrete Aufgabe und den Zähler.</p></li><li><h3 id="kursabschnitt-version-kontrolliert-wechseln"><a class="chapter-link" href="#kursabschnitt-version-kontrolliert-wechseln">Den Versionswechsel abnehmen</a></h3><p>Beobachte die wartende Fassung und öffne die App kontrolliert neu. Vergleiche anschließend Version und Arbeitsstand.</p></li></ol></section>
+        <section id="kursaufbau"><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-offline-neuaufruf-pruefen"><a class="chapter-link" href="#kursabschnitt-offline-neuaufruf-pruefen">Die App ohne Server neu öffnen</a></h3><p>Bereite die App-Dateien per Service Worker vor. Stoppe den lokalen Server und prüfe den Neuaufruf sowie eine separate Serverabfrage.</p></li><li><h3 id="kursabschnitt-aufgaben-lokal-speichern"><a class="chapter-link" href="#kursabschnitt-aufgaben-lokal-speichern">Aufgabenänderungen im Browser erhalten</a></h3><p>Ändere den Status einer Aufgabe offline. Prüfe nach einem Neuaufruf die konkrete Aufgabe und den Zähler.</p></li><li><h3 id="kursabschnitt-version-kontrolliert-wechseln"><a class="chapter-link" href="#kursabschnitt-version-kontrolliert-wechseln">Den Versionswechsel abnehmen</a></h3><p>Beobachte die wartende Fassung und öffne die App kontrolliert neu. Vergleiche anschließend Version und Arbeitsstand.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Welche Aufgabe hat der Service Worker?</summary><p>Er vermittelt Browseranfragen und kann vorbereitete App-Dateien aus dem Cache liefern. Die Änderungen an den Wartungsaufgaben werden in IndexedDB gespeichert.</p></details>
 <details><summary>Woran erkenne ich einen echten Offline-Test?</summary><p>Die separate Serveranfrage schlägt fehl. Trotzdem öffnet die App an der vorbereiteten Adresse erneut und zeigt den erwarteten Datenstand.</p></details></section>
 
 
-        <section class="course-options"><h2>Verwandte Kurse im Vergleich</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 53 Min. Video</div><h3><a href="/kurse/mit-codex-alte-app-einstellungen-sicher-ubernehmen/">Mit Codex alte App-Einstellungen sicher übernehmen</a></h3><p>Bestimme gültige Werte, Vorgaben und zusätzliche Felder, die erhalten bleiben müssen.</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 42 Min. Video</div><h3><a href="/kurse/codex-und-playwright-layoutfehler-im-bildvergleich-finden/">Codex und Playwright – Layoutfehler im Bildvergleich finden</a></h3><p>Halte Browser, Viewport und Anzeigezustand fest und reproduziere zunächst einen stabilen Kontrolllauf.</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-codex-eine-browser-app-offline-bereitstellen,mit-codex-alte-app-einstellungen-sicher-ubernehmen,codex-und-playwright-layoutfehler-im-bildvergleich-finden">Diese Kurse im Detail vergleichen</a></p></section>
+        <div id="alternativen"><section class="course-options"><h2>Verwandte Kurse im Vergleich</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 53 Min. Video</div><h3><a href="/kurse/mit-codex-alte-app-einstellungen-sicher-ubernehmen/">Mit Codex alte App-Einstellungen sicher übernehmen</a></h3><p>Bestimme gültige Werte, Vorgaben und zusätzliche Felder, die erhalten bleiben müssen.</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 42 Min. Video</div><h3><a href="/kurse/codex-und-playwright-layoutfehler-im-bildvergleich-finden/">Codex und Playwright – Layoutfehler im Bildvergleich finden</a></h3><p>Halte Browser, Viewport und Anzeigezustand fest und reproduziere zunächst einen stabilen Kontrolllauf.</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=mit-codex-eine-browser-app-offline-bereitstellen,mit-codex-alte-app-einstellungen-sicher-ubernehmen,codex-und-playwright-layoutfehler-im-bildvergleich-finden">Diese Kurse im Detail vergleichen</a></p></section></div>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>

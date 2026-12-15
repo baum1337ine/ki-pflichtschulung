@@ -20,12 +20,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
   <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
-  <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=485d075ec8">
+  <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=e6d136d1ab">
+  <link rel="stylesheet" href="/assets/kurskomfort.css?v=3fb0f85944">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/#kurs","name":"OpenAI Codex: Python-Praxisprojekt von Null bis Release","description":"Baue einen Wareneingangsprüfer in Python und nimm den Release anhand eigener Tests ab.","url":"https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/","inLanguage":"de","sameAs":"https://www.udemy.com/course/openai-codex-python-praxisprojekt-von-null-bis-release/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Einen Parser und ein Datenmodell für Wareneingänge entwerfen","Fehlerfälle über Tests und eine Kommandozeile prüfen","Das Paket veröffentlichungsreif machen und unabhängig abnehmen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT114M"},"educationalLevel":"Praxis mit Vorkenntnissen","coursePrerequisites":["Codex-Zugang für eigene Codex-Durchläufe","Python, Git und ein Terminal für die lokalen Übungen"],"isPartOf":{"@type":"WebPage","url":"https://ki-pflichtschulung.online/themen/codex-und-python/","name":"OpenAI-Codex-Kurse und Python-Praxisprojekte"},"mainEntityOfPage":"https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/","image":["https://ki-pflichtschulung.online/assets/kurscover/openai-codex-python-praxisprojekt-von-null-bis-release.jpg","https://ki-pflichtschulung.online/assets/codex-python-pruefbericht.jpg"],"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"OpenAI Codex: Python-Praxisprojekt von Null bis Release","item":"https://ki-pflichtschulung.online/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
   <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/kurse/buchung.js?v=551c696ce3" defer></script>
   <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/kurskomfort.js?v=38658ace24" defer></script>
   <script src="/assets/uebung.js?v=47d6ed962f" defer></script>
 </head>
 <body>
@@ -34,7 +36,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Hauptnavigation"><a href="/kurse/" aria-current="location">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
-      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
+      <a data-saved-link href="/kurse/#merkliste" hidden>Merkliste</a><a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="inhalt">
@@ -44,6 +46,7 @@
         <div class="course-hero-grid">
           <div class="course-hero-copy">
             <h1>OpenAI Codex: Python-Praxisprojekt von Null bis Release</h1>
+            <p class="hero-prerequisites" data-purchase-lead>Baue einen Wareneingangsprüfer in Python und nimm den Release anhand eigener Tests ab.</p>
             <div class="hero-booking" data-inline-booking>
               <a class="button button-outline" data-practice-course="openai-codex-python-praxisprojekt-von-null-bis-release" data-practice-position="hero" href="/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe">Arbeitsprobe starten</a>
               <a class="button buy" href="https://www.udemy.com/course/openai-codex-python-praxisprojekt-von-null-bis-release/?referralCode=58559D12B97BD5141EF7" rel="sponsored" data-udemy-course="openai-codex-python-praxisprojekt-von-null-bis-release" data-cta-position="hero">Kurs &amp; Preis auf Udemy</a>
@@ -55,18 +58,38 @@
             <span>Videovorschau ansehen · 23 Sek.</span>
           </a>
           <div class="course-proof">
-            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> Der Import übernimmt drei Zeilen. „Griff, rot“ bleibt ein Feld. Die Menge 0 ist bekannt, das leere Mengenfeld bleibt offen.</p>
-
             <ul class="facts"><li>Deutsch</li><li>Praxis mit Vorkenntnissen</li><li>Udemy</li><li>1 Std. 54 Min. Video</li><li>37 Lektionen</li></ul>
-            <p class="hero-prerequisites"><strong>Was du brauchst</strong> Python, Git und Terminal. Für eigene KI-Durchläufe brauchst du Codex-Zugang. <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+
+            <div class="fit-check">
+              <p><strong>Für wen?</strong> Python-Einsteiger und Codex-Nutzende mit einem ersten vollständigen Projekt.</p>
+              <p class="hero-prerequisites"><strong>Was du brauchst</strong> Python, Git und Terminal. Für eigene KI-Durchläufe brauchst du Codex-Zugang. <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+            </div>
+            <details class="hero-outcome"><summary>Ergebnis der Arbeitsprobe</summary><p>Der Import übernimmt drei Zeilen. „Griff, rot“ bleibt ein Feld. Die Menge 0 ist bekannt, das leere Mengenfeld bleibt offen.</p></details>
             <div class="course-jump">
               <a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a>
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>
+          <div class="course-sample-info">
+            <h2>Kostenlos ausprobieren</h2>
+            <p>Testdaten und Sollwerte im Browser. Eigene Testläufe brauchen Python.</p>
+            <p>Plane etwa 10 Minuten für die drei Zeilen und den Abgleich mit den vier Sollwerten ein.</p>
+            <div class="course-save">
+              <button type="button" data-save-course="openai-codex-python-praxisprojekt-von-null-bis-release" aria-pressed="false" hidden>Kurs merken</button>
+              <span class="save-status" role="status"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    <nav class="wrap course-map" aria-label="In diesem Kurs">
+      <a href="#vorschau">Vorschau</a>
+      <a href="#arbeitsprobe">Arbeitsprobe</a>
+      <a href="#lernziele">Lernziele</a>
+      <a href="#kursaufbau">Kursinhalt</a>
+      <a href="#fragen">Häufige Fragen</a>
+      <a href="#alternativen">Ähnliche Kurse</a>
+    </nav>
     <div class="wrap detail">
       <div class="prose">
         <section id="vorschau" class="course-video"><h2>Schau dir den Kurseinstieg an</h2><video controls playsinline preload="none" width="1280" height="720" poster="/assets/vorschauen/codex-python-vorschau.jpg" aria-label="Vom Briefing zum Python-Release"><source src="/assets/vorschauen/codex-python-vorschau.mp4" type="video/mp4"><track src="/assets/vorschauen/codex-python-vorschau.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p><a href="/vorschauen/openai-codex-python-praxisprojekt-von-null-bis-release/">Vorschau mit Transkript · 23 Sek.</a></p></section><section class="exercise" id="arbeitsprobe">
@@ -120,16 +143,15 @@ WE-04,Adapter,1</pre><button type="button" class="reset-button copy-data" data-c
           <p><strong>Im vollständigen Kurs geht es weiter.</strong> Fehlerfälle über Tests und eine Kommandozeile prüfen</p>
           <p><a data-journey="learning_open" href="/lernwege/python-aenderungen-testen/#aufgabe">Kostenlose Einstiegsaufgabe: Python-Änderungen prüfen</a></p>
         </section>
-        <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Du beginnst mit einem leeren Git-Ordner und baust einen lokalen Prüfer für Wareneingänge. Das Programm verarbeitet fiktive Belegdaten, meldet Auffälligkeiten und liefert über die Kommandozeile ein Ergebnis, das sich an denselben Eingabedateien wiederholen lässt.</p>
+        <section id="lernziele"><h2>Was du aus dem Kurs mitnimmst</h2><p>Du beginnst mit einem leeren Git-Ordner und baust einen lokalen Prüfer für Wareneingänge. Das Programm verarbeitet fiktive Belegdaten, meldet Auffälligkeiten und liefert über die Kommandozeile ein Ergebnis, das sich an denselben Eingabedateien wiederholen lässt.</p>
 <p>Codex unterstützt bei Planung und Umsetzung. Die Abnahmekriterien kommen aus den Eingabefällen und deinen Tests. Eine fehlerhafte Stornoregel zeigt, weshalb du auch plausibel wirkenden Code mit einem unabhängigen Test prüfen solltest. Die letzte Etappe führt vom funktionsfähigen Projekt zum erneut prüfbaren Release-Archiv.</p><ul class="goals"><li>Einen Parser und ein Datenmodell für Wareneingänge entwerfen</li><li>Fehlerfälle über Tests und eine Kommandozeile prüfen</li><li>Das Paket veröffentlichungsreif machen und unabhängig abnehmen</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>Python-Einsteiger und Codex-Nutzende mit einem ersten vollständigen Projekt.</p></section>
         <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Codex-Zugang für eigene Codex-Durchläufe</li><li>Python, Git und ein Terminal für die lokalen Übungen</li></ul></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-wareneingaenge-modellieren"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-wareneingaenge-modellieren">Wareneingänge modellieren</a></h3><p>Lege fest, welche Felder ein Vorgang benötigt und wie sich Hinweise, gültige Positionen und Stornos in den Ergebnissen unterscheiden.</p></li><li><h3 id="kursabschnitt-parser-und-kommandozeile-entwickeln"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-parser-und-kommandozeile-entwickeln">Parser und Kommandozeile entwickeln</a></h3><p>Lies Übungsdaten ein, leite erkennbare Probleme in klare Meldungen um und führe den Prüfer mit verschiedenen Eingaben lokal aus.</p></li><li><h3 id="kursabschnitt-den-stornofehler-reproduzieren"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-den-stornofehler-reproduzieren">Den Stornofehler reproduzieren</a></h3><p>Sichere einen fehlerhaften Ablauf mit einem Test ab und prüfe nach der Korrektur denselben Fall erneut.</p></li><li><h3 id="kursabschnitt-die-archivfassung-unabhaengig-abnehmen"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-die-archivfassung-unabhaengig-abnehmen">Die Archivfassung unabhängig abnehmen</a></h3><p>Erzeuge ein Release-Artefakt, entpacke es in einem frischen Verzeichnis und vergleiche die Resultate mit dem erwarteten Bericht.</p></li></ol></section>
+        <section id="kursaufbau"><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-wareneingaenge-modellieren"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-wareneingaenge-modellieren">Wareneingänge modellieren</a></h3><p>Lege fest, welche Felder ein Vorgang benötigt und wie sich Hinweise, gültige Positionen und Stornos in den Ergebnissen unterscheiden.</p></li><li><h3 id="kursabschnitt-parser-und-kommandozeile-entwickeln"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-parser-und-kommandozeile-entwickeln">Parser und Kommandozeile entwickeln</a></h3><p>Lies Übungsdaten ein, leite erkennbare Probleme in klare Meldungen um und führe den Prüfer mit verschiedenen Eingaben lokal aus.</p></li><li><h3 id="kursabschnitt-den-stornofehler-reproduzieren"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-den-stornofehler-reproduzieren">Den Stornofehler reproduzieren</a></h3><p>Sichere einen fehlerhaften Ablauf mit einem Test ab und prüfe nach der Korrektur denselben Fall erneut.</p></li><li><h3 id="kursabschnitt-die-archivfassung-unabhaengig-abnehmen"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-die-archivfassung-unabhaengig-abnehmen">Die Archivfassung unabhängig abnehmen</a></h3><p>Erzeuge ein Release-Artefakt, entpacke es in einem frischen Verzeichnis und vergleiche die Resultate mit dem erwarteten Bericht.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Mit welchem Projekt übe ich Python und Codex?</summary><p>Du baust einen kleinen Wareneingangsprüfer mit Parser, Datenmodell, Kommandozeile, Tests und einem Release-Archiv. Die Eingabedaten sind fiktiv.</p></details>
 <details><summary>Wie wird überprüft, ob die Release-Fassung funktioniert?</summary><p>Du entpackst das gebaute Archiv in einen frischen Ordner und führst die Abnahmeschritte dort erneut gegen festgelegte Erwartungen aus.</p></details></section>
         <section><h2>Zum Nachlesen</h2><ul class="text-links"><li><a href="/artikel/codex-python-mit-tests/">Ein Python-Projekt mit Codex und Tests beginnen</a></li><li><a href="/praxis/ki-generierten-python-csv-import-pruefen/">Einen CSV-Import mit vier Sollwerten abnehmen</a></li></ul></section>
         <section><h2>Welcher Kurs passt zur Aufgabe?</h2><ul class="comparison-questions"><li><a href="/kurse/vergleichen/?kurse=mit-chatgpt-zwei-datenlisten-abgleichen,openai-codex-python-praxisprojekt-von-null-bis-release">Zwei Listen prüfen oder einen CSV-Import automatisieren?</a><p>Beim Listenabgleich dokumentierst du Abweichungen. Im Python-Kurs baust und testest du einen wiederverwendbaren Prüfer für Wareneingänge.</p></li></ul></section>
-        <section class="course-options"><h2>Verwandte Kurse im Vergleich</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 5 Min. Video</div><h3><a href="/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/">Softwaretests mit Codex: Vom Fehler zum Regressionstest</a></h3><p>Aus einem Bugreport ein reproduzierbares Soll ableiten</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 44 Min. Video</div><h3><a href="/kurse/polars-csv-importe-mit-wenig-arbeitsspeicher-prufen/">Polars: CSV-Importe mit wenig Arbeitsspeicher prüfen</a></h3><p>Lege Schlüsseltypen, fehlerhafte Zeilen und erwartete Ausgabe fest.</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=openai-codex-python-praxisprojekt-von-null-bis-release,softwaretests-mit-codex-vom-fehler-zum-regressionstest,polars-csv-importe-mit-wenig-arbeitsspeicher-prufen">Diese Kurse im Detail vergleichen</a></p></section>
+        <div id="alternativen"><section class="course-options"><h2>Verwandte Kurse im Vergleich</h2><ul class="option-grid"><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 5 Min. Video</div><h3><a href="/kurse/softwaretests-mit-codex-vom-fehler-zum-regressionstest/">Softwaretests mit Codex: Vom Fehler zum Regressionstest</a></h3><p>Aus einem Bugreport ein reproduzierbares Soll ableiten</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 44 Min. Video</div><h3><a href="/kurse/polars-csv-importe-mit-wenig-arbeitsspeicher-prufen/">Polars: CSV-Importe mit wenig Arbeitsspeicher prüfen</a></h3><p>Lege Schlüsseltypen, fehlerhafte Zeilen und erwartete Ausgabe fest.</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=openai-codex-python-praxisprojekt-von-null-bis-release,softwaretests-mit-codex-vom-fehler-zum-regressionstest,polars-csv-importe-mit-wenig-arbeitsspeicher-prufen">Diese Kurse im Detail vergleichen</a></p></section></div>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>

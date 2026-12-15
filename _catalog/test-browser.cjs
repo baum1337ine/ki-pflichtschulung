@@ -667,7 +667,7 @@ async function checkExcelBookingJourney(context, viewport = {width: 320, height:
   try {
     await page.setViewportSize(viewport);
     await page.goto(origin + '/?analytics_test=1');
-    const search = page.getByRole('searchbox', {name: 'Kurs oder Thema suchen'});
+    const search = page.getByRole('combobox', {name: 'Kurs oder Thema suchen'});
     await search.fill('Zwei Excel-Listen mit Artikelnummern vergleichen');
     await search.press('Enter');
     const exercise = page.getByRole('link', {name: 'Kostenlose Excel-Arbeitsprobe starten', exact: true});
@@ -1250,6 +1250,10 @@ async function checkBrowser() {
     page.on('pageerror', error => errors.push(error.message));
     await checkMobileTextZoom(context);
     await checkHomeNavigation(context);
+    await require("./test-einstieg.cjs")(context, origin);
+    await require("./test-pfade.cjs")(context, origin);
+    await require("./test-komfort.cjs")(context, origin);
+    await require("./test-finder.cjs")(context, origin);
     await checkCourseHero(context);
     await checkExcelBookingJourney(context);
     await checkPurchaseDecisionJourneys(context);
@@ -1405,7 +1409,8 @@ async function checkBrowser() {
     assert.equal(requests.length, 0);
 
     await page.getByRole('link', {name: 'Lernwege', exact: true}).click();
-    await page.getByRole('link', {name: 'Tabellen prüfen', exact: true}).click();
+    await page.getByRole('link', {name: 'Einstiegsfrage lösen – Tabellen prüfen', exact: true}).click();
+    await page.waitForURL(origin + '/lernwege/daten-pruefen/');
     assert.equal(await page.locator('[data-feedback="learning_feedback"]').isVisible(), false);
     await page.getByLabel('14, inklusive beider Zeilen für ID 101', {exact: true}).check();
     await page.getByRole('button', {name: 'Antwort prüfen'}).click();

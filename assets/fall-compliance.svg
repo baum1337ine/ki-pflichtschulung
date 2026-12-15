@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 138" width="300" height="138" fill="none">
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".72"><stop stop-color="#fff4d6"/><stop offset="1" stop-color="#ffdda1"/></linearGradient>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#b26915" opacity=".24"/></pattern>
+    <filter id="shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#b26915" flood-opacity=".23"/></filter>
+  </defs>
+  <rect width="300" height="138" fill="url(#bg)"/>
+  <rect width="300" height="138" fill="url(#dots)"/>
+  <g stroke="#b26915" opacity=".25"><circle cx="152" cy="72" r="113"/><circle cx="152" cy="72" r="127"/></g>
+  <g font-family="Arial, sans-serif" font-weight="bold" fill="#112342">
+    <g filter="url(#shadow)" transform="rotate(-8 139 66)">
+      <rect x="60" y="30" width="157" height="81" rx="11" fill="#fff"/>
+      <circle cx="88" cy="55" r="13" fill="#ffedc1"/><circle cx="88" cy="51" r="4" fill="#bc6a14"/><path d="M81 62q0-11 14 0" fill="#bc6a14"/>
+      <rect x="110" y="45" width="65" height="6" rx="3" fill="#354363"/><rect x="110" y="58" width="86" height="5" rx="2.5" fill="#c9d2e2"/>
+      <rect x="75" y="76" width="110" height="21" rx="4" fill="#f3f4fa"/>
+      <text x="83" y="91" font-size="13" letter-spacing="2">ID  48••92</text>
+    </g>
+    <g transform="rotate(9 207 81)" filter="url(#shadow)">
+      <path d="M207 48l32 12v19q0 22-32 36-32-14-32-36V60Z" fill="#142344"/>
+      <path d="M199 78v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#ffe4a8" stroke-width="4"/>
+      <rect x="194" y="76" width="26" height="19" rx="4" fill="#ffe4a8"/>
+      <circle cx="207" cy="85" r="3"/>
+    </g>
+  </g>
+</svg>

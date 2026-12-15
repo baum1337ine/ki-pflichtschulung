@@ -20,6 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
   <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
+  <link rel="stylesheet" href="/assets/lernpfade.css?v=061aea8975">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ki-pflichtschulung.online/lernwege/","url":"https://ki-pflichtschulung.online/lernwege/","name":"Kostenlose KI-Übungen und Lernwege","description":"Prüfe eine Quelle, werte eine Tabelle aus oder entwirf einen Python-Test. Starte mit einer kostenlosen Übung und wähle danach deinen Kurs.","inLanguage":"de","isPartOf":{"@id":"https://ki-pflichtschulung.online/#website"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://ki-pflichtschulung.online/lernwege/quellen-pruefen/","name":"Quellen belegen"},{"@type":"ListItem","position":2,"url":"https://ki-pflichtschulung.online/lernwege/daten-pruefen/","name":"Tabellen prüfen"},{"@type":"ListItem","position":3,"url":"https://ki-pflichtschulung.online/lernwege/python-aenderungen-testen/","name":"Python-Änderungen prüfen"},{"@type":"ListItem","position":4,"url":"https://ki-pflichtschulung.online/lernwege/fundstelle-markieren/","name":"Die gültige Fundstelle markieren"},{"@type":"ListItem","position":5,"url":"https://ki-pflichtschulung.online/lernwege/csv-fehler-markieren/","name":"Fehlerhafte CSV-Zeilen markieren"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Lernwege","item":"https://ki-pflichtschulung.online/lernwege/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
   <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
@@ -36,8 +37,62 @@
   <main id="inhalt">
 <section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><span aria-current="page">Lernwege</span></li></ol></nav>
 <h1>Kostenlose KI-Übungen und Lernwege</h1><p>Prüfe eine Quelle, werte eine Tabelle aus oder entwirf einen Python-Test. Starte mit einer kostenlosen Übung und wähle danach deinen Kurs.</p></div></section>
-<section class="wrap section"><ul class="option-grid learning-choices"><li><li><h2><a href="/lernwege/quellen-pruefen/">Quellen belegen</a></h2><p>Eine kurze Antwort mit genauer Fundstelle schreiben und eine veraltete Angabe erkennen.</p></li></li><li><li><h2><a href="/lernwege/daten-pruefen/">Tabellen prüfen</a></h2><p>Fehler in einer Tabelle markieren und zeigen, wie sie eine Kennzahl verändern.</p></li></li><li><li><h2><a href="/lernwege/python-aenderungen-testen/">Python-Änderungen prüfen</a></h2><p>Einen Fehler als reproduzierbaren Test formulieren und eine Änderung daran abnehmen.</p></li></li><li><li><h2><a href="/lernwege/fundstelle-markieren/">Die gültige Fundstelle markieren</a></h2><p>Eine bestätigte Aussage direkt mit dem richtigen Originalsatz verbinden.</p></li></li><li><li><h2><a href="/lernwege/csv-fehler-markieren/">Fehlerhafte CSV-Zeilen markieren</a></h2><p>Eindeutige, prüfbare Zeilen von vier Fällen mit fehlender ID, Textmenge oder Dublette trennen.</p></li></li></ul>
-<p><a class="action-link" href="/kurse/#kurswahl">Über die geführte Kurswahl starten</a></p></section>
+<section class="wrap section lernpfade" id="einstieg" aria-labelledby="pfad-frage">
+    <h2 id="pfad-frage">Womit möchtest du anfangen?</h2>
+    <p>Für die Einstiegsfrage genügt dein Browser. Beide Übungen sind kostenlos. Der Kurs auf Udemy ist optional.</p>
+    <nav aria-label="Direkt zum Lernweg"><a href="#ziel-quellen-pruefen">Quellen</a><a href="#ziel-daten-pruefen">Tabellen</a><a href="#ziel-python-aenderungen-testen">Python</a></nav>
+    <div class="pfad-grid"><article class="pfad" data-fach="chatgpt" id="ziel-quellen-pruefen" aria-labelledby="zielname-quellen-pruefen">
+      <h3 id="zielname-quellen-pruefen"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M14 21H5V3h10l4 4v4M14 3v5h5M8 11h4M8 15h2M20 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm-1 3 3 3"/></svg>Quellen belegen</h3>
+      <p>Eine kurze Antwort mit genauer Fundstelle schreiben und eine veraltete Angabe erkennen.</p>
+      <ol role="list">
+        <li><a href="/lernwege/quellen-pruefen/" data-journey="learning_open">
+          <span class="pfad-nr" aria-hidden="true">1</span>
+          <span>Einstiegsfrage lösen<span class="sr-only"> – Quellen belegen</span></span></a></li>
+        <li><a href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">
+          <span class="pfad-nr" aria-hidden="true">2</span>
+          <span>Den gültigen Werkstatttermin anhand dreier Quellen belegen</span></a></li>
+      </ol>
+      <a class="pfad-kurs" href="/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/" data-journey="learning_course">
+        <img width="96" height="54" src="/assets/kurscover/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen-360.jpg" alt="" loading="lazy">
+        <span><small>Udemy-Kurs · 39 Min. Video</small>Widersprüchliche Dokumente mit ChatGPT am Original prüfen</span>
+      </a>
+    </article><article class="pfad" data-fach="daten" id="ziel-daten-pruefen" aria-labelledby="zielname-daten-pruefen">
+      <h3 id="zielname-daten-pruefen"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 9h18M3 15h18M10 9v12"/></svg>Tabellen prüfen</h3>
+      <p>Fehler in einer Tabelle markieren und zeigen, wie sie eine Kennzahl verändern.</p>
+      <ol role="list">
+        <li><a href="/lernwege/daten-pruefen/" data-journey="learning_open">
+          <span class="pfad-nr" aria-hidden="true">1</span>
+          <span>Einstiegsfrage lösen<span class="sr-only"> – Tabellen prüfen</span></span></a></li>
+        <li><a href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe" data-journey="resource_open" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">
+          <span class="pfad-nr" aria-hidden="true">2</span>
+          <span>Zwei Excel-Listen mit uneinheitlichen IDs abgleichen</span></a></li>
+      </ol>
+      <a class="pfad-kurs" href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/" data-journey="learning_course">
+        <img width="96" height="54" src="/assets/kurscover/mit-chatgpt-zwei-datenlisten-abgleichen-360.jpg" alt="" loading="lazy">
+        <span><small>Udemy-Kurs · 54 Min. Video</small>Mit ChatGPT zwei Datenlisten abgleichen</span>
+      </a>
+    </article><article class="pfad" data-fach="entwicklung" id="ziel-python-aenderungen-testen" aria-labelledby="zielname-python-aenderungen-testen">
+      <h3 id="zielname-python-aenderungen-testen"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Python-Änderungen prüfen</h3>
+      <p>Einen Fehler als reproduzierbaren Test formulieren und eine Änderung daran abnehmen.</p>
+      <ol role="list">
+        <li><a href="/lernwege/python-aenderungen-testen/" data-journey="learning_open">
+          <span class="pfad-nr" aria-hidden="true">1</span>
+          <span>Einstiegsfrage lösen<span class="sr-only"> – Python-Änderungen prüfen</span></span></a></li>
+        <li><a href="/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">
+          <span class="pfad-nr" aria-hidden="true">2</span>
+          <span>Einen CSV-Import mit vier Sollwerten abnehmen</span></a></li>
+      </ol>
+      <a class="pfad-kurs" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/" data-journey="learning_course">
+        <img width="96" height="54" src="/assets/kurscover/openai-codex-python-praxisprojekt-von-null-bis-release-360.jpg" alt="" loading="lazy">
+        <span><small>Udemy-Kurs · 114 Min. Video</small>OpenAI Codex: Python-Praxisprojekt von Null bis Release</span>
+      </a>
+    </article></div>
+    <section class="pfad-extra" aria-labelledby="pfad-mehr">
+      <h2 id="pfad-mehr">Einzeln weiterüben</h2>
+      <ul class="option-grid learning-choices"><li><a href="/lernwege/fundstelle-markieren/">Die gültige Fundstelle markieren</a><p>Eine bestätigte Aussage direkt mit dem richtigen Originalsatz verbinden.</p></li><li><a href="/lernwege/csv-fehler-markieren/">Fehlerhafte CSV-Zeilen markieren</a><p>Eindeutige, prüfbare Zeilen von vier Fällen mit fehlender ID, Textmenge oder Dublette trennen.</p></li></ul>
+    </section>
+    <a class="action-link" href="/kurse/#kurswahl">Über die geführte Kurswahl starten</a>
+  </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

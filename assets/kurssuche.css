@@ -166,3 +166,135 @@
 .catalog .card-content > p { line-height: 1.48; }
 .catalog .card-content .card-outcome { padding-inline-start: .7rem; border-inline-start: 3px solid #61d6bd; }
 .catalog-hero .wrap > p a:hover { color: var(--gold); }
+
+/* Ein Ziel direkt wählen oder die vorhandenen Filter kombinieren. */
+.course-starts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .95rem; }
+.course-starts button {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 44px;
+  font: 690 .91rem/1.4 var(--display);
+  background: #f4f6fe;
+  border-radius: 2rem;
+  padding: .4rem .94rem;
+  color: #2c3972;
+  border: 1px solid #c6cee4;
+  cursor: pointer;
+}
+.course-starts button:first-child { color: #0b534e; background: #ddfaf2; border-color: #9dd9cc; }
+.course-starts button:disabled { cursor: wait; color: #475672; border-color: #d3dbe7; background: #f2f5fa; }
+.course-starts button:enabled:hover { border-color: currentColor; }
+#kursanzahl { scroll-margin-top: 1rem; }
+#kursliste { gap: 1.4rem; }
+#kursliste .course-card { position: relative; min-width: 0; }
+.card-cover { width: 100%; aspect-ratio: 16/9; object-fit: cover; height: auto; background: #e8effb; }
+#kursliste .card-content {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 0 .65rem;
+  grid-template-rows: auto auto auto 1fr auto auto auto;
+  align-items: start;
+}
+#kursliste .card-content > :not(button) { grid-column: 1/-1; }
+#kursliste .card-content .card-meta { font-size: .83rem; gap: .5rem .85rem; line-height: 1.35; }
+#kursliste .card-meta .topic-label { margin-right: auto; }
+#kursliste .card-content h2 { font-size: clamp(1.2rem,1.8vw,1.45rem); line-height: 1.22; text-wrap: pretty; }
+#kursliste h2 a::before {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 16/9;
+  content: "";
+}
+#kursliste h2 a:focus-visible::before { outline: 3px solid #5141c8; outline-offset: -4px; }
+#kursliste .card-content > p { font-size: .97rem; }
+#kursliste .card-content .card-outcome { font-size: .92rem; line-height: 1.5; }
+#kursliste .card-content > p:has([data-catalog-practice]) { margin: .1rem 0 .35rem; }
+#kursliste [data-catalog-practice] {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  font: 740 .97rem/1.35 var(--display);
+  padding: .55rem .88rem;
+  border-radius: .76rem;
+  text-decoration: none;
+  background: #e4f9f3;
+  color: #105854;
+}
+#kursliste [data-catalog-practice]::after { content: "→"; font: 1.15rem/1 system-ui,sans-serif; }
+#kursliste [data-catalog-practice]:hover { background: #bdf4e4; }
+#kursliste [data-sample-access] { display: block; margin-bottom: .95rem; font-size: .87rem; line-height: 1.45; }
+#kursliste .reset-button {
+  align-self: end;
+  padding: .55rem .64rem;
+  font-size: .91rem;
+  min-height: 44px;
+  margin: 0;
+  border-color: #b2bdd4;
+  color: #2c3972;
+  background: #fff;
+}
+#kursliste .reset-button:hover { border-color: #4247ae; }
+#kursliste .reset-button[aria-pressed=true] { background: #263373; color: white; border-color: #263373; }
+@media (max-width: 650px) {
+  .course-starts { gap: .35rem; margin: .65rem 0 .15rem; }
+  .course-starts button { font-size: .87rem; padding-inline: .78rem; }
+  .course-starts button:nth-child(n+3) { display: none; }
+  .catalog-hero.search-active + .catalog .course-starts { display: none; }
+  #kursliste .card-content { padding: 1.1rem; }
+  #kursliste .card-content .card-meta { font-size: .82rem; }
+}
+@media (max-width: 365px) {
+  #kursliste .card-content { grid-template-columns: 1fr; grid-template-rows: auto; }
+  #kursliste .reset-button { margin-top: .35rem; }
+  .course-starts button { font-size: .83rem; padding-inline: .66rem; }
+}
+
+/* In der Merkliste gehören die Aktionen immer zum Titel in derselben Zeile. */
+#merkliste {
+  border: 1px solid #cbd4e9;
+  border-radius: 1rem;
+  padding: .3rem clamp(.7rem,2vw,1.2rem);
+  background: #f4f7ff;
+  scroll-margin-top: 1rem;
+}
+#merkliste summary { font: 760 1.04rem/1.55 var(--display); color: #203059; border-radius: .5rem; }
+#merkliste summary:focus-visible { outline-offset: 1px; }
+#merkliste-kurse { list-style: none; margin: 0; padding: 0; }
+#merkliste-kurse li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  padding: .9rem 0;
+  margin: 0;
+  border-top: 1px solid #d1dbed;
+}
+#merkliste-kurse a {
+  flex: 1 1 24rem;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  gap: .85rem;
+  font: 730 1rem/1.42 var(--display);
+  text-decoration: none;
+  color: #182650;
+}
+#merkliste-kurse img { width: clamp(5rem,12vw,7rem); flex: none; border-radius: .55rem; height: auto; }
+#merkliste-kurse a:hover { text-decoration: underline; text-underline-offset: .19em; }
+#merkliste button { min-height: 44px; font-size: .9rem; padding: .45rem .75rem; border-color: #a6b1ce; }
+#merkliste button[aria-pressed=true] { color: white; background: #263373; }
+#merkliste button[aria-label], #merkliste #merkliste-leeren { color: #475470; border-color: transparent; background: transparent; }
+#merkliste button[aria-label]:hover, #merkliste #merkliste-leeren:hover { color: #942f24; text-decoration: underline; }
+#merkliste #merkliste-leeren { display: block; margin: 0 0 .2rem auto; }
+@media (max-width: 50rem) {
+  #merkliste-kurse a { flex-basis: 100%; }
+  #merkliste-kurse button { flex: 1 1 auto; }
+}
+@media (max-width: 23rem) {
+  #merkliste-kurse a { gap: .6rem; overflow-wrap: anywhere; }
+  #merkliste-kurse img { width: 4rem; }
+}

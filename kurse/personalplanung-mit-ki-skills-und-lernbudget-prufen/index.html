@@ -20,12 +20,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
   <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
-  <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=485d075ec8">
+  <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=e6d136d1ab">
+  <link rel="stylesheet" href="/assets/kurskomfort.css?v=3fb0f85944">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/personalplanung-mit-ki-skills-und-lernbudget-prufen/#kurs","name":"Personalplanung mit KI: Skills und Lernbudget prüfen","description":"Leite Lernplätze aus bestätigten Rollenbelegen ab, rechne Gruppenkosten und Kapazitäten nach und prüfe Vorschläge von ChatGPT.","url":"https://ki-pflichtschulung.online/kurse/personalplanung-mit-ki-skills-und-lernbudget-prufen/","inLanguage":"de","sameAs":"https://www.udemy.com/course/personalplanung-mit-ki-skills-und-lernbudget-prufen/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Bestätigte Basis- und Vertiefungsbedarfe aus beobachtbaren Aufgaben ableiten","Rollenübergreifende und getrennte Gruppen mit denselben Kapazitätsregeln rechnen","Teilnahmezeit, Traineraufwand und Kosten getrennt vergleichen und Annahmen dokumentieren"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT46M"},"educationalLevel":"Einstieg","coursePrerequisites":["Browser und Grundrechenarten","Python und ChatGPT-Zugang für optionale Zusatzversuche"],"isPartOf":{"@type":"WebPage","url":"https://ki-pflichtschulung.online/themen/ki-im-arbeitsalltag/","name":"KI im Arbeitsalltag lernen"},"mainEntityOfPage":"https://ki-pflichtschulung.online/kurse/personalplanung-mit-ki-skills-und-lernbudget-prufen/","image":["https://ki-pflichtschulung.online/assets/kurscover/personalplanung-mit-ki-skills-und-lernbudget-prufen.jpg","https://ki-pflichtschulung.online/assets/ergebnis-personalplanung-mit-ki-skills-und-lernbudget-prufen.png"],"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/personalplanung-mit-ki-skills-und-lernbudget-prufen/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"Personalplanung mit KI: Skills und Lernbudget prüfen","item":"https://ki-pflichtschulung.online/kurse/personalplanung-mit-ki-skills-und-lernbudget-prufen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
   <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/kurse/buchung.js?v=551c696ce3" defer></script>
   <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/kurskomfort.js?v=38658ace24" defer></script>
   <script src="/assets/uebung.js?v=47d6ed962f" defer></script>
 </head>
 <body>
@@ -34,7 +36,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Hauptnavigation"><a href="/kurse/" aria-current="location">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
-      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
+      <a data-saved-link href="/kurse/#merkliste" hidden>Merkliste</a><a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="inhalt">
@@ -44,6 +46,7 @@
         <div class="course-hero-grid">
           <div class="course-hero-copy">
             <h1>Personalplanung mit KI: Skills und Lernbudget prüfen</h1>
+            <p class="hero-prerequisites" data-purchase-lead>Leite Lernplätze aus bestätigten Rollenbelegen ab, rechne Gruppenkosten und Kapazitäten nach und prüfe Vorschläge von ChatGPT.</p>
             <div class="hero-booking" data-inline-booking>
               <a class="button button-outline" data-practice-course="personalplanung-mit-ki-skills-und-lernbudget-prufen" data-practice-position="hero" href="#mitmachbeispiel">Arbeitsprobe starten</a>
               <a class="button buy" href="https://www.udemy.com/course/personalplanung-mit-ki-skills-und-lernbudget-prufen/?referralCode=512A64C26B5BD336ACA6" rel="sponsored" data-udemy-course="personalplanung-mit-ki-skills-und-lernbudget-prufen" data-cta-position="hero">Kurs &amp; Preis auf Udemy</a>
@@ -55,18 +58,38 @@
             <span>Videovorschau ansehen · 30 Sek.</span>
           </a>
           <div class="course-proof">
-            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> Gemeinsame Gruppen brauchen zwei Termine und vier Trainerstunden. Getrennte Gruppen brauchen drei Termine und sechs Trainerstunden.</p>
-
             <ul class="facts"><li>Deutsch</li><li>Einstieg</li><li>Udemy</li><li>46 Min. Video</li><li>28 Lektionen</li></ul>
-            <p class="hero-prerequisites"><strong>Was du brauchst</strong> Browser und Grundrechenarten <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+
+            <div class="fit-check">
+              <p><strong>Für wen?</strong> Personalentwicklung, Teamleitungen und Weiterbildungsteams, die Trainingskapazität planen.</p>
+              <p class="hero-prerequisites"><strong>Was du brauchst</strong> Browser und Grundrechenarten <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+            </div>
+            <details class="hero-outcome"><summary>Ergebnis der Arbeitsprobe</summary><p>Gemeinsame Gruppen brauchen zwei Termine und vier Trainerstunden. Getrennte Gruppen brauchen drei Termine und sechs Trainerstunden.</p></details>
             <div class="course-jump">
               <a class="topic-label teams" href="/themen/ki-im-arbeitsalltag/">KI im Arbeitsalltag</a>
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>
+          <div class="course-sample-info">
+            <h2>Kostenlos ausprobieren</h2>
+            <p>Aufgabe und Musterlösung im Browser lesbar.</p>
+            <p>Etwa 8–12 Minuten für Prüfschritte und Gegenprobe. Einrichtung separat einplanen.</p>
+            <div class="course-save">
+              <button type="button" data-save-course="personalplanung-mit-ki-skills-und-lernbudget-prufen" aria-pressed="false" hidden>Kurs merken</button>
+              <span class="save-status" role="status"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    <nav class="wrap course-map" aria-label="In diesem Kurs">
+      <a href="#vorschau">Vorschau</a>
+      <a href="#arbeitsprobe">Arbeitsprobe</a>
+      <a href="#lernziele">Lernziele</a>
+      <a href="#kursaufbau">Kursinhalt</a>
+      <a href="#fragen">Häufige Fragen</a>
+      <a href="#alternativen">Ähnliche Kurse</a>
+    </nav>
     <div class="wrap detail">
       <div class="prose">
         <section id="vorschau" class="course-video"><h2>Video zur kostenlosen Arbeitsprobe</h2><video controls playsinline preload="none" width="960" height="540" poster="/assets/vorschauen/personalplanung-gruppen-arbeitsprobe.jpg" aria-label="Gruppentermine und Trainerstunden nachrechnen"><source src="/assets/vorschauen/personalplanung-gruppen-arbeitsprobe.mp4" type="video/mp4"><track src="/assets/vorschauen/personalplanung-gruppen-arbeitsprobe.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p class="booking-note">Redaktionelle Arbeitsprobe mit synthetischer Sprecherstimme.</p><p><a href="/vorschauen/personalplanung-mit-ki-skills-und-lernbudget-prufen/">Vorschau mit Transkript · 30 Sek.</a></p></section><section class="exercise" id="arbeitsprobe">
@@ -106,16 +129,15 @@ Kapazität: 4 Personen je Gruppe. Aufwand: 2 Trainerstunden je Termin.</pre><but
             <div class="course-end" data-inline-booking><a class="button button-dark" href="https://www.udemy.com/course/personalplanung-mit-ki-skills-und-lernbudget-prufen/?referralCode=512A64C26B5BD336ACA6" rel="sponsored" data-udemy-course="personalplanung-mit-ki-skills-und-lernbudget-prufen" data-cta-position="exercise">Kurs und Preis auf Udemy ansehen</a><p class="booking-note">Bei einem Kauf über diesen Link erhalten wir eine Provision von Udemy.</p></div>
           </section>
         </section>
-        <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Ein fiktiver Serviceverbund plant eine Schulung für vier Rollen. Du leitest aus Tätigkeitsbelegen die bestätigten Lernplätze ab. Wo ein Nachweis fehlt, hältst du die offene Annahme fest.</p>
+        <section id="lernziele"><h2>Was du aus dem Kurs mitnimmst</h2><p>Ein fiktiver Serviceverbund plant eine Schulung für vier Rollen. Du leitest aus Tätigkeitsbelegen die bestätigten Lernplätze ab. Wo ein Nachweis fehlt, hältst du die offene Annahme fest.</p>
 <p>An einem vorbereiteten Dashboard vergleichst du gemeinsame und getrennte Gruppen. Ein neuer bestätigter Bedarf verändert die Terminplanung. Du rechnest einen ChatGPT-Vorschlag nach und hältst fest, welche Änderung eine Neubewertung auslöst.</p><ul class="goals"><li>Bestätigte Basis- und Vertiefungsbedarfe aus beobachtbaren Aufgaben ableiten</li><li>Rollenübergreifende und getrennte Gruppen mit denselben Kapazitätsregeln rechnen</li><li>Teilnahmezeit, Traineraufwand und Kosten getrennt vergleichen und Annahmen dokumentieren</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>Personalentwicklung, Teamleitungen und Weiterbildungsteams, die Trainingskapazität planen.</p></section>
         <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Browser und Grundrechenarten</li><li>Python und ChatGPT-Zugang für optionale Zusatzversuche</li></ul></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-lernplaetze-aus-belegen"><a class="chapter-link" href="#kursabschnitt-lernplaetze-aus-belegen">Lernbedarf auf bestätigte Belege stützen</a></h3><p>Ordne den Rollen die beobachtbaren Aufgaben und jeweils notwendige Zielstufe zu.</p></li><li><h3 id="kursabschnitt-gruppen-und-aufwand-berechnen"><a class="chapter-link" href="#kursabschnitt-gruppen-und-aufwand-berechnen">Gruppen, Termine und Aufwand berechnen</a></h3><p>Prüfe Plätze je Termin, Trainerzeit und Teilnahmezeit für beide Gruppierungsvarianten.</p></li><li><h3 id="kursabschnitt-annahmen-erneut-pruefen"><a class="chapter-link" href="#kursabschnitt-annahmen-erneut-pruefen">Neue Belege und KI-Vorschlag abgleichen</a></h3><p>Prüfe, welche Gruppe einen zusätzlichen Termin braucht und welche Kosten sich dadurch verändern.</p></li></ol></section>
+        <section id="kursaufbau"><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-lernplaetze-aus-belegen"><a class="chapter-link" href="#kursabschnitt-lernplaetze-aus-belegen">Lernbedarf auf bestätigte Belege stützen</a></h3><p>Ordne den Rollen die beobachtbaren Aufgaben und jeweils notwendige Zielstufe zu.</p></li><li><h3 id="kursabschnitt-gruppen-und-aufwand-berechnen"><a class="chapter-link" href="#kursabschnitt-gruppen-und-aufwand-berechnen">Gruppen, Termine und Aufwand berechnen</a></h3><p>Prüfe Plätze je Termin, Trainerzeit und Teilnahmezeit für beide Gruppierungsvarianten.</p></li><li><h3 id="kursabschnitt-annahmen-erneut-pruefen"><a class="chapter-link" href="#kursabschnitt-annahmen-erneut-pruefen">Neue Belege und KI-Vorschlag abgleichen</a></h3><p>Prüfe, welche Gruppe einen zusätzlichen Termin braucht und welche Kosten sich dadurch verändern.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Welche Zeiten erfasse ich bei der Lernplanung?</summary><p>Teilnahmezeit und Traineraufwand werden getrennt erfasst. Beide hängen von Gruppenanzahl, Dauer und Zahl der Teilnehmenden ab.</p></details>
 <details><summary>Wie gehe ich mit einem unbelegten Lernbedarf um?</summary><p>Halte ihn als offene Annahme fest. Rechne den verbindlichen Plan mit bestätigten Plätzen und prüfe die Auswirkungen nach einem neuen Beleg.</p></details></section>
         <section><h2>Zum Nachlesen</h2><ul class="text-links"><li><a href="/themen/ki-im-personal/">Personal am Praxisfall</a></li></ul></section>
 
-        <section class="course-options"><h2>Verwandte Kurse im Vergleich</h2><ul class="option-grid"><li><div class="option-facts">Einstieg · 1 Std. 3 Min. Video</div><h3><a href="/kurse/ki-im-personalwesen-kompetenzen-und-feedback-prufen/">KI im Personalwesen: Kompetenzen und Feedback prüfen</a></h3><p>Beobachtbare Rollenkompetenzen aus gültigen Arbeitsbelegen ableiten</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 24 Min. Video</div><h3><a href="/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/">ChatGPT für Weiterbildung: Lernpfade und Assessments</a></h3><p>Aus einem Arbeitsablauf ein überprüfbares Lernziel ableiten</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=personalplanung-mit-ki-skills-und-lernbudget-prufen,ki-im-personalwesen-kompetenzen-und-feedback-prufen,chatgpt-fur-weiterbildung-lernpfade-und-assessments">Diese Kurse im Detail vergleichen</a></p></section>
+        <div id="alternativen"><section class="course-options"><h2>Verwandte Kurse im Vergleich</h2><ul class="option-grid"><li><div class="option-facts">Einstieg · 1 Std. 3 Min. Video</div><h3><a href="/kurse/ki-im-personalwesen-kompetenzen-und-feedback-prufen/">KI im Personalwesen: Kompetenzen und Feedback prüfen</a></h3><p>Beobachtbare Rollenkompetenzen aus gültigen Arbeitsbelegen ableiten</p></li><li><div class="option-facts">Praxis mit Vorkenntnissen · 1 Std. 24 Min. Video</div><h3><a href="/kurse/chatgpt-fur-weiterbildung-lernpfade-und-assessments/">ChatGPT für Weiterbildung: Lernpfade und Assessments</a></h3><p>Aus einem Arbeitsablauf ein überprüfbares Lernziel ableiten</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=personalplanung-mit-ki-skills-und-lernbudget-prufen,ki-im-personalwesen-kompetenzen-und-feedback-prufen,chatgpt-fur-weiterbildung-lernpfade-und-assessments">Diese Kurse im Detail vergleichen</a></p></section></div>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>

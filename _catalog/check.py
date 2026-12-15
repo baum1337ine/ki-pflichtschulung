@@ -14,7 +14,7 @@ from urllib.parse import urljoin, urlsplit
 sys.dont_write_bytecode = True
 
 from build import (
-    CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX, COURSE_FEED,
+    QUICK_INDEX, CATALOG_INDEX, CATALOG_PAGE_SIZE, COMPARISON_INDEX, COURSE_FEED,
     EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, MATERIALS, MATERIAL_UPDATED, RESOURCE_UPDATED,
     NEW_COURSES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT, VIDEO_SITEMAP_PATH,
     article_video_path, course_booking_positions, course_path, demo_path, generate,
@@ -352,6 +352,7 @@ def main():
         "lernwege/daten-pruefen/index.html": 7, "videos/ki-schulung-artikel-4/index.html": 7,
         "praxis/excel-listen-fuehrende-nullen-abgleichen/index.html": 8,
         "kurse/katalog.css": 12, "assets/analytics.js": 7, "kurse/suche.js": 8, "kurse/vergleich.js": 4,
+        QUICK_INDEX.lstrip("/"): 2 + len(courses) * .10,
         CATALOG_INDEX.lstrip("/"): 2 + max(0, len(courses) - CATALOG_PAGE_SIZE) * .32,
         COMPARISON_INDEX.lstrip("/"): 2 + len(courses) * .22,
         "assets/notebooklm-quellen-reihenfolge-480.png": 65,
@@ -650,6 +651,11 @@ def main():
     comparison_data = json.loads(expected[COMPARISON_INDEX.lstrip("/")])
     assert set(comparison_data) == {course["slug"] for course in courses}
     assert pages[PRACTICE].library_practices == catalog_practices
+    hint_source = expected[QUICK_INDEX.lstrip("/")]
+    hints = json.loads(hint_source)
+    assert [(row["slug"], row["title"]) for row in hints] == [(c["slug"], c["title"]) for c in courses]
+    assert all(row["keywords"] and row["level"] for row in hints)
+    assert f'data-hints="{versioned_generated_asset(QUICK_INDEX, hint_source)}"' in expected["index.html"]
     indexed = json.loads(expected[CATALOG_INDEX.lstrip("/")])
     assert [card["course"] for card in indexed] == [
         course["slug"] for course in courses[CATALOG_PAGE_SIZE:]
