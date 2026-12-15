@@ -1,12 +1,15 @@
 """Check the live sitemap, course links and launch markers after a website release."""
 
 import argparse
-import concurrent.futures
 import json
+import math
 import re
 import subprocess
 import sys
+import time
 import urllib.request
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
@@ -37,10 +40,67 @@ class LivePage(CrawlPage):
             self.images[values["src"]] = values.get("alt", "")
 
 
-def response_for(url, opener=urllib.request, *, agent="KI-Pflichtschulung-Websitecheck/1.0"):
-    request = urllib.request.Request(url, headers={"User-Agent": agent, "Cache-Control": "no-cache"})
+RETRY_DELAYS = (2, 5)
+TRANSIENT_ERRORS = (502, 503, 504)
+# Aussagekräftige Antwortdaten für die Fehlersuche, keine Cookies oder Nutzdaten.
+DIAGNOSTIC_HEADERS = (
+    "Date", "Retry-After", "Server", "Via", "X-GitHub-Request-Id", "X-Served-By",
+    "X-Cache", "X-Cache-Hits", "Age", "X-Timer", "X-Request-Id", "CF-Ray",
+)
+
+
+def retry_delay(value, minimum):
+    if not value:
+        return minimum
+    value = value.strip()
+    if value.isascii() and value.isdecimal():
+        return max(minimum, int(value)) if len(value) < 10 else None
+    try:
+        until = parsedate_to_datetime(value)
+        if until.tzinfo is None:
+            until = until.replace(tzinfo=timezone.utc)
+        return max(minimum, math.ceil((until - datetime.now(timezone.utc)).total_seconds()))
+    except (TypeError, ValueError, OverflowError):
+        return minimum
+
+
+def log_attempt(response, attempt, wait=None):
+    url = urlsplit(response.geturl())
+    headers = response.headers or {}
+    record = {
+        "utc": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+        "url": f"{url.scheme}://{url.hostname}{url.path}",
+        "http": response.code, "attempt": attempt,
+        "headers": {key: headers[key][:200] for key in DIAGNOSTIC_HEADERS if key in headers},
+    }
+    if wait is not None:
+        record["retry_seconds"] = wait
+    print(json.dumps(record, ensure_ascii=False), file=sys.stderr, flush=True)
+
+
+def response_for(url, opener=urllib.request, *, agent="KI-Pflichtschulung-Websitecheck/1.0", headers=None):
     open_url = opener.urlopen if opener is urllib.request else opener.open
-    return open_url(request, timeout=16)
+    for attempt in range(1, len(RETRY_DELAYS) + 2):
+        # Auch nach Weiterleitungen mit einer neuen GET-Anfrage am ursprünglichen Pfad beginnen.
+        request = urllib.request.Request(url, headers={"User-Agent": agent, "Cache-Control": "no-cache", **(headers or {})})
+        try:
+            response = open_url(request, timeout=16)
+        except HTTPError as error:
+            wait = None
+            if error.code in TRANSIENT_ERRORS and attempt <= len(RETRY_DELAYS):
+                wait = retry_delay((error.headers or {}).get("Retry-After"), RETRY_DELAYS[attempt - 1])
+                if wait is not None and wait > 30:
+                    wait = None  # Keine vorzeitige Anfrage bei längerer serverseitiger Sperrfrist.
+            if error.code >= 500 or error.code == 429 or attempt > 1:
+                log_attempt(error, attempt, wait)
+            if wait is None:
+                raise
+            error.close()
+            time.sleep(wait)
+        else:
+            if attempt > 1:
+                log_attempt(response, attempt)
+            return response
 
 
 def get(url, *, indexable_as=None):
@@ -72,6 +132,7 @@ def check_course(course):
 
 
 def smoke(courses):
+    checked = set()
     for path, markers in (
         ("/", ('id="startsuche"', f'href="{LEARNING}"', f'href="{HELP}#anbieter"')),
         ("/kurse/?q=python", ('id="kurswahl"', 'id="suchvorschlaege"', versioned_asset("/kurse/suche.js"), versioned_asset("/kurse/auswahl.js"))),
@@ -83,6 +144,7 @@ def smoke(courses):
             'id="xverweis"', 'id="power-query"', 'id="csv-werkzeug"', 'Excel-Listenabgleich-Paket.zip',
         )),
         (COMPETENCE_PLAN, (COMPETENCE_DOCUMENT, 'id="beispiel"')),
+        ("/ai-act-fristen/", ('id="weitere-fristen"', 'id="quellen"')),
         ("/artikel/ki-schulungsnachweis/", ('id="muster"', "KI-Schulungsnachweis-Vorlage-und-Muster.docx")),
         ("/artikel/notebooklm-quellen-pruefen/", ('id="fundstellen"', "notebooklm-lehruebung.txt")),
         (PRACTICE + "lieferantenangebote-auf-100-stueck-umrechnen/", ('id="loesung"', 'data-cta-position="practice_end"', "166,60")),
@@ -94,8 +156,11 @@ def smoke(courses):
         response = get(ORIGIN + path, indexable_as=ORIGIN + path.split("?")[0]).decode("utf-8")
         if not all(mark in response for mark in markers):
             raise ValueError(f"Wesentlicher Website-Weg fehlerhaft: {path}")
-    check_course(next(course for course in courses if course["slug"] == FEATURED[0]))
+        if "?" not in path:
+            checked.add(ORIGIN + path)
+    checked.add(check_course(next(course for course in courses if course["slug"] == FEATURED[0])))
     check_provider_routes()
+    return checked
 
 
 def check_provider_routes():
@@ -149,8 +214,7 @@ def check_public_media(courses, *, all_assets=False):
             for url in (path, media, poster, captions):
                 if not parser.can_fetch(bot, ORIGIN + url):
                     raise ValueError(f"{bot} darf {url} nicht lesen.")
-        request = urllib.request.Request(ORIGIN + media, headers={"Range": "bytes=0-2047", "User-Agent": "KI-Pflichtschulung-Websitecheck/1.0"})
-        with urllib.request.urlopen(request, timeout=16) as response:
+        with response_for(ORIGIN + media, headers={"Range": "bytes=0-2047"}) as response:
             if response.status != 206 or response.headers.get_content_type() != "video/mp4" or b"ftyp" not in response.read(64):
                 raise ValueError(f"MP4-Teilabruf ist fehlerhaft: {media}")
         if not get(ORIGIN + poster).startswith(b"\xff\xd8") or not get(ORIGIN + captions).startswith(b"WEBVTT"):
@@ -267,8 +331,7 @@ def check_index_variants():
         ("/kurse/index.html", "/kurse/"),
         ("/kurse/seite/2", "/kurse/seite/2/"),
     ):
-        request = urllib.request.Request(ORIGIN + path, headers={"User-Agent": "KI-Pflichtschulung-Websitecheck/1.0"})
-        with urllib.request.urlopen(request, timeout=16) as response:
+        with response_for(ORIGIN + path) as response:
             page = LivePage()
             page.feed(response.read().decode("utf-8"))
             page.check_indexable(ORIGIN + target, response.headers.get_all("X-Robots-Tag", []))
@@ -358,12 +421,17 @@ def main():
         raise ValueError("Live-Video-Sitemap entspricht noch nicht dem geprüften Stand")
     if live_sitemap != local_sitemap:
         raise ValueError("Live-Sitemap entspricht noch nicht dem geprüften Stand")
-    smoke(courses)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        checked = list(pool.map(check_course, courses))
-    for url in sorted(live_sitemap - set(checked)):
+    # Einzeln und mit Abstand prüfen. Direkte Abrufe aus dem Kurztest zählen mit,
+    # Suchvarianten ersetzen dabei nie die Prüfung einer kanonischen URL.
+    checked = smoke(courses)
+    for course in courses:
+        if ORIGIN + course_path(course) not in checked:
+            time.sleep(0.15)
+            checked.add(check_course(course))
+    for url in sorted(live_sitemap - checked):
+        time.sleep(0.15)
         get(url, indexable_as=url)
-    print(f"{len(checked)} Empfehlungsziele und {len(live_sitemap)} kanonische Live-URLs geprüft.")
+    print(f"{len(courses)} Empfehlungsziele und {len(live_sitemap)} kanonische Live-URLs geprüft.")
 
 
 if __name__ == "__main__":

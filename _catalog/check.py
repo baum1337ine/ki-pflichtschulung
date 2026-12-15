@@ -21,6 +21,7 @@ from build import (
     guide_package_updated, learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
     render_course_feed, render_instructor, render_practice_feed, site_header, versioned_generated_asset, watch_path,
 )
+from live_checks import check_http_retries
 from practice_checks import check_area_material, check_bank_material, check_practice_material
 from crawl_checks import CRAWLERS, NOINDEX_ROUTES, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
 from lernmaterial import LESSONS, PATH, PHYSICS, STUDY, STUDY_PUBLISHED, TOOLS
@@ -341,6 +342,7 @@ def main():
         check_new_routes_in_preview(args.base, args.preview_port)
         return
     check_robot_rule_precedence()
+    check_http_retries()
     courses, topics, portrait = read_catalog()
     if args.base:
         check_stable_slugs(courses, args.base)
