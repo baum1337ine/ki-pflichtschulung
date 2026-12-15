@@ -715,6 +715,52 @@ def home_example():
 QUICK_INDEX = "/kurse/direktsuche.json"
 
 
+def home_challenge():
+    """Drei kurze Übungsfragen aus den öffentlichen Arbeitsblättern, ohne Konten oder Punktespeicher."""
+    cases = (
+        ("menge", "11 bestellt. 11 geliefert.", "Die Lieferung stimmt.", False,
+         """<table aria-label="Lieferung"><thead><tr><th>Ordner</th><th>Bestellt</th><th>Geliefert</th></tr></thead>
+            <tbody><tr><th scope="row">Rot</th><td>6</td><td>5</td></tr>
+            <tr><th scope="row">Blau</th><td>5</td><td>6</td></tr></tbody></table>""",
+         "Ein roter Ordner fehlt, ein blauer ist zu viel. Die Summe verdeckt beide Fehler.", ("Rot  −1", "Blau  +1")),
+        ("beschluss", "Steht der Termin fest?", "Der Start ist noch offen.", True,
+         "<ul><li>Tom schlägt den 7. Juni als Start vor.</li><li>Das Team will am 5. Juni entscheiden.</li></ul>",
+         "Der 7. Juni ist ein Vorschlag. Im Protokoll steht noch kein Beschluss.", ("Vorschlag  7. Juni", "Beschluss  offen")),
+        ("anteil", "Wie gut war die Schulung?", "80 % des Teams sind überzeugt.", False,
+         "<ul><li>40 Eingeladene, 10 Antworten.</li><li>8 Rückmeldungen sind positiv.</li></ul>",
+         "80 % der Antworten sind positiv. Was die übrigen 30 Eingeladenen denken, wissen wir nicht.", ("10 Antworten", "8 davon positiv")),
+    )
+    panels = []
+    for index, (slug, title, claim, valid, evidence, explanation, takeaway) in enumerate(cases):
+        panels.append(f"""<div class="fall" data-richtig="{int(valid)}"{' hidden' if index else ''}>
+          <h3 tabindex="-1">{title}</h3>
+          <div class="belege">{evidence}</div>
+          <p class="aussage"><b>KI</b> „{claim}“</p>
+          <details><summary>Antwort prüfen</summary><p>{'Ja' if valid else 'Nein'}. {explanation}</p>
+            <div class="bilanz"><span>{takeaway[0]}</span><span>{takeaway[1]}</span></div>
+            <a href="/unterrichtsmaterial/arbeitsblaetter/#{slug}">Am Beispiel weiterüben</a></details>
+        </div>""")
+    return f"""<section class="ki-check" aria-labelledby="check-name" id="ki-check">
+        <div class="check-leiste">
+          <h2 id="check-name"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M10 3Q10 13 1 13Q10 13 10 23Q10 13 19 13Q10 13 10 3M19 0V8M15 4H23"/></svg>Hat die KI recht?</h2>
+          <div class="fall-seiten" hidden>
+            <button type="button" aria-label="Vorherige Aufgabe">‹</button>
+            <span aria-live="polite" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Nächste Aufgabe">›</button>
+          </div>
+        </div>
+        {''.join(panels)}
+        <div class="antworten" hidden>
+          <button type="button" data-wahl="1"><span aria-hidden="true">✓</span>Stimmt</button>
+          <button type="button" data-wahl="0"><span aria-hidden="true">×</span>Stimmt nicht</button>
+        </div>
+        <div class="feedback" hidden>
+          <h3 tabindex="-1"></h3><p></p><div class="beispiel-zahlen"></div>
+          <div><a href="#kurs">Zur Übung</a><button type="button">Weiter</button></div>
+        </div>
+      </section>"""
+
+
 def quick_index(courses, suggestions):
     """Slim, on-demand course hints. The main search form still handles free queries."""
     aliases = {}
@@ -765,15 +811,16 @@ def render_home(courses, topics, portrait, starts, areas, hint_url):
         "ChatGPT und Python. Vergleiche dein Ergebnis mit der Lösung."
     )
     body = f"""    <section class="home-hero">
+      <canvas class="lichtfeld" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="hero-label"><a href="/kurse/">{len(courses)} Kurse auf Udemy</a> <span>auf Deutsch</span></p>
-          <h1>KI-Kurse für <em>deinen Beruf.</em></h1>
-          <p class="hero-benefit">Gleiche Daten ab, prüfe Quellen oder teste Code mit KI. Zu jedem Kurs gibt’s eine kostenlose Übung mit Lösung.</p>
+          <p class="hero-label"><a href="/kurse/">{len(courses)} KI-Kurse auf Deutsch</a></p>
+          <h1>KI lernen.<br>Direkt <em>anwenden.</em></h1>
+          <p class="hero-benefit">Von der Excel-Liste bis zur eigenen KI-App. Zu jedem unserer Udemy-Kurse gibt’s eine kostenlose Übung mit Lösung.</p>
           <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get" data-hints="{hint_url}">
             <label class="sr-only" for="startsuche">Kurs oder Thema suchen</label>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
-            <input id="startsuche" name="q" type="search" placeholder="z. B. Excel, ChatGPT" maxlength="160">
+            <input id="startsuche" name="q" type="search" placeholder="Was willst du lernen?" maxlength="160">
             <button type="submit" class="button">Suchen<span aria-hidden="true">→</span></button>
             <div class="course-hints" hidden>
               <p id="direkt-label">Direkt zum Kurs</p>
@@ -782,24 +829,23 @@ def render_home(courses, topics, portrait, starts, areas, hint_url):
             </div>
             <span class="sr-only hint-status" role="status"></span>
           </form>
-          <div class="hero-links hero-main-actions">
-            <a class="hero-link" href="#kurs">Kostenlos üben<span aria-hidden="true">↓</span></a>
-            <a class="hero-link" href="/lernwege/#einstieg">Lernweg wählen<span aria-hidden="true">↗</span></a>
-            <a class="hero-link" href="/vorschauen/">Videos<span aria-hidden="true">↗</span></a>
-          </div>
+          <nav class="direkt" aria-label="Direkt zum Thema">
+            <a class="direkt-excel" href="#excel-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg>Excel</a>
+            <a class="direkt-chat" href="/themen/chatgpt-und-notebooklm/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a7.8 7.8 0 0 1-4-7C3 6 7 3 12 3s9 3 9 8-4 8-9 8H11l-5 2Z"/><path d="M8.5 11h.1M12 11h.1M15.5 11h.1" stroke-width="2.6"/></svg>ChatGPT</a>
+            <a class="direkt-python" href="/themen/codex-und-python/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Python</a>
+          </nav>
         </div>
-        <nav class="orbit" aria-label="Direkt zum Thema">
-          <a class="orbit-excel" href="#excel-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg>Excel</a>
-          <a class="orbit-chat" href="/themen/chatgpt-und-notebooklm/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a7.8 7.8 0 0 1-4-7C3 6 7 3 12 3s9 3 9 8-4 8-9 8H11l-5 2Z"/><path d="M8.5 11h.1M12 11h.1M15.5 11h.1" stroke-width="2.6"/></svg>ChatGPT</a>
-          <a class="orbit-python" href="/themen/codex-und-python/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Python</a>
-        </nav>
+        {home_challenge()}
       </div>
     </section>
     <section class="featured" id="kurs">
       <div class="wrap section">
         <div class="section-head"><div><h2>Was willst du ausprobieren?</h2>
           <p>Starte ohne Anmeldung. Vergleiche dein Ergebnis mit der Musterlösung.</p></div>
-          <a class="action-link" href="{PRACTICE}">Alle {len(courses)} Arbeitsproben <span aria-hidden="true">→</span></a></div>
+          <nav class="start-links" aria-label="Weitere Einstiege">
+            <a href="/lernwege/#einstieg">Lernwege</a><a href="/vorschauen/">Videos</a>
+            <a class="action-link" href="{PRACTICE}">Alle {len(courses)} Arbeitsproben <span aria-hidden="true">→</span></a>
+          </nav></div>
         {as_list(start_cards, css="course-grid")}
       </div>
     </section>
@@ -855,7 +901,7 @@ def render_home(courses, topics, portrait, starts, areas, hint_url):
     </section>"""
     schema = [
         {"@type": "WebPage", "@id": ORIGIN + "/#startseite", "url": ORIGIN + "/",
-         "name": "KI-Kurse für deinen Beruf", "description": description, "inLanguage": "de",
+         "name": "KI lernen. Direkt anwenden.", "description": description, "inLanguage": "de",
          "isPartOf": {"@id": SITE}, "publisher": {"@id": ORG}, "about": {"@id": PERSON}},
         instructor_data(portrait),
         {"@type": "WebSite", "@id": SITE, "url": ORIGIN + "/", "name": BRAND, "inLanguage": "de",
@@ -868,7 +914,7 @@ def render_home(courses, topics, portrait, starts, areas, hint_url):
     ]
     return page("KI-Kurse auf Deutsch mit kostenlosen Übungen", description, "/", body, schema,
                 styles=("/assets/themen.css", "/assets/startseitenfoto.css"),
-                script=("/assets/kurskomfort.js", "/assets/einstieg.js"), feed=True)
+                script=("/assets/kurskomfort.js", "/assets/einstieg.js", "/assets/ki-check.js", "/assets/lichtfeld.js"), feed=True)
 
 
 def recently_listed(courses):
@@ -1091,8 +1137,8 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
     </section>"""
     schema = [item_list(chunks[0]), crumb_data([("Startseite", "/"), ("Kurse", "/kurse/")])]
     first_page = page("KI-Kurs finden nach Thema, Niveau und Dauer", descriptions, "/kurse/", body, schema,
-                      script=("/kurse/suche.js", "/assets/kurskomfort.js", "/kurse/auswahl.js", "/kurse/einstiege.js"),
-                      styles=("/assets/kurssuche.css",))
+                      script=("/kurse/suche.js", "/assets/kurskomfort.js", "/kurse/auswahl.js", "/kurse/einstiege.js", "/assets/kursansicht.js"),
+                      styles=("/assets/kurssuche.css", "/assets/kursansicht.css"))
     outputs = {"kurse/index.html": first_page, CATALOG_INDEX.lstrip("/"): index}
     for number, chunk in enumerate(chunks[1:], 2):
         path = catalog_page_path(number)
@@ -2740,8 +2786,8 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
                 [data, crumb_data([*ancestors, (course["title"], path)])],
                 image=result_image or cover_url,
                 image_alt=course["lesson_example"]["heroResult"] if result_image else "",
-                styles=("/kurse/kursentscheidung.css",),
-                script=("/kurse/buchung.js", "/assets/lernen.js", "/assets/kurskomfort.js")
+                styles=("/kurse/kursentscheidung.css", "/assets/kursnavigation.css"),
+                script=("/kurse/buchung.js", "/assets/lernen.js", "/assets/kurskomfort.js", "/assets/kursnavigation.js")
                        + (("/assets/uebung.js",) if lesson_example else ()))
 
 
