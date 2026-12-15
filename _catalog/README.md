@@ -86,7 +86,10 @@ Die Startwege in `einstiege.json` verbinden Arbeitsprobe, Kursseite und offiziel
 
 ## Veröffentlichung und Fehlerbehandlung
 
-- `python3 _catalog/live.py --smoke` kontrolliert die kanonischen Hauptwege und die veröffentlichten Such- und Übungsskripte. Die CI ruft nach einer Veröffentlichung mehrfach ab, damit eine kurzfristige Verzögerung allein keinen Fehler auslöst.
+- `python3 _catalog/live.py --smoke` kontrolliert die Fristenseite `/ai-act-fristen/`, die kanonischen Hauptwege und die veröffentlichten Such- und Übungsskripte. Die CI ruft nach einer Veröffentlichung mehrfach ab, damit eine kurzfristige Verzögerung allein keinen Fehler auslöst.
+- Der Volltest ruft die übrigen Katalog- und Sitemap-Seiten einzeln mit je 150 ms Pause ab. Bereits direkt geprüfte URLs zählen mit. Suchvarianten ersetzen die kanonische Seite nicht.
+- Bei HTTP 502, 503 und 504 versucht der Python-Test denselben GET bis zu zweimal erneut. Er wartet mindestens zwei und fünf Sekunden. Ein längeres `Retry-After` gilt bis 30 Sekunden, darüber bricht der Test ab. Bleibt der Fehler bestehen, schlägt der Test fehl.
+- Für die Diagnose enthält die Standardfehlerausgabe JSON-Zeilen mit UTC-Zeit, Pfad, HTTP-Code, Versuch und ausgewählten Antwortheadern, darunter die GitHub-Anfrage-ID und der Cache-Status, soweit geliefert. Bei einer Erholung ist die Folgeantwort ebenfalls sichtbar. Die Diagnose lässt Suchparameter, Cookies und Antwortinhalte aus. `python3 -B _catalog/live_checks.py` prüft diese Fälle offline.
 - Wenn ein Import weniger Kurse als erwartet findet, den Revisionsstand beibehalten, die fraglichen veröffentlichen IDs erneut bestätigen und erst nach dieser Prüfung einen Website-PR öffnen. Für neue IDs prüfen, ob Empfehlungslink, tatsächliche Voraussetzungen und Beispielmaterial abgesichert sind.
 - Wenn ein Release die Buchung oder Navigation beeinträchtigt, zuerst den letzten erfolgreichen Website-Commit und den Live-Zustand feststellen. Dann den ursächlichen Website-PR mit einem Revert-PR zurücknehmen und dieselben statischen und Browser-Tests ausführen.
 - Laufende Wiedervorlagen priorisieren Seiten zu Recht, Werkzeugoberflächen und Buchungsbedingungen. Öffentlich datierte Prüfungen beziehen sich auf einen tatsächlichen Test oder eine überprüfte Quelle. Neue Termine und unbestätigte Preise gehören ausschließlich in die private Planung.
