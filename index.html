@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://ki-pflichtschulung.online/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#11183a">
+  <meta name="theme-color" content="#080d1b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="KI-Kurse auf Deutsch mit kostenlosen Übungen">
   <meta property="og:description" content="KI-Kurse auf Deutsch für Büro, Buchhaltung und Programmierung. Übe ohne Anmeldung mit Excel-Listen, ChatGPT und Python. Vergleiche dein Ergebnis mit der Lösung.">
@@ -20,10 +20,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/atom+xml" title="Neue Praxisfälle" href="/praxis.xml">
   <link rel="alternate" type="application/atom+xml" title="Neue KI-Kurse" href="/kurse.atom">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=629361c5b3">
-  <link rel="stylesheet" href="/assets/navigation.css?v=74b28c353c">
-  <link rel="stylesheet" href="/assets/themen.css?v=c206e58eab">
-  <link rel="stylesheet" href="/assets/startseitenfoto.css?v=fc32fc0f4f">
+  <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
+  <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
+  <link rel="stylesheet" href="/assets/themen.css?v=463302f22f">
+  <link rel="stylesheet" href="/assets/startseitenfoto.css?v=27c5a0a276">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ki-pflichtschulung.online/#startseite","url":"https://ki-pflichtschulung.online/","name":"KI-Kurse für deinen Beruf","description":"KI-Kurse auf Deutsch für Büro, Buchhaltung und Programmierung. Übe ohne Anmeldung mit Excel-Listen, ChatGPT und Python. Vergleiche dein Ergebnis mit der Lösung.","inLanguage":"de","isPartOf":{"@id":"https://ki-pflichtschulung.online/#website"},"publisher":{"@id":"https://ki-pflichtschulung.online/#anbieter"},"about":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"}},{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/","image":"https://ki-pflichtschulung.online/assets/dominik-ki-kompetenz-kursmotiv.jpg","sameAs":["https://www.udemy.com/user/dominik-schuller-5/"],"knowsAbout":["KI-Kompetenz","ChatGPT","NotebookLM","OpenAI Codex"]},{"@type":"WebSite","@id":"https://ki-pflichtschulung.online/#website","url":"https://ki-pflichtschulung.online/","name":"KI-Pflichtschulung","inLanguage":"de","publisher":{"@id":"https://ki-pflichtschulung.online/#anbieter"}},{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","url":"https://ki-pflichtschulung.online/","name":"KI-Pflichtschulung","logo":"https://ki-pflichtschulung.online/icon-512.png","sameAs":["https://www.youtube.com/@KI-Pflichtschulung"],"founder":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"contactPoint":{"@type":"ContactPoint","contactType":"Kurswahl und Arbeitsmaterial","url":"https://ki-pflichtschulung.online/hilfe/#anbieter","email":"kontakt@ki-pflichtschulung.online","availableLanguage":"de"}}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
   <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
@@ -34,31 +34,54 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
+      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="inhalt">
     <section class="home-hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="hero-label"><a href="/kurse/">148 Kurse auf Udemy</a> · Deutsch</p>
-          <h1>KI-Kurse für <em>deinen Beruf</em></h1>
-          <p class="hero-benefit">Lerne, mit KI Tabellen abzugleichen, Quellen zu prüfen oder Code zu testen. Zu jedem Kurs gibt es eine kostenlose Übung.</p>
+          <p class="hero-label"><a href="/kurse/">148 Kurse auf Udemy</a> <span>auf Deutsch</span></p>
+          <h1>KI-Kurse für <em>deinen Beruf.</em></h1>
+          <p class="hero-benefit">Gleiche Daten ab, prüfe Quellen oder teste Code mit KI. Zu jedem Kurs gibt’s eine kostenlose Übung mit Lösung.</p>
           <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get">
             <label class="sr-only" for="startsuche">Kurs oder Thema suchen</label>
-            <input id="startsuche" name="q" type="search" placeholder="z. B. Excel oder ChatGPT" maxlength="160">
-            <button type="submit" class="button">Suchen</button>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+            <input id="startsuche" name="q" type="search" placeholder="z. B. Excel, ChatGPT" maxlength="160">
+            <button type="submit" class="button">Suchen<span aria-hidden="true">→</span></button>
           </form>
           <div class="hero-links hero-main-actions">
-            <a class="hero-link" href="#kurs">Kostenlos üben</a>
-            <a class="hero-link" data-journey="finder_open" href="/kurse/#kurswahl">Kurs finden</a>
+            <a class="hero-link" href="#kurs">Kostenlos üben<span aria-hidden="true">↓</span></a>
+            <a class="hero-link" href="/vorschauen/">Videos ansehen<span aria-hidden="true">↗</span></a>
           </div>
-          <figure class="teacher">
-            <img src="/assets/dominik-ki-kompetenz-kursmotiv.jpg" width="750" height="422" srcset="/assets/dominik-ki-kompetenz-kursmotiv-112.jpg 112w, /assets/dominik-ki-kompetenz-kursmotiv-232.jpg 232w, /assets/dominik-ki-kompetenz-kursmotiv.jpg 750w" sizes="(max-width: 650px) 52px, 68px" alt="Dominik Schuller sitzt im dunklen Sakko an einem hellen Besprechungstisch" fetchpriority="high">
-            <figcaption>Dein Dozent <a href="/dozent/">Dominik Schuller</a>
-              <a class="teacher-info" href="/hilfe/#anbieter">Anbieter und Buchung</a></figcaption>
-          </figure>
         </div>
-        <section class="sample-sheet" aria-labelledby="probe-frage">
+        <nav class="orbit" aria-label="Direkt zum Thema">
+          <a class="orbit-excel" href="#excel-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg>Excel</a>
+          <a class="orbit-chat" href="/themen/chatgpt-und-notebooklm/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a7.8 7.8 0 0 1-4-7C3 6 7 3 12 3s9 3 9 8-4 8-9 8H11l-5 2Z"/><path d="M8.5 11h.1M12 11h.1M15.5 11h.1" stroke-width="2.6"/></svg>ChatGPT</a>
+          <a class="orbit-python" href="/themen/codex-und-python/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Python</a>
+        </nav>
+      </div>
+    </section>
+    <section class="featured" id="kurs">
+      <div class="wrap section">
+        <div class="section-head"><div><h2>Was willst du ausprobieren?</h2>
+          <p>Starte ohne Anmeldung. Vergleiche dein Ergebnis mit der Musterlösung.</p></div>
+          <a class="action-link" href="/praxis/">Alle 148 Arbeitsproben <span aria-hidden="true">→</span></a></div>
+        <ul class="course-grid"><li><div class="resource-card"><span class="topic-label compliance">KI im Büro</span><h3>Darf die Kundennummer in den Prompt?</h3><p>Entscheide in drei Beispielen, welche Angaben du verwenden kannst.</p><a class="task-link" href="/praxis/ki-einsatz-freigabe-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="eu-ai-act-ki-schulung-pflichtwissen-praxis">Freigabe prüfen</a><a class="follow-course" href="/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/" data-journey="learning_course" data-journey-course="eu-ai-act-ki-schulung-pflichtwissen-praxis">Zum Kurs<span class="sr-only"> EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde</span></a></div></li><li><div class="resource-card"><span class="topic-label daten">Excel</span><h3>Warum wird aus zwei Artikeln einer?</h3><p>Finde den Importfehler und prüfe fünf Fälle in zwei Listen.</p><a class="task-link" href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe" data-journey="resource_open" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Excel-Listen abgleichen</a><a class="follow-course" href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/" data-journey="learning_course" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Zum Kurs<span class="sr-only"> Mit ChatGPT zwei Datenlisten abgleichen</span></a></div></li><li><div class="resource-card"><span class="topic-label chatgpt">Quellen</span><h3>Zwei Räume, ein Termin. Welcher gilt?</h3><p>Prüfe die KI-Antwort anhand von drei Dokumenten.</p><a class="task-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Quellen vergleichen</a><a class="follow-course" href="/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/" data-journey="learning_course" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Zum Kurs<span class="sr-only"> Widersprüchliche Dokumente mit ChatGPT am Original prüfen</span></a></div></li><li><div class="resource-card"><span class="topic-label entwicklung">Python</span><h3>Ist ein leeres Feld dasselbe wie null?</h3><p>Teste den CSV-Import der KI mit vier konkreten Prüffällen.</p><a class="task-link" href="/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">Python-Code testen</a><a class="follow-course" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/" data-journey="learning_course" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">Zum Kurs<span class="sr-only"> OpenAI Codex: Python-Praxisprojekt von Null bis Release</span></a></div></li></ul>
+      </div>
+    </section>
+    <section class="wrap section try-now" aria-labelledby="try-title">
+      <div>
+        <p class="section-label">Deine erste Arbeitsprobe</p>
+        <h2 id="try-title">Zwei Artikel. Eine Nummer?</h2>
+        <p>Auf dem Lieferschein stehen zwei verschiedene Schrauben. Schau dir an, was beim Einlesen der Liste in Excel passiert, und prüfe die Antwort der KI.</p>
+        <figure class="teacher">
+          <img src="/assets/dominik-ki-kompetenz-kursmotiv.jpg" width="750" height="422" srcset="/assets/dominik-ki-kompetenz-kursmotiv-112.jpg 112w, /assets/dominik-ki-kompetenz-kursmotiv-232.jpg 232w, /assets/dominik-ki-kompetenz-kursmotiv.jpg 750w" sizes="64px" alt="Dominik Schuller sitzt im dunklen Sakko an einem hellen Besprechungstisch" loading="lazy" decoding="async">
+          <figcaption>Dein Dozent <a href="/dozent/">Dominik Schuller</a>
+            <a class="teacher-info" href="/hilfe/#anbieter">Anbieter und Buchung</a></figcaption>
+        </figure>
+      </div>
+      <section class="sample-sheet" id="excel-demo" aria-labelledby="probe-frage">
           <p class="sheet-label">Excel · Testdaten</p>
           <h2 id="probe-frage">Fällt dir der Fehler auf?</h2>
           <p>Die KI meldet eine doppelte Artikelnummer. Du siehst die Liste vor und nach dem Import.</p>
@@ -71,15 +94,6 @@
           <a class="sheet-action" href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test" data-journey="resource_open"
              data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Import selbst testen <span aria-hidden="true">→</span></a>
         </section>
-      </div>
-    </section>
-    <section class="featured" id="kurs">
-      <div class="wrap section">
-        <div class="section-head"><div><h2>Was willst du ausprobieren?</h2>
-          <p>Übe mit Beispieldaten und Musterlösung. Du brauchst dafür kein Konto bei uns.</p></div>
-          <a class="action-link" href="/praxis/">Alle 148 Arbeitsproben</a></div>
-        <ul class="course-grid"><li><div class="resource-card"><span class="topic-label compliance">KI im Büro</span><h3>Darf die Kundennummer in den Prompt?</h3><p>Entscheide in drei Beispielen, welche Angaben du verwenden kannst.</p><a class="task-link" href="/praxis/ki-einsatz-freigabe-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="eu-ai-act-ki-schulung-pflichtwissen-praxis">Freigabe prüfen</a><a class="follow-course" href="/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/" data-journey="learning_course" data-journey-course="eu-ai-act-ki-schulung-pflichtwissen-praxis">Zum Kurs<span class="sr-only"> EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde</span></a></div></li><li><div class="resource-card"><span class="topic-label daten">Excel</span><h3>Warum wird aus zwei Artikeln einer?</h3><p>Finde den Importfehler und prüfe fünf Fälle in zwei Listen.</p><a class="task-link" href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe" data-journey="resource_open" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Excel-Listen abgleichen</a><a class="follow-course" href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/" data-journey="learning_course" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Zum Kurs<span class="sr-only"> Mit ChatGPT zwei Datenlisten abgleichen</span></a></div></li><li><div class="resource-card"><span class="topic-label chatgpt">Quellen</span><h3>Zwei Räume, ein Termin. Welcher gilt?</h3><p>Prüfe die KI-Antwort anhand von drei Dokumenten.</p><a class="task-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Quellen vergleichen</a><a class="follow-course" href="/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/" data-journey="learning_course" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Zum Kurs<span class="sr-only"> Widersprüchliche Dokumente mit ChatGPT am Original prüfen</span></a></div></li><li><div class="resource-card"><span class="topic-label entwicklung">Python</span><h3>Ist ein leeres Feld dasselbe wie null?</h3><p>Teste den CSV-Import der KI mit vier konkreten Prüffällen.</p><a class="task-link" href="/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">Python-Code testen</a><a class="follow-course" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/" data-journey="learning_course" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">Zum Kurs<span class="sr-only"> OpenAI Codex: Python-Praxisprojekt von Null bis Release</span></a></div></li></ul>
-      </div>
     </section>
     <section class="topic-areas" id="arbeitsbereiche"><div class="wrap section"><h2>KI nach Arbeitsbereich</h2><ul class="topic-area-links"><li><a href="/themen/ki-in-der-buchhaltung/#aufgabe"><strong>Buchhaltung</strong> <span>Bankumsätze und Buchungen für den Monatsabschluss abgleichen</span></a></li><li><a href="/themen/ki-im-einkauf/#aufgabe"><strong>Einkauf</strong> <span>Drei Lieferangebote für 120 Einheiten prüfen</span></a></li><li><a href="/themen/ki-im-personal/#aufgabe"><strong>Personal</strong> <span>Lernzeit für drei Teams aus einem Zeitbudget planen</span></a></li><li><a href="/themen/ki-im-controlling/#aufgabe"><strong>Controlling</strong> <span>Gebuchten Stand und offenen Nachtrag getrennt rechnen</span></a></li></ul></div></section>
     <section class="wrap section topic-directory" id="warum">
