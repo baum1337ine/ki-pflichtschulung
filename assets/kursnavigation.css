@@ -95,7 +95,7 @@
 }
 .course-map .map-toggle { display: none; }
 .course-map :focus-visible { outline-offset: 1px; }
-#inhalt .course-map.map-ready + .detail :is([id], :focus) {
+#inhalt .course-map.map-ready + .detail :is([id], :focus, h2) {
   scroll-margin-block-start: calc(var(--map-offset, 0px) + 1rem);
 }
 .course-map + .detail .booking {

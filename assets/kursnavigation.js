@@ -31,6 +31,7 @@
 
   let current = -1;
   let offset = 0;
+  let covered = 0;
   let queued = false;
   function update() {
     queued = false;
@@ -41,6 +42,12 @@
     // Auf hohen Bildschirmen kann der letzte Abschnitt nicht bis zur Leiste scrollen.
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) active = sections.length - 1;
     const bounds = detail.getBoundingClientRect();
+    // Nur die angedockte Leiste verdeckt Buchungslinks im Artikel.
+    const topInset = bounds.top <= offset + 1 ? offset : 0;
+    if (topInset !== covered) {
+      covered = topInset;
+      nav.dispatchEvent(new CustomEvent('kursleiste', {detail: covered}));
+    }
     const end = innerHeight - offset;
     const distance = Math.max(bounds.height - end, 1);
     const ratio = Math.min(1, Math.max(0, (offset - bounds.top) / distance));

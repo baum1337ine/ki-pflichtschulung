@@ -25,6 +25,21 @@ module.exports = async function checkCourseNavigation(context, origin) {
     await page.waitForURL(/#inhalt$/);
     assert.ok(await page.locator('.course-hero').evaluate(el => el.getBoundingClientRect().top >= -1));
 
+    await page.setViewportSize({width: 360, height: 800});
+    const inline = page.locator('#mitmachbeispiel [data-inline-booking] a[data-cta-position]');
+    const dock = page.locator('a[data-cta-position="mobile"]');
+    const placeAt = y => inline.evaluate((el, y) => {
+      scrollBy({top: el.getBoundingClientRect().top - y, behavior: 'instant'});
+    }, y);
+    await placeAt(132);
+    await dock.waitFor({state: 'hidden'});
+    await placeAt(2);
+    await dock.waitFor();
+    assert.ok((await inline.boundingBox()).y < (await nav.boundingBox()).height);
+    assert.equal(await dock.getAttribute('href'), await inline.getAttribute('href'));
+    await placeAt(132);
+    await dock.waitFor({state: 'hidden'});
+
     await page.setViewportSize({width: 320, height: 640});
     await page.goto(origin + '/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/#lernziele');
     await checkAnchor('#lernziele');

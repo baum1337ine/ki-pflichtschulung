@@ -1578,6 +1578,19 @@ async function checkBrowser() {
     });
     const mobilePage = await mobileContext.newPage();
     const checkoutCourses = require('./courses.json');
+    // #praxisbeispiel ist beim Excel-Kurs nur ein leerer Kompatibilitätsanker.
+    // Die Überschrift bietet bei allen drei Kursen einen sichtbaren Einstieg.
+    async function showExample() {
+      const heading = mobilePage.locator('#praxisbeispiel > h2, #praxisbeispiel + h2');
+      await mobilePage.evaluate(() => document.fonts.ready);
+      await mobilePage.locator('nav.course-map[data-sticky]').waitFor();
+      await heading.evaluate(el => el.scrollIntoView({block: 'start', behavior: 'instant'}));
+      await heading.waitFor();
+      const bounds = await heading.boundingBox();
+      const map = await mobilePage.locator('nav.course-map').boundingBox();
+      assert.ok(bounds.y >= map.height - 1 && bounds.y < mobilePage.viewportSize().height,
+        'Die Überschrift muss unter der Kursnavigation zu sehen sein. ' + JSON.stringify({bounds, map}));
+    }
     for (const slug of ['mit-chatgpt-zwei-datenlisten-abgleichen', 'openai-codex-python-praxisprojekt-von-null-bis-release',
       'eu-ai-act-ki-schulung-pflichtwissen-praxis']) {
       const course = checkoutCourses.find(item => item.slug === slug);
@@ -1588,7 +1601,7 @@ async function checkBrowser() {
       const buttons = mobilePage.locator('a[data-udemy-course]');
       assert.ok(await buttons.count() >= 3);
       assert.ok((await buttons.evaluateAll(links => links.map(link => link.href))).every(url => url === expected));
-      await mobilePage.locator('#praxisbeispiel').scrollIntoViewIfNeeded();
+      await showExample();
       const mobileBooking = mobilePage.locator('a[data-cta-position="mobile"]');
       await mobileBooking.waitFor({state: 'visible'});
       if (slug === 'mit-chatgpt-zwei-datenlisten-abgleichen') {
@@ -1605,7 +1618,7 @@ async function checkBrowser() {
         assert.ok(await mobilePage.locator('a[data-cta-position="course_end"]').isVisible());
         await mobilePage.evaluate(() => { document.documentElement.style.fontSize = ''; });
         await mobilePage.setViewportSize({width: 360, height: 800});
-        await mobilePage.locator('#praxisbeispiel').scrollIntoViewIfNeeded();
+        await showExample();
         await mobileBooking.waitFor({state: 'visible'});
       }
       await Promise.all([
