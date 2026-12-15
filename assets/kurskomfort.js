@@ -79,12 +79,15 @@ const courseBookmarks = (() => {
 (() => {
   const exercise = document.querySelector('#mitmachbeispiel');
   if (!exercise) return;
-  function reveal(hash) {
+  function reveal(hash, fromHashChange = false) {
     if (hash !== '#praxis-ergebnis' && hash !== '#mitmach-ergebnis') return;
     const target = document.getElementById(hash.slice(1));
     // Bei überführten Übungen ist mitmach-ergebnis der alte Sprunganker.
     const solution = target?.matches('details') ? target : target?.nextElementSibling;
     if (!solution?.matches('details')) return;
+    // Der Klick öffnet sofort. Ein nachgereichtes hashchange darf den Fokus
+    // nicht vom bereits angesteuerten Folgelink zurück auf die Überschrift ziehen.
+    if (fromHashChange && solution.contains(document.activeElement)) return;
     solution.open = true;
     solution.querySelector('summary')?.focus({preventScroll: true});
   }
@@ -94,6 +97,6 @@ const courseBookmarks = (() => {
       if (!event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal(link.hash);
     });
   });
-  window.addEventListener('hashchange', () => reveal(location.hash));
+  window.addEventListener('hashchange', () => reveal(location.hash, true));
   reveal(location.hash);
 })();
