@@ -1250,6 +1250,9 @@ async function checkBrowser() {
     page.on('pageerror', error => errors.push(error.message));
     await checkMobileTextZoom(context);
     await checkHomeNavigation(context);
+    await require("./test-ki-check.cjs")(context, origin);
+    await require("./test-ansicht.cjs")(context, origin);
+    await require("./test-navigation.cjs")(context, origin);
     await require("./test-einstieg.cjs")(context, origin);
     await require("./test-pfade.cjs")(context, origin);
     await require("./test-komfort.cjs")(context, origin);
@@ -1657,6 +1660,9 @@ async function checkBrowser() {
 
     const plain = await browser.newContext({javaScriptEnabled: false, viewport: {width: 390, height: 800}});
     const withoutScripts = await plain.newPage();
+    await withoutScripts.goto(preview + '/');
+    await withoutScripts.locator('#ki-check summary').press('Enter');
+    assert.ok(await withoutScripts.locator('#ki-check details[open] a[href$="#menge"]').isVisible());
     await checkInstructorCourseIndex(withoutScripts);
     await withoutScripts.goto(preview + '/praxis/');
     for (const entry of require('./praxisfaelle.json')) {
