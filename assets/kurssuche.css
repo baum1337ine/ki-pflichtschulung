@@ -251,3 +251,50 @@
   #kursliste .reset-button { margin-top: .35rem; }
   .course-starts button { font-size: .83rem; padding-inline: .66rem; }
 }
+
+/* In der Merkliste gehören die Aktionen immer zum Titel in derselben Zeile. */
+#merkliste {
+  border: 1px solid #cbd4e9;
+  border-radius: 1rem;
+  padding: .3rem clamp(.7rem,2vw,1.2rem);
+  background: #f4f7ff;
+  scroll-margin-top: 1rem;
+}
+#merkliste summary { font: 760 1.04rem/1.55 var(--display); color: #203059; border-radius: .5rem; }
+#merkliste summary:focus-visible { outline-offset: 1px; }
+#merkliste-kurse { list-style: none; margin: 0; padding: 0; }
+#merkliste-kurse li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  padding: .9rem 0;
+  margin: 0;
+  border-top: 1px solid #d1dbed;
+}
+#merkliste-kurse a {
+  flex: 1 1 24rem;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  gap: .85rem;
+  font: 730 1rem/1.42 var(--display);
+  text-decoration: none;
+  color: #182650;
+}
+#merkliste-kurse img { width: clamp(5rem,12vw,7rem); flex: none; border-radius: .55rem; height: auto; }
+#merkliste-kurse a:hover { text-decoration: underline; text-underline-offset: .19em; }
+#merkliste button { min-height: 44px; font-size: .9rem; padding: .45rem .75rem; border-color: #a6b1ce; }
+#merkliste button[aria-pressed=true] { color: white; background: #263373; }
+#merkliste button[aria-label], #merkliste #merkliste-leeren { color: #475470; border-color: transparent; background: transparent; }
+#merkliste button[aria-label]:hover, #merkliste #merkliste-leeren:hover { color: #942f24; text-decoration: underline; }
+#merkliste #merkliste-leeren { display: block; margin: 0 0 .2rem auto; }
+@media (max-width: 50rem) {
+  #merkliste-kurse a { flex-basis: 100%; }
+  #merkliste-kurse button { flex: 1 1 auto; }
+}
+@media (max-width: 23rem) {
+  #merkliste-kurse a { gap: .6rem; overflow-wrap: anywhere; }
+  #merkliste-kurse img { width: 4rem; }
+}

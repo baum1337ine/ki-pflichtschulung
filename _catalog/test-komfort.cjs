@@ -49,6 +49,10 @@ module.exports = async function checkCourseComfort(context) {
     await page.waitForURL(origin + '/kurse/#merkliste');
     await list.locator('a[href="' + path + '"]').waitFor();
     assert.ok(await fits());
+    assert.equal(await list.locator('a img').getAttribute('src'), '/assets/kurscover/' + slug + '-360.jpg');
+    assert.ok(await list.locator('li button').evaluateAll(buttons => buttons.length === 2 &&
+      buttons.every(b => b.getBoundingClientRect().height >= 44 && b.getBoundingClientRect().left >= 0 &&
+        b.getBoundingClientRect().right <= innerWidth)));
     await list.locator('summary').click();
     await link.press('Enter');
     await list.locator('a').waitFor();

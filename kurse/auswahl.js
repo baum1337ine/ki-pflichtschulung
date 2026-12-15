@@ -70,7 +70,13 @@ catalogReady.then(cardElements => {
       const row = document.createElement('li');
       const link = document.createElement('a');
       link.href = '/kurse/' + slug + '/';
-      link.textContent = title;
+      const cover = document.createElement('img');
+      cover.loading = 'lazy';
+      cover.alt = '';
+      cover.width = 112;
+      cover.height = 63;
+      cover.src = '/assets/kurscover/' + slug + '-360.jpg';
+      link.append(cover, title);
       const compare = document.createElement('button');
       compare.type = 'button';
       compare.className = 'reset-button';
