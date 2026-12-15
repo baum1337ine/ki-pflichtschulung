@@ -104,3 +104,85 @@
 .course-proof .hero-prerequisites:not([data-udemy-rating]) strong { display: block; }
 .course-hero-copy .hero-booking { margin-top: .8rem; }
 .course-hero-copy [data-purchase-lead] { margin-top: .6rem; }
+
+/* Kurze Entscheidungswege im Kopf, anschließend die vollständige Probe. */
+.course-hero .course-hero-copy [data-purchase-lead] { color: #dfeafa; font-size: clamp(1.02rem,1.42vw,1.18rem); max-width: 57ch; text-wrap: pretty; }
+.course-hero .hero-booking { margin-top: 1.15rem; }
+.course-hero .facts { margin: .5rem 0 1rem; }
+.fit-check { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem; margin-block: 1.2rem .65rem; }
+.fit-check p { color: #dfe8f6; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.fit-check strong { display: block; color: #fff; margin-bottom: .26rem; font-weight: 690; }
+.fit-check a { min-block-size: 2.7rem; color: #d3e2ff; }
+.course-hero .hero-outcome {
+  display: block;
+  max-width: 100%;
+  font-size: .96rem;
+  border: solid #c5d4ff30;
+  border-width: 1px 0;
+  padding: 0;
+  margin: 0 0 .65rem;
+}
+.hero-outcome summary { color: #a4fbea; min-height: 44px; padding-block: .7rem; }
+.hero-outcome p { margin: .2rem 0 .95rem; }
+.course-map {
+  display: flex;
+  gap: .15rem clamp(.8rem,2.6vw,2.4rem);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-block: .75rem;
+}
+.course-map a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #343f75;
+  font: 720 .96rem/1.4 var(--display);
+  text-decoration: none;
+}
+.course-map a:hover { color: #393cb4; text-decoration: underline; }
+.course-map + .detail { padding-top: clamp(1.4rem,3.1vw,2.4rem); }
+.prose :is(#lernziele,#kursaufbau,#fragen,#alternativen,#arbeitsprobe) { scroll-margin-top: 1.2rem; }
+.course-sample-info { align-self: start; width: 100%; max-width: 28rem; line-height: 1.52; color: #dfe8fa; }
+.course-sample-info h2 { font-size: 1.23rem; font-weight: 730; margin-bottom: .7rem; color: #fff; letter-spacing: -.02em; }
+.course-sample-info p { font-size: .95rem; margin: .35rem 0; }
+.course-save { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.course-save button {
+  background: #ffffff09;
+  padding: .62rem 1rem;
+  border: 1px solid #95a7cb;
+  border-radius: .75rem;
+  cursor: pointer;
+}
+.course-save button:is(:hover,[aria-pressed="true"]) { border-color: var(--mint); background: #62ffda12; }
+.save-status { font-size: .88rem; }
+.save-status:empty { display: none; }
+@media (min-width: 761px) {
+  .course-hero-grid { grid-template-rows: auto 1fr; }
+  .course-hero-grid .course-cover { grid-column: 2; grid-row: 1; }
+  .course-hero-grid .course-sample-info {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 1.3rem 1.42rem;
+    margin-top: .85rem;
+    border-radius: 1.15rem;
+    background: #142039e0;
+    border: 1px solid #859bc750;
+  }
+}
+@media (max-width: 760px) {
+  .course-hero .course-hero-copy [data-purchase-lead] { font-size: 1rem; line-height: 1.42; }
+  .course-hero .hero-booking { margin-top: .8rem; }
+  .course-hero-grid .course-proof { display: flex; flex-direction: column; gap: .6rem; }
+  .course-hero-grid .course-sample-info { grid-row: 3; padding-block: .3rem .8rem; border-bottom: 1px solid #dae4ff2e; max-width: none; }
+  .course-hero-grid .course-cover { max-width: none; }
+  .course-sample-info h2 { font-size: 1.08rem; margin-bottom: .35rem; }
+  .course-hero .facts, .fit-check, .course-hero .hero-outcome { margin: 0; }
+  .course-map { padding-block: .6rem; gap: 0 1.15rem; }
+  .course-save { margin-top: .6rem; }
+  .course-map a { font-size: .92rem; }
+}
+@media (max-width: 31rem) {
+  .fit-check { grid-template-columns: 1fr; gap: .6rem; }
+  .fit-check strong { margin-bottom: .08rem; }
+  .course-hero .facts { gap: .4rem .8rem; }
+}

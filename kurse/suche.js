@@ -28,13 +28,13 @@ async function initializeCatalog() {
   const indexStatus = document.querySelector('#suche-teilbestand');
   const partialMessage = indexStatus.textContent;
   const retryIndex = document.querySelector('#suche-erneut-laden');
-  const hasIndex = Boolean(pages.querySelector('a[rel="next"]'));
+  const hasIndex = pages.querySelector('a[rel="next"]');
   const more = document.querySelector('#katalog-mehr button');
   const pageSize = Number(list.dataset.pageSize);
   const panel = document.querySelector('#kursfilter');
   const toggle = form.querySelector('.filter-toggle');
   const mobile = matchMedia('(max-width: 650px)');
-  const tasks = new Map(Object.entries(JSON.parse(document.querySelector('#kurswahl-daten').textContent)));
+  const tasks = JSON.parse(document.querySelector('#kurswahl-daten').textContent);
   const fillerWords = new Set([
     'ich', 'habe', 'will', 'mochte', 'wie', 'kann', 'und', 'mit', 'in', 'eine', 'einen',
     'die', 'der', 'das', 'was', 'muss', 'bei', 'im', 'am', 'gegen', 'fur', 'zu', 'kurs', 'bitte',
@@ -96,6 +96,7 @@ async function initializeCatalog() {
     for (const key of ['topic', 'tools', 'level', 'search', 'intent', 'access', 'minutes', 'listed', 'setup', 'course', 'tasks']) {
       card.dataset[key] = row[key];
     }
+    card.querySelector('.card-cover').src = '/assets/kurscover/' + row.course + '-360.jpg';
     const topic = card.querySelector('.topic-label');
     topic.href = row.topicHref;
     topic.textContent = row.topicLabel;
@@ -115,32 +116,33 @@ async function initializeCatalog() {
       access.hidden = false;
     }
     const practice = card.querySelector('[data-catalog-practice]');
-    if (practice) {
-      practice.dataset.catalogPractice = row.course;
-      practice.href = row.practiceHref || row.path + '#mitmachbeispiel';
-      practice.setAttribute('aria-label', 'Arbeitsprobe starten: ' + row.title);
-    }
+    practice.dataset.catalogPractice = row.course;
+    practice.href = row.practiceHref;
+    practice.setAttribute('aria-label', 'Arbeitsprobe starten: ' + row.title);
     return card;
   }
   async function loadMoreCards(retry = false) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 4000);
-    const response = await fetch(list.dataset.index, {
-      signal: controller.signal, cache: retry ? 'reload' : 'default'
-    }).catch(() => null);
-    const additional = response?.ok ? await response.json().catch(() => null) : null;
-    clearTimeout(timer);
-    if (!Array.isArray(additional) || !additional.every(row => row && typeof row.course === 'string')) return null;
-    const slugs = new Set(cardElements.map(card => card.dataset.course));
-    const missing = additional.filter(row => {
-      if (slugs.has(row.course)) return false;
-      slugs.add(row.course);
-      return true;
-    });
-    return missing.map(makeCard);
+    try {
+      const response = await fetch(list.dataset.index, {
+        signal: controller.signal, cache: retry ? 'reload' : 'default'
+      });
+      if (!response.ok) return null;
+      const rows = await response.json();
+      const slugs = new Set(cardElements.map(card => card.dataset.course));
+      for (const row of rows) {
+        if (!row.path || !row.title || !row.practiceHref || typeof row.course !== 'string' || slugs.has(row.course)) return null;
+        slugs.add(row.course);
+      }
+      return slugs.size >= list.dataset.count ? rows.map(makeCard) : null;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
-  const pendingIndex = hasIndex ? loadMoreCards() : null;
-  let loading = Boolean(pendingIndex);
+  let loading = false;
   const prepareCard = element => {
     const rawTitle = element.querySelector('h2').textContent;
     const body = [...element.querySelectorAll('.card-content > p')]
@@ -352,7 +354,7 @@ async function initializeCatalog() {
       neu: (a, b) => b.element.dataset.listed.localeCompare(a.element.dataset.listed),
       kurz: (a, b) => (Number(a.element.dataset.minutes) || Infinity) - (Number(b.element.dataset.minutes) || Infinity),
     };
-    const taskOrder = Object.keys(tasks.get(form.elements.aufgabe.value)?.courses || {});
+    const taskOrder = Object.keys(tasks[form.elements.aufgabe.value]?.courses || {});
     const taskRank = new Map(taskOrder.map((slug, index) => [slug, index]));
     matches.sort(compare[sorting.value] || ((a, b) => weight(b) - weight(a)
       || (taskRank.get(a.element.dataset.course) ?? cards.length)
@@ -472,26 +474,27 @@ async function initializeCatalog() {
   const finderFilter = document.querySelector('#kurswahl-filter');
   let finderChoices = {};
 
-  finderForm.addEventListener('submit', event => {
-    event.preventDefault();
-    finderChoices = Object.fromEntries(new FormData(finderForm));
-    const task = tasks.get(finderChoices.aufgabe);
-    if (!task) return;
-    const ordered = Object.keys(task.courses);
-    const matching = cards.filter(({element}) => filters.every(({select, matches}) =>
-      !finderChoices[select.name] || matches(element.dataset, finderChoices[select.name])
-    ));
-    matching.sort((a, b) => ordered.indexOf(a.element.dataset.course) - ordered.indexOf(b.element.dataset.course));
-    const suggestions = matching.slice(0, 3).map(({element}) => {
+  function suggestCourses() {
+    if (!pages.hidden) {
+      finderStatus.textContent = loading ? indexStatus.textContent : 'Bitte oben „' + retryIndex.textContent + '“ wählen.';
+      return;
+    }
+    const task = tasks[finderChoices.aufgabe].courses;
+    const matching = Object.keys(task)
+      .map(slug => cardElements.find(element => element.dataset.course === slug))
+      .filter(element => element && filters.every(({select, matches}) =>
+        !finderChoices[select.name] || matches(element.dataset, finderChoices[select.name])
+      ));
+    const suggestions = matching.slice(0, 3).map(element => {
       const item = document.createElement('li');
       const link = element.querySelector('h2 a').cloneNode(true);
       const reason = document.createElement('p');
       const practice = element.querySelector('[data-catalog-practice]').cloneNode();
       practice.textContent = 'Kostenlose Arbeitsprobe starten';
       practice.setAttribute('aria-label', practice.textContent + ': ' + link.textContent);
-      const level = element.dataset.level === 'praxis' ? 'Mit Vorkenntnissen' : 'Einstieg';
-      const duration = Number(element.dataset.minutes);
-      reason.textContent = (duration ? level + ' · ' + duration + ' Minuten Video. ' : level + '. ') + task.courses[element.dataset.course];
+      const {minutes, course, level} = element.dataset;
+      reason.textContent = (level === 'praxis' ? 'Mit Vorkenntnissen' : 'Einstieg')
+        + (minutes ? ' · ' + minutes + ' Minuten Video' : '') + '. ' + task[course];
       item.append(link, reason, practice);
       return item;
     });
@@ -500,8 +503,14 @@ async function initializeCatalog() {
       ? hitLabel(matching.length) + ' passend zu deiner Auswahl.'
       : 'Kein Kurs für diese Auswahl. Ändere die Videozeit oder das Niveau.';
     finderFilter.hidden = matching.length <= suggestions.length;
-    finderResults.hidden = false;
     document.dispatchEvent(new CustomEvent('site_journey', {detail: {action: 'finder_result', value: matching.length ? 'match' : 'empty'}}));
+  }
+
+  finderForm.addEventListener('submit', event => {
+    event.preventDefault();
+    finderChoices = Object.fromEntries(new FormData(finderForm));
+    finderResults.hidden = false;
+    suggestCourses();
     finderResults.focus();
   });
 
@@ -610,15 +619,18 @@ async function initializeCatalog() {
   }
   form.hidden = false;
   pages.hidden = !hasIndex;
-  if (loading) {
-    indexStatus.hidden = false;
-    indexStatus.textContent = 'Der Katalog lädt. Du kannst bereits auf der ersten Seite suchen.';
-  }
-  filterCourses();
   const canonicalSelection = writeFilterParameters(new URL(location.href));
   if (canonicalSelection.href !== location.href) history.replaceState(history.state, '', canonicalSelection);
-  async function finishIndex(request) {
-    const extra = await request;
+  async function finishIndex() {
+    if (loading) return;
+    loading = true;
+    retryIndex.setAttribute('aria-disabled', 'true');
+    indexStatus.hidden = false;
+    indexStatus.textContent = 'Katalog lädt …';
+    if (!finderResults.hidden) suggestCourses();
+    filterCourses();
+    const extra = await loadMoreCards(!retryIndex.hidden);
+    retryIndex.removeAttribute('aria-disabled');
     loading = false;
     if (extra) {
       cardElements.push(...extra);
@@ -629,6 +641,7 @@ async function initializeCatalog() {
     } else {
       indexStatus.textContent = partialMessage;
     }
+    if (!finderResults.hidden) suggestCourses();
     visibleLimit = Math.min(visibleLimit, cards.length);
     const focused = document.activeElement;
     filterCourses();
@@ -637,20 +650,13 @@ async function initializeCatalog() {
       reportSearch(delayedReport);
       delayedReport = undefined;
     }
-    return extra !== null;
+    if (extra && focused === retryIndex) {
+      (finder.open && !finderResults.hidden ? finderResults : count).focus();
+    }
+    retryIndex.hidden = Boolean(extra);
   }
-  retryIndex.addEventListener('click', async () => {
-    if (loading) return;
-    loading = true;
-    retryIndex.setAttribute('aria-disabled', 'true');
-    indexStatus.textContent = 'Die übrigen Kurse werden erneut geladen.';
-    filterCourses();
-    const success = await finishIndex(loadMoreCards(true));
-    retryIndex.removeAttribute('aria-disabled');
-    if (!success) return;
-    if (document.activeElement === retryIndex) count.focus();
-    retryIndex.hidden = true;
-  });
-  if (pendingIndex && !await finishIndex(pendingIndex)) retryIndex.hidden = false;
+  retryIndex.addEventListener('click', finishIndex);
+  if (hasIndex) await finishIndex();
+  else filterCourses();
   return cardElements;
 }

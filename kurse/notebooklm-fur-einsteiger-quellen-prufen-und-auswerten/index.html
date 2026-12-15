@@ -20,12 +20,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
   <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
-  <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=485d075ec8">
+  <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=e6d136d1ab">
+  <link rel="stylesheet" href="/assets/kurskomfort.css?v=3fb0f85944">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/#kurs","name":"NotebookLM für Einsteiger: Quellen prüfen und auswerten","description":"Prüfe in Gemini Notebook, früher NotebookLM, Aussagen mehrerer Quellen und erstelle ein belegtes Briefing.","url":"https://ki-pflichtschulung.online/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/","inLanguage":"de","sameAs":"https://www.udemy.com/course/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen","Entwürfe, Freigaben und offene Fragen auseinanderhalten","Lernkarten, Quiz und Briefing anhand der Quellen überprüfen"],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT119M"},"educationalLevel":"Einstieg","coursePrerequisites":["Browser und Internetverbindung.","Ein Google-Konto mit Zugriff auf NotebookLM beziehungsweise Gemini Notebook. Die fiktiven Quellen sind im Kursmaterial enthalten."],"isPartOf":{"@type":"WebPage","url":"https://ki-pflichtschulung.online/themen/chatgpt-und-notebooklm/","name":"ChatGPT- und Gemini-Notebook-Kurse auf Deutsch"},"mainEntityOfPage":"https://ki-pflichtschulung.online/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/","image":["https://ki-pflichtschulung.online/assets/kurscover/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten.jpg","https://ki-pflichtschulung.online/assets/notebooklm-quellen-reihenfolge.png"],"subjectOf":{"@id":"https://ki-pflichtschulung.online/vorschauen/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/#video"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"NotebookLM für Einsteiger: Quellen prüfen und auswerten","item":"https://ki-pflichtschulung.online/kurse/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
   <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/kurse/buchung.js?v=551c696ce3" defer></script>
   <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
+  <script src="/assets/kurskomfort.js?v=38658ace24" defer></script>
   <script src="/assets/uebung.js?v=47d6ed962f" defer></script>
 </head>
 <body>
@@ -34,7 +36,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Hauptnavigation"><a href="/kurse/" aria-current="location">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
-      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
+      <a data-saved-link href="/kurse/#merkliste" hidden>Merkliste</a><a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="inhalt">
@@ -44,6 +46,7 @@
         <div class="course-hero-grid">
           <div class="course-hero-copy">
             <h1>NotebookLM für Einsteiger: Quellen prüfen und auswerten</h1>
+            <p class="hero-prerequisites" data-purchase-lead>Prüfe in Gemini Notebook, früher NotebookLM, Aussagen mehrerer Quellen und erstelle ein belegtes Briefing.</p>
             <div class="hero-booking" data-inline-booking>
               <a class="button button-outline" data-practice-course="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten" data-practice-position="hero" href="/artikel/notebooklm-quellen-pruefen/#ausgangsdaten">Arbeitsprobe starten</a>
               <a class="button buy" href="https://www.udemy.com/course/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/?referralCode=31E3D691A996EA696E52" rel="sponsored" data-udemy-course="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten" data-cta-position="hero">Kurs &amp; Preis auf Udemy</a>
@@ -55,18 +58,38 @@
             <span>Videovorschau ansehen · 16 Sek.</span>
           </a>
           <div class="course-proof">
-            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> Der Termin am 19. Mai um 18 Uhr steht in der Freigabe E2. Die spätere Bestätigung R4 ändert ausschließlich den Raum von A auf B.</p>
-
             <ul class="facts"><li>Deutsch</li><li>Einstieg</li><li>Udemy</li><li>1 Std. 59 Min. Video</li><li>25 Lektionen</li></ul>
-            <p class="hero-prerequisites"><strong>Was du brauchst</strong> Browser, Internet und ein Google-Konto mit Zugriff auf NotebookLM. <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+
+            <div class="fit-check">
+              <p><strong>Für wen?</strong> Einsteiger in Beruf, Studium und Ehrenamt.</p>
+              <p class="hero-prerequisites"><strong>Was du brauchst</strong> Browser, Internet und ein Google-Konto mit Zugriff auf NotebookLM. <a class="hero-text-link" href="#voraussetzungen">Alle Voraussetzungen</a></p>
+            </div>
+            <details class="hero-outcome"><summary>Ergebnis der Arbeitsprobe</summary><p>Der Termin am 19. Mai um 18 Uhr steht in der Freigabe E2. Die spätere Bestätigung R4 ändert ausschließlich den Raum von A auf B.</p></details>
             <div class="course-jump">
               <a class="topic-label chatgpt" href="/themen/chatgpt-und-notebooklm/">ChatGPT &amp; Gemini Notebook</a>
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>
+          <div class="course-sample-info">
+            <h2>Kostenlos ausprobieren</h2>
+            <p>Quellen und Musterlösung im Browser. Für einen eigenen NotebookLM-Lauf brauchst du ein Google-Konto.</p>
+            <p>Das Unterrichtsblatt sieht etwa 15 Minuten für zwei Prüfrunden vor.</p>
+            <div class="course-save">
+              <button type="button" data-save-course="notebooklm-fur-einsteiger-quellen-prufen-und-auswerten" aria-pressed="false" hidden>Kurs merken</button>
+              <span class="save-status" role="status"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    <nav class="wrap course-map" aria-label="In diesem Kurs">
+      <a href="#vorschau">Vorschau</a>
+      <a href="#arbeitsprobe">Arbeitsprobe</a>
+      <a href="#lernziele">Lernziele</a>
+      <a href="#kursaufbau">Kursinhalt</a>
+      <a href="#fragen">Häufige Fragen</a>
+      <a href="#alternativen">Ähnliche Kurse</a>
+    </nav>
     <div class="wrap detail">
       <div class="prose">
         <section id="vorschau" class="course-video"><h2>Schau dir den Kurseinstieg an</h2><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/vorschauen/notebooklm-quellen-vorschau.jpg" aria-label="NotebookLM-Vorschau zum Quellencheck"><source src="/assets/vorschauen/notebooklm-quellen-vorschau.mp4" type="video/mp4"><track src="/assets/vorschauen/notebooklm-quellen-vorschau.de.vtt" kind="captions" srclang="de" label="Deutsch" default></video><p><a href="/vorschauen/notebooklm-fur-einsteiger-quellen-prufen-und-auswerten/">Vorschau mit Transkript · 16 Sek.</a></p></section><section class="exercise" id="arbeitsprobe">
@@ -123,16 +146,15 @@ Werkraum B ist als Ersatz angefragt. Die Zusage steht aus.</pre><button type="bu
           <p><strong>Im vollständigen Kurs geht es weiter.</strong> Entwürfe, Freigaben und offene Fragen auseinanderhalten</p>
           <p><a data-journey="learning_open" href="/lernwege/quellen-pruefen/#aufgabe">Kostenlose Einstiegsaufgabe: Quellen belegen</a></p><p><a data-journey="learning_open" href="/lernwege/fundstelle-markieren/#aufgabe">Kostenlose Einstiegsaufgabe: Die gültige Fundstelle markieren</a></p>
         </section>
-        <section><h2>Was du aus dem Kurs mitnimmst</h2><p>Drei Dokumente für ein Repair-Café nennen unterschiedliche Zeiten, Räume und Platzangaben. Mit NotebookLM, im Kurs auch als Gemini Notebook gezeigt, baust du daraus ein privates Arbeitsnotebook und prüfst, welche Aussagen durch den jeweils gültigen Stand belegt sind.</p>
+        <section id="lernziele"><h2>Was du aus dem Kurs mitnimmst</h2><p>Drei Dokumente für ein Repair-Café nennen unterschiedliche Zeiten, Räume und Platzangaben. Mit NotebookLM, im Kurs auch als Gemini Notebook gezeigt, baust du daraus ein privates Arbeitsnotebook und prüfst, welche Aussagen durch den jeweils gültigen Stand belegt sind.</p>
 <p>Aus den geprüften Angaben erstellst du ein Briefing für das Empfangsteam. Danach erzeugst du Lernkarten und ein Quiz und vergleichst diese mit den Quellen. Im zweiten Praxisfall zum Büchertausch überträgst du den Ablauf auf neue Dokumente und eine nachträgliche Änderung.</p><ul class="goals"><li>Fundstellen aus drei Übungsdokumenten bis zum Original zurückverfolgen</li><li>Entwürfe, Freigaben und offene Fragen auseinanderhalten</li><li>Lernkarten, Quiz und Briefing anhand der Quellen überprüfen</li></ul></section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>Einsteiger in Beruf, Studium und Ehrenamt.</p></section>
         <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Browser und Internetverbindung.</li><li>Ein Google-Konto mit Zugriff auf NotebookLM beziehungsweise Gemini Notebook. Die fiktiven Quellen sind im Kursmaterial enthalten.</li></ul></section>
-        <section><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-quellen-und-entscheidungsstaende-einordnen"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-quellen-und-entscheidungsstaende-einordnen">Quellen und Entscheidungsstände einordnen</a></h3><p>Du unterscheidest einen frühen Entwurf, die Freigabe und eine Arbeitshilfe, in der noch alte Angaben stehen.</p></li><li><h3 id="kursabschnitt-fundstellen-oeffnen-und-im-original-pruefen"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-fundstellen-oeffnen-und-im-original-pruefen">Fundstellen öffnen und im Original prüfen</a></h3><p>Du testest verschiedene Quellenauswahlen und kontrollierst den Wortlaut hinter den Antworten.</p></li><li><h3 id="kursabschnitt-ein-briefing-und-lernhilfen-erstellen"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-ein-briefing-und-lernhilfen-erstellen">Ein Briefing und Lernhilfen erstellen</a></h3><p>Du formulierst belegte Hinweise, hältst offene Fragen fest und kontrollierst die Antworten von Lernkarten und Quiz.</p></li><li><h3 id="kursabschnitt-ein-neues-dokument-beruecksichtigen"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-ein-neues-dokument-beruecksichtigen">Ein neues Dokument berücksichtigen</a></h3><p>Du überarbeitest Aushang und Teambriefing für den Büchertausch und prüfst, welche Aussagen sich ändern.</p></li></ol></section>
+        <section id="kursaufbau"><h2>So ist der Kurs aufgebaut</h2><ol class="steps"><li><h3 id="kursabschnitt-quellen-und-entscheidungsstaende-einordnen"><span id="kursabschnitt-1"></span><a class="chapter-link" href="#kursabschnitt-quellen-und-entscheidungsstaende-einordnen">Quellen und Entscheidungsstände einordnen</a></h3><p>Du unterscheidest einen frühen Entwurf, die Freigabe und eine Arbeitshilfe, in der noch alte Angaben stehen.</p></li><li><h3 id="kursabschnitt-fundstellen-oeffnen-und-im-original-pruefen"><span id="kursabschnitt-2"></span><a class="chapter-link" href="#kursabschnitt-fundstellen-oeffnen-und-im-original-pruefen">Fundstellen öffnen und im Original prüfen</a></h3><p>Du testest verschiedene Quellenauswahlen und kontrollierst den Wortlaut hinter den Antworten.</p></li><li><h3 id="kursabschnitt-ein-briefing-und-lernhilfen-erstellen"><span id="kursabschnitt-3"></span><a class="chapter-link" href="#kursabschnitt-ein-briefing-und-lernhilfen-erstellen">Ein Briefing und Lernhilfen erstellen</a></h3><p>Du formulierst belegte Hinweise, hältst offene Fragen fest und kontrollierst die Antworten von Lernkarten und Quiz.</p></li><li><h3 id="kursabschnitt-ein-neues-dokument-beruecksichtigen"><span id="kursabschnitt-4"></span><a class="chapter-link" href="#kursabschnitt-ein-neues-dokument-beruecksichtigen">Ein neues Dokument berücksichtigen</a></h3><p>Du überarbeitest Aushang und Teambriefing für den Büchertausch und prüfst, welche Aussagen sich ändern.</p></li></ol></section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2><details><summary>Zeigt der Kurs auch Lernkarten und Quiz?</summary><p>Ja. Neben Briefing und Notizen prüfst du im Studio Lernkarten, Quiz, Mindmap und Audiozusammenfassung anhand der zugrunde liegenden Dokumente.</p></details>
 <details><summary>Warum sollte ich dieselbe Frage mit unterschiedlicher Quellenauswahl testen?</summary><p>Die Auswahl beeinflusst, welche Dokumente für eine Antwort herangezogen werden. Der Vergleich macht sichtbar, welche Widersprüche erst auftauchen, wenn du mehrere Versionen einbeziehst.</p></details></section>
         <section><h2>Zum Nachlesen</h2><ul class="text-links"><li><a href="/artikel/notebooklm-quellen-pruefen/">Widersprüchliche Quellen mit Gemini Notebook (NotebookLM) prüfen</a></li><li><a href="/artikel/chatgpt-notebooklm-quellen-vergleich/">ChatGPT und NotebookLM bei Quellenarbeit vergleichen</a></li><li><a href="/artikel/chatgpt-notebooklm-lokale-suche-vergleichen/">ChatGPT, NotebookLM und lokale Suche an derselben Quelle vergleichen</a></li></ul></section>
         <section><h2>Welcher Kurs passt zur Aufgabe?</h2><ul class="comparison-questions"><li><a href="/kurse/vergleichen/?kurse=notebooklm-fur-einsteiger-quellen-prufen-und-auswerten,widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Quellen in NotebookLM belegen oder ein Belegregister in ChatGPT führen?</a><p>Bei NotebookLM verfolgst du Aussagen bis zur Fundstelle. Im ChatGPT-Kurs hältst du den gültigen Stand widersprüchlicher Dokumente fest.</p></li></ul></section>
-        <section class="course-options"><h2>Verwandte Kurse im Vergleich</h2><ul class="option-grid"><li><div class="option-facts">Einstieg · 44 Min. Video</div><h3><a href="/kurse/gemini-notebook-forschungsstand-mit-quellen-prufen/">Gemini Notebook: Forschungsstand mit Quellen prüfen</a></h3><p>Vier Studien nach Design, Vergleich, Zielgröße und Fundstelle auswerten</p></li><li><div class="option-facts">Einstieg · 39 Min. Video</div><h3><a href="/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/">Widersprüchliche Dokumente mit ChatGPT am Original prüfen</a></h3><p>Den Stand von drei fiktiven Anleitungen vergleichen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=notebooklm-fur-einsteiger-quellen-prufen-und-auswerten,gemini-notebook-forschungsstand-mit-quellen-prufen,widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Diese Kurse im Detail vergleichen</a></p></section>
+        <div id="alternativen"><section class="course-options"><h2>Verwandte Kurse im Vergleich</h2><ul class="option-grid"><li><div class="option-facts">Einstieg · 44 Min. Video</div><h3><a href="/kurse/gemini-notebook-forschungsstand-mit-quellen-prufen/">Gemini Notebook: Forschungsstand mit Quellen prüfen</a></h3><p>Vier Studien nach Design, Vergleich, Zielgröße und Fundstelle auswerten</p></li><li><div class="option-facts">Einstieg · 39 Min. Video</div><h3><a href="/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/">Widersprüchliche Dokumente mit ChatGPT am Original prüfen</a></h3><p>Den Stand von drei fiktiven Anleitungen vergleichen</p></li></ul><p><a class="action-link" href="/kurse/vergleichen/?kurse=notebooklm-fur-einsteiger-quellen-prufen-und-auswerten,gemini-notebook-forschungsstand-mit-quellen-prufen,widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Diese Kurse im Detail vergleichen</a></p></section></div>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           <p>Die angegebene Laufzeit zählt das Video. Plane für Übungen und Wiederholung zusätzliche Zeit ein.</p>

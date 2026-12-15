@@ -14,6 +14,7 @@ from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo
 
 import lernmaterial as material
+import lernpfade
 import rechenwerkstatt
 import prueflabor
 from werkzeugquellen import enhance
@@ -396,12 +397,16 @@ def navigation_links(path):
 
 
 def site_header(path):
+    show_bookmarks = path in ("/", "/kurse/") or (
+        re.fullmatch(r"/kurse/[a-z0-9-]+/", path) and path not in (NEW_COURSES, COMPARISON)
+    )
+    saved = ('<a data-saved-link href="/kurse/#merkliste" hidden>Merkliste</a>' if show_bookmarks else "")
     return f"""  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="wrap header-inner">
       {logo()}
       <nav aria-label="Hauptnavigation">{navigation_links(path)}</nav>
-      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
+      {saved}<a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>"""
 
@@ -449,6 +454,8 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
     ).replace("<", "\\u003c")
     scripts = (script,) if isinstance(script, str) else script
     script_tag = "".join(f'  <script src="{versioned_asset(src)}" defer></script>\n' for src in scripts if src)
+    if "/assets/kurskomfort.js" in scripts:
+        styles = (*styles, "/assets/kurskomfort.css")
     style_tags = "".join(f'  <link rel="stylesheet" href="{versioned_asset(src)}">\n' for src in styles)
     analytics = "" if local_tool else analytics_tags()
     local_policy = (
@@ -614,8 +621,10 @@ def card(course, topics, heading="h2", *, compare=False):
     )
     keys = ("topic", "tools", "level", "search", "intent", "access", "minutes", "listed", "setup", "course", "tasks")
     attrs = "".join(f' data-{key}="{escape(str(row[key]))}"' for key in keys)
+    cover = (f'<img class="card-cover" width="360" height="203" alt="" loading="lazy" '
+             f'src="/assets/{escape(course["cover"]["small"])}">' if compare else "")
     return f"""        <li class="course-card"{attrs}>
-          <div class="card-content">
+          {cover}<div class="card-content">
             <div class="card-meta"><a class="topic-label {row["topic"]}" href="{row["topicHref"]}">{escape(row["topicLabel"])}</a>{duration_label}<span>{row["levelLabel"]}</span></div>
             <{heading}><a href="{row["path"]}">{escape(row["title"])}</a></{heading}>
             <p>{escape(row["description"])}</p>
@@ -687,6 +696,14 @@ def home_example():
           <table><caption class="sr-only">Artikelnummern vor und nach dem Import als Zahl</caption>
             <thead><tr><th scope="col">Original</th><th scope="col">Artikel</th><th scope="col">Import</th></tr></thead>
             <tbody>{cells}</tbody></table>
+          <div data-mini hidden>
+            <p id="importfrage">Wie würdest du die Artikelnummern importieren?</p>
+            <div role="group" aria-labelledby="importfrage">
+              <button type="button" data-import-choice="zahl" aria-pressed="false">Als Zahl</button>
+              <button type="button" data-import-choice="text" aria-pressed="false">Als Text</button>
+            </div>
+            <p class="mini-feedback" role="status"></p>
+          </div>
           <details><summary>Fehler aufdecken</summary>
             <p>Die kurzen und langen Schrauben haben verschiedene Nummern. Beim Import als Zahl verliert 0042 die Nullen. Importiere die Spalte als Text und vergleiche erst dann die Mengen.</p>
           </details>
@@ -695,7 +712,30 @@ def home_example():
         </section>"""
 
 
-def render_home(courses, topics, portrait, starts, areas):
+QUICK_INDEX = "/kurse/direktsuche.json"
+
+
+def quick_index(courses, suggestions):
+    """Slim, on-demand course hints. The main search form still handles free queries."""
+    aliases = {}
+    for suggestion in suggestions:
+        for slug in suggestion["courses"]:
+            aliases.setdefault(slug, []).extend(suggestion.get("queries", ()))
+    entries = []
+    for course in courses:
+        slug = course["slug"]
+        minutes = course["detail"].get("durationMinutes")
+        terms = [course["practice_title"], *(task["label"] for task in course["tasks"].values()),
+                 *aliases.get(slug, [])]
+        entries.append({
+            "slug": slug, "title": course["title"], "level": LEVELS[course["level"]],
+            "duration": duration_text(minutes) if minutes else "",
+            "keywords": " ".join(dict.fromkeys(terms)),
+        })
+    return json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def render_home(courses, topics, portrait, starts, areas, hint_url):
     by_slug = {course["slug"]: course for course in courses}
     start_cards = []
     for start in sorted(starts, key=lambda item: item["order"]):
@@ -703,10 +743,12 @@ def render_home(courses, topics, portrait, starts, areas):
         exercise = PRACTICE + start["case"] + "/#aufgabe"
         label = escape(start["label"])
         start_cards.append(
-            f'<div class="resource-card"><span class="topic-label {course["topic"]}">{escape(start["entry"])}</span>'
+            f'<div class="resource-card"><div class="case-art {course["topic"]}" aria-hidden="true">'
+            f'<img src="/assets/fall-{course["topic"]}.svg" loading="lazy" alt="" width="300" height="138"></div>'
+            f'<span class="topic-label {course["topic"]}">{escape(start["entry"])}</span>'
             f'<h3>{escape(start["outcome"])}</h3><p>{escape(start["proof"])}</p>'
             f'<a class="task-link" href="{exercise}" data-journey="resource_open" '
-            f'data-journey-course="{course["slug"]}">{label}</a>'
+            f'data-journey-course="{course["slug"]}">{label}<span aria-hidden="true">→</span></a>'
             f'<a class="follow-course" href="{course_path(course)}" data-journey="learning_course" '
             f'data-journey-course="{course["slug"]}">Zum Kurs<span class="sr-only"> {escape(course["title"])}</span></a></div>'
         )
@@ -728,15 +770,22 @@ def render_home(courses, topics, portrait, starts, areas):
           <p class="hero-label"><a href="/kurse/">{len(courses)} Kurse auf Udemy</a> <span>auf Deutsch</span></p>
           <h1>KI-Kurse für <em>deinen Beruf.</em></h1>
           <p class="hero-benefit">Gleiche Daten ab, prüfe Quellen oder teste Code mit KI. Zu jedem Kurs gibt’s eine kostenlose Übung mit Lösung.</p>
-          <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get">
+          <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get" data-hints="{hint_url}">
             <label class="sr-only" for="startsuche">Kurs oder Thema suchen</label>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
             <input id="startsuche" name="q" type="search" placeholder="z. B. Excel, ChatGPT" maxlength="160">
             <button type="submit" class="button">Suchen<span aria-hidden="true">→</span></button>
+            <div class="course-hints" hidden>
+              <p id="direkt-label">Direkt zum Kurs</p>
+              <div id="direkt-kurse" role="listbox" aria-labelledby="direkt-label"></div>
+              <button type="submit">Alle Suchergebnisse anzeigen <span aria-hidden="true">→</span></button>
+            </div>
+            <span class="sr-only hint-status" role="status"></span>
           </form>
           <div class="hero-links hero-main-actions">
             <a class="hero-link" href="#kurs">Kostenlos üben<span aria-hidden="true">↓</span></a>
-            <a class="hero-link" href="/vorschauen/">Videos ansehen<span aria-hidden="true">↗</span></a>
+            <a class="hero-link" href="/lernwege/#einstieg">Lernweg wählen<span aria-hidden="true">↗</span></a>
+            <a class="hero-link" href="/vorschauen/">Videos<span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <nav class="orbit" aria-label="Direkt zum Thema">
@@ -818,7 +867,8 @@ def render_home(courses, topics, portrait, starts, areas):
              "email": "kontakt@ki-pflichtschulung.online", "availableLanguage": "de"}},
     ]
     return page("KI-Kurse auf Deutsch mit kostenlosen Übungen", description, "/", body, schema,
-                styles=("/assets/themen.css", "/assets/startseitenfoto.css"), feed=True)
+                styles=("/assets/themen.css", "/assets/startseitenfoto.css"),
+                script=("/assets/kurskomfort.js", "/assets/einstieg.js"), feed=True)
 
 
 def recently_listed(courses):
@@ -929,6 +979,13 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
         <div class="query-field"><label for="kurssuche">Kurse und Materialien suchen</label><input id="kurssuche" name="q" type="search" placeholder="Excel, ChatGPT, Python …" maxlength="160" list="suchaufgaben">
         <datalist id="suchaufgaben"></datalist></div>
         <button type="button" class="reset-button filter-toggle" aria-expanded="false" aria-controls="kursfilter">Filter öffnen</button>
+        <div class="course-starts" aria-label="Schnellauswahl" role="group" hidden>
+          <button type="button" data-pick="niveau=einstieg">Für Einsteiger</button>
+          <button type="button" data-pick="niveau=einstieg&amp;dauer=kurz">Einstieg bis 60 Min.</button>
+          <button type="button" data-pick="aufgabe=listen-abgleichen">Excel-Listen</button>
+          <button type="button" data-pick="aufgabe=ki-einsatz-einordnen">KI im Beruf</button>
+          <button type="button" data-pick="aufgabe=quellen-pruefen">Quellen prüfen</button>
+        </div>
         <div class="filter-options" id="kursfilter">
         <div><label for="thema">Thema</label><select id="thema" name="thema"><option value="">Alle Themen</option>{options}</select></div>
         <div><label for="aufgabe">Aufgabe</label><select id="aufgabe" name="aufgabe"><option value="">Alle Aufgaben</option>{task_options}</select></div>
@@ -1018,10 +1075,10 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
           <li><a href="/themen/datenanalyse-mit-ki/">Datenanalyse mit KI</a></li>
         </ul>
       </div>
-      <ul class="course-grid" id="kursliste" data-index="{index_url}" data-page-size="{CATALOG_PAGE_SIZE}">
+      <ul class="course-grid" id="kursliste" data-count="{len(courses)}" data-index="{index_url}" data-page-size="{CATALOG_PAGE_SIZE}">
 {cards(chunks[0], topics, compare=True)}
       </ul>
-      <template id="suchkarte"><li class="course-card"><div class="card-content">
+      <template id="suchkarte"><li class="course-card"><img class="card-cover" width="360" height="203" alt="" loading="lazy"><div class="card-content">
         <div class="card-meta"><a class="topic-label"></a><span data-duration></span><span data-level></span></div>
         <h2><a></a></h2><p data-description></p><p class="card-outcome"><strong>Praxisaufgabe.</strong> <span data-outcome></span></p>
         <p><a class="action-link" data-catalog-practice>Arbeitsprobe starten</a></p>
@@ -1034,7 +1091,8 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
     </section>"""
     schema = [item_list(chunks[0]), crumb_data([("Startseite", "/"), ("Kurse", "/kurse/")])]
     first_page = page("KI-Kurs finden nach Thema, Niveau und Dauer", descriptions, "/kurse/", body, schema,
-                      script=("/kurse/suche.js", "/kurse/auswahl.js"), styles=("/assets/kurssuche.css",))
+                      script=("/kurse/suche.js", "/assets/kurskomfort.js", "/kurse/auswahl.js", "/kurse/einstiege.js"),
+                      styles=("/assets/kurssuche.css",))
     outputs = {"kurse/index.html": first_page, CATALOG_INDEX.lstrip("/"): index}
     for number, chunk in enumerate(chunks[1:], 2):
         path = catalog_page_path(number)
@@ -1505,21 +1563,16 @@ def learning_path(way):
     return LEARNING + way["slug"] + "/"
 
 
-def render_learning_index(ways):
+def render_learning_index(ways, by_slug, cases):
     title = "Kostenlose KI-Übungen und Lernwege"
     description = "Prüfe eine Quelle, werte eine Tabelle aus oder entwirf einen Python-Test. Starte mit einer kostenlosen Übung und wähle danach deinen Kurs."
-    items = [
-        f'<li><h2><a href="{learning_path(way)}">{escape(way["label"])}</a></h2><p>{escape(way["result"])}</p></li>'
-        for way in ways
-    ]
     body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Lernwege")}
 <h1>{title}</h1><p>{description}</p></div></section>
-<section class="wrap section">{as_list(items, css="option-grid learning-choices")}
-<p><a class="action-link" href="/kurse/#kurswahl">Über die geführte Kurswahl starten</a></p></section>"""
+{lernpfade.wege(ways, by_slug, cases)}"""
     return page(title, description, LEARNING, body, [
         collection_page(LEARNING, title, description, [(learning_path(way), way["label"]) for way in ways]),
         crumb_data([("Startseite", "/"), ("Lernwege", LEARNING)]),
-    ])
+    ], styles=("/assets/lernpfade.css",))
 
 
 def render_learning_way(way, by_slug, cases):
@@ -2456,7 +2509,8 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
     topic = topics[course["topic"]]
     detail = course["detail"]
     purchase_lead = detail.get("purchaseLead")
-    lead = f'\n            <p class="hero-prerequisites" data-purchase-lead>{escape(purchase_lead)}</p>' if purchase_lead else ""
+    lead_text = purchase_lead or course["description"]
+    lead = f'\n            <p class="hero-prerequisites" data-purchase-lead>{escape(lead_text)}</p>'
     proof_link = '\n              <a class="hero-text-link" href="#arbeitsprobe">Ergebnisansicht ansehen</a>' if purchase_lead else ""
     instructor_note = render_instructor_note(course)
     note_line = "\n            " + instructor_note if instructor_note else ""
@@ -2596,29 +2650,48 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
             <span>{escape(cover_action)}</span>
           </a>
           <div class="course-proof">
-            <p class="hero-outcome"><strong>Ergebnis der Arbeitsprobe</strong> {escape(evidence["result"])}</p>
-            {render_udemy_rating(course["rating"])}
             {facts_list}
-            {short_prerequisite}
+            {render_udemy_rating(course["rating"])}
+            <div class="fit-check">
+              <p><strong>Für wen?</strong> {escape(course["audience"].rstrip("."))}.</p>
+              {short_prerequisite}
+            </div>
+            <details class="hero-outcome"><summary>Ergebnis der Arbeitsprobe</summary><p>{escape(evidence["result"])}</p></details>
             <div class="course-jump">
               <a class="topic-label {course["topic"]}" href="{topic_path(topic)}">{escape(topic["label"])}</a>{proof_link}
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>
+          <div class="course-sample-info">
+            <h2>Kostenlos ausprobieren</h2>
+            <p>{escape(course["sample_access"])}</p>
+            <p>{escape(evidence["time"])}</p>
+            <div class="course-save">
+              <button type="button" data-save-course="{course["slug"]}" aria-pressed="false" hidden>Kurs merken</button>
+              <span class="save-status" role="status"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+    <nav class="wrap course-map" aria-label="In diesem Kurs">
+      {'<a href="#vorschau">Vorschau</a>' if preview else ''}
+      <a href="#arbeitsprobe">Arbeitsprobe</a>
+      <a href="#lernziele">Lernziele</a>
+      <a href="#kursaufbau">Kursinhalt</a>
+      <a href="#fragen">Häufige Fragen</a>
+      <a href="#alternativen">Ähnliche Kurse</a>
+    </nav>
     <div class="wrap detail">
       <div class="prose">
         {preview}{work_sample}{lesson_example}{practice_example}
-        <section><h2>Was du aus dem Kurs mitnimmst</h2>{intro}{plain_list(course["goals"], css="goals")}{note_line}</section>
-        <section><h2>Für wen sich der Kurs eignet</h2><p>{escape(course["audience"].rstrip("."))}.</p></section>
+        <section id="lernziele"><h2>Was du aus dem Kurs mitnimmst</h2>{intro}{plain_list(course["goals"], css="goals")}{note_line}</section>
         {requirements}
-        <section><h2>So ist der Kurs aufgebaut</h2>{outline}</section>
+        <section id="kursaufbau"><h2>So ist der Kurs aufgebaut</h2>{outline}</section>
         <section id="fragen"><h2>Häufige Fragen zum Kurs</h2>{faq_block(detail["faq"])}</section>
         {resources}
         {compare_section}
-        {related}
+        <div id="alternativen">{related}</div>
         <section class="course-end" data-inline-booking id="buchungsfragen">
           <h2>Auf Udemy weiterlernen</h2>
           {timing}
@@ -2668,8 +2741,8 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
                 image=result_image or cover_url,
                 image_alt=course["lesson_example"]["heroResult"] if result_image else "",
                 styles=("/kurse/kursentscheidung.css",),
-                script=("/kurse/buchung.js", "/assets/lernen.js", "/assets/uebung.js") if lesson_example
-                else ("/kurse/buchung.js", "/assets/lernen.js"))
+                script=("/kurse/buchung.js", "/assets/lernen.js", "/assets/kurskomfort.js")
+                       + (("/assets/uebung.js",) if lesson_example else ()))
 
 
 def render_comparison(by_slug, evidence, questions):
@@ -3465,8 +3538,11 @@ def generate(courses, topics, portrait, *, resource_dates=None):
         if by_slug[case["course"]]["comparison_questions"]:
             case["updated"] = max(case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED)), COURSE_PRESENTATION_UPDATED)
     comparison, comparison_index = render_comparison(by_slug, evidence, questions)
+    hints = quick_index(courses, suggestions)
     outputs = {
-        "index.html": render_home(courses, topics, portrait["startseite"], starts, areas),
+        QUICK_INDEX.lstrip("/"): hints,
+        "index.html": render_home(courses, topics, portrait["startseite"], starts, areas,
+                                  versioned_generated_asset(QUICK_INDEX, hints)),
         NEW_COURSES.lstrip("/") + "index.html": render_new_courses(courses),
         COURSE_FEED.lstrip("/"): render_course_feed(courses),
         "themen/index.html": render_topics(topics, courses, areas),
@@ -3474,7 +3550,7 @@ def generate(courses, topics, portrait, *, resource_dates=None):
         "kurse/vergleichen/index.html": comparison,
         COMPARISON_INDEX.lstrip("/"): comparison_index,
         "artikel/index.html": render_knowledge(guides),
-        "lernwege/index.html": render_learning_index(ways),
+        "lernwege/index.html": render_learning_index(ways, by_slug, cases),
         "hilfe/index.html": render_help(),
         "praxis/index.html": render_practice_index(cases, courses, topics),
         "vorschauen/index.html": render_video_index(courses, topics, demos, article_videos),

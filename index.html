@@ -23,10 +23,13 @@
   <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
   <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
   <link rel="stylesheet" href="/assets/themen.css?v=463302f22f">
-  <link rel="stylesheet" href="/assets/startseitenfoto.css?v=27c5a0a276">
+  <link rel="stylesheet" href="/assets/startseitenfoto.css?v=9a7dd7052d">
+  <link rel="stylesheet" href="/assets/kurskomfort.css?v=3fb0f85944">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ki-pflichtschulung.online/#startseite","url":"https://ki-pflichtschulung.online/","name":"KI-Kurse für deinen Beruf","description":"KI-Kurse auf Deutsch für Büro, Buchhaltung und Programmierung. Übe ohne Anmeldung mit Excel-Listen, ChatGPT und Python. Vergleiche dein Ergebnis mit der Lösung.","inLanguage":"de","isPartOf":{"@id":"https://ki-pflichtschulung.online/#website"},"publisher":{"@id":"https://ki-pflichtschulung.online/#anbieter"},"about":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"}},{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/","image":"https://ki-pflichtschulung.online/assets/dominik-ki-kompetenz-kursmotiv.jpg","sameAs":["https://www.udemy.com/user/dominik-schuller-5/"],"knowsAbout":["KI-Kompetenz","ChatGPT","NotebookLM","OpenAI Codex"]},{"@type":"WebSite","@id":"https://ki-pflichtschulung.online/#website","url":"https://ki-pflichtschulung.online/","name":"KI-Pflichtschulung","inLanguage":"de","publisher":{"@id":"https://ki-pflichtschulung.online/#anbieter"}},{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","url":"https://ki-pflichtschulung.online/","name":"KI-Pflichtschulung","logo":"https://ki-pflichtschulung.online/icon-512.png","sameAs":["https://www.youtube.com/@KI-Pflichtschulung"],"founder":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"contactPoint":{"@type":"ContactPoint","contactType":"Kurswahl und Arbeitsmaterial","url":"https://ki-pflichtschulung.online/hilfe/#anbieter","email":"kontakt@ki-pflichtschulung.online","availableLanguage":"de"}}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
   <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/assets/kurskomfort.js?v=38658ace24" defer></script>
+  <script src="/assets/einstieg.js?v=13276b05bc" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -34,7 +37,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Hauptnavigation"><a href="/kurse/">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
-      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
+      <a data-saved-link href="/kurse/#merkliste" hidden>Merkliste</a><a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="inhalt">
@@ -44,15 +47,22 @@
           <p class="hero-label"><a href="/kurse/">148 Kurse auf Udemy</a> <span>auf Deutsch</span></p>
           <h1>KI-Kurse für <em>deinen Beruf.</em></h1>
           <p class="hero-benefit">Gleiche Daten ab, prüfe Quellen oder teste Code mit KI. Zu jedem Kurs gibt’s eine kostenlose Übung mit Lösung.</p>
-          <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get">
+          <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get" data-hints="/kurse/direktsuche.json?v=8197008342">
             <label class="sr-only" for="startsuche">Kurs oder Thema suchen</label>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
             <input id="startsuche" name="q" type="search" placeholder="z. B. Excel, ChatGPT" maxlength="160">
             <button type="submit" class="button">Suchen<span aria-hidden="true">→</span></button>
+            <div class="course-hints" hidden>
+              <p id="direkt-label">Direkt zum Kurs</p>
+              <div id="direkt-kurse" role="listbox" aria-labelledby="direkt-label"></div>
+              <button type="submit">Alle Suchergebnisse anzeigen <span aria-hidden="true">→</span></button>
+            </div>
+            <span class="sr-only hint-status" role="status"></span>
           </form>
           <div class="hero-links hero-main-actions">
             <a class="hero-link" href="#kurs">Kostenlos üben<span aria-hidden="true">↓</span></a>
-            <a class="hero-link" href="/vorschauen/">Videos ansehen<span aria-hidden="true">↗</span></a>
+            <a class="hero-link" href="/lernwege/#einstieg">Lernweg wählen<span aria-hidden="true">↗</span></a>
+            <a class="hero-link" href="/vorschauen/">Videos<span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <nav class="orbit" aria-label="Direkt zum Thema">
@@ -67,7 +77,7 @@
         <div class="section-head"><div><h2>Was willst du ausprobieren?</h2>
           <p>Starte ohne Anmeldung. Vergleiche dein Ergebnis mit der Musterlösung.</p></div>
           <a class="action-link" href="/praxis/">Alle 148 Arbeitsproben <span aria-hidden="true">→</span></a></div>
-        <ul class="course-grid"><li><div class="resource-card"><span class="topic-label compliance">KI im Büro</span><h3>Darf die Kundennummer in den Prompt?</h3><p>Entscheide in drei Beispielen, welche Angaben du verwenden kannst.</p><a class="task-link" href="/praxis/ki-einsatz-freigabe-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="eu-ai-act-ki-schulung-pflichtwissen-praxis">Freigabe prüfen</a><a class="follow-course" href="/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/" data-journey="learning_course" data-journey-course="eu-ai-act-ki-schulung-pflichtwissen-praxis">Zum Kurs<span class="sr-only"> EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde</span></a></div></li><li><div class="resource-card"><span class="topic-label daten">Excel</span><h3>Warum wird aus zwei Artikeln einer?</h3><p>Finde den Importfehler und prüfe fünf Fälle in zwei Listen.</p><a class="task-link" href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe" data-journey="resource_open" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Excel-Listen abgleichen</a><a class="follow-course" href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/" data-journey="learning_course" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Zum Kurs<span class="sr-only"> Mit ChatGPT zwei Datenlisten abgleichen</span></a></div></li><li><div class="resource-card"><span class="topic-label chatgpt">Quellen</span><h3>Zwei Räume, ein Termin. Welcher gilt?</h3><p>Prüfe die KI-Antwort anhand von drei Dokumenten.</p><a class="task-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Quellen vergleichen</a><a class="follow-course" href="/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/" data-journey="learning_course" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Zum Kurs<span class="sr-only"> Widersprüchliche Dokumente mit ChatGPT am Original prüfen</span></a></div></li><li><div class="resource-card"><span class="topic-label entwicklung">Python</span><h3>Ist ein leeres Feld dasselbe wie null?</h3><p>Teste den CSV-Import der KI mit vier konkreten Prüffällen.</p><a class="task-link" href="/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">Python-Code testen</a><a class="follow-course" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/" data-journey="learning_course" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">Zum Kurs<span class="sr-only"> OpenAI Codex: Python-Praxisprojekt von Null bis Release</span></a></div></li></ul>
+        <ul class="course-grid"><li><div class="resource-card"><div class="case-art compliance" aria-hidden="true"><img src="/assets/fall-compliance.svg" loading="lazy" alt="" width="300" height="138"></div><span class="topic-label compliance">KI im Büro</span><h3>Darf die Kundennummer in den Prompt?</h3><p>Entscheide in drei Beispielen, welche Angaben du verwenden kannst.</p><a class="task-link" href="/praxis/ki-einsatz-freigabe-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="eu-ai-act-ki-schulung-pflichtwissen-praxis">Freigabe prüfen<span aria-hidden="true">→</span></a><a class="follow-course" href="/kurse/eu-ai-act-ki-schulung-pflichtwissen-praxis/" data-journey="learning_course" data-journey-course="eu-ai-act-ki-schulung-pflichtwissen-praxis">Zum Kurs<span class="sr-only"> EU AI Act: KI-Schulung – Fit und abgesichert in einer Stunde</span></a></div></li><li><div class="resource-card"><div class="case-art daten" aria-hidden="true"><img src="/assets/fall-daten.svg" loading="lazy" alt="" width="300" height="138"></div><span class="topic-label daten">Excel</span><h3>Warum wird aus zwei Artikeln einer?</h3><p>Finde den Importfehler und prüfe fünf Fälle in zwei Listen.</p><a class="task-link" href="/praxis/excel-listen-fuehrende-nullen-abgleichen/#aufgabe" data-journey="resource_open" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Excel-Listen abgleichen<span aria-hidden="true">→</span></a><a class="follow-course" href="/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/" data-journey="learning_course" data-journey-course="mit-chatgpt-zwei-datenlisten-abgleichen">Zum Kurs<span class="sr-only"> Mit ChatGPT zwei Datenlisten abgleichen</span></a></div></li><li><div class="resource-card"><div class="case-art chatgpt" aria-hidden="true"><img src="/assets/fall-chatgpt.svg" loading="lazy" alt="" width="300" height="138"></div><span class="topic-label chatgpt">Quellen</span><h3>Zwei Räume, ein Termin. Welcher gilt?</h3><p>Prüfe die KI-Antwort anhand von drei Dokumenten.</p><a class="task-link" href="/praxis/ki-antworten-mit-fundstellen-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Quellen vergleichen<span aria-hidden="true">→</span></a><a class="follow-course" href="/kurse/widerspruchliche-dokumente-mit-chatgpt-am-original-prufen/" data-journey="learning_course" data-journey-course="widerspruchliche-dokumente-mit-chatgpt-am-original-prufen">Zum Kurs<span class="sr-only"> Widersprüchliche Dokumente mit ChatGPT am Original prüfen</span></a></div></li><li><div class="resource-card"><div class="case-art entwicklung" aria-hidden="true"><img src="/assets/fall-entwicklung.svg" loading="lazy" alt="" width="300" height="138"></div><span class="topic-label entwicklung">Python</span><h3>Ist ein leeres Feld dasselbe wie null?</h3><p>Teste den CSV-Import der KI mit vier konkreten Prüffällen.</p><a class="task-link" href="/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe" data-journey="resource_open" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">Python-Code testen<span aria-hidden="true">→</span></a><a class="follow-course" href="/kurse/openai-codex-python-praxisprojekt-von-null-bis-release/" data-journey="learning_course" data-journey-course="openai-codex-python-praxisprojekt-von-null-bis-release">Zum Kurs<span class="sr-only"> OpenAI Codex: Python-Praxisprojekt von Null bis Release</span></a></div></li></ul>
       </div>
     </section>
     <section class="wrap section try-now" aria-labelledby="try-title">
@@ -88,6 +98,14 @@
           <table><caption class="sr-only">Artikelnummern vor und nach dem Import als Zahl</caption>
             <thead><tr><th scope="col">Original</th><th scope="col">Artikel</th><th scope="col">Import</th></tr></thead>
             <tbody><tr><td><code>0042</code></td><td>Schraube kurz</td><td><code>42</code></td></tr><tr><td><code>42</code></td><td>Schraube lang</td><td><code>42</code></td></tr></tbody></table>
+          <div data-mini hidden>
+            <p id="importfrage">Wie würdest du die Artikelnummern importieren?</p>
+            <div role="group" aria-labelledby="importfrage">
+              <button type="button" data-import-choice="zahl" aria-pressed="false">Als Zahl</button>
+              <button type="button" data-import-choice="text" aria-pressed="false">Als Text</button>
+            </div>
+            <p class="mini-feedback" role="status"></p>
+          </div>
           <details><summary>Fehler aufdecken</summary>
             <p>Die kurzen und langen Schrauben haben verschiedene Nummern. Beim Import als Zahl verliert 0042 die Nullen. Importiere die Spalte als Text und vergleiche erst dann die Mengen.</p>
           </details>

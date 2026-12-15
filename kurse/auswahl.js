@@ -11,7 +11,8 @@ catalogReady.then(cardElements => {
   const bookmarkList = document.querySelector('#merkliste-kurse');
   const clearBookmarks = document.querySelector('#merkliste-leeren');
   const pagination = document.querySelector('#katalog-seiten');
-  const bookmarkKey = 'kip-course-bookmarks';
+  const savedLink = document.querySelector('[data-saved-link]');
+  const store = typeof courseBookmarks === 'undefined' ? null : courseBookmarks;
   const storageKey = 'kip-course-selection';
   const courses = new Map();
   const sanitize = values => Array.isArray(values)
@@ -19,14 +20,10 @@ catalogReady.then(cardElements => {
     : [];
   let saved = null;
   let selected = [];
-  let marked = new Set();
+  let marked = store?.read() || new Set();
   let storageAvailable = true;
   try { saved = localStorage.getItem(storageKey); } catch { storageAvailable = false; }
   try { selected = sanitize(JSON.parse(saved)); } catch { /* Start with an empty selection. */ }
-  try {
-    const stored = JSON.parse(localStorage.getItem(bookmarkKey));
-    if (Array.isArray(stored)) marked = new Set(stored.filter(slug => typeof slug === 'string'));
-  } catch { /* The in-memory list still works. */ }
   const navigatorCanCopy = Boolean(navigator.clipboard?.writeText);
 
   function render() {
@@ -61,6 +58,7 @@ catalogReady.then(cardElements => {
   }
 
   function renderBookmarks() {
+    if (!store) return;
     const rows = [];
     for (const [slug, {title, bookmark}] of courses) {
       const active = marked.has(slug);
@@ -82,19 +80,30 @@ catalogReady.then(cardElements => {
         toggle(slug);
         bookmarkList.children[rows.indexOf(row)]?.querySelector('button').focus();
       });
-      row.append(link, ' ', compare);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'reset-button';
+      remove.textContent = 'Entfernen';
+      remove.setAttribute('aria-label', 'Entfernen aus der Merkliste: ' + title);
+      remove.addEventListener('click', () => {
+        const index = rows.indexOf(row);
+        marked.delete(slug);
+        status.textContent = 'Kurs aus der Merkliste entfernt.';
+        persistBookmarks();
+        const next = bookmarkList.children[index] || bookmarkList.lastElementChild;
+        (next?.querySelector('a') || document.querySelector('#kurssuche')).focus();
+      });
+      row.append(link, ' ', compare, ' ', remove);
       rows.push(row);
     }
     bookmarkList.replaceChildren(...rows);
     bookmarks.hidden = !rows.length;
+    store.count(rows.length);
     bookmarks.querySelector('summary').textContent = 'Merkliste (' + rows.length + ')';
   }
 
   function persistBookmarks() {
-    try {
-      if (marked.size) localStorage.setItem(bookmarkKey, JSON.stringify([...marked]));
-      else localStorage.removeItem(bookmarkKey);
-    } catch { status.textContent += ' Die Merkliste gilt für diese Seite.'; }
+    if (!store.write(marked)) status.textContent += ' Die Merkliste gilt für diese Seite.';
     renderBookmarks();
   }
 
@@ -163,10 +172,31 @@ catalogReady.then(cardElements => {
     }
     if (pagination.hidden) selected = selected.filter(slug => courses.has(slug));
   }
+  function openBookmarks() {
+    if (bookmarks.hidden) return;
+    bookmarks.open = true;
+    bookmarks.querySelector('summary').focus({preventScroll: true});
+    bookmarks.scrollIntoView({block: 'start'});
+  }
+  if (savedLink) {
+    // Filter und Suche bleiben beim Sprung innerhalb der Seite erhalten.
+    savedLink.setAttribute('href', '#merkliste');
+    savedLink.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openBookmarks();
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#merkliste') openBookmarks();
+  });
+  store?.observe(values => {
+    marked = values;
+    renderBookmarks();
+  });
   registerCards(cardElements);
   document.querySelector('#kursliste').addEventListener('catalog_cards_added', event => {
     registerCards(event.detail);
     render();
+    if (location.hash === '#merkliste') openBookmarks();
   });
   clearBookmarks.addEventListener('click', () => {
     marked.clear();
@@ -181,4 +211,5 @@ catalogReady.then(cardElements => {
     observer.observe(dock);
   }
   render();
+  if (location.hash === '#merkliste') openBookmarks();
 });

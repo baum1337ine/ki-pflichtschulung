@@ -21,12 +21,15 @@
   <link rel="alternate" type="application/atom+xml" title="Neue KI-Kurse" href="/kurse.atom">
   <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
   <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
-  <link rel="stylesheet" href="/assets/kurssuche.css?v=6bdedbf00a">
+  <link rel="stylesheet" href="/assets/kurssuche.css?v=556efaa950">
+  <link rel="stylesheet" href="/assets/kurskomfort.css?v=3fb0f85944">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/"},{"@type":"ListItem","position":2,"url":"https://ki-pflichtschulung.online/kurse/spring-boot-mit-java-webdienste-bauen-und-migrieren/"},{"@type":"ListItem","position":3,"url":"https://ki-pflichtschulung.online/kurse/apache-kafka-mit-python-datenstrome-bauen-und-prufen/"},{"@type":"ListItem","position":4,"url":"https://ki-pflichtschulung.online/kurse/softwarearchitektur-mit-python-ki-dienste-bauen/"},{"@type":"ListItem","position":5,"url":"https://ki-pflichtschulung.online/kurse/metabase-fehlerhafte-dashboard-filter-finden-und-beheben/"},{"@type":"ListItem","position":6,"url":"https://ki-pflichtschulung.online/kurse/astro-inhaltsfehler-vor-der-veroffentlichung-stoppen/"},{"@type":"ListItem","position":7,"url":"https://ki-pflichtschulung.online/kurse/alembic-sqlite-schemaanderungen-sicher-proben/"},{"@type":"ListItem","position":8,"url":"https://ki-pflichtschulung.online/kurse/lieferantenstammdaten-dubletten-sicher-entscheiden/"},{"@type":"ListItem","position":9,"url":"https://ki-pflichtschulung.online/kurse/datev-buchungsstapel-vor-der-ubergabe-prufen/"},{"@type":"ListItem","position":10,"url":"https://ki-pflichtschulung.online/kurse/monatsabschluss-haupt-und-nebenbuch-abstimmen/"},{"@type":"ListItem","position":11,"url":"https://ki-pflichtschulung.online/kurse/polars-csv-importe-mit-wenig-arbeitsspeicher-prufen/"},{"@type":"ListItem","position":12,"url":"https://ki-pflichtschulung.online/kurse/liefertreue-messen-liefertermine-und-mengen-prufen/"},{"@type":"ListItem","position":13,"url":"https://ki-pflichtschulung.online/kurse/camt053-kontoauszuge-prufen-und-als-csv-ausgeben/"},{"@type":"ListItem","position":14,"url":"https://ki-pflichtschulung.online/kurse/python-abhangigkeiten-mit-uv-verlasslich-ubergeben/"},{"@type":"ListItem","position":15,"url":"https://ki-pflichtschulung.online/kurse/process-mining-im-einkauf-wartezeiten-belegen/"},{"@type":"ListItem","position":16,"url":"https://ki-pflichtschulung.online/kurse/playwright-veraltete-suchergebnisse-testen/"},{"@type":"ListItem","position":17,"url":"https://ki-pflichtschulung.online/kurse/duckdb-parquet-lieferungen-prufen-und-freigeben/"},{"@type":"ListItem","position":18,"url":"https://ki-pflichtschulung.online/kurse/e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd/"},{"@type":"ListItem","position":19,"url":"https://ki-pflichtschulung.online/kurse/bankumsatze-mit-offenen-posten-abgleichen/"},{"@type":"ListItem","position":20,"url":"https://ki-pflichtschulung.online/kurse/rechnungen-prufen-bestellung-und-wareneingang-abgleichen/"},{"@type":"ListItem","position":21,"url":"https://ki-pflichtschulung.online/kurse/wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben/"},{"@type":"ListItem","position":22,"url":"https://ki-pflichtschulung.online/kurse/mit-ki-den-kritischen-pfad-und-projektpuffer-prufen/"},{"@type":"ListItem","position":23,"url":"https://ki-pflichtschulung.online/kurse/chatgpt-im-qualitatsmanagement-8d-berichte-erstellen/"},{"@type":"ListItem","position":24,"url":"https://ki-pflichtschulung.online/kurse/chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
   <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
-  <script src="/kurse/suche.js?v=4584f9cc43" defer></script>
-  <script src="/kurse/auswahl.js?v=6a2f2b9fed" defer></script>
+  <script src="/kurse/suche.js?v=d2b3cfbde3" defer></script>
+  <script src="/assets/kurskomfort.js?v=38658ace24" defer></script>
+  <script src="/kurse/auswahl.js?v=0ed06ffe3e" defer></script>
+  <script src="/kurse/einstiege.js?v=05a6868c92" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -34,7 +37,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="KI-Pflichtschulung, Startseite"><img src="/favicon.svg" width="32" height="32" alt=""><span>KI-<strong>Pflichtschulung</strong></span></a>
       <nav aria-label="Hauptnavigation"><a href="/kurse/" aria-current="page">Kurse</a><a href="/themen/">Themen</a><a href="/artikel/">Wissen</a><a href="/dozent/">Dozent</a></nav>
-      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
+      <a data-saved-link href="/kurse/#merkliste" hidden>Merkliste</a><a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="inhalt">
@@ -53,6 +56,13 @@
         <div class="query-field"><label for="kurssuche">Kurse und Materialien suchen</label><input id="kurssuche" name="q" type="search" placeholder="Excel, ChatGPT, Python …" maxlength="160" list="suchaufgaben">
         <datalist id="suchaufgaben"></datalist></div>
         <button type="button" class="reset-button filter-toggle" aria-expanded="false" aria-controls="kursfilter">Filter öffnen</button>
+        <div class="course-starts" aria-label="Schnellauswahl" role="group" hidden>
+          <button type="button" data-pick="niveau=einstieg">Für Einsteiger</button>
+          <button type="button" data-pick="niveau=einstieg&amp;dauer=kurz">Einstieg bis 60 Min.</button>
+          <button type="button" data-pick="aufgabe=listen-abgleichen">Excel-Listen</button>
+          <button type="button" data-pick="aufgabe=ki-einsatz-einordnen">KI im Beruf</button>
+          <button type="button" data-pick="aufgabe=quellen-pruefen">Quellen prüfen</button>
+        </div>
         <div class="filter-options" id="kursfilter">
         <div><label for="thema">Thema</label><select id="thema" name="thema"><option value="">Alle Themen</option><option value="chatgpt">ChatGPT &amp; Gemini Notebook (16)</option>
 <option value="entwicklung">Codex &amp; Programmieren (72)</option>
@@ -199,9 +209,9 @@
           <li><a href="/themen/datenanalyse-mit-ki/">Datenanalyse mit KI</a></li>
         </ul>
       </div>
-      <ul class="course-grid" id="kursliste" data-index="/kurse/suchindex.json?v=fe380d437a" data-page-size="24">
+      <ul class="course-grid" id="kursliste" data-count="148" data-index="/kurse/suchindex.json?v=fe380d437a" data-page-size="24">
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="dbt und DuckDB – SQL-Modelle für verlässliche Berichte Warum macht der SQL-Join aus 100 Euro plötzlich 130 Euro? Menschen mit SQL-Grundkenntnissen, die Berichte erstellen und die Zahlen mit ihren Quelldaten belegen möchten.   Lege fest, wofür eine Zeile im Modell steht. Finde beim Verknüpfen von Tabellen mehrfach gezählte Beträge. Vergleiche ein schrittweise aktualisiertes Modell mit einem vollständigen Neuaufbau. Prüfe einzelne Zuordnungen auch dann, wenn die Gesamtsumme stimmt. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="540" data-listed="2026-12-13" data-setup="lokal" data-course="datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>9 Std. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/">dbt und DuckDB – SQL-Modelle für verlässliche Berichte</a></h2>
             <p>Finde mit dbt und DuckDB heraus, warum ein SQL-Join den Umsatz erhöht. Prüfe Schlüssel, verspätete Korrekturen und die Zuordnung bis zur einzelnen Lieferung.</p>
@@ -211,7 +221,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="Spring Boot 3 auf 4 migrieren – REST-APIs mit Java testen Ist die Fehlerantwort noch mit dem bisherigen Client kompatibel? Java-Entwicklerinnen und Entwickler, die beim Versionswechsel das Verhalten ihrer REST-API belegen möchten.   Halte das Verhalten des bisherigen Dienstes mit lokalen Anfragen fest. Prüfe nach der Migration Status, JSON-Felder und die Wirkung auf gespeicherte Daten. Erprobe die Rückkehr zum vorherigen Stand mit einer separaten Kopie. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="424" data-listed="2026-12-13" data-setup="lokal" data-course="spring-boot-mit-java-webdienste-bauen-und-migrieren" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/spring-boot-mit-java-webdienste-bauen-und-migrieren-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>7 Std. 4 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/spring-boot-mit-java-webdienste-bauen-und-migrieren/">Spring Boot 3 auf 4 migrieren – REST-APIs mit Java testen</a></h2>
             <p>Migriere einen Java-Dienst von Spring Boot 3.5 auf 4. Vergleiche REST-Antworten und gespeicherte Reservierungen vor dem Wechsel und probe den Rückweg.</p>
@@ -221,7 +231,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="Apache Kafka mit Python – Ausfälle und Neustarts testen Wie viele Kisten sind nach dem Neustart verladen? Python-Entwickler und Datenanalystinnen, die einen Datenstrom nach einem Ausfall nachvollziehbar prüfen wollen.   Verfolge Nachrichten in einer Partition und vergleiche zwei Verbrauchergruppen. Unterbrich einen Schreibvorgang zwischen Speicherung und Bestätigung und rekonstruiere den Neustart. Vergleiche zwei Versandberichte je Auftrag und trenne verspätete Meldungen vom früheren Wissensstand. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="426" data-listed="2026-12-13" data-setup="lokal" data-course="apache-kafka-mit-python-datenstrome-bauen-und-prufen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/apache-kafka-mit-python-datenstrome-bauen-und-prufen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>7 Std. 6 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/apache-kafka-mit-python-datenstrome-bauen-und-prufen/">Apache Kafka mit Python – Ausfälle und Neustarts testen</a></h2>
             <p>Teste mit Apache Kafka und Python, was nach dem Neustart doppelt ankommt. Prüfe den Versandbericht mit Ereignis-ID, Offset und einem unabhängigen Sollstand.</p>
@@ -231,7 +241,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="Softwarearchitektur mit Python: KI-Dienste bauen Einen unterbrochenen KI-Auftrag einmalig abschließen Python-Entwickler und angehende Softwarearchitekten, die eine KI-Anwendung testen und betriebsbereit übergeben wollen.   Trenne Fachlogik, HTTP-Schnittstelle, Datenhaltung und Modellanbindung an einer Python-Anwendung für Werkstattmeldungen. Prüfe Struktur, Kategorie und zitierte Textstelle. Halte fest, welche Rolle den Vorschlag fachlich freigeben darf. Verarbeite Modellaufrufe im Hintergrund. Prüfe doppelte Aufträge, den Wiederanlauf und die Belastung mit einem festen Prüfsatz. Prüfe, ob Meldungen und Entscheidungen nach Wiederherstellung und Datenbankwechsel weiter nachvollziehbar sind. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="870" data-listed="2026-12-12" data-setup="lokal" data-course="softwarearchitektur-mit-python-ki-dienste-bauen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/softwarearchitektur-mit-python-ki-dienste-bauen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>14 Std. 30 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/softwarearchitektur-mit-python-ki-dienste-bauen/">Softwarearchitektur mit Python: KI-Dienste bauen</a></h2>
             <p>Baue einen Python-KI-Dienst für Werkstattmeldungen. Prüfe lokale Modellvorschläge, Rollen und den Wiederanlauf nach einer Unterbrechung.</p>
@@ -241,7 +251,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="Metabase: Falsche Monatszahlen durch Filter korrigieren Zwei Karten für Januar prüfen Analysten, Berichtsersteller und Verantwortliche für interne Dashboards, die Monatszahlen belegen müssen.   Leite aus der Fragestellung ab, ob Eingangs- oder Abschlussdatum den Zeitraum bestimmt. Reproduziere einen Monatswechsel und korrigiere die betroffene Zuordnung im Metabase-Editor. Vergleiche IDs und Zeitgrenzen mit einer unabhängigen CSV- oder SQLite-Probe. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="42" data-listed="2026-12-11" data-setup="lokal" data-course="metabase-fehlerhafte-dashboard-filter-finden-und-beheben" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/metabase-fehlerhafte-dashboard-filter-finden-und-beheben-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>42 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/metabase-fehlerhafte-dashboard-filter-finden-und-beheben/">Metabase: Falsche Monatszahlen durch Filter korrigieren</a></h2>
             <p>Prüfe in Metabase, ob Monatsfilter auf Eingang oder Abschluss wirken. Belege die erwarteten Vorgänge mit CSV- oder SQLite-Daten.</p>
@@ -251,7 +261,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="Astro: Inhaltsfehler vor der Veröffentlichung stoppen Drei Markdown-Seiten für einen Release prüfen Entwickler und Website-Redaktionen, die Markdown-Inhalte vor der Veröffentlichung automatisch validieren wollen.   Ordne Pflichtfelder, erlaubte Status und gültige Kalenderdaten den Markdown-Inhalten zu. Melde fehlende Querverweise beim Build und halte Entwürfe aus den öffentlichen Routen heraus. Gleiche die erzeugte Ausgabe mit der erwarteten Liste der Seiten und Verweise ab. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="44" data-listed="2026-12-11" data-setup="lokal" data-course="astro-inhaltsfehler-vor-der-veroffentlichung-stoppen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/astro-inhaltsfehler-vor-der-veroffentlichung-stoppen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>44 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/astro-inhaltsfehler-vor-der-veroffentlichung-stoppen/">Astro: Inhaltsfehler vor der Veröffentlichung stoppen</a></h2>
             <p>Stoppe in Astro fehlerhafte Markdown-Inhalte, prüfe Gerätebezüge und bestätige, welche öffentlichen Dateien der Build tatsächlich erzeugt.</p>
@@ -261,7 +271,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="Alembic: SQLite-Schemaänderungen sicher proben Statusmigration und Rückweg auf Papier prüfen Entwickler mit Python- oder SQL-Grundlagen, die SQLite-Migrationen vor einer Freigabe sicher durchspielen.   Schreibe Regeln für bekannte Statuswerte und Sollzeilen vor der Migration auf. Kontrolliere Fachwerte und neue Schemaanforderungen unabhängig an einer Kopie. Prüfe den Rückweg auch mit einem Datensatz, der erst nach dem Upgrade angelegt wurde. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="46" data-listed="2026-12-11" data-setup="lokal" data-course="alembic-sqlite-schemaanderungen-sicher-proben" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/alembic-sqlite-schemaanderungen-sicher-proben-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>46 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/alembic-sqlite-schemaanderungen-sicher-proben/">Alembic: SQLite-Schemaänderungen sicher proben</a></h2>
             <p>Probe eine Alembic-Migration an einer SQLite-Kopie. Prüfe die Statuszuordnung, einen Abbruchfall und den Rückweg mit später hinzugekommenen Daten.</p>
@@ -271,7 +281,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="Lieferantenstammdaten: Echte Dubletten erkennen Drei ähnliche Lieferantennamen entscheiden Einkauf, Stammdatenpflege und Datenqualität, wenn ähnliche Lieferantennamen zu unklaren Treffern führen.   Prüfe Kandidaten anhand bestätigter Stammdaten und markiere fehlende Belege. Leite eine bestätigte Dublette auf die gewählte ID um und gleiche alle referenzierenden Bestellungen ab. Dokumentiere alte und neue Zuordnung, damit die Änderung rückgängig gemacht werden kann. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="44" data-listed="2026-12-11" data-setup="browser" data-course="lieferantenstammdaten-dubletten-sicher-entscheiden" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/lieferantenstammdaten-dubletten-sicher-entscheiden-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>44 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/lieferantenstammdaten-dubletten-sicher-entscheiden/">Lieferantenstammdaten: Echte Dubletten erkennen</a></h2>
             <p>Trenne echte Lieferantendubletten von Namensähnlichkeiten und prüfe nach einer Testzusammenführung Belege, Lieferanten-IDs und Rücknahme.</p>
@@ -281,7 +291,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="DATEV-Buchungsstapel vor der Übergabe prüfen Zwei gleich große Gesamtsummen auseinanderhalten Buchhaltung und Prozessbetreuung, die CSV-Buchungsdaten vor einer Übergabe abgleichen.   Erkenne, ob Trennzeichen, erste Zeile und Felder zum erwarteten Aufbau passen. Finde die betroffene Buchungszeile und vergleiche Betrag und Feldposition mit der Quelle. Halte Sollwert, Istwert und Ergebnis für die nächste Übergabe fest. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="40" data-listed="2026-12-11" data-setup="browser" data-course="datev-buchungsstapel-vor-der-ubergabe-prufen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/datev-buchungsstapel-vor-der-ubergabe-prufen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>40 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/datev-buchungsstapel-vor-der-ubergabe-prufen/">DATEV-Buchungsstapel vor der Übergabe prüfen</a></h2>
             <p>Prüfe einen fiktiven DATEV-Buchungsstapel vor der Übergabe: Satzstruktur lesen, Sollbeträge vergleichen und Abweichungen feldgenau dokumentieren.</p>
@@ -291,7 +301,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="Monatsabschluss: Haupt- und Nebenbuch abstimmen Eine Differenz von 50 EUR lokalisieren Finanzbuchhaltung und Controlling, wenn Nebenbuchsummen und Hauptbuchsalden zum Monatsende abweichen.  KI in der Buchhaltung KI für Finanzbuchhaltung Bankumsätze mit Buchungen abgleichen Monatsabschluss Bank abgleichen Ziehe für Haupt- und Nebenbuch dieselbe fachliche und zeitliche Grenze. Rechne die beiden Salden nach und identifiziere den zugehörigen Differenzbeleg. Vergleiche den folgenden Eröffnungssaldo mit dem bestätigten Schlusssaldo. Weitere Themen und Werkzeuge" data-intent="KI in der Buchhaltung KI für Finanzbuchhaltung Bankumsätze mit Buchungen abgleichen Monatsabschluss Bank abgleichen" data-access="" data-minutes="41" data-listed="2026-12-11" data-setup="browser" data-course="monatsabschluss-haupt-und-nebenbuch-abstimmen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/monatsabschluss-haupt-und-nebenbuch-abstimmen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>41 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/monatsabschluss-haupt-und-nebenbuch-abstimmen/">Monatsabschluss: Haupt- und Nebenbuch abstimmen</a></h2>
             <p>Stimme Haupt- und Nebenbuch je Konto ab. Verfolge einen offenen Differenzposten bis zum Buchungsbeleg und kontrolliere den Vortrag.</p>
@@ -301,7 +311,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="Polars: CSV-Importe mit wenig Arbeitsspeicher prüfen Welche Importvariante darf weiter? Python-Anwender und Datenverantwortliche, die große CSV-Dateien auf begrenztem Arbeitsspeicher zuverlässig prüfen.   Lege Schlüsseltypen, fehlerhafte Zeilen und erwartete Ausgabe fest. Führe Varianten unter derselben Eingabe und mit denselben Ergebnisanforderungen aus. Halte Abweichungen bei Schlüsseln und Fehlerzeilen neben dem gemessenen Höchstwert fest. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="44" data-listed="2026-12-11" data-setup="lokal" data-course="polars-csv-importe-mit-wenig-arbeitsspeicher-prufen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/polars-csv-importe-mit-wenig-arbeitsspeicher-prufen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>44 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/polars-csv-importe-mit-wenig-arbeitsspeicher-prufen/">Polars: CSV-Importe mit wenig Arbeitsspeicher prüfen</a></h2>
             <p>Vergleiche CSV-Importe mit Polars. Halte Schlüssel als Text, dokumentiere fehlerhafte Zeilen und prüfe Ergebnis und Speichergrenze gemeinsam.</p>
@@ -311,7 +321,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="Liefertermintreue messen: Zu spät oder unvollständig? Drei Positionen auf pünktliche Vollständigkeit prüfen Einkauf und Lieferantensteuerung, wenn Liefertermine, Teillieferungen und vollständige Mengen getrennt zu beurteilen sind.   Wähle pro Position den bestätigten Terminstand für die Auswertung. Berücksichtige die bis zum vereinbarten Ende belegten Teilmengen. Lege Zähler und Nenner offen und behalte Belege für die ausgeschlossenen Positionen. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="40" data-listed="2026-12-11" data-setup="lokal" data-course="liefertreue-messen-liefertermine-und-mengen-prufen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/liefertreue-messen-liefertermine-und-mengen-prufen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>40 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/liefertreue-messen-liefertermine-und-mengen-prufen/">Liefertermintreue messen: Zu spät oder unvollständig?</a></h2>
             <p>Rechne Liefertermintreue und vollständige Anlieferung am bestätigten Termin nach. Halte Teilmengen und fehlende Belege im Bericht auseinander.</p>
@@ -321,7 +331,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="camt.053: Kontoauszüge prüfen und nach CSV exportieren Einen Auszug mit Sammelbuchung nachrechnen Buchhaltung und Datenintegration mit bankseitigen XML-Kontoauszügen und nachgelagerten CSV-Importen.   Lege die erwartete camt-Version und den Schema-Prüfbericht zum Auszug ab. Berechne den Saldo aus Anfangswert und gebuchten Beträgen mit ihrem Vorzeichen. Wähle eine Betragsbasis und gleiche Detailbeträge gegen den Sammler ab. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="45" data-listed="2026-12-11" data-setup="lokal" data-course="camt053-kontoauszuge-prufen-und-als-csv-ausgeben" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/camt053-kontoauszuge-prufen-und-als-csv-ausgeben-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>45 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/camt053-kontoauszuge-prufen-und-als-csv-ausgeben/">camt.053: Kontoauszüge prüfen und nach CSV exportieren</a></h2>
             <p>Prüfe camt.053.001.08 am fiktiven Kontoauszug, rechne den Schlusssaldo nach und behalte Sammelbuchungen beim CSV-Export im Blick.</p>
@@ -331,7 +341,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="Python mit uv: Reproduzierbare Umgebungen übergeben Warum scheitern die zwei Übergaben? Python-Entwickler und Teamverantwortliche, die Projektumgebungen wiederholbar an andere übergeben möchten.   Halte die bestätigte Python-Version und die Paketauflösung fest. Vergleiche die Versionen aus einer frischen Umgebung mit dem bestätigten Ausgangsstand. Isoliere widersprüchliche Paketvorgaben und separat fehlende Artefakte im Offline-Lauf. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="42" data-listed="2026-12-11" data-setup="lokal" data-course="python-abhangigkeiten-mit-uv-verlasslich-ubergeben" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/python-abhangigkeiten-mit-uv-verlasslich-ubergeben-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>42 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/python-abhangigkeiten-mit-uv-verlasslich-ubergeben/">Python mit uv: Reproduzierbare Umgebungen übergeben</a></h2>
             <p>Baue mit uv eine Python-Umgebung aus einem bestätigten Stand auf. Prüfe Sperrdatei und Plattform und grenze einen fehlgeschlagenen Aufbau ein.</p>
@@ -341,7 +351,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="Process Mining im Einkauf: Wartezeiten belegen Zwei Freigabezeiten und einen offenen Fall prüfen Einkauf und Prozessanalyse, wenn Wartezeiten von der Anforderung bis zur Freigabe aus Ereignissen hergeleitet werden sollen.   Wähle Fall-ID, Startsignal und Freigabeereignis passend zur Fragestellung. Dokumentiere fehlende Endereignisse und prüfe Wiederholungen am Original. Berechne den Median für abgeschlossene Fälle und melde offene Fälle mit eigenem Status. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="46" data-listed="2026-12-11" data-setup="lokal" data-course="process-mining-im-einkauf-wartezeiten-belegen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/process-mining-im-einkauf-wartezeiten-belegen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>46 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/process-mining-im-einkauf-wartezeiten-belegen/">Process Mining im Einkauf: Wartezeiten belegen</a></h2>
             <p>Berechne Freigabezeiten aus Ereignisdaten. Trenne offene Fälle, erkenne doppelte Ereignisse und dokumentiere Kennzahlen mit Originalbelegen.</p>
@@ -351,7 +361,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="entwicklung" data-tools="andere" data-level="praxis" data-search="Playwright: Veraltete Suchergebnisse testen Zwei Antworten in umgekehrter Reihenfolge prüfen Frontend-Entwickler und Tester, die bei schnell aufeinanderfolgenden Suchanfragen verlässliche UI-Resultate brauchen.   Lass den später gestarteten Suchauftrag zuerst erfolgreich antworten. Vergleiche aktuellen Suchbegriff, Trefferliste und Hinweis für Fehler oder leere Eingabe. Stelle die alte und die korrigierte Darstellung unter derselben Antwortreihenfolge gegenüber. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="46" data-listed="2026-12-11" data-setup="lokal" data-course="playwright-veraltete-suchergebnisse-testen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/playwright-veraltete-suchergebnisse-testen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><span>46 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/playwright-veraltete-suchergebnisse-testen/">Playwright: Veraltete Suchergebnisse testen</a></h2>
             <p>Baue mit Playwright einen reproduzierbaren Test für veraltete Suchtreffer. Prüfe bei verzögerten Antworten die sichtbare Trefferliste und Fehlermeldung.</p>
@@ -361,7 +371,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="DuckDB: Parquet-Lieferungen prüfen und freigeben Drei Parquet-Dateien am Manifest prüfen Datenverantwortliche und Entwickler, die mehrere Parquet-Dateien vor der Auswertung als einen definierten Stand übernehmen.   Vergleiche gelieferte Dateien mit der abgegrenzten Soll-Liste. Belege falsche Typen und fehlende Spalten je Datei vor der Zusammenführung. Prüfe im erzeugten Stand Zeilen und Werte gegen das erwartete Ergebnis. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="42" data-listed="2026-12-11" data-setup="lokal" data-course="duckdb-parquet-lieferungen-prufen-und-freigeben" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/duckdb-parquet-lieferungen-prufen-und-freigeben-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>42 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/duckdb-parquet-lieferungen-prufen-und-freigeben/">DuckDB: Parquet-Lieferungen prüfen und freigeben</a></h2>
             <p>Prüfe eine Parquet-Lieferung mit DuckDB auf Vollständigkeit und konsistentes Schema. Belege offene Dateien und lies eine freigegebene Ausgabe unabhängig zurück.</p>
@@ -371,7 +381,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="E-Rechnungen prüfen: Fehler in XRechnung und ZUGFeRD Zwei Rechnungen für die Klärung vorbereiten Rechnungseingang und Buchhaltung, die XRechnung und ZUGFeRD technisch prüfen und Fehler nachvollziehbar weitergeben möchten.  E-Rechnung prüfen XRechnung prüfen ZUGFeRD Fehler finden Ordne Meldung und betroffene Rechnungsdatei dem richtigen Prüfauftrag zu. Belege eine konkrete Feldabweichung mit dem Wert aus beiden Darstellungen. Dokumentiere Datei, Feld, erwarteten Stand und offene Entscheidung getrennt. Weitere Themen und Werkzeuge" data-intent="E-Rechnung prüfen XRechnung prüfen ZUGFeRD Fehler finden" data-access="" data-minutes="44" data-listed="2026-12-11" data-setup="browser" data-course="e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>44 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/e-rechnungen-prufen-fehler-in-xrechnung-und-zugferd/">E-Rechnungen prüfen: Fehler in XRechnung und ZUGFeRD</a></h2>
             <p>Lies KoSIT-Prüfberichte und vergleiche sichtbare PDF-Angaben mit eingebetteten XML-Daten. Dokumentiere Abweichungen im Rechnungseingang.</p>
@@ -381,7 +391,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="Bankumsätze mit offenen Posten abgleichen Teil- und Sammelzahlungen offenen Posten zuordnen Buchhaltung und kaufmännische Teams mit offenen Forderungen  KI in der Buchhaltung KI für Finanzbuchhaltung Bankumsätze mit Buchungen abgleichen Monatsabschluss Bank abgleichen Vergleiche Kennungen und Fundstellen in Bankzeile, Rechnung und Avis. Zerlege Sammelbeträge anhand belegter Positionen und führe verbleibende Forderungen fort. Dokumentiere mögliche Zuordnungen und den nächsten Prüfschritt ohne vorzeitige Buchung. Weitere Themen und Werkzeuge" data-intent="KI in der Buchhaltung KI für Finanzbuchhaltung Bankumsätze mit Buchungen abgleichen Monatsabschluss Bank abgleichen" data-access="" data-minutes="47" data-listed="2026-12-09" data-setup="browser" data-course="bankumsatze-mit-offenen-posten-abgleichen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/bankumsatze-mit-offenen-posten-abgleichen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>47 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/bankumsatze-mit-offenen-posten-abgleichen/">Bankumsätze mit offenen Posten abgleichen</a></h2>
             <p>Ordne Teil- und Sammelzahlungen den offenen Posten zu und übergib fehlende Zahlungsbelege zur Klärung.</p>
@@ -391,7 +401,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="andere" data-level="praxis" data-search="Rechnungen prüfen: Bestellung und Wareneingang abgleichen Welche Abweichungen hat die Rechnung zu Position 20? Einkauf, Rechnungsprüfung und Buchhaltung   Ordne Bestellung, Wareneingang und Rechnung je Position einander zu. Zähle bestätigte Eingänge und markiere Duplikate. Berechne Abweichungen beim Stückpreis und dokumentiere die ursprünglichen Belegzeilen. Weitere Themen und Werkzeuge" data-intent="" data-access="" data-minutes="64" data-listed="2026-12-09" data-setup="browser" data-course="rechnungen-prufen-bestellung-und-wareneingang-abgleichen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/rechnungen-prufen-bestellung-und-wareneingang-abgleichen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>1 Std. 4 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/rechnungen-prufen-bestellung-und-wareneingang-abgleichen/">Rechnungen prüfen: Bestellung und Wareneingang abgleichen</a></h2>
             <p>Prüfe Rechnungspositionen gegen Bestellung und Wareneingang und trenne Mengenabweichungen von Preisabweichungen.</p>
@@ -401,7 +411,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="compliance" data-tools="chatgpt" data-level="praxis" data-search="Wenn die KI ausfällt – einen manuellen Ersatzweg erproben Wann darf die Auftragsannahme zurückschalten? Prozessverantwortliche, Teamleitungen und Mitarbeitende im operativen Betrieb   Definiere eine messbare Ausfallgrenze und wer das Umschalten bestätigt. Erfasse jeden Vorgang mit eindeutiger Kennung und markiere ungelöste Ausnahmen. Gleiche Eingänge und Status ab und prüfe die vereinbarten Kriterien separat. ChatGPT" data-intent="" data-access="" data-minutes="45" data-listed="2026-12-09" data-setup="browser" data-course="wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label compliance" href="/themen/ki-kompetenz-und-sicherheit/">KI-Kompetenz &amp; Sicherheit</a><span>45 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/wenn-die-ki-ausfallt-einen-manuellen-ersatzweg-erproben/">Wenn die KI ausfällt – einen manuellen Ersatzweg erproben</a></h2>
             <p>Lege fest, wann ein Team bei KI-Ausfall auf einen manuellen Ablauf wechselt, und prüfe die Rückkehr anhand eindeutiger Vorgänge.</p>
@@ -411,7 +421,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="daten" data-tools="chatgpt" data-level="praxis" data-search="Mit KI den kritischen Pfad und Projektpuffer prüfen Welcher Zweig darf einen Tag länger dauern? Projektleitungen und Teams, die Terminpläne nachrechnen wollen   Lege für jeden Vorgang Dauer, Vorgänger und Abschlussbedingung fest. Rechne einmal vom Start und einmal vom verbindlichen Abschluss zurück. Prüfe einen Pfadgleichstand und eine tatsächliche Verschiebung des Endtermins getrennt. ChatGPT" data-intent="" data-access="" data-minutes="43" data-listed="2026-12-09" data-setup="browser" data-course="mit-ki-den-kritischen-pfad-und-projektpuffer-prufen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/mit-ki-den-kritischen-pfad-und-projektpuffer-prufen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label daten" href="/themen/datenanalyse-mit-ki/">Daten &amp; Berichte</a><span>43 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/mit-ki-den-kritischen-pfad-und-projektpuffer-prufen/">Mit KI den kritischen Pfad und Projektpuffer prüfen</a></h2>
             <p>Rechne den kritischen Pfad und den Puffer eines Projektnetzplans nach und prüfe, wann eine Verzögerung den Endtermin verschiebt.</p>
@@ -421,7 +431,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="compliance" data-tools="chatgpt" data-level="praxis" data-search="ChatGPT im Qualitätsmanagement – 8D-Berichte erstellen Was darf im 8D-Bericht als wirksam gelten? Qualitätsmanagement, Produktion und Reklamationsbearbeitung   Ordne Fehlerbild, betroffene Charge und Zeitfenster den Originalbelegen zu. Prüfe für beide Ursachen die jeweils passenden Vergleichsbelege. Vergleiche die vereinbarte Prüffrist und Stichprobe mit dem tatsächlichen Verlauf. ChatGPT" data-intent="" data-access="" data-minutes="44" data-listed="2026-12-09" data-setup="browser" data-course="chatgpt-im-qualitatsmanagement-8d-berichte-erstellen" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/chatgpt-im-qualitatsmanagement-8d-berichte-erstellen-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label compliance" href="/themen/ki-kompetenz-und-sicherheit/">KI-Kompetenz &amp; Sicherheit</a><span>44 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/chatgpt-im-qualitatsmanagement-8d-berichte-erstellen/">ChatGPT im Qualitätsmanagement – 8D-Berichte erstellen</a></h2>
             <p>Prüfe einen mit ChatGPT erstellten 8D-Bericht gegen die Belege und unterscheide Ursachen, Sofortmaßnahmen und nachgewiesene Wirksamkeit.</p>
@@ -431,7 +441,7 @@
           </div>
         </li>
         <li class="course-card" data-topic="chatgpt" data-tools="chatgpt" data-level="praxis" data-search="ChatGPT für Anleitungen – klar schreiben, Schritte bewahren Was fehlt in der gekürzten Freigabeanleitung? Teams, die Arbeitsanleitungen schreiben, überarbeiten oder abnehmen   Erfasse Pfade, Reihenfolge und Bedingungen für jeden Schritt. Prüfe die kürzere Fassung anhand konkreter Fundstellen und markiere fehlende Angaben. Gib einer zweiten Person eine Aufgabe und dokumentiere, welche Entscheidung sie aus dem Text ableitet. ChatGPT" data-intent="" data-access="" data-minutes="41" data-listed="2026-12-09" data-setup="browser" data-course="chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren" data-tasks="">
-          <div class="card-content">
+          <img class="card-cover" width="360" height="203" alt="" loading="lazy" src="/assets/kurscover/chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren-360.jpg"><div class="card-content">
             <div class="card-meta"><a class="topic-label chatgpt" href="/themen/chatgpt-und-notebooklm/">ChatGPT &amp; Gemini Notebook</a><span>41 Min. Video</span><span>Praxis mit Vorkenntnissen</span></div>
             <h2><a href="/kurse/chatgpt-fur-anleitungen-klar-schreiben-schritte-bewahren/">ChatGPT für Anleitungen – klar schreiben, Schritte bewahren</a></h2>
             <p>Kürze Anleitungen mit ChatGPT, ohne notwendige Schritte, Dateipfade oder Abbruchregeln zu verlieren.</p>
@@ -441,7 +451,7 @@
           </div>
         </li>
       </ul>
-      <template id="suchkarte"><li class="course-card"><div class="card-content">
+      <template id="suchkarte"><li class="course-card"><img class="card-cover" width="360" height="203" alt="" loading="lazy"><div class="card-content">
         <div class="card-meta"><a class="topic-label"></a><span data-duration></span><span data-level></span></div>
         <h2><a></a></h2><p data-description></p><p class="card-outcome"><strong>Praxisaufgabe.</strong> <span data-outcome></span></p>
         <p><a class="action-link" data-catalog-practice>Arbeitsprobe starten</a></p>
