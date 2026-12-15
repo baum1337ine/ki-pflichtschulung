@@ -1,8 +1,20 @@
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./manrope-latin.woff2") format("woff2");
+}
+:root {
+  --display: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --night: #080d1b;
+  --mint: #61f5d2;
+}
 .site-header, .site-footer {
   display: block;
-  background: #11183a;
+  background: var(--night);
   color: #f6f7ff;
-  font: 1rem/1.65 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 1rem/1.5 var(--display);
   letter-spacing: normal;
   text-align: start;
 }
@@ -18,7 +30,7 @@
   flex-wrap: wrap;
   gap: .75rem 1.75rem;
 }
-.site-header .header-inner { min-height: 4.5rem; padding-block: .8rem; }
+.site-header .header-inner { min-height: 4.85rem; padding-block: .85rem; }
 .site-footer { padding: 1.4rem 0; margin: 0; }
 .site-header nav, .site-footer nav {
   display: flex;
@@ -33,28 +45,28 @@
   min-height: 2rem;
   align-items: center;
   color: inherit;
-  font-weight: 600;
+  font-weight: 640;
   text-decoration: none;
 }
 .site-header nav [aria-current], .site-header nav a:hover, .site-footer nav a:hover {
-  color: #ffd850;
+  color: var(--mint);
   text-decoration: underline;
-  text-underline-offset: .2em;
+  text-underline-offset: .38em;
 }
 .site-header .brand, .site-footer .brand {
   display: inline-flex;
   align-items: center;
   color: inherit;
   white-space: nowrap;
-  letter-spacing: -.04em;
-  font-size: 1.12rem;
+  letter-spacing: -.046em;
+  font-size: 1.19rem;
   font-weight: 760;
   text-decoration: none;
 }
-.site-header .brand img, .site-footer .brand img { margin-right: .55rem; }
-.site-header .brand strong, .site-footer .brand strong { color: #ffd850; }
+.site-header .brand img, .site-footer .brand img { margin-right: .48rem; width: 2.35rem; height: 2.35rem; }
+.site-header .brand strong, .site-footer .brand strong { font-weight: inherit; color: inherit; }
 .site-header :focus-visible, .site-footer :focus-visible, .skip:focus-visible {
-  outline: 3px solid #625cea;
+  outline: 3px solid #4ee6d0;
   outline-offset: 4px;
 }
 .skip {
@@ -68,10 +80,45 @@
   transform: translateY(-180%);
 }
 .skip:focus { transform: none; }
+.site-header nav { margin-inline-start: auto; margin-inline-end: 1.05rem; color: #d7dcf0; }
+.site-header a.find-course {
+  display: inline-flex;
+  gap: .8rem;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: #080d1b;
+  background: var(--mint);
+  font: 780 .94rem/1.3 var(--display);
+  letter-spacing: -.02em;
+  padding: .5rem 1.12rem;
+  border-radius: 999px;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.site-header .find-course span { font: 1.2em/1 system-ui, sans-serif; }
+.site-header a.find-course:hover { background: #a4ffe8; }
+.site-footer { padding-block: clamp(2rem,4vw,3.5rem); }
+.site-footer nav { font-size: .94rem; color: #d7dcf0; }
+.site-header a[href], .site-footer a[href] { transition: color .18s, background-color .18s; }
+.site-header, .site-footer { overflow-wrap: anywhere; }
+@media (max-width: 51rem) {
+  .site-header .header-inner { gap: .3rem; padding-block: .55rem .3rem; }
+  .site-header nav { width: 100%; justify-content: space-between; order: 1; margin: 0; font-size: .94rem; }
+  .site-header nav a { min-height: 2.25rem; }
+  .site-header .brand { font-size: 1.05rem; }
+  .site-header .brand img { width: 2rem; height: 2rem; margin-right: .3rem; }
+  .site-header a.find-course { font-size: .86rem; padding-inline: .85rem; gap: .35rem; }
+}
+@media (max-width: 22rem) {
+  .site-header a.find-course span { display: none; }
+  .site-header nav { column-gap: .38rem; font-size: .89rem; }
+  .site-header a.find-course { font-size: .82rem; padding-inline: .6rem; }
+  .site-header .brand { font-size: .94rem; }
+  .site-header .brand img { width: 1.8rem; height: 1.8rem; }
+}
 @media (max-width: 650px) {
   .site-header .header-inner, .site-footer .footer-inner { width: calc(100% - 2rem); }
-  .site-header .header-inner { gap: .35rem; }
-  .site-header nav { width: 100%; justify-content: space-between; }
   .site-header .brand, .site-footer .brand {
     min-width: 0;
     max-width: 100%;
@@ -83,3 +130,40 @@
 }
 .legal-note { padding-block: 0 1.5rem; }
 .legal-note .fineprint { color: #4a5269; }
+
+/* Die vorhandenen Fachartikel und der Selbsttest verwenden eigene Vorlagen. */
+:root:has(.head-outer, #inhalt > .box2) {
+  --navy: #111832;
+  --navy2: #101933;
+  --navy3: var(--night);
+  --gold: var(--mint);
+  --gold2: #93ffe7;
+  --gold3: #146252;
+  --ice: #d5e0f2;
+  --ice2: #c2cde3;
+  --bg2: #f5f7fb;
+}
+.head-outer .head { padding-block: clamp(2rem, 4.4vw, 4rem); }
+.head-outer .head h1 { font-family: var(--display); line-height: 1.1; letter-spacing: -.04em; }
+.head-outer .kicker { background: #61f5d214; border-color: #61f5d240; color: var(--mint); }
+#inhalt .head-outer { background: radial-gradient(ellipse at 88% 105%,#292056,transparent 60%), var(--night); }
+#inhalt .head-outer::before { background-image: none; }
+#inhalt .btn { box-shadow: 0 4px 15px #09133312; }
+#inhalt .btn-ghost { border-color: var(--mint); }
+#inhalt > .box2 .mk { background: var(--night) url("/favicon.svg") center/contain no-repeat; }
+#inhalt > .box2 .mk svg { display: none; }
+@media (min-width: 52rem) {
+  .page-hero, #inhalt .head-outer { position: relative; isolation: isolate; }
+  .page-hero::before, #inhalt .head-outer::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 44%;
+    background: url("./lichtlinien.svg") right center / 100% 100% no-repeat;
+    pointer-events: none;
+    mask-image: none;
+    z-index: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.head-outer) { scroll-behavior: auto; }
+}

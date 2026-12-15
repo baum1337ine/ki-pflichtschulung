@@ -401,6 +401,7 @@ def site_header(path):
     <div class="wrap header-inner">
       {logo()}
       <nav aria-label="Hauptnavigation">{navigation_links(path)}</nav>
+      <a class="find-course" href="/kurse/#kurswahl" data-journey="finder_open">Kurs finden<span aria-hidden="true">↗</span></a>
     </div>
   </header>"""
 
@@ -474,7 +475,7 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#11183a">
+  <meta name="theme-color" content="#080d1b">
   <meta property="og:type" content="{kind}">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
@@ -679,7 +680,7 @@ def home_example():
         f'<tr><td><code>{escape(row["artikelnummer"])}</code></td><td>{escape(row["bezeichnung"])}</td>'
         f'<td><code>{int(row["artikelnummer"])}</code></td></tr>' for row in example
     )
-    return f"""<section class="sample-sheet" aria-labelledby="probe-frage">
+    return f"""<section class="sample-sheet" id="excel-demo" aria-labelledby="probe-frage">
           <p class="sheet-label">Excel · Testdaten</p>
           <h2 id="probe-frage">Fällt dir der Fehler auf?</h2>
           <p>Die KI meldet eine doppelte Artikelnummer. Du siehst die Liste vor und nach dem Import.</p>
@@ -724,34 +725,47 @@ def render_home(courses, topics, portrait, starts, areas):
     body = f"""    <section class="home-hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="hero-label"><a href="/kurse/">{len(courses)} Kurse auf Udemy</a> · Deutsch</p>
-          <h1>KI-Kurse für <em>deinen Beruf</em></h1>
-          <p class="hero-benefit">Lerne, mit KI Tabellen abzugleichen, Quellen zu prüfen oder Code zu testen. Zu jedem Kurs gibt es eine kostenlose Übung.</p>
+          <p class="hero-label"><a href="/kurse/">{len(courses)} Kurse auf Udemy</a> <span>auf Deutsch</span></p>
+          <h1>KI-Kurse für <em>deinen Beruf.</em></h1>
+          <p class="hero-benefit">Gleiche Daten ab, prüfe Quellen oder teste Code mit KI. Zu jedem Kurs gibt’s eine kostenlose Übung mit Lösung.</p>
           <form class="hero-search" role="search" aria-label="Kurse suchen" action="/kurse/" method="get">
             <label class="sr-only" for="startsuche">Kurs oder Thema suchen</label>
-            <input id="startsuche" name="q" type="search" placeholder="z. B. Excel oder ChatGPT" maxlength="160">
-            <button type="submit" class="button">Suchen</button>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+            <input id="startsuche" name="q" type="search" placeholder="z. B. Excel, ChatGPT" maxlength="160">
+            <button type="submit" class="button">Suchen<span aria-hidden="true">→</span></button>
           </form>
           <div class="hero-links hero-main-actions">
-            <a class="hero-link" href="#kurs">Kostenlos üben</a>
-            <a class="hero-link" data-journey="finder_open" href="/kurse/#kurswahl">Kurs finden</a>
+            <a class="hero-link" href="#kurs">Kostenlos üben<span aria-hidden="true">↓</span></a>
+            <a class="hero-link" href="/vorschauen/">Videos ansehen<span aria-hidden="true">↗</span></a>
           </div>
-          <figure class="teacher">
-            {picture(portrait, priority=True, sizes="(max-width: 650px) 52px, 68px")}
-            <figcaption>Dein Dozent <a href="/dozent/">{INSTRUCTOR}</a>
-              <a class="teacher-info" href="{HELP}#anbieter">Anbieter und Buchung</a></figcaption>
-          </figure>
         </div>
-        {home_example()}
+        <nav class="orbit" aria-label="Direkt zum Thema">
+          <a class="orbit-excel" href="#excel-demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg>Excel</a>
+          <a class="orbit-chat" href="/themen/chatgpt-und-notebooklm/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a7.8 7.8 0 0 1-4-7C3 6 7 3 12 3s9 3 9 8-4 8-9 8H11l-5 2Z"/><path d="M8.5 11h.1M12 11h.1M15.5 11h.1" stroke-width="2.6"/></svg>ChatGPT</a>
+          <a class="orbit-python" href="/themen/codex-und-python/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Python</a>
+        </nav>
       </div>
     </section>
     <section class="featured" id="kurs">
       <div class="wrap section">
         <div class="section-head"><div><h2>Was willst du ausprobieren?</h2>
-          <p>Übe mit Beispieldaten und Musterlösung. Du brauchst dafür kein Konto bei uns.</p></div>
-          <a class="action-link" href="{PRACTICE}">Alle {len(courses)} Arbeitsproben</a></div>
+          <p>Starte ohne Anmeldung. Vergleiche dein Ergebnis mit der Musterlösung.</p></div>
+          <a class="action-link" href="{PRACTICE}">Alle {len(courses)} Arbeitsproben <span aria-hidden="true">→</span></a></div>
         {as_list(start_cards, css="course-grid")}
       </div>
+    </section>
+    <section class="wrap section try-now" aria-labelledby="try-title">
+      <div>
+        <p class="section-label">Deine erste Arbeitsprobe</p>
+        <h2 id="try-title">Zwei Artikel. Eine Nummer?</h2>
+        <p>Auf dem Lieferschein stehen zwei verschiedene Schrauben. Schau dir an, was beim Einlesen der Liste in Excel passiert, und prüfe die Antwort der KI.</p>
+        <figure class="teacher">
+          {picture(portrait, sizes="64px")}
+          <figcaption>Dein Dozent <a href="/dozent/">{INSTRUCTOR}</a>
+            <a class="teacher-info" href="{HELP}#anbieter">Anbieter und Buchung</a></figcaption>
+        </figure>
+      </div>
+      {home_example()}
     </section>
     {render_area_links(areas, grouped=True)}
     <section class="wrap section topic-directory" id="warum">
@@ -912,7 +926,7 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
       <script type="application/json" id="suchvorschlag-daten">{suggestions_json}</script>
       <script type="application/json" id="suchmaterial-daten">{materials_json}</script>
       <form class="filters" role="search" aria-label="Kurssuche" hidden>
-        <div class="query-field"><label for="kurssuche">Kurse und Materialien suchen</label><input id="kurssuche" name="q" type="search" placeholder="z. B. XVERWEIS, EU AI Act oder Python" maxlength="160" list="suchaufgaben">
+        <div class="query-field"><label for="kurssuche">Kurse und Materialien suchen</label><input id="kurssuche" name="q" type="search" placeholder="Excel, ChatGPT, Python …" maxlength="160" list="suchaufgaben">
         <datalist id="suchaufgaben"></datalist></div>
         <button type="button" class="reset-button filter-toggle" aria-expanded="false" aria-controls="kursfilter">Filter öffnen</button>
         <div class="filter-options" id="kursfilter">
@@ -942,7 +956,7 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
       <section id="suchmaterial" class="resource-card search-material" aria-labelledby="suchmaterial-titel" hidden>
         <h2 id="suchmaterial-titel">Kostenlose Materialien auf dieser Website</h2><ul class="text-links"></ul>
       </section>
-      <p id="suche-teilbestand" role="status" hidden>Die Suche lädt gerade nur die erste Katalogseite. Weitere Kurse kannst du über die Seitennavigation öffnen.</p>
+      <p id="suche-teilbestand" role="status" hidden>Die Suche zeigt die erste Katalogseite. Weitere Kurse findest du über die Seitennavigation.</p>
       <button type="button" class="reset-button" id="suche-erneut-laden" hidden>Weitere Kurse erneut laden</button>
       <div id="kurswahl">
         <noscript><p>Durchsuche den Katalog über die Seitennavigation oder öffne <a href="/themen/">die Themenübersicht</a>.

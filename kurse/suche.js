@@ -26,6 +26,7 @@ async function initializeCatalog() {
   const intents = JSON.parse(document.querySelector('#suchvorschlag-daten').textContent);
   const pages = document.querySelector('#katalog-seiten');
   const indexStatus = document.querySelector('#suche-teilbestand');
+  const partialMessage = indexStatus.textContent;
   const retryIndex = document.querySelector('#suche-erneut-laden');
   const hasIndex = Boolean(pages.querySelector('a[rel="next"]'));
   const more = document.querySelector('#katalog-mehr button');
@@ -516,11 +517,10 @@ async function initializeCatalog() {
     finderList.addEventListener(event, clickEvent => {
       if (!clickEvent.target.closest('[data-catalog-practice]')) reportResult(clickEvent, 'finder');
     });
-  }
-  for (const event of ['click', 'auxclick']) {
     suggestedCourses.addEventListener(event, clickEvent => reportResult(clickEvent, 'search'));
   }
   if (location.hash === '#kurswahl') finder.open = true;
+  document.querySelector('.find-course')?.addEventListener('click', () => { finder.open = true; });
   finder.hidden = false;
 
   const params = new URLSearchParams(location.search);
@@ -612,7 +612,7 @@ async function initializeCatalog() {
   pages.hidden = !hasIndex;
   if (loading) {
     indexStatus.hidden = false;
-    indexStatus.textContent = 'Der übrige Katalog lädt. Du kannst bereits auf der ersten Seite suchen.';
+    indexStatus.textContent = 'Der Katalog lädt. Du kannst bereits auf der ersten Seite suchen.';
   }
   filterCourses();
   const canonicalSelection = writeFilterParameters(new URL(location.href));
@@ -627,7 +627,7 @@ async function initializeCatalog() {
       indexStatus.hidden = true;
       list.dispatchEvent(new CustomEvent('catalog_cards_added', {detail: extra}));
     } else {
-      indexStatus.textContent = 'Die Suche zeigt die erste Katalogseite. Weitere Kurse findest du über die Seitennavigation.';
+      indexStatus.textContent = partialMessage;
     }
     visibleLimit = Math.min(visibleLimit, cards.length);
     const focused = document.activeElement;

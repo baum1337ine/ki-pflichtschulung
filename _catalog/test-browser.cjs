@@ -564,6 +564,48 @@ async function checkMobileTextZoom(context) {
   }
 }
 
+async function checkHomeNavigation(context) {
+  const page = await context.newPage();
+  try {
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.goto(origin + '/');
+    const links = page.getByRole('navigation', {name: 'Direkt zum Thema'}).getByRole('link');
+    assert.deepEqual(await links.evaluateAll(items => items.map(item => item.getAttribute('href'))),
+      ['#excel-demo', '/themen/chatgpt-und-notebooklm/', '/themen/codex-und-python/']);
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({width, height: 720});
+      await page.evaluate(() => document.fonts.ready);
+      const fits = await links.evaluateAll(items => items.every(item => {
+        const box = item.getBoundingClientRect();
+        return box.width >= 44 && box.height >= 44 && box.left >= 0 && box.right <= innerWidth &&
+          box.top >= item.closest('nav').getBoundingClientRect().top;
+      }));
+      assert.ok(fits, 'Direkteinstiege bei ' + width + ' px');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await links.first().press('Enter');
+    await page.waitForURL(origin + '/#excel-demo');
+    await page.locator('#excel-demo').waitFor();
+    await page.goto(origin + '/artikel/ist-ki-schulung-pflicht/');
+    const brand = page.locator('.site-header .brand, .site-footer .brand');
+    assert.equal(await brand.count(), 2);
+    assert.ok(await brand.evaluateAll(items => items.every(item =>
+      getComputedStyle(item).color === getComputedStyle(item.querySelector('strong')).color
+    )), 'Auch ältere Artikel zeigen den vollständigen Schriftzug in der Navigationsfarbe');
+    await page.goto(origin + '/kurse/');
+    const open = page.getByRole('link', {name: 'Kurs finden', exact: true});
+    const finder = page.locator('#kurswahl-assistent');
+    await finder.waitFor();
+    await open.click();
+    await finder.locator('form').waitFor();
+    await finder.locator('summary').click();
+    await open.press('Enter');
+    await finder.locator('form').waitFor();
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkCourseHero(context) {
   const page = await context.newPage();
   try {
@@ -1207,6 +1249,7 @@ async function checkBrowser() {
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     await checkMobileTextZoom(context);
+    await checkHomeNavigation(context);
     await checkCourseHero(context);
     await checkExcelBookingJourney(context);
     await checkPurchaseDecisionJourneys(context);
