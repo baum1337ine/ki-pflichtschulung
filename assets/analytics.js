@@ -165,18 +165,22 @@
     window.dataLayer = window.dataLayer || [];
     gtag('consent', 'default', denied);
     gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+    // Apply the same defaults before the Google tag initializes any destination.
+    // A destination-level config alone can emit an extra view with the raw URL.
+    const pageSettings = {
+      send_page_view: false, page_location: page, page_referrer: referrer,
+      allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000
+    };
+    gtag('set', pageSettings);
     gtag('js', new Date());
     const campaign = arrival ? {
       campaign_source: 'youtube', campaign_medium: 'video',
       campaign_name: 'ki-kurse', campaign_content: arrival
     } : (acquisition?.settings || {});
-    gtag('config', id, {
-      send_page_view: false, page_location: page, page_referrer: referrer,
-      allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000,
-      ...campaign
-    });
+    gtag('config', id, { ...pageSettings, ...campaign });
     const channel = continuingAcquisition();
     gtag('event', 'page_view', {page_location: page, page_referrer: referrer,
+      ...(firstVideoVisit ? {youtube_video: arrival} : {}),
       ...(channel ? {traffic_channel: channel} : {})});
     if (firstVideoVisit) {
       gtag('event', 'youtube_landing', {youtube_video: arrival, entry_page: path, page_location: page, page_referrer: referrer});

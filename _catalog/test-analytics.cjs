@@ -225,3 +225,30 @@ const listDemoQA = setup(origin + excelPath + '?video=yt-000031&analytics_test=1
 assert.equal(listDemoQA.head.length, 0);
 assert.equal(listDemoQA.fields('youtube_landing'), undefined);
 console.log('Excel-Langdemo mit Zustimmung, Download, Widerruf und Testausschluss geprüft.');
+
+// A destination config runs too late for a view emitted during initialization.
+for (const mode of ['fresh', 'saved']) {
+  const visit = setup(origin + excelPath + '?video=yt-000031&private=eigene-probe#aufgabe',
+    new Map(), mode === 'saved' ? 'accepted' : undefined);
+  if (mode === 'fresh') visit.choose(1);
+  const calls = visit.window.dataLayer;
+  const defaults = calls.findIndex(x => x[0] === 'set');
+  const init = calls.findIndex(x => x[0] === 'js');
+  const config = calls.findIndex(x => x[0] === 'config');
+  assert.ok(defaults >= 0 && defaults < init && init < config);
+  assert.equal(calls.filter(x => x[0] === 'event' && x[1] === 'page_view').length, 1);
+  for (const settings of [calls[defaults][1], calls[config][2]]) {
+    assert.equal(settings.send_page_view, false);
+    assert.equal(settings.page_location, origin + excelPath);
+    assert.equal(settings.page_referrer, 'https://www.youtube.com/');
+    assert.equal(settings.allow_google_signals, false);
+    assert.equal(settings.allow_ad_personalization_signals, false);
+  }
+  assert.equal(JSON.stringify(calls).includes('eigene-probe'), false);
+  assert.equal(visit.fields('page_view').youtube_video, 'yt-000031');
+  const next = setup(origin + coursePath, visit.session, 'accepted');
+  assert.equal(next.fields('page_view').youtube_video, undefined);
+  assert.equal(next.fields('youtube_landing'), undefined);
+  assert.equal(visit.fields('youtube_landing').youtube_video, 'yt-000031');
+}
+console.log('Einmaliger Seitenaufruf und bereinigte Adressen vor der Tag-Initialisierung geprüft.');
