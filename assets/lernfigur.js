@@ -147,7 +147,12 @@
         started = now;
       }
     }
-    const t = reduce.matches ? 1 : min(1, max(0, (now - started) / duration));
+    // Eine laufende Drehung auch dann stoppen, wenn das change-Ereignis spät eintrifft.
+    if (reduce.matches) {
+      x = y = tx = ty = 0;
+      started = now - duration;
+    }
+    const t = min(1, max(0, (now - started) / duration));
     const mix = t * t * (3 - 2 * t), crest = sin(PI * mix);
     const ease = 1 - Math.exp(-min(50, now - last) / 86);
     last = now;
