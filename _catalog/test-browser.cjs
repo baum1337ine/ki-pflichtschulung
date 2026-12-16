@@ -1248,6 +1248,7 @@ async function checkBrowser() {
     });
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
+    await require('./test-statistik-einstieg.cjs')(context, origin);
     await checkMobileTextZoom(context);
     await checkHomeNavigation(context);
     await require("./test-ki-check.cjs")(context, origin);

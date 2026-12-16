@@ -217,7 +217,14 @@
     + '<div class="analytics-actions"><button type="button" value="declined">Ablehnen</button>'
     + '<button type="button" value="accepted">Erlauben</button></div>';
   const mainContent = document.querySelector('main, [role="main"]');
-  if (mainContent?.before) mainContent.before(panel);
+  // A direct link can start well below the page header. Keep the choice in
+  // normal flow at the entry point, without storing anything before consent.
+  const entrySection = ['#aufgabe', '#ausgangsdaten'].includes(location.hash)
+    ? mainContent?.querySelector('section' + location.hash) : null;
+  const intro = entrySection?.querySelector(':scope > h2 + p') ||
+    entrySection?.querySelector(':scope > h2');
+  if (intro) intro.after(panel);
+  else if (mainContent?.before) mainContent.before(panel);
   else document.body.append(panel);
   const settings = Array.from(document.querySelectorAll('[data-analytics-settings]'));
   let returnTo;
@@ -236,7 +243,7 @@
       if (choice === 'accepted') start();
       else if (active) stop();
       panel.hidden = true;
-      const target = returnTo || document.querySelector('main, [role="main"]') || document.querySelector('h1');
+      const target = returnTo || entrySection || mainContent || document.querySelector('h1');
       if (target) {
         if (!returnTo && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
         target.focus({preventScroll: true});
