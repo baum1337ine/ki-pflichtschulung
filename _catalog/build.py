@@ -108,11 +108,12 @@ RESOURCE_UPDATED = {
     GLOSSARY: "2026-12-14",
     EDITORIAL: "2026-12-14",
     MATERIALS: "2026-12-14",
-    PRACTICE: "2026-12-14",
-    "/artikel/": "2026-12-14",
+    PRACTICE: "2026-12-16",
+    "/artikel/": "2026-12-16",
 }
 PRACTICE_FEED = "/praxis.xml"
 PRACTICE_PUBLISHED = "2026-12-03"
+TRAINING_UPDATED = "2026-12-16"
 LEARNING_UPDATED = "2026-12-03"
 WATCH_UPDATED = "2026-12-03"
 YOUTUBE_CHANNEL = "https://www.youtube.com/@KI-Pflichtschulung"
@@ -449,6 +450,31 @@ def lernfigur(motif):
             f'data-figur="{escape(motif)}"></canvas></span>')
 
 
+@cache
+def training_script(section):
+    """Build one self-contained local deck per section. No network call on answer."""
+    practice = section == "praxis"
+    questions = read_json("fallproben.json" if practice else "ratgeberproben.json")
+    for slug, tasks in questions.items():
+        if len(tasks) != (2 if practice else 1):
+            raise ValueError(f"Aufgabenzahl prüfen bei {slug}")
+        for task in tasks:
+            choices = task["choices"]
+            if (not all(task[k].strip() for k in ("title", "evidence", "question"))
+                    or type(task["correct"]) is not int or not 0 <= task["correct"] < 3
+                    or len(choices) != 3 or len({c["label"] for c in choices}) != 3
+                    or any(not c["feedback"].strip() or not c["label"].strip() for c in choices)):
+                raise ValueError(f"Ungültige Antworten bei {slug}")
+    engine = (ROOT / "_catalog/kurztest.js").read_text(encoding="utf-8")
+    data = json.dumps(questions, ensure_ascii=False, separators=(",", ":"))
+    return engine.replace("/* FRAGEN */ {}", data)
+
+
+def training_tag(section):
+    url = versioned_generated_asset(f"/assets/{section}fragen.js", training_script(section))
+    return f'  <script src="{url}" defer></script>\n'
+
+
 def page(title, description, path, body, data, *, script="", styles=(), image="", image_alt="", article_dates=None, feed=False,
          local_tool=False):
     canonical = ORIGIN + path
@@ -472,6 +498,15 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
         styles = (*styles, "/assets/lesebereich.css")
     if 'class="page-hero' in body and not local_tool:
         styles = (*styles, "/assets/lernlicht.css")
+    if path.startswith(("/artikel/", "/praxis/", "/lernwege/")):
+        styles = (*styles, "/assets/lernraum.css")
+    if path in ("/artikel/", "/praxis/"):
+        script_tag += f'  <script src="{versioned_asset("/assets/wegweiser.js")}" defer></script>\n'
+    if 'id="selbst-pruefen"' in body or path == PRACTICE:
+        script_tag += training_tag(path.split("/")[1])
+    if 'id="mitmachbeispiel"' in body or 'id="praxisbeispiel"' in body:
+        styles = (*styles, "/assets/schrittplan.css")
+        script_tag += f'  <script src="{versioned_asset("/assets/schrittplan.js")}" defer></script>\n'
     style_tags = "".join(f'  <link rel="stylesheet" href="{versioned_asset(src)}">\n' for src in styles)
     analytics = "" if local_tool else analytics_tags()
     local_policy = (
@@ -1695,7 +1730,7 @@ def render_learning_way(way, by_slug, cases):
     preview = f'<details><summary>Testdaten vor dem Download ansehen</summary><pre class="sample">{escape(way["preview"])}</pre></details>' if way.get("preview") else ""
     variation = f'<details><summary>Zweite Variante ausprobieren</summary><p>{escape(way["variation"][0])}</p><details><summary>Soll-Ergebnis öffnen</summary><p>{escape(way["variation"][1])}</p></details></details>' if way.get("variation") else ""
     download = ROOT / "assets" / "uebungen" / way["file"]
-    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, way["label"])}
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, way["label"])}{lernfigur(by_slug[way["courses"][0]]["topic"])}
 <h1>{escape(way["title"])}</h1><p>{escape(way["result"])}</p></div></section>
 <article class="wrap section prose learning-prose">
   <section class="exercise" id="aufgabe" aria-labelledby="aufgabe-titel">
@@ -1819,7 +1854,9 @@ def render_practice_index(cases, courses, topics):
         materials.setdefault(target.partition("#")[0], []).extend([label, terms])
     cards = as_list([
         f'<a href="{practice_path(case)}">'
-        f'{escape(case["title"])}</a>' for case in cases
+        f'{escape(case["title"])}</a><button hidden type="button" data-fall="{case["slug"]}" '
+        f'data-motiv="{case["topic"]}" aria-expanded="false" aria-controls="selbst-pruefen">Kurztest starten</button>'
+        for case in cases
     ], css="example-grid")
     groups = []
     for key, topic in topics.items():
@@ -1841,7 +1878,7 @@ def render_practice_index(cases, courses, topics):
                 f'<p class="practice-library-course">{escape(course["title"])}</p></li>'
             )
         if items:
-            groups.append(f'<section data-practice-group><h2>{escape(topic["label"])}</h2><ul>{"".join(items)}</ul></section>')
+            groups.append(f'<section data-practice-group data-motiv="{key}"><h2>{escape(topic["label"])}</h2><ul>{"".join(items)}</ul></section>')
     tools = "".join(f'<option value="{key}">{escape(label)}</option>' for key, label in TOOLS.items())
     levels = "".join(f'<option value="{key}">{escape(label)}</option>' for key, label in LEVELS.items())
     body = f"""<section class="page-hero practice-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Praxisfälle")}{lernfigur("daten")}
@@ -1858,9 +1895,10 @@ def render_practice_index(cases, courses, topics):
         <button type="reset" class="reset-button">Filter zurücksetzen</button>
       </form>
       <section class="practice-cases" id="praxisfaelle">
-        <h2>Mit einem Praxisfall starten</h2>{cards}
+        <h2>Mit einem Praxisfall starten</h2>
+        <div id="selbst-pruefen" hidden></div>{cards}
       </section>
-      <section aria-labelledby="weitere-werkzeuge">
+      <section class="mehr-werkzeuge" aria-labelledby="weitere-werkzeuge">
         <h2 id="weitere-werkzeuge">Mit einem kostenlosen Werkzeug weiterarbeiten</h2>
         <p><a href="{material.TOOLS}">Alle 14 Werkzeuge und Übungen</a> · <a href="{material.STUDY}">Wie gut prüfen kleine KI-Modelle Bürodaten?</a>
         · <a href="{material.PATH}">20 Arbeitsblätter mit Lösungen</a></p>
@@ -2094,7 +2132,7 @@ def render_competence_plan(course):
     canonical = ORIGIN + COMPETENCE_PLAN
     ancestors = [("Startseite", "/"), ("Wissen", "/artikel/")]
     commission = "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
-    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "KI-Kompetenzplan")}
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, "KI-Kompetenzplan")}{lernfigur("compliance")}
       <h1>{title}</h1><p>{description}</p>
     </div></section>
     <article class="wrap section prose learning-prose" id="artikel">
@@ -2102,6 +2140,7 @@ def render_competence_plan(course):
         <p><a class="button button-dark" href="{COMPETENCE_DOCUMENT}" download>KI-Kompetenzplan als Word-Datei herunterladen</a></p>
         <p>Auf Seite 1 trägst du deinen Einsatzfall ein. Seite 2 zeigt einen ausgefüllten Plan für den fiktiven Kundenservice der Werkstatt Auensteg.</p>
       </section>
+      <div id="selbst-pruefen" hidden></div>
       <section id="plan"><h2>Was du pro Einsatzfall einträgst</h2>
         <ol class="steps">
           <li><h3>Einsatz und Grenzen</h3><p>Beschreibe Aufgabe, System, erlaubte Eingaben, betroffene Personen und Freigabe.</p></li>
@@ -2128,13 +2167,13 @@ def render_competence_plan(course):
     return page(title, description, COMPETENCE_PLAN, body, [
         {"@type": "Article", "@id": canonical + "#artikel", "headline": title,
          "description": description, "url": canonical, "mainEntityOfPage": canonical, "inLanguage": "de",
-         "datePublished": PRACTICE_PUBLISHED, "dateModified": PRACTICE_PUBLISHED,
+         "datePublished": PRACTICE_PUBLISHED, "dateModified": TRAINING_UPDATED,
          "author": {"@type": "Organization", "@id": ORG, "name": BRAND}, "publisher": {"@id": ORG},
          "citation": commission, "hasPart": {"@type": "MediaObject", "contentUrl": ORIGIN + COMPETENCE_DOCUMENT,
              "name": "KI-Kompetenzplan mit ausgefülltem Beispiel",
              "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}},
         crumb_data([*ancestors, ("KI-Kompetenzplan", COMPETENCE_PLAN)]),
-    ], article_dates=(PRACTICE_PUBLISHED, PRACTICE_PUBLISHED))
+    ], article_dates=(PRACTICE_PUBLISHED, TRAINING_UPDATED))
 
 
 def render_excel_methods():
@@ -2259,6 +2298,28 @@ def render_practice_checklist(case):
     )
 
 
+def falllabor(case):
+    directory = ROOT / "assets/uebungen"
+    source = case["files"][0][0]
+    kind = {
+        "monatsbericht-pruefdaten.csv": "ledger",
+        "pdf-monatsbericht-quelldaten.csv": "ledger",
+        "lieferantenvergleich-angebote.csv": "offers",
+        "python-csv-abnahme.csv": "csv",
+        "quellen-fundstellen-werkstatt.txt": "workshop",
+        "ki-freigabe-testfaelle.txt": "pilot",
+    }.get(source)
+    if not kind:
+        return ""
+    if kind in ("ledger", "offers"):
+        delimiter = "," if source == "monatsbericht-pruefdaten.csv" else ";"
+        rows = csv_rows(directory, source, delimiter=delimiter)
+    else:
+        rows = (directory / source).read_text(encoding="utf-8-sig")
+    data = json.dumps({"kind": kind, "rows": rows}, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script id="falldaten" type="application/json">{data}</script><div id="falllabor" hidden></div>'
+
+
 def render_practice_case(case, course, start=None):
     path = practice_path(case)
     canonical = ORIGIN + path
@@ -2335,10 +2396,8 @@ def render_practice_case(case, course, start=None):
             'Menge 8. Bei <code>42</code> enthält die Lieferung ein Stück mehr.</p>'
         )
         method_picker = (
-            '<section aria-labelledby="methodenwahl"><h2 id="methodenwahl">Welcher Abgleich passt zu deiner Liste?</h2>'
-            '<ul class="text-links"><li><a href="#xverweis">XVERWEIS</a> für einzelne, eindeutige Artikelnummern.</li>'
-            '<li><a href="#power-query">Power Query</a> für Lieferlisten, die du regelmäßig neu abgleichst.</li>'
-            '<li><a href="#csv-werkzeug">Browser-Abgleich</a> zum Ausprobieren ohne Excel.</li></ul></section>'
+            '<nav id="methodenwahl" aria-label="Methoden"><a href="#xverweis">XVERWEIS</a> · '
+            '<a href="#power-query">Power Query</a> · <a href="#csv-werkzeug">Browser-Abgleich</a></nav>'
         )
         task_link = '<p><a class="action-link" href="#import-test">Mit den Testdaten direkt im Browser üben</a></p>'
         course_heading = "Eigene Listen mit einem Prüfprotokoll abgleichen"
@@ -2395,6 +2454,7 @@ def render_practice_case(case, course, start=None):
         ) + "</ul>"
     methods = "\n      " + render_excel_methods() if excel_demo else ""
     demo = "\n      " + render_excel_import_demo(quick_check) if excel_demo else ""
+    lab = falllabor(case)
     task_check = "" if excel_demo else quick_check
     if case.get("protocol"):
         content = case["protocol"]
@@ -2404,14 +2464,14 @@ def render_practice_case(case, course, start=None):
             f'<p><strong>Auswertung.</strong> {escape(content["score"])}</p>'
             f'<p><a href="{path}#pruefprotokoll">Prüfprotokoll direkt verlinken</a></p></section>'
         )
-    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, case["short"])}
-      <h1>{escape(title)}</h1><p>{escape(case["description"])}</p>{intro_link}</div></section>
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, case["short"])}{lernfigur(case["topic"])}
+      <h1>{escape(title)}</h1><p>{escape(case["description"])}</p>{intro_link}<a class="probe-weg" hidden href="#selbst-pruefen">Zwei Fragen zum Fall</a></div></section>
     <article class="wrap section prose learning-prose practice-case" id="artikel">
       <p class="guide-byline">{authorship}</p>
       {summary}
       <p><a href="#aufgabe">Zur Aufgabe und den Testdaten</a> · <a href="#loesung">Zur Musterlösung</a></p>
-      <section id="aufgabe"><h2>Deine Aufgabe</h2>{task_check}<p>{escape(case["task"])}</p>
-        <p class="sample-access">{escape(course["sample_access"])}</p>{task_actions}{share}</section>{demo}{method_picker}{checklist}
+      <section id="aufgabe"><h2>Deine Aufgabe</h2>{task_check}<p>{escape(case["task"])}</p>{lab}
+        <p class="sample-access">{escape(course["sample_access"])}</p>{task_actions}{share}</section>{demo}<div id="selbst-pruefen" hidden></div>{method_picker}{checklist}
       <section id="loesung"><h2>Musterlösung</h2>
         <table class="practice-results"><caption>Die erwarteten Ergebnisse für diesen Fall</caption>
         <thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>{solution_summary}
@@ -2448,7 +2508,8 @@ def render_practice_case(case, course, start=None):
          "isPartOf": {"@id": canonical + "#artikel"}, "teaches": case["answer"],
          "associatedMedia": [{"@type": "MediaObject", "contentUrl": ORIGIN + url, "name": label} for _, url, label in assets]},
         crumb_data([*ancestors, (case["short"], path)]),
-    ], script=("/assets/uebung.js", "/assets/excel-import.js" if excel_demo else ""),
+    ], script=("/assets/uebung.js", "/assets/excel-import.js" if excel_demo else "",
+               "/assets/falllabor.js" if lab else ""),
         styles=decision_styles + (("/assets/excel-import.css",) if excel_demo else ()), image=result_image or case["image"],
         image_alt=(course["evidence"] or {}).get("result", "") if result_image else "",
         article_dates=(published, updated), feed=True)
@@ -3242,7 +3303,21 @@ def legacy_page(filename, route):
     if route.startswith("/artikel/"):
         if '/assets/lesebereich.css' not in source:
             source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/lesebereich.css">\n</head>')
-        assets += ("/assets/lesebereich.css",)
+        assets += ("/assets/lesebereich.css", "/assets/lernfigur.js", "/assets/lernlicht.js",
+                   "/assets/lernlicht.css", "/assets/lernraum.css")
+        if 'id="selbst-pruefen"' not in source:
+            source = source.replace('<div class="head-outer"><div class="wrap"><div class="head">',
+                                    '<div class="head-outer page-hero"><div class="wrap">' +
+                                    lernfigur("compliance") + '<div class="head">', 1)
+            source = source.replace('<article><div class="col">',
+                                    '<article><div class="col"><div id="selbst-pruefen" hidden></div>', 1)
+            source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/lernlicht.css">\n'
+                                    '  <link rel="stylesheet" href="/assets/lernraum.css">\n'
+                                    '  <script src="/assets/lernfigur.js" defer></script>\n'
+                                    '  <script src="/assets/lernlicht.js" defer></script>\n'
+                                    '  <script src="/assets/artikelfragen.js" defer></script>\n</head>', 1)
+        source = re.sub(r'  <script src="/assets/artikelfragen[.]js(?:[?]v=[a-f0-9]+)?" defer></script>\n',
+                        lambda _: training_tag("artikel"), source)
     for asset in assets:
         source = re.sub(re.escape(asset) + r"(?:\?v=[a-f0-9]+)?(?=\")", versioned_asset(asset), source)
     return replace_generated(source, FOOTER_START, FOOTER_END, site_footer())
@@ -3280,12 +3355,18 @@ def render_knowledge(guides):
       <h1>{title}</h1><p>Wie prüfst du eine KI-Antwort? Welche Daten kannst du verwenden?
         Hier findest du Anleitungen, Beispieldateien und Vorlagen für deinen Arbeitsalltag.</p>
       <nav class="hero-links" aria-label="Wissenseinstiege">
-        <a class="action-link" href="#daten-pruefen">Excel, CSV und PDF</a>
-        <a class="action-link" href="#quellen">Antworten prüfen</a>
-        <a class="action-link" href="#eu-ai-act">EU AI Act</a>
-        <a class="action-link" href="#praxisanleitungen">Alle Anleitungen</a>
+        <a class="action-link" data-motiv="daten" href="#daten-pruefen">Excel, CSV und PDF</a>
+        <a class="action-link" data-motiv="chatgpt" href="#quellen">Antworten prüfen</a>
+        <a class="action-link" data-motiv="compliance" href="#eu-ai-act">EU AI Act</a>
+        <a class="action-link" data-motiv="themen" href="#praxisanleitungen">Alle Anleitungen</a>
       </nav>
     </div></section>
+    <div class="wrap wissenssuche" role="search" hidden>
+      <label for="wissen-suche">Was möchtest du üben?</label>
+      <div><input type="search" id="wissen-suche" placeholder="Excel, Quellen, Python …" maxlength="120" autocomplete="off">
+        <button type="button" hidden>Alle anzeigen</button></div>
+      <p role="status"></p>
+    </div>
     <section class="wrap section knowledge-section" id="daten-pruefen">
       <h2>PDF, Excel und CSV in der Praxis</h2>
       {article_cards((
@@ -3461,9 +3542,10 @@ def render_guide(guide, course, topic, cases):
             '<a href="#ausgangsdaten">Zur kostenlosen Arbeitsprobe</a></p>'
         )
     body = f"""    <section class="page-hero"><div class="wrap">
-      {breadcrumb(ancestors, "Praxisanleitung")}
+      {breadcrumb(ancestors, "Praxisanleitung")}{lernfigur(guide["topic"])}
       <h1>{escape(title)}</h1>
       <p>{escape(guide["description"])}</p>{intro_link}
+      <a class="probe-weg" hidden href="#selbst-pruefen">Am Beispiel testen</a>
     </div></section>
     <div class="wrap section topic-body">
       <article class="prose">
@@ -3473,6 +3555,7 @@ def render_guide(guide, course, topic, cases):
         <nav aria-label="Abschnitte der Praxisanleitung"><a href="#ausgangsdaten">Ausgangsdaten</a>
           · <a href="#durchfuehrung">Prüfweg</a> · <a href="#soll-ergebnis">Soll-Ergebnis</a>{sources_jump}</nav>
         <section id="ausgangsdaten"><h2>Das Beispiel</h2><p>{escape(guide["intro"])}</p>{access}{"".join(downloads)}{preview}{copyable_data(guide["sample"], "anleitung-ausgangsdaten")}{task_link}{practice_share(path + "#ausgangsdaten")}</section>
+        <div id="selbst-pruefen" hidden></div>
         <section id="durchfuehrung"><h2>So gehst du vor</h2>{steps}
           <p><a href="{path}#durchfuehrung">Diesen Prüfweg verlinken</a>{solution_link}</p></section>
         <section id="soll-ergebnis"><h2>So prüfst du dein Ergebnis</h2><p>{escape(guide["result"])}</p>{pitfall}{guide_followup}
@@ -3591,6 +3674,14 @@ def generate(courses, topics, portrait, *, resource_dates=None):
     starts = read_json("einstiege.json")
     article_videos = read_json("article-videos.json")
     demos = read_json("demo-videos.json")
+    for name, entries, extra in (
+        ("fallproben.json", cases, set()),
+        ("ratgeberproben.json", guides, {COMPETENCE_PLAN.split("/")[2]} |
+         {route.split("/")[2] for route in LEGACY_ROUTES.values() if route.startswith("/artikel/")}),
+    ):
+        expected = {item["slug"] for item in entries} | extra
+        if mismatch := read_json(name).keys() - expected:
+            raise ValueError(f"{name} mit den Seiten abgleichen: {sorted(mismatch)}")
     guide_chapters = read_json("exercise-chapters.json")["guide"]
     by_slug = {course["slug"]: course for course in courses}
     by_id = {int(course["id"]): course for course in courses}
@@ -3662,7 +3753,15 @@ def generate(courses, topics, portrait, *, resource_dates=None):
             raise ValueError(f'Kurs und Praxisfall stimmen für den Einstieg {start["label"]} nicht überein')
     # Repeated renders with the same catalog must not accumulate links to exercises.
     topics = {key: {**topic, "resources": list(topic["resources"])} for key, topic in topics.items()}
+    guide_tests = read_json("ratgeberproben.json")
+    case_tests = read_json("fallproben.json")
     for guide in guides:
+        if guide["slug"] in guide_tests and guide["updated"] < TRAINING_UPDATED:
+            if guide.get("package"):
+                guide.setdefault("packageUpdated", guide["updated"])
+            guide.setdefault("published", guide["updated"])
+            guide["updated"] = TRAINING_UPDATED
+            guide["change"] = "Ein Kurztest zum Beispiel erklärt jede Antwort und führt zurück zum Prüfweg."
         guide["chapter"] = guide_chapters.get(guide["slug"])
         guide["demo"] = demos_by_guide.get(guide["slug"])
         topic = topics[guide["topic"]]
@@ -3673,6 +3772,8 @@ def generate(courses, topics, portrait, *, resource_dates=None):
         topic = topics[case["topic"]]
         topic["resources"].append([case["short"], practice_path(case)])
         case["demo"] = demos_by_exercise.get(practice_path(case))
+        if case["slug"] in case_tests:
+            case["updated"] = max(case.get("updated", PRACTICE_PUBLISHED), TRAINING_UPDATED)
         if by_slug[case["course"]]["comparison_questions"]:
             case["updated"] = max(case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED)), COURSE_PRESENTATION_UPDATED)
     comparison, comparison_index = render_comparison(by_slug, evidence, questions)
@@ -3720,6 +3821,8 @@ def generate(courses, topics, portrait, *, resource_dates=None):
         PRACTICE_FEED.lstrip("/"): render_practice_feed(cases),
     }
     catalog_outputs = render_catalog(courses, topics, tasks, suggestions, practice_resources)
+    for section in ("praxis", "artikel"):
+        outputs[f"assets/{section}fragen.js"] = training_script(section)
     outputs.update(catalog_outputs)
     outputs.update({
         area_path(slug).lstrip("/") + "index.html": render_area(slug, area, by_slug)
@@ -3815,7 +3918,7 @@ def generate(courses, topics, portrait, *, resource_dates=None):
     urls.extend(f"  <url><loc>{ORIGIN}{learning_path(way)}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
                 for way in ways)
     urls.append(f"  <url><loc>{ORIGIN}{HELP}</loc><lastmod>{OFFER_DETAILS_UPDATED}</lastmod></url>")
-    urls.append(f"  <url><loc>{ORIGIN}{COMPETENCE_PLAN}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>")
+    urls.append(f"  <url><loc>{ORIGIN}{COMPETENCE_PLAN}</loc><lastmod>{TRAINING_UPDATED}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{resource_dates[path]}</lastmod></url>"
                 for path in (GLOSSARY, *material.TITLES, rechenwerkstatt.PATH, prueflabor.PATH, EDITORIAL))
     package_dates = [guide_package_updated(guide) for guide in guides if guide.get("package")]
