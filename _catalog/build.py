@@ -47,7 +47,6 @@ CATALOG_PAGE_SIZE = 24
 CATALOG_INDEX = "/kurse/suchindex.json"
 COMPARISON_INDEX = "/kurse/vergleichsdaten.json"
 SITE_STRUCTURE_UPDATED = "2026-12-02"
-HOME_UPDATED = "2026-12-13"
 INSTRUCTOR_UPDATED = "2026-12-13"
 COURSE_PRESENTATION_UPDATED = "2026-12-05"
 TOPIC_PRESENTATION_UPDATED = "2026-12-13"
@@ -92,6 +91,10 @@ GLOSSARY = "/pruefbegriffe/"
 EDITORIAL = "/redaktion/"
 # Only advance the pages whose content changed. Package and publication dates are independent.
 RESOURCE_UPDATED = {
+    # UTC-Veröffentlichung der Einstiegsaufgaben, Katalogauswahl und Lernpfade.
+    "/": "2026-12-15",
+    "/kurse/": "2026-12-15",
+    LEARNING: "2026-12-15",
     material.STUDY: "2026-12-14",
     material.TOOLS: "2026-12-14",
     material.PATH: "2026-12-14",
@@ -3679,15 +3682,17 @@ def generate(courses, topics, portrait, *, resource_dates=None):
         )
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     latest_course = max((course["updated"] for course in courses), default=SITE_STRUCTURE_UPDATED)
-    latest = max(LEARNING_UPDATED, SITE_STRUCTURE_UPDATED, latest_course)
     newest = max((course["listedOn"] for course in recently_listed(courses)), default=SITE_STRUCTURE_UPDATED)
     last_course_video_change = max(
         (course["video"].get("updatedOn", course["video"]["uploadedOn"]) for course in videos),
         default=WATCH_UPDATED,
     )
+    # Ein neuer Katalogeintrag ändert auch den sichtbaren Bestand auf der Startseite.
+    home_updated = max(resource_dates["/"], newest)
+    catalog_updated = max(resource_dates["/kurse/"], latest_course, newest)
     urls = [
-        f"  <url><loc>{ORIGIN}/</loc><lastmod>{max(HOME_UPDATED, newest)}</lastmod></url>",
-        f"  <url><loc>{ORIGIN}/kurse/</loc><lastmod>{max(latest, newest, COURSE_LINKS_UPDATED)}</lastmod></url>",
+        f"  <url><loc>{ORIGIN}/</loc><lastmod>{home_updated}</lastmod></url>",
+        f"  <url><loc>{ORIGIN}/kurse/</loc><lastmod>{catalog_updated}</lastmod></url>",
     ]
     urls.append(f"  <url><loc>{ORIGIN}{NEW_COURSES}</loc><lastmod>{newest}</lastmod></url>")
     last_listing_date = max(course.get("listedOn") or SITE_STRUCTURE_UPDATED for course in courses[:CATALOG_PAGE_SIZE])
@@ -3707,7 +3712,7 @@ def generate(courses, topics, portrait, *, resource_dates=None):
         for key, topic in topics.items()
     }
     instructor_updated = max(INSTRUCTOR_UPDATED, latest_course, newest, last_course_video_change, OFFER_DETAILS_UPDATED)
-    comparison_updated = max(latest, newest, COURSE_PRESENTATION_UPDATED)
+    comparison_updated = max(latest_course, newest, COURSE_PRESENTATION_UPDATED)
     area_dates = {slug: area.get("updated", AREA_PRESENTATION_UPDATED) for slug, area in areas.items()}
     topics_updated = max(*last_topic_change.values(), *area_dates.values())
     urls.extend([
@@ -3717,8 +3722,9 @@ def generate(courses, topics, portrait, *, resource_dates=None):
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
                 for path, updated in last_topic_change.items())
     urls.append(f"  <url><loc>{ORIGIN}{COMPARISON}</loc><lastmod>{comparison_updated}</lastmod></url>")
-    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
-                for path in (LEARNING, *(learning_path(way) for way in ways)))
+    urls.append(f"  <url><loc>{ORIGIN}{LEARNING}</loc><lastmod>{resource_dates[LEARNING]}</lastmod></url>")
+    urls.extend(f"  <url><loc>{ORIGIN}{learning_path(way)}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
+                for way in ways)
     urls.append(f"  <url><loc>{ORIGIN}{HELP}</loc><lastmod>{OFFER_DETAILS_UPDATED}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{COMPETENCE_PLAN}</loc><lastmod>{PRACTICE_PUBLISHED}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{resource_dates[path]}</lastmod></url>"

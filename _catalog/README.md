@@ -37,6 +37,8 @@ Die Praxisübersicht übernimmt dieselben Übungsziele wie der Katalog. Unter `s
 
 ## Indexierung und laufende Prüfung
 
+- Bei neuen Aufgaben, Auswahlmöglichkeiten oder Lernpfaden auf `/`, `/kurse/` und `/lernwege/` den jeweiligen Eintrag in `RESOURCE_UPDATED` in `build.py` auf den Tag der inhaltlichen Veröffentlichung in UTC setzen. Reine Layoutwechsel, neue Asset-Prüfsummen und ein neuer Kalendertag ändern den Inhaltsstand nicht. Die Daten der Kursseiten und Lernwegdetails werden separat gepflegt. Der Prüflauf mit `--base` nennt die Zahl der geänderten Bestandsdaten und bis zu zehn Beispiele. Eine Gegenprobe je Übersicht prüft, dass bei einer einzelnen Datumsänderung alle anderen Seiten und Feeds unverändert bleiben.
+
 - Die technische URL-Prüfung von Google und Bing von Leistungsberichten trennen. Als Nachweis für ChatGPT eine frische Gastanfrage mit Websuche protokollieren und die verlinkten Ziele vergleichen. „Nicht zugänglich“ aus einem einzelnen Suchwerkzeug allein belegt keine Crawler-Sperre. Eine erfolgreiche Gastanfrage sagt nichts über die Häufigkeit von Empfehlungen aus.
 - Der Seitentitel behält die volle Aufgabe. Wenn der Markenname den Titel auf 70 Zeichen oder mehr verlängern würde, entfällt er im Titel. Die 69 Zeichen sind eine redaktionelle Vorgabe auf Grundlage der Bing-Rückmeldung. Überlange oder doppelte Titel meldet der Build. Die Rubrik oder das Lernziel beim Kürzen erhalten.
 - Für den Drei-Wege-Abgleich in `belegabgleich.py` werden HTML und CSV aus denselben fiktiven Belegen gebaut. `node _catalog/test-belegabgleich.cjs` prüft die Berechnung. Der vorhandene Browsertest prüft zusätzlich die Bedienung mit und ohne Skripte, die lokale Ausgabe und die CSV-Datei.
