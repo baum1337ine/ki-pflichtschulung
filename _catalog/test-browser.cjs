@@ -572,9 +572,13 @@ async function checkHomeNavigation(context) {
     const links = page.getByRole('navigation', {name: 'Direkt zum Thema'}).getByRole('link');
     assert.deepEqual(await links.evaluateAll(items => items.map(item => item.getAttribute('href'))),
       ['#excel-demo', '/themen/chatgpt-und-notebooklm/', '/themen/codex-und-python/']);
-    for (const width of [320, 390, 768, 1280]) {
+    for (const width of [320, 390, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({width, height: 720});
+      await page.waitForFunction(w => innerWidth === w, width);
       await page.evaluate(() => document.fonts.ready);
+      const title = page.locator('.hero-copy h1');
+      assert.ok(await title.evaluate(el => el.offsetHeight < 2.4 * parseFloat(getComputedStyle(el).lineHeight)),
+        'Zweizeiliger Einstieg bei ' + width + ' px');
       const fits = await links.evaluateAll(items => items.every(item => {
         const box = item.getBoundingClientRect();
         return box.width >= 44 && box.height >= 44 && box.left >= 0 && box.right <= innerWidth &&
@@ -583,6 +587,11 @@ async function checkHomeNavigation(context) {
       assert.ok(fits, 'Direkteinstiege bei ' + width + ' px');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
+    const exercise = page.getByRole('link', {name: 'KI-Check starten', exact: true});
+    await exercise.locator('img').evaluate(img => img.decode());
+    await exercise.press('Enter');
+    await page.waitForURL(origin + '/#ki-check');
+    assert.ok(await page.locator('#ki-check .antworten').isVisible());
     await links.first().press('Enter');
     await page.waitForURL(origin + '/#excel-demo');
     await page.locator('#excel-demo').waitFor();

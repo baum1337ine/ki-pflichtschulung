@@ -459,6 +459,10 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
     script_tag = "".join(f'  <script src="{versioned_asset(src)}" defer></script>\n' for src in scripts if src)
     if "/assets/kurskomfort.js" in scripts:
         styles = (*styles, "/assets/kurskomfort.css")
+    if path.startswith("/kurse/"):
+        styles = (*styles, "/assets/innenwelt.css")
+    elif path == "/" or path.startswith(("/artikel/", "/praxis/", "/themen/", "/dozent/")):
+        styles = (*styles, "/assets/lesebereich.css")
     style_tags = "".join(f'  <link rel="stylesheet" href="{versioned_asset(src)}">\n' for src in styles)
     analytics = "" if local_tool else analytics_tags()
     local_policy = (
@@ -485,7 +489,7 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#080d1b">
+  <meta name="theme-color" content="#0d0c0c">
   <meta property="og:type" content="{kind}">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
@@ -495,7 +499,8 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
   <meta property="og:site_name" content="{BRAND}">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-{articles}{discovery}  <link rel="stylesheet" href="{versioned_asset('/kurse/katalog.css')}">
+{articles}{discovery}  <link rel="preload" href="/assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{versioned_asset('/kurse/katalog.css')}">
   <link rel="stylesheet" href="{versioned_asset('/assets/navigation.css')}">
 {style_tags}  <script type="application/ld+json">{schema}</script>
 {analytics}{script_tag}</head>
@@ -743,15 +748,18 @@ def home_challenge():
             <div class="bilanz"><span>{takeaway[0]}</span><span>{takeaway[1]}</span></div>
             <a href="/unterrichtsmaterial/arbeitsblaetter/#{slug}">Am Beispiel weiterüben</a></details>
         </div>""")
-    return f"""<section class="ki-check" aria-labelledby="check-name" id="ki-check">
+    return f"""<section class="wrap ki-check" aria-labelledby="check-name" id="ki-check">
         <div class="check-leiste">
-          <h2 id="check-name"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M10 3Q10 13 1 13Q10 13 10 23Q10 13 19 13Q10 13 10 3M19 0V8M15 4H23"/></svg>Hat die KI recht?</h2>
+          <p class="check-label">Interaktive Übung</p>
+          <h2 id="check-name">Hat die KI <em>recht?</em></h2>
+          <p>Vergleiche die Aussage der KI mit den Fakten. Was fällt dir auf?</p>
           <div class="fall-seiten" hidden>
             <button type="button" aria-label="Vorherige Aufgabe">‹</button>
             <span aria-live="polite" aria-atomic="true">1 / 3</span>
             <button type="button" aria-label="Nächste Aufgabe">›</button>
           </div>
         </div>
+        <div class="check-task">
         {''.join(panels)}
         <div class="antworten" hidden>
           <button type="button" data-wahl="1"><span aria-hidden="true">✓</span>Stimmt</button>
@@ -760,6 +768,7 @@ def home_challenge():
         <div class="feedback" hidden>
           <h3 tabindex="-1"></h3><p></p><div class="beispiel-zahlen"></div>
           <div><a href="#kurs">Zur Übung</a><button type="button">Weiter</button></div>
+        </div>
         </div>
       </section>"""
 
@@ -838,9 +847,16 @@ def render_home(courses, topics, portrait, starts, areas, hint_url):
             <a class="direkt-python" href="/themen/codex-und-python/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Python</a>
           </nav>
         </div>
-        {home_challenge()}
+        <a class="kern" href="#ki-check">
+          <img src="/assets/kern-600.webp" width="1254" height="1254" alt="" fetchpriority="high"
+            srcset="/assets/kern-600.webp 600w, /assets/kern-1254.webp 1254w" sizes="(max-width: 760px) 335px, (max-width: 1200px) 53vw, 650px">
+          <span>KI-Check starten <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></span>
+        </a>
       </div>
     </section>
+    <div class="labor">
+      {home_challenge()}
+    </div>
     <section class="featured" id="kurs">
       <div class="wrap section">
         <div class="section-head"><div><h2>Was willst du ausprobieren?</h2>
@@ -3197,6 +3213,10 @@ def legacy_page(filename, route):
     assets = ("/assets/uebung.js", "/assets/navigation.css")
     if route not in ("/datenschutz.html", "/impressum.html"):
         assets += ("/assets/analytics.js", "/assets/analytics.css")
+    if route.startswith("/artikel/"):
+        if '/assets/lesebereich.css' not in source:
+            source = source.replace('</head>', '  <link rel="stylesheet" href="/assets/lesebereich.css">\n</head>')
+        assets += ("/assets/lesebereich.css",)
     for asset in assets:
         source = re.sub(re.escape(asset) + r"(?:\?v=[a-f0-9]+)?(?=\")", versioned_asset(asset), source)
     return replace_generated(source, FOOTER_START, FOOTER_END, site_footer())

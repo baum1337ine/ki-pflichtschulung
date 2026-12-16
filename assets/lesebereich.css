@@ -1,0 +1,123 @@
+/* Themen und Arbeitsbereiche */
+.topic-heading .crumbs .topic-label {
+  padding: 0;
+  color: var(--copper);
+  background: none;
+  font: inherit;
+}
+.topic-directory .theme-icon {
+  color: var(--wine);
+  background: #f6ece7;
+  border-radius: 5px;
+}
+.topic-directory .theme-count,
+.instructor ~ .featured .theme-count {
+  padding-top: .7rem;
+  border-top: 1px solid var(--line);
+  color: var(--wine);
+}
+.instructor ~ .featured .theme-line { height: 2px; background: #b47668; }
+.topic-directory .theme-card h3,
+.instructor ~ .featured .theme-card h3 {
+  color: var(--ink);
+  font-size: clamp(1.1rem, 1.45vw, 1.25rem);
+  letter-spacing: -.025em;
+}
+.topic-directory .theme-card a:focus-visible,
+.topic-area-links a:focus-visible { outline-color: var(--wine); }
+.topic-area-links, .topic-more, .topic-task, .topic-course-options .option-grid > li {
+  border-radius: 6px;
+  background: white;
+}
+.topic-area-links li a { color: var(--ink); border-radius: 6px; }
+.topic-area-links a:is(:hover, :focus-visible),
+.practice-cases .example-grid a:hover { color: var(--wine); background: #f6ece7; }
+.topic-area-links a::after { border-color: var(--wine); }
+.topic-solution { border-color: #b47668; }
+.topic-more summary, .topic-path a, .knowledge-links a { color: var(--wine); }
+.topic-path :is(.topic-task, .topic-solution, .topic-courses) {
+  border-radius: 4px;
+  background: white;
+}
+.topic-path li::marker { font: 1.55rem var(--serif); color: var(--wine); }
+
+/* Wissen und Praxis */
+.knowledge-intro h1, .practice-hero h1 { font-size: clamp(2.42rem, 5.8vw, 4.8rem); }
+.knowledge-section, .practice-index { padding-block: clamp(1.75rem, 4vw, 3.5rem); }
+:is(.knowledge-section, .knowledge-section + .featured) .resource-card h3 {
+  font: 400 clamp(1.65rem, 2.25vw, 2rem)/1.12 var(--serif);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+:is(.knowledge-section, .knowledge-section + .featured) .resource-card h3 a {
+  color: var(--ink);
+  text-decoration-color: #cba69e;
+}
+:is(.knowledge-section, .knowledge-section + .featured) .resource-card h3 a:hover {
+  color: var(--wine);
+  text-decoration-color: currentColor;
+}
+:is(.knowledge-section, .knowledge-section + .featured) .resource-card:focus-within { border-color: var(--wine); }
+.practice-filters :is(input, select, button) { border-radius: 4px; }
+.practice-filters select { height: 2.9rem; }
+.practice-filters .reset-button { color: var(--ink); background: transparent; }
+.practice-filters .reset-button:hover { background: #f6ece7; }
+.practice-index .practice-cases { margin-block: 2rem; }
+.practice-cases .example-grid a {
+  color: var(--ink);
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: white;
+  text-decoration-color: #b47668;
+}
+.practice-index .result-count { margin-top: 2.5rem; }
+.practice-library { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+.practice-library section { padding: 0; border: 0; }
+.practice-library ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  column-gap: 2rem;
+}
+.practice-library li { border-top: 1px solid var(--line); }
+.practice-library li a { color: var(--wine); }
+
+/* Abschnitte und Aufgaben */
+.page-hero:has(+ .practice-case, + .topic-body) .button-dark { color: var(--ink); background: var(--chalk); }
+.page-hero:has(+ .practice-case, + .topic-body) .button-dark:hover { background: var(--gold-hover); }
+.practice-index h2, .instructor h2, .topic-body .prose section h2,
+.practice-case section h2, .topic-heading + article section h2 {
+  font: 400 clamp(1.9rem, 3.2vw, 2.65rem)/1.08 var(--serif);
+  letter-spacing: -.015em;
+  margin-bottom: .65rem;
+}
+.practice-case > p + section, .topic-heading + article > p + section, .topic-body .prose > nav + section { margin-top: 1.5rem; }
+:is(.practice-case, .topic-body) .exercise { background: white; border-color: var(--line); border-radius: 6px; }
+.topic-body .guide-byline, .practice-case .guide-byline, .topic-heading + article .guide-byline {
+  color: var(--muted);
+  font-size: .93rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Dozent */
+.instructor img { object-position: 33% 35%; border-radius: 6px; }
+.instructor .prose section + section, .instructor + .recent {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.instructor + .recent .text-links { list-style: none; padding-left: 0; margin-block: .5rem 1.5rem; }
+.instructor + .recent .text-links a { display: flex; align-items: center; min-height: 44px; }
+@media (min-width: 651px) and (min-height: 36rem) {
+  .instructor figure { position: sticky; top: 2rem; }
+}
+@media (max-width: 650px) {
+  .instructor figure { max-width: none; }
+  .instructor img { aspect-ratio: 750 / 422; }
+  .topic-directory .theme-count { padding-top: .35rem; }
+  .page-hero.practice-hero { padding-block: 1.3rem; }
+  .practice-hero .hero-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem .9rem;
+  }
+  .practice-hero .hero-links a { border-top: 1px solid #ffffff40; font-size: .9rem; line-height: 1.35; }
+}

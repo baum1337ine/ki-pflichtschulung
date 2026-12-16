@@ -14,10 +14,10 @@
   margin-inline: auto;
   box-sizing: border-box;
   background: #fff;
-  border: 1px solid #444d68;
-  color: #141d3a;
+  border: 1px solid #aca094;
+  color: #211d1c;
   line-height: 1.35;
-  border-radius: .8rem;
+  border-radius: .32rem;
   padding: .55rem .85rem;
   display: flex;
   flex-wrap: wrap;
@@ -27,7 +27,7 @@
 }
 .analytics-settings h2 { font-size: 1rem; margin: 0 0 .25rem; }
 .analytics-settings p { margin: 0; font-size: .9rem; }
-.analytics-settings a { color: #243373; text-decoration: underline; }
+.analytics-settings a { color: #733732; text-decoration: underline; }
 .analytics-settings details { border: 0; padding-block: 0; font-size: .9rem; }
 .analytics-settings summary { display: list-item; cursor: pointer; min-block-size: 24px; padding-block: .1rem; }
 .analytics-settings details[open] p { padding-block-start: .25rem; }
@@ -35,10 +35,38 @@
 .analytics-actions button {
   min-height: 44px;
   padding-inline: .8rem;
-  border: 1px solid #344169;
+  border: 1px solid #88736c;
   border-radius: .4rem;
-  background: #f3f5ff;
-  color: #152047;
+  background: #f8f4ee;
+  color: #281f19;
   font: inherit;
   cursor: pointer;
+}
+
+/* Direkt unter der Navigation schließen die Einstellungen an den Kopf an.
+   Bei Direkteinstiegen im hellen Übungsteil bleibt die helle Variante. */
+body > .analytics-settings:not([hidden]) {
+  width: 100%;
+  margin: 0;
+  padding: .85rem max(1.75rem, (100% - 1160px) / 2);
+  background: #191616;
+  color: #e3dbd3;
+  border: 0;
+  border-block-end: 1px solid #423936;
+  border-radius: 0;
+}
+body > .analytics-settings :is(h2, p, summary) { color: inherit; }
+body > .analytics-settings a { color: #edb6a1; }
+body > .analytics-settings button {
+  background: #272321;
+  color: #f4ede2;
+  border-color: #9a867a;
+  border-radius: .25rem;
+}
+body > .analytics-settings button:hover { background: #463630; }
+body > .analytics-settings :focus-visible { outline: 2px solid #edb6a1; outline-offset: 2px; }
+@media (max-width: 650px) {
+  body > .analytics-settings:not([hidden]) { padding: .7rem 1rem; }
+  body > .analytics-settings .analytics-actions { width: 100%; }
+  body > .analytics-settings .analytics-actions button { flex: 1 1 auto; }
 }

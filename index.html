@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://ki-pflichtschulung.online/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#080d1b">
+  <meta name="theme-color" content="#0d0c0c">
   <meta property="og:type" content="website">
   <meta property="og:title" content="KI-Kurse auf Deutsch mit kostenlosen Übungen">
   <meta property="og:description" content="KI-Kurse auf Deutsch für Büro, Buchhaltung und Programmierung. Übe ohne Anmeldung mit Excel-Listen, ChatGPT und Python. Vergleiche dein Ergebnis mit der Lösung.">
@@ -20,18 +20,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/atom+xml" title="Neue Praxisfälle" href="/praxis.xml">
   <link rel="alternate" type="application/atom+xml" title="Neue KI-Kurse" href="/kurse.atom">
-  <link rel="stylesheet" href="/kurse/katalog.css?v=92c63856dc">
-  <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
+  <link rel="preload" href="/assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/kurse/katalog.css?v=d84c231737">
+  <link rel="stylesheet" href="/assets/navigation.css?v=fab3c58c5a">
   <link rel="stylesheet" href="/assets/themen.css?v=463302f22f">
-  <link rel="stylesheet" href="/assets/startseitenfoto.css?v=6531d860b2">
+  <link rel="stylesheet" href="/assets/startseitenfoto.css?v=45a13d3b48">
   <link rel="stylesheet" href="/assets/kurskomfort.css?v=3fb0f85944">
+  <link rel="stylesheet" href="/assets/lesebereich.css?v=328d2524c9">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ki-pflichtschulung.online/#startseite","url":"https://ki-pflichtschulung.online/","name":"KI lernen. Direkt anwenden.","description":"KI-Kurse auf Deutsch für Büro, Buchhaltung und Programmierung. Übe ohne Anmeldung mit Excel-Listen, ChatGPT und Python. Vergleiche dein Ergebnis mit der Lösung.","inLanguage":"de","isPartOf":{"@id":"https://ki-pflichtschulung.online/#website"},"publisher":{"@id":"https://ki-pflichtschulung.online/#anbieter"},"about":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"}},{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/","image":"https://ki-pflichtschulung.online/assets/dominik-ki-kompetenz-kursmotiv.jpg","sameAs":["https://www.udemy.com/user/dominik-schuller-5/"],"knowsAbout":["KI-Kompetenz","ChatGPT","NotebookLM","OpenAI Codex"]},{"@type":"WebSite","@id":"https://ki-pflichtschulung.online/#website","url":"https://ki-pflichtschulung.online/","name":"KI-Pflichtschulung","inLanguage":"de","publisher":{"@id":"https://ki-pflichtschulung.online/#anbieter"}},{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","url":"https://ki-pflichtschulung.online/","name":"KI-Pflichtschulung","logo":"https://ki-pflichtschulung.online/icon-512.png","sameAs":["https://www.youtube.com/@KI-Pflichtschulung"],"founder":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"contactPoint":{"@type":"ContactPoint","contactType":"Kurswahl und Arbeitsmaterial","url":"https://ki-pflichtschulung.online/hilfe/#anbieter","email":"kontakt@ki-pflichtschulung.online","availableLanguage":"de"}}]}</script>
-  <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
+  <link rel="stylesheet" href="/assets/analytics.css?v=81e0cd6486">
   <script src="/assets/analytics.js?v=05b28721af" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/assets/kurskomfort.js?v=4f2d7d2499" defer></script>
   <script src="/assets/einstieg.js?v=13276b05bc" defer></script>
   <script src="/assets/ki-check.js?v=bba04a0b00" defer></script>
-  <script src="/assets/lichtfeld.js?v=8745af4086" defer></script>
+  <script src="/assets/lichtfeld.js?v=79b0ea26c4" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -68,15 +70,26 @@
             <a class="direkt-python" href="/themen/codex-und-python/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Python</a>
           </nav>
         </div>
-        <section class="ki-check" aria-labelledby="check-name" id="ki-check">
+        <a class="kern" href="#ki-check">
+          <img src="/assets/kern-600.webp" width="1254" height="1254" alt="" fetchpriority="high"
+            srcset="/assets/kern-600.webp 600w, /assets/kern-1254.webp 1254w" sizes="(max-width: 760px) 335px, (max-width: 1200px) 53vw, 650px">
+          <span>KI-Check starten <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></span>
+        </a>
+      </div>
+    </section>
+    <div class="labor">
+      <section class="wrap ki-check" aria-labelledby="check-name" id="ki-check">
         <div class="check-leiste">
-          <h2 id="check-name"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M10 3Q10 13 1 13Q10 13 10 23Q10 13 19 13Q10 13 10 3M19 0V8M15 4H23"/></svg>Hat die KI recht?</h2>
+          <p class="check-label">Interaktive Übung</p>
+          <h2 id="check-name">Hat die KI <em>recht?</em></h2>
+          <p>Vergleiche die Aussage der KI mit den Fakten. Was fällt dir auf?</p>
           <div class="fall-seiten" hidden>
             <button type="button" aria-label="Vorherige Aufgabe">‹</button>
             <span aria-live="polite" aria-atomic="true">1 / 3</span>
             <button type="button" aria-label="Nächste Aufgabe">›</button>
           </div>
         </div>
+        <div class="check-task">
         <div class="fall" data-richtig="0">
           <h3 tabindex="-1">11 bestellt. 11 geliefert.</h3>
           <div class="belege"><table aria-label="Lieferung"><thead><tr><th>Ordner</th><th>Bestellt</th><th>Geliefert</th></tr></thead>
@@ -109,9 +122,9 @@
           <h3 tabindex="-1"></h3><p></p><div class="beispiel-zahlen"></div>
           <div><a href="#kurs">Zur Übung</a><button type="button">Weiter</button></div>
         </div>
+        </div>
       </section>
-      </div>
-    </section>
+    </div>
     <section class="featured" id="kurs">
       <div class="wrap section">
         <div class="section-head"><div><h2>Was willst du ausprobieren?</h2>
