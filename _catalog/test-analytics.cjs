@@ -65,7 +65,7 @@ assert.equal(b.fields('udemy_click').youtube_video,'yt-000001');
 b.choose(0);
 assert.equal(b.session.has('kip-youtube-campaign'),false);
 assert.equal(b.window['ga-disable-G-TEST123'],true);
-for(const fragment of ['arbitrary','yt-000000','yt-000019','yt-00000001','yt-000001&video=yt-000002']){
+for(const fragment of ['arbitrary','yt-000000','yt-000031','yt-00000001','yt-000001&video=yt-000002']){
  const c=setup(origin+coursePath+'?video='+fragment,new Map(),'accepted');
  c.click();
  assert.equal(c.fields('youtube_landing'),undefined);
@@ -185,3 +185,27 @@ assert.equal(practiceJourney.event('site_journey', {action:'practice_to_course',
 assert.equal(practiceJourney.fields('site_journey').entry_page, practicePath);
 assert.equal(practiceJourney.fields('site_journey').course_slug, 'beispielkurs');
 console.log('Einwilligung, bereinigte URLs, Kurssuche und Klickzuordnung für YouTube, Google-Profil und ChatGPT geprüft.');
+
+for (let i = 19; i <= 30; i++) {
+  const code = 'yt-' + String(i).padStart(6,'0');
+  const visit = setup(origin+excelPath+'?video='+code+'&privat=nichtmitsenden',new Map(),'accepted');
+  assert.equal(visit.fields('youtube_landing').entry_page,excelPath);
+  assert.equal(visit.fields('youtube_landing').youtube_video, code);
+  assert.equal(visit.event('site_journey',{action:'practice_to_course',value:'after_task',course:'beispielkurs'}), true);
+  assert.equal(visit.fields('site_journey').youtube_video,code);
+  assert.equal(visit.fields('site_journey').journey_value,'after_task');
+  assert.equal(JSON.stringify(visit.window.dataLayer).includes('nichtmitsenden'),false);
+  const second = setup(origin+coursePath,visit.session,'accepted');
+  second.practice(origin);
+  assert.equal(second.fields('course_practice_click').youtube_video,code);
+  second.click();
+  assert.equal(second.fields('udemy_click').entry_page,excelPath);
+  assert.equal(second.fields('udemy_click').youtube_video,code);
+  const guide = '/artikel/notebooklm-quellen-pruefen/';
+  const other = setup(origin+guide+'?video='+code,visit.session,'accepted');
+  assert.equal(other.fields('youtube_landing').entry_page,guide);
+  other.click();
+  assert.equal(other.fields('udemy_click').entry_page,guide);
+  assert.equal(setup(origin+guide+'?video='+code,visit.session,'accepted').fields('youtube_landing'),undefined);
+}
+console.log('Videokennungen, getrennte Zielseiten und frühe Kursverweise geprüft.');

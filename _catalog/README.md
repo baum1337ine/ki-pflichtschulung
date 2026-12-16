@@ -95,3 +95,9 @@ Die Startwege in `einstiege.json` verbinden Arbeitsprobe, Kursseite und offiziel
 - Wenn ein Import weniger Kurse als erwartet findet, den Revisionsstand beibehalten, die fraglichen veröffentlichen IDs erneut bestätigen und erst nach dieser Prüfung einen Website-PR öffnen. Für neue IDs prüfen, ob Empfehlungslink, tatsächliche Voraussetzungen und Beispielmaterial abgesichert sind.
 - Wenn ein Release die Buchung oder Navigation beeinträchtigt, zuerst den letzten erfolgreichen Website-Commit und den Live-Zustand feststellen. Dann den ursächlichen Website-PR mit einem Revert-PR zurücknehmen und dieselben statischen und Browser-Tests ausführen.
 - Laufende Wiedervorlagen priorisieren Seiten zu Recht, Werkzeugoberflächen und Buchungsbedingungen. Öffentlich datierte Prüfungen beziehen sich auf einen tatsächlichen Test oder eine überprüfte Quelle. Neue Termine und unbestätigte Preise gehören ausschließlich in die private Planung.
+
+### Messung der Übungswege ab 16. Dezember 2026
+
+Für freigegebene Videoverweise auf einzelne Artikel, Praxisfälle und Kurse die Kennung der jeweiligen Quelle verwenden. 19 und 20 sind den beiden Excel-Shorts über die Gesamtmenge und die führenden Nullen zugeordnet, 21 bis 30 den zehn Zusatzshorts vom 14. bis 23. Dezember in Datumsfolge. Maßgeblich ist der tatsächlich eingesetzte Link. Zuordnungen vor der Umstellung nicht rückwirkend aufteilen. Bei einem Einstieg über das verknüpfte Langvideo wird nur der Link der Langdemo gezählt.
+
+Nach Zustimmung trennt `entry_page` die Zielseiten einer Quelle. Ein Aufruf derselben Kombination im selben aktiven Zeitraum erzeugt beim Neuladen keinen weiteren Einstieg. Den frühen Kursverweis über `site_journey`, `practice_to_course` und `after_task` vom bisherigen Wert `open` unterscheiden. Ein Klick ist kein Nachweis für eine gelöste Übung oder einen Kauf.

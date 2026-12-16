@@ -1,0 +1,11 @@
+.dbt-join { overflow-wrap: anywhere; }
+.dbt-join fieldset { min-inline-size: 0; margin: 1rem 0 .65rem; padding: 0; border: 0; }
+.dbt-join legend { padding: 0; font-weight: 700; }
+.dbt-join label { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .4rem 0; cursor: pointer; }
+.dbt-join input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0 .2rem; accent-color: #393cb4; }
+.dbt-join input:focus-visible { outline: 3px solid #393cb4; outline-offset: 2px; }
+.dbt-join .dbt-result { border-radius: .6rem; background: #fff; border: 1px solid #cfdbef; padding: .9rem; }
+.dbt-join [role="status"] { font-weight: 750; font-variant-numeric: tabular-nums; color: #293088; }
+.dbt-join [data-dbt-explanation] { margin-top: .6rem; }
+.dbt-join .sample { white-space: pre-wrap; background: #fff; }
+.dbt-join details > p { margin: .6rem 0; }
