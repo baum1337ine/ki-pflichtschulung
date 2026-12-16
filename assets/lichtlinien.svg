@@ -1,10 +1,10 @@
 <svg viewBox="0 0 890 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
   <defs>
     <linearGradient id="verlauf">
-      <stop stop-color="#61f5d2" stop-opacity="0"/>
-      <stop offset=".38" stop-color="#61f5d2" stop-opacity=".1"/>
-      <stop offset=".68" stop-color="#75abff" stop-opacity=".32"/>
-      <stop offset="1" stop-color="#c698ff" stop-opacity=".36"/>
+      <stop stop-color="#b37060" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#b37060" stop-opacity=".1"/>
+      <stop offset=".68" stop-color="#cd9275" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#e2b090" stop-opacity=".36"/>
     </linearGradient>
   </defs>
   <g fill="none" stroke="url(#verlauf)" stroke-width="1">
