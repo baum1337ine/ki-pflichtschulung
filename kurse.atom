@@ -4,14 +4,14 @@
   <title>Neue KI-Kurse bei KI-Pflichtschulung</title>
   <link rel="self" href="https://ki-pflichtschulung.online/kurse.atom"/>
   <link href="https://ki-pflichtschulung.online/kurse/neu/"/>
-  <updated>2026-12-13T00:00:00Z</updated>
+  <updated>2026-12-16T00:00:00Z</updated>
   <author><name>KI-Pflichtschulung</name></author>
   <entry>
     <id>https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/</id>
     <title>dbt und DuckDB – SQL-Modelle für verlässliche Berichte</title>
     <link href="https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/"/>
     <published>2026-12-13T00:00:00Z</published>
-    <updated>2026-12-13T00:00:00Z</updated>
+    <updated>2026-12-16T00:00:00Z</updated>
     <summary>Finde mit dbt und DuckDB heraus, warum ein SQL-Join den Umsatz erhöht. Prüfe Schlüssel, verspätete Korrekturen und die Zuordnung bis zur einzelnen Lieferung.</summary>
   </entry>
   <entry>

@@ -2313,11 +2313,45 @@ def render_practice_case(case, course, start=None):
         if excel_demo else ""
     )
     task_actions = f'{task_link}<div id="uebungsdateien">{downloads}{package_link}</div>' if excel_demo else downloads + task_link
+    # Erst das Beispiel, dann ein konkreter nächster Lernschritt. Die Lösung bleibt frei zugänglich.
+    early_choices = {
+        "excel-listen-fuehrende-nullen-abgleichen": "Im Kurs eigene Listen abgleichen und jede Abweichung belegen",
+        "csv-monatsbericht-nachrechnen": "Im Kurs aus geprüften CSV-Daten einen Monatsbericht erstellen",
+        "ki-antworten-mit-fundstellen-pruefen": "Im Kurs widersprüchliche Aussagen an der Originalstelle prüfen",
+        "ki-generierten-python-csv-import-pruefen": "Im Kurs den Wareneingangsprüfer in Python selbst bauen",
+        "lieferantenangebote-auf-100-stueck-umrechnen": "Im Kurs drei Angebote in einer Vergleichstabelle prüfen",
+        "pdf-monatsbericht-anhand-csv-pruefen": "Im Kurs mit Codex einen prüfbaren PDF-Bericht bauen",
+    }
+    if label := early_choices.get(case["slug"]):
+        task_actions += (
+            f'<p class="practice-next"><a class="action-link" href="{course_path(course)}" '
+            f'data-journey="practice_to_course" data-journey-value="after_task" '
+            f'data-journey-course="{course["slug"]}">{escape(label)}</a></p>'
+        )
     checklist = render_practice_checklist(case)
     if checklist:
         intro_link += '<p><a href="#checkliste">Zur Checkliste für die Quellenprüfung</a></p>'
     if demo := case.get("demo"):
         task_actions += f'<p><a class="action-link" href="{demo_path(demo)}">Schritt-für-Schritt-Demo ansehen</a></p>'
+    related_checks = {
+        "excel-listen-fuehrende-nullen-abgleichen": [
+            ("Wie ein SQL-Join aus 17 Teilen 34 macht", "/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/#dbt-join")],
+        "csv-monatsbericht-nachrechnen": [
+            ("Den Monatswert gegen einen PDF-Bericht prüfen", "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"),
+            ("Warum eine Verknüpfung den Bericht verdoppelt", "/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/#dbt-join")],
+        "pdf-monatsbericht-anhand-csv-pruefen": [
+            ("Wie du einen fehlerhaften CSV-Import vor dem Bericht erkennst", "/praxis/ki-generierten-python-csv-import-pruefen/#aufgabe")],
+        "ki-generierten-python-csv-import-pruefen": [
+            ("Wie die Zahlenerkennung zwei Artikel zusammenlegt", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test")],
+        "lieferantenangebote-auf-100-stueck-umrechnen": [
+            ("Nach der Bestellung die Liefermengen je Artikel prüfen", "/praxis/excel-listen-fuehrende-nullen-abgleichen/#import-test")],
+        "ki-antworten-mit-fundstellen-pruefen": [
+            ("Welche Dokumentversion gilt für welchen Raum?", "/artikel/ki-dokumentversionen-pruefen/")],
+    }
+    if more := related_checks.get(case["slug"]):
+        next_step += '<h3>Ähnliche Fehler selbst finden</h3><ul class="text-links">' + "".join(
+            f'<li><a href="{href}">{escape(text)}</a></li>' for text, href in more
+        ) + "</ul>"
     methods = "\n      " + render_excel_methods() if excel_demo else ""
     demo = "\n      " + render_excel_import_demo(quick_check) if excel_demo else ""
     task_check = "" if excel_demo else quick_check
@@ -2360,6 +2394,8 @@ def render_practice_case(case, course, start=None):
     publisher = {"@type": "Organization", "@id": ORG, "name": BRAND, "url": ORIGIN + "/"}
     preferred = absolute_sample_path(course, course["evidence"]).partition("#")[0] == path
     result_image = practice_share_image(course, "-extern") if preferred else ""
+    if excel_demo:
+        body = re.sub(r">\n +<", "><", body)
     return page(title, case["description"], path, body, [
         {"@type": "Article", "@id": canonical + "#artikel", "headline": title,
          "description": case["description"], "url": canonical, "image": ORIGIN + case["image"],
@@ -2682,6 +2718,12 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
           <a class="action-link" href="{BELEG_TOOL}">Drei-Wege-Abgleich im Browser starten</a>
         </section>"""
     practice_example += extra_practice(int(course["id"]))
+    dbt_demo = int(course["id"]) == 7501463
+    demo_jump = ""
+    if dbt_demo:
+        practice_example += (ROOT / "_catalog" / "dbt-join.html").read_text(encoding="utf-8")
+        demo_jump = '<a class="hero-text-link" href="#dbt-join">17 oder 34 Stück? SQL-Join ausprobieren</a>'
+
     body = f"""    <section class="page-hero course-hero">
       <div class="wrap">
         {breadcrumb(ancestors, course["title"])}
@@ -2707,7 +2749,7 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
             </div>
             <details class="hero-outcome"><summary>Ergebnis der Arbeitsprobe</summary><p>{escape(evidence["result"])}</p></details>
             <div class="course-jump">
-              <a class="topic-label {course["topic"]}" href="{topic_path(topic)}">{escape(topic["label"])}</a>{proof_link}
+              <a class="topic-label {course["topic"]}" href="{topic_path(topic)}">{escape(topic["label"])}</a>{proof_link}{demo_jump}
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>
@@ -2789,9 +2831,10 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
                 [data, crumb_data([*ancestors, (course["title"], path)])],
                 image=result_image or cover_url,
                 image_alt=course["lesson_example"]["heroResult"] if result_image else "",
-                styles=("/kurse/kursentscheidung.css", "/assets/kursnavigation.css"),
+                styles=("/kurse/kursentscheidung.css", "/assets/kursnavigation.css") + (("/assets/dbt-join.css",) if dbt_demo else ()),
                 script=("/kurse/buchung.js", "/assets/lernen.js", "/assets/kurskomfort.js", "/assets/kursnavigation.js")
-                       + (("/assets/uebung.js",) if lesson_example else ()))
+                       + (("/assets/uebung.js",) if lesson_example else ())
+                       + (("/assets/dbt-join.js",) if dbt_demo else ()))
 
 
 def render_comparison(by_slug, evidence, questions):

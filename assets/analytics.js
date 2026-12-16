@@ -14,7 +14,7 @@
   const landingKey = 'kip-analytics-entry';
   const videoKey = 'kip-youtube-campaign';
   const campaignTimeout = 30 * 60 * 1000;
-  const lastVideoNumber = 18;
+  const lastVideoNumber = 30;
   const acquisitionKey = 'kip-traffic-channel';
   const acquisitionChannels = {
     google_business: {campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'unternehmensprofil'},
@@ -45,7 +45,7 @@
   const page = location.origin + path;
   const journey = {
     finder_open: ['open'], finder_result: ['match', 'empty'], compare_open: ['open'],
-    learning_open: ['open'], learning_course: ['open'], practice_to_course: ['open'], resource_open: ['open'],
+    learning_open: ['open'], learning_course: ['open'], practice_to_course: ['open', 'after_task'], resource_open: ['open'],
     resource_download: ['excel_workbook', 'training_template'], share_copy: ['open'],
     exercise_checked: ['correct', 'retry'],
     learning_feedback: ['self_solved', 'solved_with_help', 'unclear_task', 'unclear_solution'],
@@ -74,8 +74,9 @@
 
   function videoOnCurrentPage() {
     const isCourse = /^\/kurse\/[a-z0-9-]+\/$/.test(path) && path !== '/kurse/vergleichen/';
+    const isGuide = /^\/artikel\/[a-z0-9-]+\/$/.test(path);
     const isPracticeCase = /^\/praxis\/[a-z0-9-]+\/$/.test(path);
-    if (!isCourse && !isPracticeCase) return null;
+    if (!isCourse && !isPracticeCase && !isGuide) return null;
     const values = new URLSearchParams(location.search).getAll('video');
     return values.length === 1 && isVideoCode(values[0]) ? values[0] : null;
   }
@@ -140,7 +141,9 @@
     active = true;
     const arrival = videoOnCurrentPage();
     const previousVideo = continuingVideo();
-    const firstVideoVisit = arrival && arrival !== previousVideo;
+    let previousEntry;
+    try { previousEntry = sessionStorage.getItem(landingKey); } catch { /* Optional storage. */ }
+    const firstVideoVisit = arrival && (arrival !== previousVideo || path !== previousEntry);
     rememberVideo(arrival || previousVideo);
     const acquisition = acquisitionOnCurrentPage();
     if (arrival) {
@@ -176,7 +179,7 @@
     gtag('event', 'page_view', {page_location: page, page_referrer: referrer,
       ...(channel ? {traffic_channel: channel} : {})});
     if (firstVideoVisit) {
-      gtag('event', 'youtube_landing', {youtube_video: arrival, page_location: page, page_referrer: referrer});
+      gtag('event', 'youtube_landing', {youtube_video: arrival, entry_page: path, page_location: page, page_referrer: referrer});
     }
     const tag = document.createElement('script');
     tag.async = true;
@@ -264,12 +267,13 @@
       if (sample && sample.origin === location.origin && ['hero', 'aside'].includes(sample.dataset.practicePosition)) {
         gtag('event', 'course_practice_click', {
           course_slug: sample.dataset.practiceCourse, cta_position: sample.dataset.practicePosition,
+          ...(continuingVideo() ? {youtube_video: continuingVideo()} : {}),
           entry_page: entry, page_location: page, page_referrer: referrer
         });
       }
       const step = event.target.closest('a[data-journey]');
       if (step && step.origin === location.origin) {
-        recordJourney(step.dataset.journey, 'open', step.dataset.journeyCourse);
+        recordJourney(step.dataset.journey, step.dataset.journeyValue || 'open', step.dataset.journeyCourse);
         if (step.hasAttribute('download') && step.dataset.journeyDownload) {
           recordJourney('resource_download', step.dataset.journeyDownload, step.dataset.journeyCourse);
         }

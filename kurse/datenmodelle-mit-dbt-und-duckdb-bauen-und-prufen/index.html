@@ -22,15 +22,17 @@
   <link rel="stylesheet" href="/assets/navigation.css?v=f19075bb96">
   <link rel="stylesheet" href="/kurse/kursentscheidung.css?v=e6d136d1ab">
   <link rel="stylesheet" href="/assets/kursnavigation.css?v=5853a8ec58">
+  <link rel="stylesheet" href="/assets/dbt-join.css?v=5ec031a7c4">
   <link rel="stylesheet" href="/assets/kurskomfort.css?v=3fb0f85944">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Course","@id":"https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/#kurs","name":"dbt und DuckDB – SQL-Modelle für verlässliche Berichte","description":"Finde mit dbt und DuckDB heraus, warum ein SQL-Join den Umsatz erhöht. Prüfe Schlüssel, verspätete Korrekturen und die Zuordnung bis zur einzelnen Lieferung.","url":"https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/","inLanguage":"de","sameAs":"https://www.udemy.com/course/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/","provider":{"@type":"Organization","@id":"https://ki-pflichtschulung.online/#anbieter","name":"KI-Pflichtschulung","url":"https://ki-pflichtschulung.online/"},"creator":{"@type":"Person","@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller","name":"Dominik Schuller","url":"https://ki-pflichtschulung.online/dozent/"},"teaches":["Lege fest, wofür eine Zeile im Modell steht. Finde beim Verknüpfen von Tabellen mehrfach gezählte Beträge.","Vergleiche ein schrittweise aktualisiertes Modell mit einem vollständigen Neuaufbau.","Prüfe einzelne Zuordnungen auch dann, wenn die Gesamtsumme stimmt."],"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","inLanguage":"de","instructor":{"@id":"https://ki-pflichtschulung.online/dozent/#dominik-schuller"},"courseWorkload":"PT540M"},"educationalLevel":"Praxis mit Vorkenntnissen","coursePrerequisites":["Das lokale Projekt nutzt Python 3.13, dbt Core und DuckDB. Die acht eingebauten SQL-Übungen laufen in SQLite. Du brauchst kein Cloudkonto.","Du solltest SELECT, JOIN und GROUP BY lesen und schreiben können."],"isPartOf":{"@type":"WebPage","url":"https://ki-pflichtschulung.online/themen/codex-und-python/","name":"OpenAI-Codex-Kurse und Python-Praxisprojekte"},"mainEntityOfPage":"https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/","image":["https://ki-pflichtschulung.online/assets/kurscover/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen.jpg"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Kurse","item":"https://ki-pflichtschulung.online/kurse/"},{"@type":"ListItem","position":3,"name":"dbt und DuckDB – SQL-Modelle für verlässliche Berichte","item":"https://ki-pflichtschulung.online/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=a8227e373c">
-  <script src="/assets/analytics.js?v=609bc4eeff" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/assets/analytics.js?v=0993ca4af6" data-measurement-id="G-8NJ1G3HX2R" defer></script>
   <script src="/kurse/buchung.js?v=66ab647b64" defer></script>
   <script src="/assets/lernen.js?v=ec39aa1751" defer></script>
   <script src="/assets/kurskomfort.js?v=4f2d7d2499" defer></script>
   <script src="/assets/kursnavigation.js?v=2aecb219e8" defer></script>
   <script src="/assets/uebung.js?v=47d6ed962f" defer></script>
+  <script src="/assets/dbt-join.js?v=9504d7a125" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -68,7 +70,7 @@
             </div>
             <details class="hero-outcome"><summary>Ergebnis der Arbeitsprobe</summary><p>Du findest die doppelt gezählte Bestellung und prüfst deine Lösung mit zwei gleich hohen Beträgen.</p></details>
             <div class="course-jump">
-              <a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a>
+              <a class="topic-label entwicklung" href="/themen/codex-und-python/">Codex &amp; Programmieren</a><a class="hero-text-link" href="#dbt-join">17 oder 34 Stück? SQL-Join ausprobieren</a>
               <a class="hero-text-link" href="#buchungsfragen">Fragen zu Dauer und Buchung</a>
             </div>
           </div>
@@ -132,7 +134,47 @@ Pakete · P1 → 1 · P2 → 2 · P3 → 2 · P4 → 3</pre><button type="button
         </section><section><h2>Den SQL-Join mit drei Testfällen prüfen</h2><p>Führe die fehlerhafte Abfrage und die Korrektur lokal aus. Prüfe auch zwei gleich teure Bestellungen und eine Bestellung ohne Paket. Du brauchst Python mit DuckDB oder für die Vorübung SQLite aus der Python-Standardbibliothek.</p>
       <p>Entpacke das Paket und beginne mit der Anleitung in README.md. Die Übung läuft lokal mit fiktiven Daten.</p>
       <p><a class="action-link" href="/assets/uebungen/sql-umsatzpruefung.zip" download>Übungsprojekt als ZIP herunterladen</a></p>
-      <p><a href="https://github.com/baum1337ine/ki-pflichtschulung/tree/main/_catalog/uebungen/sql-umsatzpruefung">Anleitung und Quelltext auf GitHub ansehen</a></p></section>
+      <p><a href="https://github.com/baum1337ine/ki-pflichtschulung/tree/main/_catalog/uebungen/sql-umsatzpruefung">Anleitung und Quelltext auf GitHub ansehen</a></p></section><section class="exercise dbt-join" id="dbt-join" aria-labelledby="dbt-frage">
+  <p class="section-label">Werkstattfall aus Modul 1 · SQL-Join ausprobieren</p>
+  <h2 id="dbt-frage">Warum meldet der Bericht 34 statt 17 gelieferte Teile?</h2>
+  <p>Auftrag <strong>W410</strong> hat zwei Positionen. Jede der drei Lieferzeilen gehört zu genau einer davon. Finde die Verknüpfung, die jede Lieferung nur einmal zählt.</p>
+  <ul class="goals" data-dbt-order="W410">
+    <li data-dbt-position="1"><strong>1 · Platte</strong> — <span data-dbt-line="L10">4</span> Stück (L10) und <span data-dbt-line="L11">6</span> Stück (L11)</li>
+    <li data-dbt-position="2"><strong>2 · Winkel</strong> — <span data-dbt-line="L12">7</span> Stück (L12)</li>
+  </ul>
+  <fieldset hidden>
+    <legend>Welche Spalten sollen übereinstimmen?</legend>
+    <label><input type="radio" name="dbt-schluessel" value="auftrag" checked> Nur Auftrag</label>
+    <label><input type="radio" name="dbt-schluessel" value="position"> Auftrag und Position</label>
+    <label><input type="checkbox" data-dbt-omit> Gegenprobe mit noch ausstehender Lieferung L12</label>
+  </fieldset>
+  <div class="dbt-result" hidden>
+    <p role="status" aria-atomic="true"></p>
+    <ul class="goals" data-dbt-rows></ul>
+    <p data-dbt-explanation></p>
+  </div>
+  <details>
+    <summary>Rechnung und SQL für den richtigen Join</summary>
+    <p>Über die Auftragsnummer allein passen alle drei Lieferzeilen zu beiden Positionen. Aus 4 + 6 + 7 werden zweimal 17 Stück. Richtig sind 10 Platten und 7 Winkel.</p>
+    <p>Das Modell fasst die Lieferungen zuerst je Auftrag <em>und</em> Position zusammen. Es verknüpft diese Summen über dieselben beiden Spalten mit den eindeutigen Auftragspositionen.</p>
+    <pre class="sample" data-dbt-sql><code>WITH lieferstand AS (
+  SELECT auftrag, position,
+         SUM(liefermenge) AS menge
+  FROM lieferungen
+  GROUP BY auftrag, position
+)
+SELECT p.auftrag, p.position,
+       COALESCE(l.menge, 0) AS liefermenge
+FROM positionen AS p
+LEFT JOIN lieferstand AS l
+  ON l.auftrag = p.auftrag
+ AND l.position = p.position
+ORDER BY p.auftrag, p.position</code></pre>
+    <p>Fehlt L12, bleiben 10 Platten und 0 Winkel. Der <code>LEFT JOIN</code> erhält Position 2. <code>COALESCE</code> setzt die fehlende Menge hier auf null Stück. Ein <code>INNER JOIN</code> ergäbe ebenfalls 10 Stück, würde aber die offene Position verschlucken. Prüfe deshalb auch, ob beide Positionen im Bericht stehen.</p>
+  </details>
+  <p><a class="action-link" href="#kursabschnitt-verknuepfung">So prüfst du Mehrfachtreffer im Kurs mit dbt</a></p>
+</section>
+
         <section id="lernziele"><h2>Was du aus dem Kurs mitnimmst</h2><p>Drei Bestellungen über 20, 30 und 50 Euro ergeben 100 Euro. Nach der Verknüpfung mit der Pakettabelle meldet der Bericht plötzlich 130 Euro. Die Rechnung lässt sich an vier Zeilen aufklären.</p>
 <p>Im Kurs untersuchst du in einer fiktiven Werkstatt, wie Auftragspositionen und Lieferungen zusammengehören. Für jede Kennzahl hältst du eine unabhängige Vergleichsrechnung fest. In dbt machst du daraus Tests, die beim nächsten Modelllauf wieder nutzbar sind.</p><ul class="goals"><li>Lege fest, wofür eine Zeile im Modell steht. Finde beim Verknüpfen von Tabellen mehrfach gezählte Beträge.</li><li>Vergleiche ein schrittweise aktualisiertes Modell mit einem vollständigen Neuaufbau.</li><li>Prüfe einzelne Zuordnungen auch dann, wenn die Gesamtsumme stimmt.</li></ul></section>
         <section id="voraussetzungen"><h2>Was du brauchst</h2><ul class="goals"><li>Das lokale Projekt nutzt Python 3.13, dbt Core und DuckDB. Die acht eingebauten SQL-Übungen laufen in SQLite. Du brauchst kein Cloudkonto.</li><li>Du solltest SELECT, JOIN und GROUP BY lesen und schreiben können.</li></ul></section>

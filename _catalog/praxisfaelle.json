@@ -4,7 +4,7 @@
     "title": "Zwei Excel-Listen abgleichen und führende Nullen erhalten",
     "short": "Zwei Excel-Listen mit uneinheitlichen IDs abgleichen",
     "description": "Lerne, wie du 0042 und 42 in Excel getrennt hältst. Kostenlose Excel-Datei mit fünf Prüffällen, Musterlösung und Beispielen für XVERWEIS und Power Query.",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "answer": "Importiere Artikelnummern in beiden Listen als Text. Prüfe doppelte Schlüssel vor dem Abgleich und halte Mehrfachtreffer sowie fehlende Artikel getrennt fest.",
     "task": "Eine Werkstatt vergleicht ihren Bestand mit einer Lieferung. Im Bestand gibt es Artikel 0042 und 42. Beide sind laut Stammdaten verschieden. Erstelle eine Liste mit gleichen Mengen, Abweichungen und Fällen, die du zuerst klären musst.",
     "topic": "daten",
@@ -222,7 +222,7 @@
       "summary": "Prüfe sechs Belege und rechne nach, welche Beträge in den Novemberbericht gehören.",
       "outcome": "Aus CSV-Daten einen Monatsbericht erstellen"
     },
-    "updated": "2026-12-13"
+    "updated": "2026-12-16"
   },
   {
     "slug": "ki-antworten-mit-fundstellen-pruefen",
@@ -324,7 +324,7 @@
       "summary": "Klär mit drei fiktiven Quellen, welcher Termin und welcher Raum bestätigt sind.",
       "outcome": "Mit ChatGPT ein Belegregister anlegen"
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-16"
   },
   {
     "slug": "ki-generierten-python-csv-import-pruefen",
@@ -428,7 +428,7 @@
       "summary": "Teste einen Import an vier Sollwerten, darunter einer echten Null und einem fehlenden Wert.",
       "outcome": "Mit Codex einen Python-Prüfer bis zum Release bauen"
     },
-    "updated": "2026-12-13"
+    "updated": "2026-12-16"
   },
   {
     "slug": "ki-einsatz-freigabe-pruefen",
@@ -602,7 +602,7 @@
       "summary": "Berechne den Preis für 100 Stück mit Fracht und Skonto und prüfe die bestätigte Ankunft.",
       "outcome": "Mit ChatGPT eine Angebotsmatrix erstellen"
     },
-    "updated": "2026-12-13"
+    "updated": "2026-12-16"
   },
   {
     "slug": "pdf-monatsbericht-anhand-csv-pruefen",
@@ -696,6 +696,6 @@
       "summary": "Vergleiche fünf CSV-Zeilen mit dem PDF und prüfe den Einfluss von Gutschrift und Dublette.",
       "outcome": "Mit Codex einen A4-Bericht bauen und abnehmen"
     },
-    "updated": "2026-12-13"
+    "updated": "2026-12-16"
   }
 ]
