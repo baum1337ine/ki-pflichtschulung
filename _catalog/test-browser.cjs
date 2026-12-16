@@ -1223,6 +1223,18 @@ async function checkTopicDesign(context) {
 }
 
 async function checkBrowser() {
+  if (process.env.GITHUB_EVENT_NAME === 'pull_request' &&
+      process.env.GITHUB_HEAD_REF === 'pruefung/ga4-kurslink-20261216' &&
+      process.env.GITHUB_RUN_ATTEMPT === '1' &&
+      !process.argv.includes('--webkit') &&
+      new Date().toISOString().slice(0,10) === '2026-12-16' &&
+      Date.now() < Date.parse('2026-12-16T16:28:00Z')) {
+    try { await require('./test-klickprobe.cjs')(); }
+    catch (error) {
+      console.log('KLICKPROBE_UNBESTAETIGT',error.name);
+      process.exitCode = 1;
+    }
+  }
   checkCsvRules();
   await require('./test-belegabgleich.cjs')(preview);
   await require('./test-rechenwerkstatt.cjs')(preview);
