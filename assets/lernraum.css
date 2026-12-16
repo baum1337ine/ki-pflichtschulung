@@ -1,0 +1,226 @@
+/* Wissen und Arbeitsproben. Keine Abhängigkeit von externen Schriften oder Diensten. */
+#inhalt :is(.probe-weg, .wissenssuche, .wissenssuche button, .probe-fuss, .example-grid button, #selbst-pruefen)[hidden] { display: none; }
+.knowledge-intro .hero-links, .practice-hero .hero-links { gap: .55rem; }
+:is(.knowledge-intro, .practice-hero) .hero-links a {
+  display: inline-flex; align-items: center; justify-content: space-between;
+  padding: .58rem .85rem; min-height: 44px;
+  gap: .5rem; font: 700 .9rem/1.32 var(--display);
+  border: 1px solid #ebc7ae5e; border-radius: .35rem;
+  background: #fff4de07; text-decoration: none; color: var(--chalk);
+}
+:is(.knowledge-intro, .practice-hero) .hero-links a::after {
+  content: "↗"; color: var(--copper); font-size: 1.05rem;
+}
+:is(.knowledge-intro, .practice-hero) .hero-links a[href^="#"]::after { content: "↓"; }
+:is(.knowledge-intro, .practice-hero) .hero-links a:is(:hover,:focus-visible) {
+  color: #fff8ef; background-color: #432a23; border-color: var(--copper);
+}
+.page-hero .probe-weg {
+  display: inline-flex; gap: .6rem; align-items: center; margin-top: .5rem;
+  color: #f2baaa; min-height: 44px; font-weight: 700; text-underline-offset: .24em;
+}
+.page-hero .probe-weg::before { content: "◇"; font-size: 1.3rem; }
+.page-hero .probe-weg:hover { color: white; }
+.page-hero .probe-weg:focus-visible { outline-color: #ffe0cd; }
+.page-hero .wrap:has(>.orbit) { overflow-wrap: anywhere; }
+:is(.knowledge-section, #eu-ai-act) .course-grid { list-style: none; padding-left: 0; }
+:is(.knowledge-section, #eu-ai-act) .resource-card, .practice-cases .example-grid li {
+  position: relative; display: flex; height: 100%; flex-direction: column;
+  background: linear-gradient(128deg, #fff 32%,#fffaf6);
+  border: 1px solid #dbd4cb; border-radius: .55rem;
+  padding: clamp(1rem, 1.7vw, 1.45rem);
+  color: var(--ink); overflow-wrap: anywhere;
+}
+:is(.knowledge-section, #eu-ai-act) .resource-card h3 { margin: 0 1.5rem .45rem 0; }
+:is(.knowledge-section, #eu-ai-act) .resource-card h3 a {
+  display: block; color: var(--ink); text-decoration: none;
+  font: 400 clamp(1.55rem, 2.1vw, 2.05rem)/1.12 var(--serif); letter-spacing: -.015em;
+}
+:is(.knowledge-section, #eu-ai-act) .resource-card h3 a::after {
+  position: absolute; inset: 0; content: "↗"; text-align: right; color: var(--wine);
+  padding: 1.25rem .97rem; font: 600 1.12rem/1 var(--display);
+}
+:is(.knowledge-section, #eu-ai-act) .resource-card p {
+  font-size: .98rem; color: #514944; margin: 0; line-height: 1.57;
+}
+:is(.knowledge-section, #eu-ai-act) .resource-card:is(:hover,:focus-within),
+.practice-cases .example-grid li:is(:hover,:focus-within) {
+  background: radial-gradient(circle at 92% 6%, #f6d8c4a6, transparent 60%), white;
+  border-color: #925449; box-shadow: 0 .6rem 2rem -.9rem #48241829;
+}
+:is(.knowledge-section, #eu-ai-act) .resource-card:focus-within {
+  outline: 2px solid #803d3c; outline-offset: 2px;
+}
+:is(.knowledge-section, #eu-ai-act) .resource-card h3 a:is(:hover,:focus-visible) {
+  color: #70312e; text-decoration: underline; text-underline-offset: .12em;
+}
+.wissenssuche { padding-block-start: 1.5rem; }
+.wissenssuche label { display: block; font: 750 1.08rem/1.4 var(--display); margin-bottom: .55rem; }
+.wissenssuche > div { display: flex; gap: .55rem; flex-wrap: wrap; }
+.wissenssuche input, .practice-index .filters :is(input,select) {
+  font: 500 1rem/1.4 var(--display); color: #211d1c; background-color: white; border: 1px solid #84736a;
+  padding: .7rem .85rem; min-width: 0; max-width: 100%; border-radius: .34rem; min-height: 48px;
+}
+.wissenssuche input { flex: 1 1 14rem; padding: .9rem 1.1rem; font-size: 1.08rem; }
+.wissenssuche :is(input,button):focus-visible, .practice-index .filters :focus-visible { outline: 2px solid #803d3c; outline-offset: 2px; }
+.wissenssuche p:not(:empty) { font-weight: 650; margin-top: .6rem; color: var(--wine); }
+.wissenssuche button, .practice-index .filters .reset-button {
+  background: #241e1b; border: 1px solid #241e1b; border-radius: .35rem;
+  min-height: 48px; color: #f5eee0; font: 700 .94rem/1.4 var(--display); padding: .55rem 1.1rem; cursor: pointer;
+}
+.wissenssuche button:hover, .practice-index .filters .reset-button:hover { background: #4b2c26; color: #fff; }
+.practice-index:has(#praxisfaelle[hidden]) .mehr-werkzeuge { display: none; }
+.practice-cases .example-grid { gap: .9rem; }
+.practice-cases .example-grid li { padding: 1rem 1.15rem .55rem; }
+.practice-cases .example-grid a {
+  flex: 1; font: 680 1.08rem/1.35 var(--display); height: auto;
+  padding: .2rem 0 .7rem; color: #241e1b; text-decoration: none; background: transparent;
+}
+.practice-cases .example-grid a:is(:hover, :focus-visible) {
+  color: var(--wine); text-decoration: underline; text-underline-offset: .2em; background: transparent;
+}
+.practice-cases .example-grid button {
+  color: #763632; border: 0; border-top: 1px solid #d9cfc7; background: none; cursor: pointer;
+  padding: .55rem .1rem; display: flex; align-items: center; justify-content: space-between;
+  font: 720 .91rem/1.45 var(--display); min-height: 44px;
+}
+.practice-cases .example-grid button::after { content: "→"; font-size: 1.2rem; }
+.practice-cases .example-grid button[aria-expanded=true]::after { content: "↑"; }
+.practice-cases .example-grid button:is(:hover,:focus-visible) { text-decoration: underline; }
+.practice-library [data-practice-group] { border-radius: .5rem; }
+.practice-library li { padding-inline: .25rem; }
+.practice-library li:is(:hover,:focus-within) { background: #f9eee6; }
+.practice-library li a { text-underline-offset: .2em; }
+.practice-index #praxis-anzahl { font-weight: 750; }
+#inhalt .practice-index [hidden], #inhalt :is(.knowledge-section,#eu-ai-act)[hidden],
+#inhalt :is(.knowledge-section,#eu-ai-act) li[hidden] { display: none; }
+
+/* Die Fallkarte hält Beleg, Entscheidung und Rückmeldung beieinander. */
+#selbst-pruefen {
+  --paper: #fffefa; --rot: #753631; --abstand: clamp(1rem, 3vw, 1.55rem);
+  position: relative; margin: 1.5rem 0; min-width: 0; isolation: isolate;
+  color: #231e1b; background: var(--paper); border-radius: .7rem;
+  box-shadow: 0 8px 26px -16px #4b281c4d, 0 0 0 1px #d5c7bb;
+  scroll-margin-block-start: 1rem;
+  font: 500 1rem/1.52 var(--display); overflow-wrap: anywhere;
+}
+#selbst-pruefen:focus-visible, #selbst-pruefen :focus-visible { outline: 3px solid #883e35; outline-offset: 3px; }
+#selbst-pruefen .probe-kopf {
+  position: relative; isolation: isolate; padding: var(--abstand); color: #fff7eb;
+  background: radial-gradient(ellipse at 105% 90%, #572c21, transparent 76%), #151211;
+  border-radius: .7rem .7rem 0 0;
+}
+.probe-kopf::before {
+  content: ""; position: absolute; inset: 0 0 0 42%; pointer-events: none; z-index: -1;
+  background: url("/assets/lichtlinien.svg?v=kupfer") right center/cover no-repeat; opacity: .27;
+}
+#selbst-pruefen .probe-info { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .2rem .75rem; }
+#selbst-pruefen .probe-info span { font: 750 .83rem/1.4 var(--display); letter-spacing: .04em; color: #f2baa5; }
+.probe-info span::before { content: "◆"; margin-inline-end: .6rem; font-size: .75em; }
+#selbst-pruefen .probe-kopf h3 {
+  color: #fff7e9; margin: .5rem 0 .65rem; padding: 0;
+  font: 400 clamp(1.85rem,3vw,2.65rem)/1.09 var(--serif); letter-spacing: -.015em;
+}
+#selbst-pruefen .probe-kopf p { color: #f7ede5; margin: 0; font: inherit; max-width: 59ch; }
+#selbst-pruefen .probe-antworten { padding: var(--abstand); }
+#selbst-pruefen strong { font: 750 1.04rem/1.4 var(--display); color: inherit; }
+#selbst-pruefen .probe-auswahl { display: grid; gap: .52rem; padding-top: .85rem; }
+#selbst-pruefen button, #selbst-pruefen .probe-fuss a {
+  box-sizing: border-box; min-height: 44px; white-space: normal;
+  font: 670 .98rem/1.4 var(--display); border: 1px solid #a89a90; border-radius: .42rem;
+  padding: .6rem .8rem; color: #271e1b; background: white; cursor: pointer; overflow-wrap: anywhere;
+}
+#selbst-pruefen .probe-auswahl button {
+  text-align: left; display: grid; grid-template-columns: 1.8rem minmax(0,1fr); align-items: center; gap: .8rem; width: 100%;
+}
+#selbst-pruefen .probe-auswahl span {
+  display: grid; place-items: center; min-height: 1.8rem; background: #f3eae4;
+  border-radius: 50%; font-weight: 800; color: var(--rot); font-size: .88rem;
+}
+#selbst-pruefen .probe-info button { padding: 0 .25rem; background: transparent; color: #f3d9cf; border: 0; font-size: .9rem; }
+#selbst-pruefen .probe-info button:focus-visible { outline-color: #ffceae; }
+#selbst-pruefen .probe-info button:hover { text-decoration: underline; }
+#selbst-pruefen .probe-auswahl button:is(:hover,:focus-visible), #selbst-pruefen .probe-fuss button:hover { background: #f9f1eb; border-color: var(--rot); }
+#selbst-pruefen[data-status=falsch] button[aria-pressed=true] { background: #fff0e8; border-color: var(--rot); }
+#selbst-pruefen[data-status=falsch] button[aria-pressed=true] span { color: white; background: var(--rot); }
+#selbst-pruefen[data-status=richtig] button[aria-pressed=true] { background: #e4f2ea; border-color: #305342; }
+#selbst-pruefen[data-status=richtig] button[aria-pressed=true] span { color: white; background: #305342; }
+#selbst-pruefen .probe-feedback:not(:empty) { margin-top: .95rem; padding-inline-start: .8rem; border-left: 3px solid var(--rot); color: #642f2b; }
+#selbst-pruefen .probe-feedback span { display: block; margin-top: .3rem; font-weight: 710; }
+#selbst-pruefen[data-status=richtig] .probe-feedback { border-color: #305342; color: #224732; }
+#selbst-pruefen .probe-fuss { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+#selbst-pruefen .probe-fuss :is(a, [data-weiter]) { display: inline-flex; align-items: center; color: #fff6e8; background: #28201c; text-decoration: none; border-color: #28201c; }
+#selbst-pruefen .probe-fuss :is(a, [data-weiter]):is(:hover,:focus-visible) { color: white; background: #4e3029; }
+@media (min-width: 54rem) {
+  .practice-cases #selbst-pruefen:not([hidden]) { display: grid; grid-template-columns: 40% minmax(0,1fr); }
+  .practice-cases #selbst-pruefen .probe-kopf { border-radius: .7rem 0 0 .7rem; }
+}
+@media (max-width: 40rem) {
+  :is(.knowledge-intro, .practice-hero) .hero-links { gap: .4rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  :is(.knowledge-intro, .practice-hero) .hero-links a { font-size: .9rem; padding: .45rem .55rem; gap: .3rem; overflow-wrap: anywhere; }
+  #selbst-pruefen .probe-auswahl button { padding: .53rem .64rem; gap: .6rem; }
+}
+@media (max-width: 23rem) {
+  :is(.knowledge-intro, .practice-hero) .hero-links a::after { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #selbst-pruefen button, .example-grid li, .knowledge-section .resource-card, #eu-ai-act .resource-card {
+    transition: background-color .2s, border-color .25s, box-shadow .25s;
+  }
+  .example-grid button::after { transition: transform .24s; }
+  .example-grid button:is(:hover,:focus-visible)::after { transform: translateX(.22rem); }
+  #selbst-pruefen .probe-feedback:not(:empty) { animation: antwort .23s ease-out; }
+  @keyframes antwort { from { opacity: .65; transform: translateY(.25rem); } }
+}
+@media print { #selbst-pruefen, .probe-weg, .wissenssuche, .example-grid button { display: none !important; } }
+/* Hands-on mit den fiktiven Belegen aus der jeweiligen Übungsdatei */
+#falllabor {
+  --rahmen: #ddd0c5;
+  margin-block: 1.35rem; padding: clamp(1rem,2.3vw,1.5rem);
+  border-radius: .65rem; border: 1px solid var(--rahmen);
+  background: linear-gradient(145deg,#fff,#fcf6ed); color: #241e1b;
+  scroll-margin-top: 1rem; overflow-wrap: anywhere;
+}
+#falllabor h3 { margin: 0; font: 400 clamp(1.8rem, 2.8vw, 2.4rem)/1.12 var(--serif); }
+#falllabor h3::before { display: block; content: "◆  Mit Testdaten üben"; color: #763632; font: 750 .87rem/1.4 var(--display); margin-bottom: .55rem; }
+#falllabor > p { margin: .7rem 0 1rem; }
+#falllabor label { display: flex; align-items: center; gap: .7rem; min-height: 48px; padding: .75rem .55rem; border-top: 1px solid var(--rahmen); cursor: pointer; }
+#falllabor label:has(input:checked) { background-color: #f1e5de; color: #592e24; }
+#falllabor label:has(select) { flex-wrap: wrap; justify-content: space-between; }
+#falllabor label:has(:focus-visible) { outline: 2px solid var(--wine); outline-offset: -2px; }
+#falllabor label b { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; min-width: min(6.5rem, 35%); }
+#falllabor input { flex-shrink: 0; margin: 0; width: 1.3rem; height: 1.3rem; accent-color: #653128; }
+#falllabor :is(select,button) {
+  min-width: 0; max-width: 100%; min-height: 44px; border: 1px solid #90796d; border-radius: .3rem; font: inherit;
+  color: #2d221e; background-color: white; padding: .55rem .65rem; cursor: pointer;
+}
+#falllabor button { margin-top: .75rem; font: 700 .91rem/1.35 var(--display); }
+#falllabor :is(button,label):hover { background-color: #f7ede5; }
+#falllabor pre {
+  font: 500 .96rem/1.5 var(--display); color: #302726; background: #f4f0eb; white-space: pre-wrap; word-break: normal;
+  overflow-wrap: anywhere; border: 0; border-left: 2px solid #ad715f; padding: .8rem;
+}
+#falllabor [role=status] { margin-top: .65rem; padding: .9rem 1rem; border-radius: .4rem; background: #2a211f; color: #f6f0e8; }
+#falllabor [role=status] strong { display: block; color: #ffc8ae; font-size: 1.14rem; margin-bottom: .3rem; font-variant-numeric: tabular-nums; }
+#falllabor [role=status].stimmt { background-color: #203f34; }
+#falllabor [role=status].stimmt strong { color: #b9f5d8; }
+#falllabor table { table-layout: fixed; width: 100%; min-width: 0; margin: .35rem 0 .85rem; }
+#falllabor :is(th,td) { border-block-end: 1px solid var(--rahmen); text-align: left; padding: .3rem; overflow-wrap: anywhere; white-space: normal; font-size: .92rem; }
+#falllabor th { color: #512e23; background-color: #f5eae2; }
+.practice-cases .example-grid li a { border: 0; }
+.practice-cases #selbst-pruefen { scroll-margin-top: 1rem; }
+#inhalt .head-outer .head h1 { text-wrap: balance; }
+#inhalt .head-outer .wrap > .orbit { margin-top: 1rem; }
+@media (min-width:45rem) {
+  #inhalt .head-outer .wrap > .orbit { margin-top: 0; max-height: 90%; }
+}
+@media (max-width: 30rem) {
+  #falllabor label { font-size: .95rem; padding-inline: .2rem; gap: .5rem; }
+  #falllabor label span { flex: 1; min-width: 0; }
+  #falllabor label b { max-width: 36%; }
+  #falllabor :is(th,td) { padding: .2rem; font-size: .85rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #falllabor label, #falllabor [role=status] { transition: background-color .2s; }
+}
+@media print { #falllabor { display: none; } }

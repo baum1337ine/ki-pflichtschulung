@@ -1,0 +1,51 @@
+.schrittplan {
+  margin-block: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  overflow-wrap: anywhere;
+  background: #fffefa;
+  color: #241e1b;
+}
+.schrittplan .plan-stand {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: .65rem 1rem; padding: .9rem 1rem;
+  font-size: .9rem; font-weight: 750;
+  background: #241e1b; color: #fff6ea; border-radius: .55rem .55rem 0 0;
+}
+.schrittplan progress {
+  flex: 1 1 4rem; min-width: 2rem; width: 6rem; height: .35rem;
+  appearance: none; border: none; border-radius: 1rem; overflow: hidden;
+  background: #68544a; accent-color: #f1b49e;
+}
+.schrittplan progress::-webkit-progress-bar { background: #68544a; }
+.schrittplan progress::-webkit-progress-value { background: #f1b49e; }
+.schrittplan progress::-moz-progress-bar { background: #f1b49e; }
+.schrittplan.plan-voll .plan-stand { background: #264338; }
+.exercise .schrittplan ol.goals { padding: 0; margin: 0; list-style: none; }
+.exercise .schrittplan .goals li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.exercise .schrittplan .goals li::before { display: none; }
+.schrittplan label {
+  display: grid; grid-template-columns: 1.25rem minmax(0,1fr);
+  gap: .75rem; align-items: start; cursor: pointer;
+  padding: .85rem 1rem; min-height: 44px; line-height: 1.5;
+}
+.schrittplan label:has(:checked) { background: #edf4ed; color: #214237; }
+.schrittplan label:has(:focus-visible) { outline: 2px solid #803d3c; outline-offset: -3px; }
+.schrittplan input { margin: .14rem 0 0; width: 1.2rem; height: 1.2rem; accent-color: #315541; }
+.exercise .schrittplan details { margin: 0; padding: .45rem 1rem; border: 0; }
+.exercise .schrittplan summary { color: #713432; min-height: 44px; padding-block: .58rem; }
+.schrittplan small { display: block; color: #554b46; }
+.schrittplan textarea {
+  margin-block: .75rem; width: 100%; padding: .8rem; resize: vertical; font: inherit;
+  line-height: 1.5; display: block; border: 1px solid #88766e; border-radius: .35rem;
+  color: #241e1b; background: white;
+}
+.schrittplan details div { display: flex; flex-wrap: wrap; gap: .55rem; padding-bottom: .5rem; }
+.schrittplan button { background: #fff; border: 1px solid #988276; color: #312521; padding: .45rem .75rem; font: 700 .87rem/1.35 var(--display); min-height: 44px; border-radius: .3rem; cursor: pointer; }
+.schrittplan button:enabled:hover, .schrittplan label:hover { background-color: #f4ebe6; }
+.schrittplan button:disabled { color: #61554f; background: #eeeae4; cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .schrittplan progress::-webkit-progress-value { transition: width .26s; }
+  .schrittplan label { transition: background-color .2s; }
+}
+@media print { .schrittplan .plan-stand, .schrittplan details { display: none; } }

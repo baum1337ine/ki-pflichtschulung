@@ -11,7 +11,7 @@
     "course": "mit-chatgpt-zwei-datenlisten-abgleichen",
     "guide": "/artikel/datenlisten-mit-chatgpt-abgleichen/",
     "learning": "daten-pruefen",
-    "related": "Wenn du bald selbst eine Lieferung mit dem Bestand abgleichen musst, übst du im Kurs den ganzen Ablauf mit ChatGPT. Am Ende hältst du Mengenabweichungen, Dubletten und Rückfragen in einem Prüfprotokoll fest, das jemand anders anhand der Originalzeilen nachvollziehen kann.",
+    "related": "Im Kurs vergleichst du die Listen mit ChatGPT. Dein Prüfprotokoll zeigt für jede Abweichung und Dublette die Originalzeilen und offene Rückfragen.",
     "quickCheck": {
       "title": "Sind 0042 und 42 derselbe Artikel?",
       "prompt": "Die Liste enthält beide Kennungen. Beim Import mit Zahlenerkennung erscheinen beide als 42. Wie gehst du beim Abgleich vor?",
@@ -101,7 +101,7 @@
     "mistake": "Wird 0042 in eine Zahl umgewandelt, teilen sich zwei verschiedene Artikel denselben Schlüssel. Ziehe in einer Kopie die führenden Nullen ab und beobachte den Mehrfachtreffer für 42. Die Originaldaten bleiben der Referenzstand.",
     "limit": "Hier sind führende Nullen Bestandteil der Artikelnummer. Andere Stammdaten können eine andere Regel verwenden. Führe mehrere Zeilen erst zusammen, wenn ihre Bedeutung geklärt ist.",
     "protocol": {
-      "method": "Vergleiche die drei Verfahren mit denselben neun Zeilen. Behandle Artikelnummern als Text, zähle Vorkommen pro Liste und berechne die Differenz nur bei zwei eindeutigen Treffern. Du kannst dieselbe Prüfung zusätzlich mit einem KI-Werkzeug wiederholen.",
+      "method": "Nutze dieselben neun Zeilen für alle drei Verfahren. Lies die Artikelnummern als Text, zähle Treffer und bilde Differenzen nur bei eindeutigen Paaren.",
       "checks": [
         "0042 bleibt eigenständig und hat in beiden Listen die Menge 8.",
         "42 hat in der Lieferung die Menge 4 und im Bestand die Menge 3. Die Differenz beträgt +1.",
@@ -109,7 +109,7 @@
         "9B erscheint ausschließlich im Bestand.",
         "11C erscheint ausschließlich in der Lieferung."
       ],
-      "score": "Vergib einen Punkt pro vollständig richtigem Prüffall. Die Referenz ergibt 5 von 5 Punkten. Halte Dateiversion, Importregel und gegebenenfalls Modellvariante und Datum fest. Die Punktzahl beschreibt dieses Beispiel."
+      "score": "Ein Punkt pro richtigem Fall. Die Referenz ergibt 5 von 5 Punkten. Notiere Datum, Dateiversion, Importregel und gegebenenfalls das KI-Modell."
     },
     "references": [
       [

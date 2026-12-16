@@ -1327,6 +1327,7 @@ async function checkBrowser() {
     await checkMobileTextZoom(context);
     await checkHomeNavigation(context);
     await checkLearningNavigation(context);
+    await require("./test-arbeitsproben.cjs")(context, origin);
     await require("./test-ki-check.cjs")(context, origin);
     await require("./test-ansicht.cjs")(context, origin);
     await require("./test-navigation.cjs")(context, origin);
