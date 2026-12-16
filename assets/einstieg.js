@@ -116,10 +116,18 @@
   const choices = mini.querySelectorAll('[data-import-choice]');
   const ids = [...document.querySelectorAll('.sample-sheet tbody tr')].map(row => row.querySelector('code').textContent);
   if (ids.length !== 2 || ids[0] === ids[1] || Number(ids[0]) !== Number(ids[1])) return;
+  const sheet = mini.closest('.sample-sheet');
+  const cells = [...sheet.querySelectorAll('td:last-child code')];
+  const caption = sheet.querySelector('caption');
   mini.hidden = false;
   for (const button of choices) button.addEventListener('click', () => {
     for (const other of choices) other.setAttribute('aria-pressed', String(button === other));
     const correct = button.dataset.importChoice === 'text';
+    sheet.dataset.format = button.dataset.importChoice;
+    cells.forEach((cell, i) => {
+      cell.textContent = correct ? ids[i] : String(Number(ids[i]));
+    });
+    caption.textContent = 'Artikelnummern vor und nach dem Import als ' + (correct ? 'Text' : 'Zahl');
     feedback.dataset.correct = String(correct);
     feedback.textContent = correct
       ? 'Genau. Als Text bleiben ' + ids[0] + ' und ' + ids[1] + ' zwei verschiedene Artikelnummern. Teste das jetzt mit der ganzen Lieferung.'

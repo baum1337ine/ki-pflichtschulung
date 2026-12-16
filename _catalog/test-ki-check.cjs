@@ -27,6 +27,15 @@ module.exports = async function checkQuestions(context, origin) {
   try {
     await page.emulateMedia({reducedMotion: 'reduce'});
     await page.goto(origin + '/#ki-check');
+    const options = card.locator('.fall-wahl button');
+    await options.first().press('ArrowDown');
+    assert.equal(await indicator.innerText(), '2 / 3');
+    assert.equal(await options.nth(1).getAttribute('aria-pressed'), 'true');
+    assert.ok(await options.nth(1).evaluate(el => el === document.activeElement));
+    await options.nth(1).press('End');
+    assert.equal(await indicator.innerText(), '3 / 3');
+    await options.last().press('Home');
+    assert.equal(await indicator.innerText(), '1 / 3');
     await card.getByRole('button', {name: 'Vorherige Aufgabe'}).press('Enter');
     assert.equal(await indicator.innerText(), '3 / 3');
     await card.getByRole('button', {name: 'Nächste Aufgabe'}).press('Enter');
@@ -44,6 +53,8 @@ module.exports = async function checkQuestions(context, origin) {
       for (const [i, [anchor, choice, text]] of cases.entries()) {
         assert.equal(await indicator.innerText(), (i + 1) + ' / 3');
         assert.equal(await card.locator('.fall:visible').count(), 1);
+        assert.equal(await card.locator('.fall-wahl [aria-pressed=true]').count(), 1);
+        assert.equal(await options.nth(i).getAttribute('aria-pressed'), 'true');
         await checkFit('Aufgabe ' + anchor, width);
         await card.locator('[data-wahl="' + (correct ? choice : 1 - choice) + '"]').press('Enter');
         assert.equal(await feedback.getAttribute('data-correct'), String(correct));
@@ -57,6 +68,9 @@ module.exports = async function checkQuestions(context, origin) {
       }
     }
     assert.equal(await indicator.innerText(), '1 / 3');
+    await options.last().click();
+    assert.match(await card.locator('.fall:visible h3').innerText(), /Schulung/);
+    await options.first().click();
     await card.locator('[data-wahl="0"]').click();
     await feedback.locator('a').click();
     await page.locator('#menge').waitFor({state: 'attached'});

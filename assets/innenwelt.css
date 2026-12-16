@@ -291,3 +291,53 @@
     .compare-page .comparison tbody tr { grid-row: span 10; grid-template-rows: subgrid; }
   }
 }
+
+/* Der Lichtreflex sitzt auf dem Bildlink, nicht auf den anderen Kartenzielen. */
+#kursnavigation a::before { border-radius: 1px; transform: rotate(45deg); }
+.course-hero .course-cover:focus-visible { border-color: var(--copper); }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  #kursnavigation a::before {
+    transform: rotate(45deg) scale(.25);
+    transition: transform .32s cubic-bezier(.18,.75,.24,1), opacity .2s;
+  }
+  #kursnavigation [aria-current]::before { transform: rotate(45deg) scale(1); }
+  .course-map .map-toggle::after { transition: transform .24s ease; }
+  .course-hero .course-cover { position: relative; transition: border-color .25s; }
+  .course-hero .course-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 16/9;
+    pointer-events: none;
+  }
+  @media (max-width: 760px) {
+    .course-hero .course-cover::before { width: 35%; top: 50%; transform: translateY(-50%); }
+  }
+  .course-hero .course-cover span::before { transition: transform .28s, box-shadow .4s; }
+  .course-hero .course-cover span::after, #kursliste [data-catalog-practice]::after {
+    transition: transform .3s cubic-bezier(.18,.75,.24,1);
+  }
+  #kursliste [data-catalog-practice] { transition: background-color .24s; }
+  #kursliste h2 a { transition: color .2s; }
+  @media (hover: hover) {
+    .course-hero .course-cover:is(:hover, :focus-visible)::before,
+    #kursliste h2 a:is(:hover, :focus-visible)::before {
+      background: linear-gradient(112deg, transparent 38%, #fff0da19 45%, #fff6ed42 49%,
+        #ffcea422 53%, transparent 62%) 100% 50% / 290% 100% no-repeat;
+      animation: kursreflex .78s cubic-bezier(.2,.55,.32,1) both;
+    }
+    .course-hero .course-cover[href="#vorschau"]:is(:hover, :focus-visible) span::before {
+      transform: scale(1.09);
+      box-shadow: 0 0 0 .22rem #e5b0a121, 0 0 1.2rem #e5b0a14d;
+    }
+    .course-hero .course-cover:is(:hover, :focus-visible) span::after { transform: translateY(.17rem); }
+    #kursliste [data-catalog-practice]:is(:hover, :focus-visible)::after { transform: translateX(.22rem); }
+  }
+  @keyframes kursreflex {
+    from { background-position: 100% 50%; }
+    to { background-position: 0% 50%; }
+  }
+}
+@media (hover: none) {
+  .course-hero .course-cover:active, #kursliste [data-catalog-practice]:active { background-color: #49302a; color: var(--chalk); }
+}
