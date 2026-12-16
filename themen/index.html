@@ -23,9 +23,12 @@
   <link rel="stylesheet" href="/assets/navigation.css?v=f0cb674f2f">
   <link rel="stylesheet" href="/assets/themen.css?v=463302f22f">
   <link rel="stylesheet" href="/assets/lesebereich.css?v=9f94389521">
+  <link rel="stylesheet" href="/assets/lernlicht.css?v=95f5c364ad">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ki-pflichtschulung.online/themen/","url":"https://ki-pflichtschulung.online/themen/","name":"KI-Kurse nach Thema und Beruf","description":"Vergleiche Lernwege zu ChatGPT, NotebookLM, Codex, KI-Kompetenz, Datenanalyse und KI im Arbeitsalltag.","inLanguage":"de","isPartOf":{"@id":"https://ki-pflichtschulung.online/#website"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://ki-pflichtschulung.online/themen/chatgpt-und-notebooklm/","name":"ChatGPT & Gemini Notebook"},{"@type":"ListItem","position":2,"url":"https://ki-pflichtschulung.online/themen/codex-und-python/","name":"Codex & Programmieren"},{"@type":"ListItem","position":3,"url":"https://ki-pflichtschulung.online/themen/ki-kompetenz-und-sicherheit/","name":"KI-Kompetenz & Sicherheit"},{"@type":"ListItem","position":4,"url":"https://ki-pflichtschulung.online/themen/datenanalyse-mit-ki/","name":"Daten & Berichte"},{"@type":"ListItem","position":5,"url":"https://ki-pflichtschulung.online/themen/ki-im-arbeitsalltag/","name":"KI im Arbeitsalltag"},{"@type":"ListItem","position":6,"url":"https://ki-pflichtschulung.online/themen/ki-in-der-buchhaltung/","name":"Buchhaltung"},{"@type":"ListItem","position":7,"url":"https://ki-pflichtschulung.online/themen/ki-im-einkauf/","name":"Einkauf"},{"@type":"ListItem","position":8,"url":"https://ki-pflichtschulung.online/themen/ki-im-personal/","name":"Personal"},{"@type":"ListItem","position":9,"url":"https://ki-pflichtschulung.online/themen/ki-im-controlling/","name":"Controlling"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ki-pflichtschulung.online/"},{"@type":"ListItem","position":2,"name":"Themen","item":"https://ki-pflichtschulung.online/themen/"}]}]}</script>
   <link rel="stylesheet" href="/assets/analytics.css?v=81e0cd6486">
   <script src="/assets/analytics.js?v=05b28721af" data-measurement-id="G-8NJ1G3HX2R" defer></script>
+  <script src="/assets/lernfigur.js?v=30fe932de1" defer></script>
+  <script src="/assets/lernlicht.js?v=810f2c03c6" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -38,32 +41,37 @@
   </header>
   <main id="inhalt">
     <section class="page-hero topic-heading"><div class="wrap">
-      <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><span aria-current="page">Themen</span></li></ol></nav><h1>KI-Kurse nach Thema und Beruf</h1>
+      <nav class="crumbs" aria-label="Seitenpfad"><ol><li><a href="/">Startseite</a></li><li><span aria-current="page">Themen</span></li></ol></nav><span class="orbit" aria-hidden="true"><canvas class="lernfigur" data-figur="themen"></canvas></span><h1>KI-Kurse nach Thema und Beruf</h1>
       <p>Finde einen Lernweg oder übe an einer Aufgabe aus deinem Arbeitsbereich.</p>
+      <nav class="topic-jumps" aria-label="Einstieg wählen">
+        <a href="#themen" data-motiv="themen">Themen</a>
+        <a href="#arbeitsbereiche" data-motiv="teams">Berufe</a>
+        <a href="#werkzeuge" data-motiv="entwicklung">Werkzeuge</a>
+      </nav>
     </div></section>
-    <section class="wrap section topic-directory"><h2>Wähle das passende Thema</h2>
+    <section class="wrap section topic-directory" id="themen"><h2>Wähle das passende Thema</h2>
       <ul class="theme-grid"><li class="theme-card"><a href="/themen/chatgpt-und-notebooklm/">
-          <span class="topic-label theme-icon chatgpt" aria-hidden="true"></span>
+          <span class="topic-label theme-icon chatgpt" aria-hidden="true" data-motiv="chatgpt"></span>
           <h3>ChatGPT &amp; Gemini Notebook</h3>
           <p>Mit ChatGPT loslegen, eigene Projekte aufsetzen und Quellen prüfen.</p>
           <span class="theme-count">16 Kurse</span>
         </a></li><li class="theme-card"><a href="/themen/codex-und-python/">
-          <span class="topic-label theme-icon entwicklung" aria-hidden="true"></span>
+          <span class="topic-label theme-icon entwicklung" aria-hidden="true" data-motiv="entwicklung"></span>
           <h3>Codex &amp; Programmieren</h3>
           <p>Python-Projekte umsetzen und KI-Änderungen mit Tests und Git prüfen.</p>
           <span class="theme-count">72 Kurse</span>
         </a></li><li class="theme-card"><a href="/themen/ki-kompetenz-und-sicherheit/">
-          <span class="topic-label theme-icon compliance" aria-hidden="true"></span>
+          <span class="topic-label theme-icon compliance" aria-hidden="true" data-motiv="compliance"></span>
           <h3>KI-Kompetenz &amp; Sicherheit</h3>
           <p>Den EU AI Act verstehen und digitale Risiken im Alltag erkennen.</p>
           <span class="theme-count">8 Kurse</span>
         </a></li><li class="theme-card"><a href="/themen/datenanalyse-mit-ki/">
-          <span class="topic-label theme-icon daten" aria-hidden="true"></span>
+          <span class="topic-label theme-icon daten" aria-hidden="true" data-motiv="daten"></span>
           <h3>Daten &amp; Berichte</h3>
           <p>Tabellen prüfen, Listen abgleichen und Zahlen im Bericht belegen.</p>
           <span class="theme-count">34 Kurse</span>
         </a></li><li class="theme-card"><a href="/themen/ki-im-arbeitsalltag/">
-          <span class="topic-label theme-icon teams" aria-hidden="true"></span>
+          <span class="topic-label theme-icon teams" aria-hidden="true" data-motiv="teams"></span>
           <h3>KI im Arbeitsalltag</h3>
           <p>Arbeitsabläufe, Onboarding und KI-Agenten an praktischen Aufgaben üben.</p>
           <span class="theme-count">18 Kurse</span>
