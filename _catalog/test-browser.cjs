@@ -575,6 +575,27 @@ async function checkLearningNavigation(context) {
     await page.setViewportSize({width: 1280, height: 850});
     await page.goto(origin + '/kurse/');
     await expectFigure('suche');
+    // Beim Umschalten während einer Drehung darf kein Restschwung bleiben.
+    const figure = page.locator('.lernfigur');
+    const pixels = () => figure.evaluate(canvas => canvas.toDataURL());
+    await page.waitForFunction(() => {
+      const c = document.querySelector('canvas.lernfigur');
+      return c.width && c.height && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v);
+    });
+    const atRest = await pixels();
+    await page.emulateMedia({reducedMotion: 'no-preference'});
+    const rect = await figure.boundingBox();
+    await page.mouse.move(rect.x + rect.width * .2, rect.y + rect.height * .6);
+    await page.waitForFunction(start => document.querySelector('.lernfigur').toDataURL() !== start, atRest, {timeout: 5000});
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.waitForFunction(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+    await page.evaluate(async () => {
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+    });
+    const afterStop = await pixels();
+    await page.mouse.move(rect.x + rect.width * .8, rect.y + rect.height * .3, {steps: 5});
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.ok(await pixels() === afterStop, 'Motiv bei reduzierter Bewegung auch nach Zeigerwechsel stabil');
     await page.selectOption('#thema', 'daten');
     await expectFigure('daten');
     await page.selectOption('#thema', '');
