@@ -564,6 +564,51 @@ async function checkMobileTextZoom(context) {
   }
 }
 
+async function checkLearningNavigation(context) {
+  const page = await context.newPage();
+  const expectFigure = async motif => {
+    await page.waitForSelector('canvas.lernfigur[data-figur="' + motif + '"]', {timeout: 5000});
+    assert.equal(await page.locator('.orbit').getAttribute('aria-hidden'), 'true');
+  };
+  try {
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.setViewportSize({width: 1280, height: 850});
+    await page.goto(origin + '/kurse/');
+    await expectFigure('suche');
+    await page.selectOption('#thema', 'daten');
+    await expectFigure('daten');
+    await page.selectOption('#thema', '');
+    await expectFigure('suche');
+    await page.fill('#kurssuche', 'Excel');
+    await page.waitForSelector('#excel-suchaufgaben', {timeout: 5000});
+    await page.locator('.to-results').click();
+    await page.waitForURL(url => url.hash === '#excel-suchaufgaben' && url.searchParams.get('q') === 'Excel', {timeout: 5000});
+    assert.equal(await page.inputValue('#kurssuche'), 'Excel');
+    await page.goto(origin + '/themen/');
+    await expectFigure('themen');
+    await page.locator('.topic-jumps a[href="#arbeitsbereiche"]').focus();
+    await expectFigure('teams');
+    await page.locator('.theme-card a:has(.theme-icon.daten)').focus();
+    await expectFigure('daten');
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto(origin + '/kurse/mit-chatgpt-zwei-datenlisten-abgleichen/');
+    await expectFigure('daten');
+    const save = page.locator('.course-save [data-save-course]');
+    await save.click();
+    await expectFigure('gemerkt');
+    await page.reload();
+    await expectFigure('gemerkt');
+    await save.click();
+    await expectFigure('daten');
+    await page.goto(origin + '/kurse/vergleichen/');
+    const inside = await page.locator('.comparison-hero').evaluate(hero =>
+      hero.querySelector('.lernfigur').getBoundingClientRect().bottom <= hero.getBoundingClientRect().bottom + 1);
+    assert.ok(inside, 'Das Motiv bleibt über dem mobilen Vergleich');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkHomeNavigation(context) {
   const page = await context.newPage();
   try {
@@ -1260,6 +1305,7 @@ async function checkBrowser() {
     await require('./test-statistik-einstieg.cjs')(context, origin);
     await checkMobileTextZoom(context);
     await checkHomeNavigation(context);
+    await checkLearningNavigation(context);
     await require("./test-ki-check.cjs")(context, origin);
     await require("./test-ansicht.cjs")(context, origin);
     await require("./test-navigation.cjs")(context, origin);

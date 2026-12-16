@@ -444,6 +444,11 @@ def search_title(title):
     return branded if len(branded) < 70 else title
 
 
+def lernfigur(motif):
+    return (f'<span class="orbit" aria-hidden="true"><canvas class="lernfigur" '
+            f'data-figur="{escape(motif)}"></canvas></span>')
+
+
 def page(title, description, path, body, data, *, script="", styles=(), image="", image_alt="", article_dates=None, feed=False,
          local_tool=False):
     canonical = ORIGIN + path
@@ -456,6 +461,8 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
         separators=(",", ":"),
     ).replace("<", "\\u003c")
     scripts = (script,) if isinstance(script, str) else script
+    if 'class="lernfigur"' in body:
+        scripts = (*scripts, "/assets/lernfigur.js", "/assets/lernlicht.js")
     script_tag = "".join(f'  <script src="{versioned_asset(src)}" defer></script>\n' for src in scripts if src)
     if "/assets/kurskomfort.js" in scripts:
         styles = (*styles, "/assets/kurskomfort.css")
@@ -463,6 +470,8 @@ def page(title, description, path, body, data, *, script="", styles=(), image=""
         styles = (*styles, "/assets/innenwelt.css")
     elif path == "/" or path.startswith(("/artikel/", "/praxis/", "/themen/", "/dozent/")):
         styles = (*styles, "/assets/lesebereich.css")
+    if 'class="page-hero' in body and not local_tool:
+        styles = (*styles, "/assets/lernlicht.css")
     style_tags = "".join(f'  <link rel="stylesheet" href="{versioned_asset(src)}">\n' for src in styles)
     analytics = "" if local_tool else analytics_tags()
     local_policy = (
@@ -647,9 +656,10 @@ def cards(courses, topics, *, child_heading="h2", compare=False):
     return '\n'.join(card(course, topics, child_heading, compare=compare) for course in courses)
 
 
-def theme_items(topics, courses, *, icons=False):
+def theme_items(topics, courses, *, icons=False, interactive=False):
     counts = Counter(course["topic"] for course in courses)
-    marker = ('<span class="topic-label theme-icon {key}" aria-hidden="true"></span>' if icons
+    motif = ' data-motiv="{key}"' if interactive else ""
+    marker = ('<span class="topic-label theme-icon {key}" aria-hidden="true"' + motif + '></span>' if icons
               else '<span class="theme-line {key}"></span>')
     return "".join(
         f'''<li class="theme-card"><a href="{topic_path(topic)}">
@@ -955,7 +965,7 @@ def render_new_courses(courses):
     description = "Diese KI-Kurse sind neu im Website-Katalog. Jeder Eintrag führt zu Kursdetails und einer Arbeitsprobe."
     ancestors = [("Startseite", "/"), ("Kurse", "/kurse/")]
     body = f'''    <section class="page-hero"><div class="wrap">
-      {breadcrumb(ancestors, "Neu im Katalog")}<h1>{title}</h1><p>{description}</p>
+      {breadcrumb(ancestors, "Neu im Katalog")}{lernfigur("themen")}<h1>{title}</h1><p>{description}</p>
     </div></section>
     <section class="wrap section"><h2>Zuletzt aufgenommene Kurse</h2>
       <p>Das Datum zeigt, seit wann wir den Kurs im Website-Katalog führen.</p>
@@ -1040,6 +1050,7 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
     body = f"""    <section class="page-hero catalog-hero">
       <div class="wrap">
         {breadcrumb([("Startseite", "/")], "Kurse")}
+        {lernfigur("suche")}
         <h1>KI-Kurse auf Deutsch</h1>
         <p>Wähle aus {len(courses)} Kursen. Zu jedem gibt es eine <a href="{PRACTICE}">kostenlose Arbeitsprobe</a>.</p>
       </div>
@@ -1050,7 +1061,8 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
       <script type="application/json" id="suchmaterial-daten">{materials_json}</script>
       <form class="filters" role="search" aria-label="Kurssuche" hidden>
         <div class="query-field"><label for="kurssuche">Kurse und Materialien suchen</label><input id="kurssuche" name="q" type="search" placeholder="Excel, ChatGPT, Python …" maxlength="160" list="suchaufgaben">
-        <datalist id="suchaufgaben"></datalist></div>
+        <datalist id="suchaufgaben"></datalist>
+        <a class="to-results" href="#kursanzahl">Zu den Treffern <span aria-hidden="true">↓</span></a></div>
         <button type="button" class="reset-button filter-toggle" aria-expanded="false" aria-controls="kursfilter">Filter öffnen</button>
         <div class="course-starts" aria-label="Schnellauswahl" role="group" hidden>
           <button type="button" data-pick="niveau=einstieg">Für Einsteiger</button>
@@ -1172,7 +1184,7 @@ def render_catalog(courses, topics, tasks, suggestions, practice_resources):
         title = f"KI-Kurskatalog · Seite {number}"
         ancestors = [("Startseite", "/"), ("Kurse", "/kurse/")]
         description = f"Weitere deutschsprachige Udemy-Kurse mit Lernzielen und Arbeitsproben auf Seite {number} des KI-Kurskatalogs."
-        body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, f"Seite {number}")}
+        body = f"""<section class="page-hero"><div class="wrap">{breadcrumb(ancestors, f"Seite {number}")}{lernfigur("suche")}
 <h1>{title}</h1><p>{description}</p></div></section>
 <section class="wrap section" aria-label="Weitere Kurse">
 <p><a class="action-link" href="/kurse/#kurssuche">Zur Kurssuche und den Filtern</a></p>
@@ -1201,11 +1213,16 @@ def render_topics(topics, courses, areas):
         )
     ], css="text-links")
     body = f"""    <section class="page-hero topic-heading"><div class="wrap">
-      {breadcrumb(ancestors, "Themen")}<h1>{title}</h1>
+      {breadcrumb(ancestors, "Themen")}{lernfigur("themen")}<h1>{title}</h1>
       <p>Finde einen Lernweg oder übe an einer Aufgabe aus deinem Arbeitsbereich.</p>
+      <nav class="topic-jumps" aria-label="Einstieg wählen">
+        <a href="#themen" data-motiv="themen">Themen</a>
+        <a href="#arbeitsbereiche" data-motiv="teams">Berufe</a>
+        <a href="#werkzeuge" data-motiv="entwicklung">Werkzeuge</a>
+      </nav>
     </div></section>
-    <section class="wrap section topic-directory"><h2>Wähle das passende Thema</h2>
-      <ul class="theme-grid">{theme_items(topics, courses, icons=True)}</ul>
+    <section class="wrap section topic-directory" id="themen"><h2>Wähle das passende Thema</h2>
+      <ul class="theme-grid">{theme_items(topics, courses, icons=True, interactive=True)}</ul>
     </section>
     {render_area_links(areas, grouped=True)}
     <section class="wrap section" id="werkzeuge"><h2>Mit einem bestimmten Werkzeug üben</h2>{tool_links}</section>"""
@@ -1293,7 +1310,7 @@ def render_area(slug, area, by_slug):
                 f'<table class="practice-results"><caption>{escape(caption)}</caption>'
                 f'<thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
-    body = f"""<section class="page-hero topic-heading"><div class="wrap">{breadcrumb(ancestors, area["label"])}
+    body = f"""<section class="page-hero topic-heading"><div class="wrap">{breadcrumb(ancestors, area["label"])}{lernfigur(selected[0]["topic"] if selected else "themen")}
       <h1>{escape(title)}</h1><p>{escape(area.get("scenario", area["task"]))}</p>
       <nav class="hero-links topic-actions" aria-label="Aufgaben und Kurse">
         <a class="button" href="#aufgabe">Kostenlose Arbeitsprobe starten</a>
@@ -1400,7 +1417,7 @@ def render_topic(key, topic, courses, topics):
                  '<a class="action-link" href="#themen-kurse">Passende Kurse ansehen</a>'
                  f'<a class="action-link" href="#alle-themenkurse">Alle {len(matching)} Kurse</a></nav>' if first else "")
     body = f"""    <section class="page-hero topic-heading"><div class="wrap">
-      {breadcrumb(ancestors, topic["label"], current_class=f"topic-label {key}")}
+      {breadcrumb(ancestors, topic["label"], current_class=f"topic-label {key}")}{lernfigur(key)}
       <h1>{escape(topic["title"])}</h1><p>{escape(topic["description"])}</p>
       {task_link}
     </div></section>
@@ -1639,7 +1656,7 @@ def learning_path(way):
 def render_learning_index(ways, by_slug, cases):
     title = "Kostenlose KI-Übungen und Lernwege"
     description = "Prüfe eine Quelle, werte eine Tabelle aus oder entwirf einen Python-Test. Starte mit einer kostenlosen Übung und wähle danach deinen Kurs."
-    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Lernwege")}
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Lernwege")}{lernfigur("themen")}
 <h1>{title}</h1><p>{description}</p></div></section>
 {lernpfade.wege(ways, by_slug, cases)}"""
     return page(title, description, LEARNING, body, [
@@ -1827,7 +1844,7 @@ def render_practice_index(cases, courses, topics):
             groups.append(f'<section data-practice-group><h2>{escape(topic["label"])}</h2><ul>{"".join(items)}</ul></section>')
     tools = "".join(f'<option value="{key}">{escape(label)}</option>' for key, label in TOOLS.items())
     levels = "".join(f'<option value="{key}">{escape(label)}</option>' for key, label in LEVELS.items())
-    body = f"""<section class="page-hero practice-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Praxisfälle")}
+    body = f"""<section class="page-hero practice-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Praxisfälle")}{lernfigur("daten")}
       <h1>{title}</h1><p>Übe ohne Anmeldung mit Beispieldaten und vergleiche dein Ergebnis mit der Musterlösung.</p>
       <nav class="hero-links" aria-label="Übungen und Material"><a href="#praxisfaelle">Zu den {len(cases)} Praxisfällen</a>
         <a href="{MATERIALS}">Arbeitsblätter herunterladen</a>
@@ -2695,7 +2712,7 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
             f'{video_player(course)}{credit}<p><a href="{watch_path(course)}">Vorschau mit Transkript · {length}</a></p></section>'
         )
         cover_target = "#vorschau"
-        cover_action = f"Videovorschau ansehen · {length}"
+        cover_action = "Videovorschau ansehen · " + length.replace(" ", "\u00a0")
     evidence = evidence or default_course_evidence(course)
     sample_path = escape(evidence["url"])
     cover_image = picture(course["cover"], priority=True, sizes="(max-width: 760px) 132px, 360px")
@@ -2778,6 +2795,7 @@ def render_course(course, courses, topics, guides, ways, cases, evidence=None):
             </div>
           </div>
           <div class="course-sample-info">
+            {lernfigur(course["topic"])}
             <h2>Kostenlos ausprobieren</h2>
             <p>{escape(course["sample_access"])}</p>
             <p>{escape(evidence["time"])}</p>
@@ -2923,7 +2941,7 @@ def render_comparison(by_slug, evidence, questions):
           <td role="cell">{booking_link(course, "comparison", "action-link")}</td>
         </tr>""")
     ancestors = [("Startseite", "/"), ("Kurse", "/kurse/")]
-    body = f"""    <section class="page-hero comparison-hero"><div class="wrap">{breadcrumb(ancestors, "Kurse vergleichen")}
+    body = f"""    <section class="page-hero comparison-hero"><div class="wrap">{breadcrumb(ancestors, "Kurse vergleichen")}{lernfigur("themen")}
       <h1>{title}</h1><p>{description}</p>
     </div></section>
     <section class="wrap section compare-page">
@@ -3150,7 +3168,7 @@ def render_instructor(portrait, courses, topics):
                                  f'{as_list(links, css="text-links")}</details>')
     samples = "".join(sample_groups)
     body = f"""    <section class="page-hero"><div class="wrap">
-      {breadcrumb(ancestors, "Dozent")}<h1>{INSTRUCTOR}</h1><p>{description}</p>
+      {breadcrumb(ancestors, "Dozent")}{lernfigur("teams")}<h1>{INSTRUCTOR}</h1><p>{description}</p>
       <nav class="hero-links" aria-label="Kurse auf der Dozentenseite">
         <a class="action-link" href="#alle-kurse">Alle {len(courses)} Kurse</a>
         {newest_jump}
@@ -3258,7 +3276,7 @@ def render_knowledge(guides):
 
     ancestors = [("Startseite", "/")]
     body = f"""    <section class="page-hero knowledge-intro"><div class="wrap">
-      {breadcrumb(ancestors, "Wissen")}
+      {breadcrumb(ancestors, "Wissen")}{lernfigur("chatgpt")}
       <h1>{title}</h1><p>Wie prüfst du eine KI-Antwort? Welche Daten kannst du verwenden?
         Hier findest du Anleitungen, Beispieldateien und Vorlagen für deinen Arbeitsalltag.</p>
       <nav class="hero-links" aria-label="Wissenseinstiege">
@@ -3510,7 +3528,7 @@ def render_video_index(courses, topics, demos, article_videos):
     overview = as_list([f'<a href="{article_video_path(video)}">{escape(video["heading"])}</a> · {length(video)}'
                         for video in article_videos], css="text-links")
     article_links = f'<h2>Videos zu KI-Kompetenz und Datenschutz</h2>{overview}' if overview else ""
-    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Videos")}
+    body = f"""<section class="page-hero"><div class="wrap">{breadcrumb([("Startseite", "/")], "Videos")}{lernfigur("themen")}
       <h1>{title}</h1><p>{description}</p></div></section>
       <section class="wrap section prose"><h2>Ausführliche Demos</h2>{more}
       {article_links}
