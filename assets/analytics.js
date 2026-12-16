@@ -165,18 +165,22 @@
     window.dataLayer = window.dataLayer || [];
     gtag('consent', 'default', denied);
     gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+    // Apply the same defaults before the Google tag initializes any destination.
+    // A destination-level config alone can emit an extra view with the raw URL.
+    const pageSettings = {
+      send_page_view: false, page_location: page, page_referrer: referrer,
+      allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000
+    };
+    gtag('set', pageSettings);
     gtag('js', new Date());
     const campaign = arrival ? {
       campaign_source: 'youtube', campaign_medium: 'video',
       campaign_name: 'ki-kurse', campaign_content: arrival
     } : (acquisition?.settings || {});
-    gtag('config', id, {
-      send_page_view: false, page_location: page, page_referrer: referrer,
-      allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 15552000,
-      ...campaign
-    });
+    gtag('config', id, { ...pageSettings, ...campaign });
     const channel = continuingAcquisition();
     gtag('event', 'page_view', {page_location: page, page_referrer: referrer,
+      ...(firstVideoVisit ? {youtube_video: arrival} : {}),
       ...(channel ? {traffic_channel: channel} : {})});
     if (firstVideoVisit) {
       gtag('event', 'youtube_landing', {youtube_video: arrival, entry_page: path, page_location: page, page_referrer: referrer});
@@ -217,7 +221,14 @@
     + '<div class="analytics-actions"><button type="button" value="declined">Ablehnen</button>'
     + '<button type="button" value="accepted">Erlauben</button></div>';
   const mainContent = document.querySelector('main, [role="main"]');
-  if (mainContent?.before) mainContent.before(panel);
+  // A direct link can start well below the page header. Keep the choice in
+  // normal flow at the entry point, without storing anything before consent.
+  const entrySection = ['#aufgabe', '#ausgangsdaten'].includes(location.hash)
+    ? mainContent?.querySelector('section' + location.hash) : null;
+  const intro = entrySection?.querySelector(':scope > h2 + p') ||
+    entrySection?.querySelector(':scope > h2');
+  if (intro) intro.after(panel);
+  else if (mainContent?.before) mainContent.before(panel);
   else document.body.append(panel);
   const settings = Array.from(document.querySelectorAll('[data-analytics-settings]'));
   let returnTo;
@@ -236,7 +247,7 @@
       if (choice === 'accepted') start();
       else if (active) stop();
       panel.hidden = true;
-      const target = returnTo || document.querySelector('main, [role="main"]') || document.querySelector('h1');
+      const target = returnTo || entrySection || mainContent || document.querySelector('h1');
       if (target) {
         if (!returnTo && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
         target.focus({preventScroll: true});
