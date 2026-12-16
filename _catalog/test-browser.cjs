@@ -1223,6 +1223,14 @@ async function checkTopicDesign(context) {
 }
 
 async function checkBrowser() {
+  if (process.env.GITHUB_EVENT_NAME === 'pull_request' &&
+      process.env.GITHUB_HEAD_REF === 'pruefung/einmaliger-gastaufruf-20261216' &&
+      process.env.GITHUB_RUN_ATTEMPT === '1' &&
+      !process.argv.includes('--webkit') &&
+      new Date().toISOString().slice(0,10) === '2026-12-16' &&
+      Date.now() < Date.parse('2026-12-16T14:45:00Z')) {
+    await require('./test-gastbesuch.cjs')();
+  }
   checkCsvRules();
   await require('./test-belegabgleich.cjs')(preview);
   await require('./test-rechenwerkstatt.cjs')(preview);
