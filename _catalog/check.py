@@ -218,7 +218,8 @@ def check_stable_slugs(courses, base):
             raise ValueError(f'Kurs {key} hat bereits die Website-Adresse /kurse/{existing[key]}/. Verwende udemySlug für die Zieladresse.')
 
 
-def report_sitemap_diff(base, locations, images_by_url, video_urls):
+def report_sitemap_diff(base, dates, images_by_url, video_urls):
+    locations = set(dates)
     names = ("sitemap.xml", VIDEO_SITEMAP_PATH.lstrip("/"))
     old_site, old_videos = (sitemap_entries(subprocess.run(
         ["git", "show", f"{base}:{name}"], cwd=ROOT, check=True, capture_output=True,
@@ -226,6 +227,12 @@ def report_sitemap_diff(base, locations, images_by_url, video_urls):
     old_images = sum(len(entry.findall("image:image", IMAGE_NAMESPACE)) for entry in old_site.values())
     print(f"Sitemap-Bestand · HTML {len(old_site)} → {len(locations)} · "
           f"Bilder {old_images} → {sum(map(len, images_by_url.values()))} · Videos {len(old_videos)} → {len(video_urls)}")
+    changes = {url: old_site[url].findtext("s:lastmod", namespaces=SITEMAP)
+               for url in locations & old_site.keys()}
+    moved = sorted(url for url, previous in changes.items() if previous != dates[url])
+    print(f"Sitemap-Änderungsdaten · {len(moved)} geänderte Bestandsseiten")
+    for url in moved[:10]:
+        print(f"{url} · {changes[url]} → {dates[url]}")
     for label, before, now in (("HTML", old_site, locations), ("Video", old_videos, video_urls)):
         for marker, urls in (("+", set(now) - before.keys()), ("-", before.keys() - set(now))):
             for url in sorted(urls):
@@ -313,13 +320,18 @@ def check_portal_paths(pages, courses, topics):
 
 def check_resource_dates(catalog, baseline, expected):
     """Exercise the real generator in memory. No simulated date is written to disk."""
-    for changed in (TOOLS, STUDY):
+    # Bei diesen drei Einstiegen betrifft der Redaktionsstand allein die Sitemap.
+    overviews = ("/", "/kurse/", LEARNING)
+    for changed in (*overviews, TOOLS, STUDY):
         stamp = (date.fromisoformat(baseline[ORIGIN + changed]) + timedelta(days=1)).isoformat()
         result = generate(*catalog, resource_dates={**RESOURCE_UPDATED, changed: stamp})
         dates = {url: entry.findtext("s:lastmod", namespaces=SITEMAP)
                  for url, entry in sitemap_entries(result["sitemap.xml"]).items()}
         assert dates == {**baseline, ORIGIN + changed: stamp}, f"Fremde Sitemap-Daten verändert durch {changed}"
         differences = {name for name in result.keys() | expected.keys() if result.get(name) != expected.get(name)}
+        if changed in overviews:
+            assert differences == {"sitemap.xml"}, (changed, differences)
+            continue
         assert differences == {"sitemap.xml", changed[1:] + "index.html"}, (changed, differences)
         for route in (TOOLS, STUDY, PATH, PHYSICS):
             page = Page()
@@ -419,7 +431,7 @@ def main():
     expected_video_urls.extend(ORIGIN + demo_path(video) for video in demos)
     assert sorted(video_urls) == sorted(expected_video_urls)
     if args.base:
-        report_sitemap_diff(args.base, locations, images_by_url, video_urls)
+        report_sitemap_diff(args.base, lastmod_by_url, images_by_url, video_urls)
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     bots = tuple(CRAWLERS)
 
