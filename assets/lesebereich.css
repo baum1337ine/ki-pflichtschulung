@@ -121,3 +121,51 @@
   }
   .practice-hero .hero-links a { border-top: 1px solid #ffffff40; font-size: .9rem; line-height: 1.35; }
 }
+
+/* Fokus und Auswahl bleiben auch ohne Bewegung an Form und Farbe erkennbar. */
+.topic-directory .theme-card a:is(:focus-visible, :active) .theme-icon {
+  background-color: var(--wine);
+  color: var(--chalk);
+}
+:is(.knowledge-section, .knowledge-section + .featured) .resource-card h3 a:focus-visible { color: var(--wine); }
+@media (hover: hover) {
+  .topic-directory .theme-card a:hover .theme-icon { background-color: var(--wine); color: var(--chalk); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (forced-colors: none) {
+  .topic-directory .theme-icon {
+    transition: box-shadow .35s;
+  }
+  .topic-directory .theme-icon::before { transition: transform .38s cubic-bezier(.18,.75,.24,1); }
+  .topic-directory .theme-card a:is(:hover, :focus-visible) .theme-icon {
+    box-shadow: 0 0 0 .23rem #803d3c10;
+  }
+  .topic-directory .theme-card a:is(:hover, :focus-visible) .theme-icon::before { transform: scale(1.1); }
+  .topic-directory .theme-count { position: relative; }
+  .topic-directory .theme-count::before,
+  :is(.knowledge-section, .knowledge-section + .featured) .resource-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--wine), var(--copper));
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform .38s cubic-bezier(.18,.75,.24,1);
+    pointer-events: none;
+  }
+  .topic-directory .theme-card a:is(:hover, :focus-visible) .theme-count::before,
+  :is(.knowledge-section, .knowledge-section + .featured) .resource-card:has(h3 a:is(:hover, :focus-visible))::before {
+    transform: scaleX(1);
+  }
+  .topic-area-links a { transition: background-color .22s, color .22s; }
+  .topic-area-links a::after, .topic-directory .theme-count::after { transition: transform .28s; }
+  .topic-area-links a:is(:hover, :focus-visible)::after { transform: translateX(.21rem) rotate(45deg); }
+  :is(.knowledge-section, .knowledge-section + .featured) .resource-card { position: relative; }
+  :is(.knowledge-section, .knowledge-section + .featured) .resource-card::before { inset-inline: .5rem; height: 2px; }
+  :is(.knowledge-section, .knowledge-section + .featured) .resource-card h3 a {
+    transition: color .25s, text-decoration-color .25s;
+  }
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .theme-card a:is(:hover, :focus-visible) .theme-count::after { transform: none; }
+}

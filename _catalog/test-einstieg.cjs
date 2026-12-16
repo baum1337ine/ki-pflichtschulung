@@ -41,11 +41,18 @@ module.exports = async function checkEntryPoints(context, origin) {
     await page.route(index, route => route.fulfill({status:503, body:''}));
     await page.goto(home);
     const answer = page.locator('[data-mini] .mini-feedback');
+    const imports = page.locator('#excel-demo td:last-child code');
+    const sheet = page.locator('#excel-demo');
+    assert.ok((await sheet.boundingBox()).width > 300, 'Excel-Import nutzt mobil die volle Spalte');
     await page.locator('[data-import-choice]').first().click();
+    assert.deepEqual(await imports.allTextContents(), ['42', '42']);
     assert.equal(await answer.getAttribute('data-correct'), 'false');
     await page.locator('[data-import-choice=text]').click();
     assert.equal(await answer.getAttribute('data-correct'), 'true');
     assert.match(await answer.innerText(), /0042 und 42/);
+    assert.deepEqual(await imports.allTextContents(), ['0042', '42']);
+    await page.locator('[data-import-choice=zahl]').click();
+    assert.deepEqual(await imports.allTextContents(), ['42', '42']);
     const failed = page.waitForResponse(index);
     await field.fill('Excel');
     assert.equal((await failed).status(), 503);

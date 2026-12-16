@@ -185,3 +185,20 @@
 @media (prefers-reduced-motion: reduce) {
   :root:has(.head-outer) { scroll-behavior: auto; }
 }
+
+/* Die Unterstreichung markiert beim Navigieren das neue Ziel. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header nav a:not([aria-current]), .site-footer nav a:not([aria-current]) { position: relative; }
+  .site-header nav a:not([aria-current])::after, .site-footer nav a:not([aria-current])::after {
+    content: "";
+    position: absolute; inset: auto 0 .23em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform .28s cubic-bezier(.2,.75,.3,1);
+  }
+  .site-header nav a:not([aria-current]):hover, .site-footer nav a:not([aria-current]):hover { text-decoration: none; }
+  .site-header nav a:is(:hover,:focus-visible)::after, .site-footer nav a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+  .site-header .find-course span { transition: transform .3s cubic-bezier(.2,.75,.3,1); }
+  .site-header .find-course:is(:hover, :focus-visible) span { transform: translate(2px,-2px); }
+}

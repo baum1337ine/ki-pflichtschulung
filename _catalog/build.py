@@ -700,8 +700,8 @@ def home_example():
     return f"""<section class="sample-sheet" id="excel-demo" aria-labelledby="probe-frage">
           <p class="sheet-label">Excel · Testdaten</p>
           <h2 id="probe-frage">Fällt dir der Fehler auf?</h2>
-          <p>Die KI meldet eine doppelte Artikelnummer. Du siehst die Liste vor und nach dem Import.</p>
-          <table><caption class="sr-only">Artikelnummern vor und nach dem Import als Zahl</caption>
+          <p>Die KI meldet eine doppelte Artikelnummer. Vergleiche die Originale mit dem Ergebnis des Imports.</p>
+          <table><caption class="sr-only">Artikelnummern vor und nach dem Import</caption>
             <thead><tr><th scope="col">Original</th><th scope="col">Artikel</th><th scope="col">Import</th></tr></thead>
             <tbody>{cells}</tbody></table>
           <div data-mini hidden>
@@ -752,14 +752,22 @@ def home_challenge():
         <div class="check-leiste">
           <p class="check-label">Interaktive Übung</p>
           <h2 id="check-name">Hat die KI <em>recht?</em></h2>
-          <p>Vergleiche die Aussage der KI mit den Fakten. Was fällt dir auf?</p>
-          <div class="fall-seiten" hidden>
-            <button type="button" aria-label="Vorherige Aufgabe">‹</button>
-            <span aria-live="polite" aria-atomic="true">1 / 3</span>
-            <button type="button" aria-label="Nächste Aufgabe">›</button>
+          <p>Vergleiche die Antwort der KI mit den Fakten.</p>
+          <div class="fall-auswahl" hidden>
+            <div class="fall-wahl" role="group" aria-label="Fall auswählen">
+              <button type="button">Lieferung</button>
+              <button type="button">Termin</button>
+              <button type="button">Umfrage</button>
+            </div>
+            <canvas class="fallbild" aria-hidden="true"></canvas>
           </div>
         </div>
         <div class="check-task">
+          <div class="fall-seiten" hidden>
+            <button type="button" aria-label="Vorherige Aufgabe">‹</button>
+            <span role="status" aria-atomic="true">1 / 3</span>
+            <button type="button" aria-label="Nächste Aufgabe">›</button>
+          </div>
         {''.join(panels)}
         <div class="antworten" hidden>
           <button type="button" data-wahl="1"><span aria-hidden="true">✓</span>Stimmt</button>
@@ -823,7 +831,6 @@ def render_home(courses, topics, portrait, starts, areas, hint_url):
         "ChatGPT und Python. Vergleiche dein Ergebnis mit der Lösung."
     )
     body = f"""    <section class="home-hero">
-      <canvas class="lichtfeld" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="hero-label"><a href="/kurse/">{len(courses)} KI-Kurse auf Deutsch</a></p>
@@ -850,6 +857,7 @@ def render_home(courses, topics, portrait, starts, areas, hint_url):
         <a class="kern" href="#ki-check">
           <img src="/assets/kern-600.webp" width="1254" height="1254" alt="" fetchpriority="high"
             srcset="/assets/kern-600.webp 600w, /assets/kern-1254.webp 1254w" sizes="(max-width: 760px) 335px, (max-width: 1200px) 53vw, 650px">
+          <canvas class="lichtfeld" aria-hidden="true"></canvas>
           <span>KI-Check starten <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></span>
         </a>
       </div>
@@ -933,7 +941,7 @@ def render_home(courses, topics, portrait, starts, areas, hint_url):
     ]
     return page("KI-Kurse auf Deutsch mit kostenlosen Übungen", description, "/", body, schema,
                 styles=("/assets/themen.css", "/assets/startseitenfoto.css"),
-                script=("/assets/kurskomfort.js", "/assets/einstieg.js", "/assets/ki-check.js", "/assets/lichtfeld.js"), feed=True)
+                script=("/assets/kurskomfort.js", "/assets/einstieg.js", "/assets/ki-check.js", "/assets/lichtfeld.js", "/assets/fallbild.js"), feed=True)
 
 
 def recently_listed(courses):
