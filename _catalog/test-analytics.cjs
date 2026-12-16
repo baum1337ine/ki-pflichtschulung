@@ -65,7 +65,7 @@ assert.equal(b.fields('udemy_click').youtube_video,'yt-000001');
 b.choose(0);
 assert.equal(b.session.has('kip-youtube-campaign'),false);
 assert.equal(b.window['ga-disable-G-TEST123'],true);
-for(const fragment of ['arbitrary','yt-000000','yt-000031','yt-00000001','yt-000001&video=yt-000002']){
+for(const fragment of ['arbitrary','yt-000000','yt-000032','yt-00000001','yt-000001&video=yt-000002']){
  const c=setup(origin+coursePath+'?video='+fragment,new Map(),'accepted');
  c.click();
  assert.equal(c.fields('youtube_landing'),undefined);
@@ -186,7 +186,7 @@ assert.equal(practiceJourney.fields('site_journey').entry_page, practicePath);
 assert.equal(practiceJourney.fields('site_journey').course_slug, 'beispielkurs');
 console.log('Einwilligung, bereinigte URLs, Kurssuche und Klickzuordnung für YouTube, Google-Profil und ChatGPT geprüft.');
 
-for (let i = 19; i <= 30; i++) {
+for (let i = 19; i <= 31; i++) {
   const code = 'yt-' + String(i).padStart(6,'0');
   const visit = setup(origin+excelPath+'?video='+code+'&privat=nichtmitsenden',new Map(),'accepted');
   assert.equal(visit.fields('youtube_landing').entry_page,excelPath);
@@ -209,3 +209,19 @@ for (let i = 19; i <= 30; i++) {
   assert.equal(setup(origin+guide+'?video='+code,visit.session,'accepted').fields('youtube_landing'),undefined);
 }
 console.log('Videokennungen, getrennte Zielseiten und frühe Kursverweise geprüft.');
+
+// Direkter Aufruf aus der Excel-Langdemo zur Eindeutigkeitsprüfung
+const listDemo = setup(origin + excelPath + '?video=yt-000031#aufgabe');
+assert.equal(listDemo.head.length, 0);
+assert.equal(listDemo.fields('youtube_landing'), undefined);
+listDemo.choose(1);
+assert.equal(listDemo.settings().campaign_content, 'yt-000031');
+assert.equal(listDemo.fields('youtube_landing').entry_page, excelPath);
+listDemo.download('excel_workbook');
+assert.equal(listDemo.fields('site_journey', e=>e.journey_action==='resource_download').youtube_video, 'yt-000031');
+listDemo.choose(0);
+assert.equal(listDemo.session.has('kip-youtube-campaign'), false);
+const listDemoQA = setup(origin + excelPath + '?video=yt-000031&analytics_test=1#aufgabe', new Map(), 'accepted');
+assert.equal(listDemoQA.head.length, 0);
+assert.equal(listDemoQA.fields('youtube_landing'), undefined);
+console.log('Excel-Langdemo mit Zustimmung, Download, Widerruf und Testausschluss geprüft.');

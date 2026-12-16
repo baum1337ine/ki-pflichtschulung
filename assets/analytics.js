@@ -14,7 +14,7 @@
   const landingKey = 'kip-analytics-entry';
   const videoKey = 'kip-youtube-campaign';
   const campaignTimeout = 30 * 60 * 1000;
-  const lastVideoNumber = 30;
+  const lastVideoNumber = 31;
   const acquisitionKey = 'kip-traffic-channel';
   const acquisitionChannels = {
     google_business: {campaign_source: 'google', campaign_medium: 'organic', campaign_name: 'unternehmensprofil'},
