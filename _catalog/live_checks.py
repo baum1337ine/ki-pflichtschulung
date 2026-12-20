@@ -86,5 +86,29 @@ def check_http_retries():
     _simulate(503, retry_after="31")
 
 
+def check_sitemap_comparison():
+    def entries(*pairs):
+        rows = "".join(f"<url><loc>https://example.invalid/{path}</loc><lastmod>{day}</lastmod></url>"
+                       for path, day in pairs)
+        return live.sitemap_entries(f'<urlset xmlns="{live.SITEMAP["s"]}">{rows}</urlset>')
+
+    first = ("a", "2026-12-15")
+    second = ("b", "2026-12-16")
+    expected = entries(first, second)
+    live.check_sitemap_release(entries(second, first), expected)
+    for sample, reason in (
+        (entries(first, ("c", second[1])), "URLs"),
+        (entries(("a", second[1]), ("b", first[1])), "lastmod"),
+        (entries(first, ("b", "")), "lastmod"),
+    ):
+        try:
+            live.check_sitemap_release(sample, expected)
+        except ValueError as error:
+            assert reason in str(error), error
+        else:
+            raise AssertionError(f"Fehler im Sitemap-Vergleich unentdeckt: {reason}")
+
+
 if __name__ == "__main__":
     check_http_retries()
+    check_sitemap_comparison()

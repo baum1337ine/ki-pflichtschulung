@@ -22,7 +22,7 @@ from build import (
     VIDEO_SITEMAP_PATH, course_booking_positions, course_path, demo_path, read_catalog, read_json,
     referral_url, versioned_asset, video_poster, watch_path,
 )
-from crawl_checks import CRAWLERS, NOINDEX_ROUTES, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
+from crawl_checks import CRAWLERS, NOINDEX_ROUTES, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
 
 
 class LivePage(CrawlPage):
@@ -181,6 +181,19 @@ def check_provider_routes():
         raise ValueError("Impressum-Kurzpfad führt nicht zur Anbieterkennzeichnung.")
     if b"Dominik Schuller" not in get(ORIGIN + "/impressum.html"):
         raise ValueError("Betreiber fehlt im erreichbaren Impressum.")
+
+
+def check_sitemap_release(entries, expected):
+    """Compare canonical paths first, then the content date per path, independent of XML order."""
+    missing = expected.keys() - entries.keys()
+    extra = entries.keys() - expected.keys()
+    if missing or extra:
+        raise ValueError(f"Live-Sitemap: {len(missing)} fehlende und {len(extra)} zusätzliche URLs.")
+    for url, item in expected.items():
+        stamp = item.findtext("s:lastmod", namespaces=SITEMAP)
+        actual = entries[url].findtext("s:lastmod", namespaces=SITEMAP)
+        if not stamp or actual != stamp:
+            raise ValueError(f"Live-Sitemap: lastmod für {url} ist {actual!r}, erwartet {stamp!r}.")
 
 
 def check_public_discovery(live_sitemap):
@@ -401,6 +414,7 @@ def main():
         check_crawl_evidence(courses, live_sitemap)
         check_image_sample(entries)
         return
+    check_sitemap_release(entries, sitemap_entries((ROOT / "sitemap.xml").read_bytes()))
     if args.smoke:
         check_crawler_access()
         check_index_variants()
@@ -414,13 +428,10 @@ def main():
     check_public_discovery(live_sitemap)
     if args.media:
         check_public_media(courses, all_assets=True)
-    local_sitemap = set(sitemap_entries((ROOT / "sitemap.xml").read_bytes()))
     live_videos = get(ORIGIN + VIDEO_SITEMAP_PATH)
     expected_videos = (ROOT / VIDEO_SITEMAP_PATH.lstrip("/")).read_bytes()
     if live_videos != expected_videos:
         raise ValueError("Live-Video-Sitemap entspricht noch nicht dem geprüften Stand")
-    if live_sitemap != local_sitemap:
-        raise ValueError("Live-Sitemap entspricht noch nicht dem geprüften Stand")
     # Einzeln und mit Abstand prüfen. Direkte Abrufe aus dem Kurztest zählen mit,
     # Suchvarianten ersetzen dabei nie die Prüfung einer kanonischen URL.
     checked = smoke(courses)

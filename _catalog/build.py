@@ -92,7 +92,7 @@ EDITORIAL = "/redaktion/"
 # Only advance the pages whose content changed. Package and publication dates are independent.
 RESOURCE_UPDATED = {
     # UTC-Veröffentlichung der Einstiegsaufgaben, Katalogauswahl und Lernpfade.
-    "/": "2026-12-15",
+    "/": "2026-12-16",  # Freie Fallauswahl im KI-Check und überarbeitete Excel-Aufgabe.
     "/kurse/": "2026-12-15",
     LEARNING: "2026-12-15",
     material.STUDY: "2026-12-14",

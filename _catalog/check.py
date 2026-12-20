@@ -21,7 +21,7 @@ from build import (
     guide_package_updated, learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
     render_course_feed, render_instructor, render_practice_feed, site_header, versioned_generated_asset, watch_path,
 )
-from live_checks import check_http_retries
+from live_checks import check_http_retries, check_sitemap_comparison
 from practice_checks import check_area_material, check_bank_material, check_practice_material
 from crawl_checks import CRAWLERS, NOINDEX_ROUTES, SITEMAP, CrawlPage, RobotsRules, check_atom, check_robots, sitemap_entries
 from lernmaterial import LESSONS, PATH, PHYSICS, STUDY, STUDY_PUBLISHED, TOOLS
@@ -43,6 +43,9 @@ class Page(CrawlPage):
         self.in_time = False
         self.images = {}
         self.feed_links = []
+        self.breadcrumbs = []
+        self.breadcrumb_tag = None
+        self.breadcrumb_depth = 0
         self.video_posters = []
         self.video_sources = []
         self.embedded_frames = []
@@ -63,6 +66,16 @@ class Page(CrawlPage):
         attributes = dict(attributes)
         if name == "main":
             self.in_main = True
+        if attributes.get("aria-label") == "Seitenpfad" and (name == "nav" or attributes.get("role") == "navigation"):
+            assert not self.breadcrumb_tag, "Verschachtelte Seitenpfade"
+            self.breadcrumbs.append([])
+            self.breadcrumb_tag = name
+        if self.breadcrumb_tag:
+            if name == self.breadcrumb_tag:
+                self.breadcrumb_depth += 1
+            current = attributes.get("aria-current") == "page"
+            if current or (name == "a" and "href" in attributes):
+                self.breadcrumbs[-1].append((attributes.get("href", ""), current))
         if name == "section" and (self.instructor_index_depth or attributes.get("id") == "alle-kurse"):
             self.instructor_index_depth += 1
         if "id" in attributes:
@@ -131,6 +144,10 @@ class Page(CrawlPage):
         super().handle_endtag(name)
         if name == "main":
             self.in_main = False
+        if name == self.breadcrumb_tag:
+            self.breadcrumb_depth -= 1
+            if not self.breadcrumb_depth:
+                self.breadcrumb_tag = None
         if name == "section" and self.instructor_index_depth:
             self.instructor_index_depth -= 1
         if name == "title":
@@ -152,6 +169,19 @@ class Page(CrawlPage):
             self.second_headings[-1] += data
         if self.json_ld is not None:
             self.json_ld.append(data)
+
+
+def check_breadcrumbs(page, route):
+    lists = [item["itemListElement"] for item in page.structured_data if item["@type"] == "BreadcrumbList"]
+    assert len(lists) == len(page.breadcrumbs) == 1 and not page.breadcrumb_tag, (
+        f"{route}: Genau ein Seitenpfad und eine BreadcrumbList erforderlich"
+    )
+    # Der aktuelle Eintrag darf ein unverlinkter Text sein. Nur der letzte Eintrag ist aktuell.
+    crumbs = lists[0]
+    assert len(crumbs) >= 2, f"{route}: Startpunkt und aktuelle Seite erforderlich"
+    expected = [(item["item"], i == len(crumbs)) for i, item in enumerate(crumbs, 1)]
+    actual = [(urljoin(page.canonical, href), current) for href, current in page.breadcrumbs[0]]
+    assert actual == expected, f"{route}: Seitenpfad oder aria-current weicht von der BreadcrumbList ab"
 
 
 def check_instructor_course_index(page, courses):
@@ -355,6 +385,7 @@ def main():
         return
     check_robot_rule_precedence()
     check_http_retries()
+    check_sitemap_comparison()
     courses, topics, portrait = read_catalog()
     if args.base:
         check_stable_slugs(courses, args.base)
@@ -450,6 +481,8 @@ def main():
         else:
             page.check_indexable(ORIGIN + route)
             assert page.canonical in locations, filename
+            if route != "/":
+                check_breadcrumbs(page, route)
         assert contents.count('aria-label="Hauptnavigation"') == 1 and site_header(route) in contents, filename
         assert contents.count('aria-label="Fußnavigation"') == 1, filename
         assert page.headlines == 1 and page.title.strip(), filename
