@@ -406,6 +406,9 @@ async function checkWorkAreas(context, page) {
     const consent = trip.getByRole('button', {name: 'Erlauben', exact: true});
     if (await consent.isVisible()) await consent.click();
     await trip.locator('#kurse h3 a').first().click();
+    // The link can be visible before deferred click handlers have registered.
+    const courseSlug = 'mit-chatgpt-lieferantenangebote-vergleichbar-machen';
+    await trip.waitForURL(origin + '/kurse/' + courseSlug + '/', {waitUntil: 'domcontentloaded'});
     const button = trip.locator('[data-cta-position="hero"]');
     await button.evaluate(link => link.addEventListener('click', event => event.preventDefault(), {once: true}));
     await button.click();
@@ -413,7 +416,7 @@ async function checkWorkAreas(context, page) {
       item[0] === 'event' && item[1] === 'udemy_click'
     )?.[2]);
     assert.equal(booking?.entry_page, '/themen/ki-im-einkauf/');
-    assert.equal(booking?.course_slug, 'mit-chatgpt-lieferantenangebote-vergleichbar-machen');
+    assert.equal(booking?.course_slug, courseSlug);
   } finally {
     await trip.close();
   }
