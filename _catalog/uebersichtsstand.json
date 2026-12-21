@@ -1,0 +1,70 @@
+{
+  "/artikel/": {
+    "content": "75144d6308a4d60339f2a8d34bbae8b0191a0ed38b32e9e432070c64da7c3c8e",
+    "inherited": "2026-12-16"
+  },
+  "/dozent/": {
+    "content": "1d908a8af03a5d4b1329580a647f53a2594b11a43fd751ee84810d1766dbad8b",
+    "inherited": "2026-12-16"
+  },
+  "/kurse/": {
+    "content": "d61d4b33eb865948035ed9fe9d832df63ad8b9f7c0f42ad9519131ec8d1abc7a",
+    "inherited": "2026-12-16"
+  },
+  "/kurse/seite/2/": {
+    "content": "9beebe115b5686b859d91e102b88471514b44fc14bb002ee37a0237ebdb54fbd",
+    "inherited": "2026-12-13"
+  },
+  "/kurse/seite/3/": {
+    "content": "cc47af754298fd86603fa3da05af549dcc73562d0eba837e3359dd7fd3d71b91",
+    "inherited": "2026-12-13"
+  },
+  "/kurse/seite/4/": {
+    "content": "75d9579310fcb2ebb29a08373e14ccb63449e93799aedf5b0a5ca3a4cd7b4e24",
+    "inherited": "2026-12-13"
+  },
+  "/kurse/seite/5/": {
+    "content": "0c4c3c8d4a88f1c7c65f2fc3f53900afc70c66c56c11324c54ad579c52a621af",
+    "inherited": "2026-12-13"
+  },
+  "/kurse/seite/6/": {
+    "content": "d3ea139e3d643c5865d9117357b6ed472201a1cd8589b68a5f47a4767075c5c4",
+    "inherited": "2026-12-13"
+  },
+  "/kurse/seite/7/": {
+    "content": "19c467626e0d51379122f3cf312974e4be905023e72d9a2acc1ca91a0378e552",
+    "inherited": "2026-12-13"
+  },
+  "/kurse/vergleichen/": {
+    "content": "5a7626e4568962f3a3659be15ed023896a13062a5a7c7ae4ed8c36739cf0a425",
+    "inherited": "2026-12-16"
+  },
+  "/praxis/": {
+    "content": "a02381b12ba49e6f4e24b3a3a49c69eec0bad6a0bddbe29dfa465c9d03a5190c",
+    "inherited": "2026-12-16"
+  },
+  "/themen/": {
+    "content": "f2948b62d96fd37e43a765808bcb5422e785c76ca5bb54d2ff1c84296e20ffc3",
+    "inherited": "2026-12-16"
+  },
+  "/themen/chatgpt-und-notebooklm/": {
+    "content": "9b1c9282d49f7bd3a9d82683dd6d96a463f445619b6f60dacf6a86c6163467fb",
+    "inherited": "2026-12-16"
+  },
+  "/themen/codex-und-python/": {
+    "content": "6c5c5e36dd630474bd5b388b46b6c22ec398913a8919c95b551957705a7e4bf1",
+    "inherited": "2026-12-16"
+  },
+  "/themen/datenanalyse-mit-ki/": {
+    "content": "911b5a11ac5ed1f43b8e691f4edbf1ccba1bc2d4f86ffa0ea3d4b9398caf1a90",
+    "inherited": "2026-12-16"
+  },
+  "/themen/ki-im-arbeitsalltag/": {
+    "content": "de6336c2cdfd5fec9a287d3721481ba08a099bb53228cf755a2bcd6b906674f1",
+    "inherited": "2026-12-16"
+  },
+  "/themen/ki-kompetenz-und-sicherheit/": {
+    "content": "9b8f37f9d0c35e42166e88d6e73cbee317597dc852c0c3d6210eedf15f11f650",
+    "inherited": "2026-12-16"
+  }
+}
