@@ -9,6 +9,7 @@ from collections import Counter, defaultdict, deque
 from datetime import date, datetime, timedelta, timezone
 from http.client import HTTPConnection
 from itertools import combinations
+from unittest.mock import patch
 from urllib.parse import urljoin, urlsplit
 
 sys.dont_write_bytecode = True
@@ -18,7 +19,7 @@ from build import (
     EDITORIAL, GLOSSARY, LEARNING, LEGACY_ROUTES, MATERIALS, MATERIAL_UPDATED, RESOURCE_UPDATED,
     NEW_COURSES, ORIGIN, PRACTICE, PRACTICE_FEED, ROOT, VIDEO_SITEMAP_PATH,
     article_video_path, course_booking_positions, course_path, demo_path, generate,
-    guide_package_updated, learning_path, practice_path, read_catalog, read_json, referral_url, recently_listed,
+    guide_package_updated, learning_path, overview_stamp, practice_path, read_catalog, read_json, referral_url, recently_listed,
     render_course_feed, render_instructor, render_practice_feed, site_header, versioned_generated_asset, watch_path,
 )
 from live_checks import check_http_retries, check_sitemap_comparison
@@ -348,6 +349,77 @@ def check_portal_paths(pages, courses, topics):
         assert all(option["question"].strip() and option["answer"].strip() for option in quiz["choices"])
 
 
+def check_overview_dates(baseline, expected):
+    """Check actual page changes against the inherited dates, without writing fixtures."""
+    stamp = (date.fromisoformat(max(baseline.values())) + timedelta(days=1)).isoformat()
+    routes = json.loads(expected["_catalog/uebersichtsstand.json"])
+
+    def compare(result, required, unchanged=()):
+        dates = {url: entry.findtext("s:lastmod", namespaces=SITEMAP)
+                 for url, entry in sitemap_entries(result["sitemap.xml"]).items()}
+        assert dates.keys() == baseline.keys()
+        for path in routes:
+            filename = path.lstrip("/") + "index.html"
+            changed = result[filename] != expected[filename]
+            wanted = stamp if changed else baseline[ORIGIN + path]
+            assert dates[ORIGIN + path] == wanted, (path, wanted, dates[ORIGIN + path])
+        for path in required:
+            assert dates[ORIGIN + path] == stamp, path
+        for path in unchanged:
+            assert dates[ORIGIN + path] == baseline[ORIGIN + path], path
+
+    # A small edit to a detail page must not refresh every course collection.
+    courses, topics, portrait = read_catalog()
+    course = courses[0]
+    course["detail"]["intro"][0] += " Zusatz nur für diese Kursseite."
+    course["updated"] = stamp
+    compare(generate(courses, topics, portrait), [course_path(course)], routes)
+
+    # A changed title on the final page also changes the versioned search index.
+    courses, topics, portrait = read_catalog()
+    course = courses[-1]
+    course["title"] += " (Titelprobe)"
+    course["updated"] = stamp
+    compare(generate(courses, topics, portrait), [course_path(course), "/kurse/", "/dozent/"], ["/themen/"])
+
+    # Listing can follow course creation. A changed card must use the later date.
+    courses, topics, portrait = read_catalog()
+    course = courses[0]
+    course["listedOn"] = stamp
+    course["title"] += " (Aufnahmeprobe)"
+    topic = "/themen/" + topics[course["topic"]]["slug"] + "/"
+    compare(generate(courses, topics, portrait), [course_path(course), topic, "/kurse/"])
+
+    # Detail edits and changes to a displayed practice link are different events.
+    for filename, field in (("praxisfaelle.json", "steps"), ("praxisfaelle.json", "title"),
+                            ("guides.json", "change")):
+        def edited(name):
+            items = read_json(name)
+            if name == filename:
+                items[0]["updated"] = stamp
+                if field == "steps":
+                    items[0]["steps"][0][1] += " Nur in der Musterlösung."
+                else:
+                    items[0][field] += " Änderungsprobe."
+            return items
+
+        entry = edited(filename)[0]
+        route = practice_path(entry) if filename == "praxisfaelle.json" else f'/artikel/{entry["slug"]}/'
+        with patch("build.read_json", side_effect=edited):
+            result = generate(*read_catalog())
+        if field == "title":
+            compare(result, [route, PRACTICE])
+        else:
+            compare(result, [route], routes)
+
+    # No moving backward on removal, and no change from shared head assets alone.
+    main = '<main id="inhalt">Inhalt</main>'
+    first = overview_stamp(main, "2026-12-10", None)
+    assert overview_stamp('<link href="style.css?v=2">' + main, stamp, first) == first
+    revised = overview_stamp(main.replace("Inhalt", "Kürzer"), "2026-12-05", first)
+    assert revised["inherited"] == first["inherited"] and revised["content"] != first["content"]
+
+
 def check_resource_dates(catalog, baseline, expected):
     """Exercise the real generator in memory. No simulated date is written to disk."""
     # Bei diesen drei Einstiegen betrifft der Redaktionsstand allein die Sitemap.
@@ -507,6 +579,7 @@ def main():
     # Offline regression check. The models are never invoked in CI.
     subprocess.run([sys.executable, "-B", str(ROOT / "assets/studien/v1/befund.py")], check=True)
     check_resource_dates((courses, topics, portrait), lastmod_by_url, expected)
+    check_overview_dates(lastmod_by_url, expected)
     assert len({lesson[0] for lesson in LESSONS}) == 20
     assert all(lesson[0] in pages[PATH].ids for lesson in LESSONS)
     for route in (PATH, TOOLS, STUDY, PHYSICS):
@@ -561,9 +634,9 @@ def main():
     check_bank_material(ROOT / "assets" / "uebungen", bank_practice)
     check_area_material(ROOT / "assets" / "uebungen", read_json("arbeitsbereiche.json"))
     practice_routes = [practice_path(case) for case in cases]
-    assert all(lastmod_by_url[ORIGIN + PRACTICE] >= lastmod_by_url[ORIGIN + route] for route in practice_routes), (
-        "Die Praxisübersicht ist älter datiert als ein verlinkter Praxisfall."
-    )
+    # The feed and the individual articles retain their own dates even when the
+    # overview is unchanged. check_overview_dates tests both directions.
+    assert lastmod_by_url[ORIGIN + PRACTICE] >= RESOURCE_UPDATED[PRACTICE]
     package_dates = [guide_package_updated(guide) for guide in read_json("guides.json") if guide.get("package")]
     assert lastmod_by_url[ORIGIN + MATERIALS] == max([MATERIAL_UPDATED, RESOURCE_UPDATED[MATERIALS], *package_dates]), (
         "Das Änderungsdatum der Materialübersicht weicht von ihren Übungspaketen ab."

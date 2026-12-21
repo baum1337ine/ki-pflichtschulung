@@ -3661,6 +3661,23 @@ def render_video_sitemap(courses, article_videos, demos):
     )
 
 
+def overview_stamp(document, candidate, previous):
+    """An inherited date may advance only for a change in this overview itself."""
+    # The main region includes the versioned search/comparison data. Shared styles,
+    # scripts, navigation and generated dates in the head are not editorial changes.
+    _, opening, rest = document.partition('<main id="inhalt">')
+    body, closing, _ = rest.partition('</main>')
+    if not opening or not closing or not body.strip():
+        raise ValueError("Hauptinhalt für den Datumsvergleich fehlt")
+    metadata = re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>', document)
+    content = "\n".join(line.rstrip() for line in "\n".join([*metadata, body]).splitlines())
+    fingerprint = sha256(content.encode("utf-8")).hexdigest()
+    if previous:
+        prior = date.fromisoformat(previous["inherited"]).isoformat()
+        candidate = prior if previous["content"] == fingerprint else max(prior, candidate)
+    return {"content": fingerprint, "inherited": candidate}
+
+
 def generate(courses, topics, portrait, *, resource_dates=None):
     if resource_dates is None:
         resource_dates = RESOURCE_UPDATED
@@ -3873,6 +3890,15 @@ def generate(courses, topics, portrait, *, resource_dates=None):
             [case for case in cases if case["guide"] == guide_path]
         )
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    previous = read_json("uebersichtsstand.json")
+    overview_stamps = {}
+
+    def inherited(path, candidate):
+        document = outputs[path.lstrip("/") + "index.html"]
+        stamp = overview_stamp(document, candidate, previous.get(path))
+        overview_stamps[path] = stamp
+        return stamp["inherited"]
+
     latest_course = max((course["updated"] for course in courses), default=SITE_STRUCTURE_UPDATED)
     newest = max((course["listedOn"] for course in recently_listed(courses)), default=SITE_STRUCTURE_UPDATED)
     last_course_video_change = max(
@@ -3881,38 +3907,42 @@ def generate(courses, topics, portrait, *, resource_dates=None):
     )
     # Ein neuer Katalogeintrag ändert auch den sichtbaren Bestand auf der Startseite.
     home_updated = max(resource_dates["/"], newest)
-    catalog_updated = max(resource_dates["/kurse/"], latest_course, newest)
+    catalog_updated = max(resource_dates["/kurse/"], inherited("/kurse/", max(latest_course, newest)))
     urls = [
         f"  <url><loc>{ORIGIN}/</loc><lastmod>{home_updated}</lastmod></url>",
         f"  <url><loc>{ORIGIN}/kurse/</loc><lastmod>{catalog_updated}</lastmod></url>",
     ]
     urls.append(f"  <url><loc>{ORIGIN}{NEW_COURSES}</loc><lastmod>{newest}</lastmod></url>")
-    last_listing_date = max(course.get("listedOn") or SITE_STRUCTURE_UPDATED for course in courses[:CATALOG_PAGE_SIZE])
     for number, start in enumerate(range(CATALOG_PAGE_SIZE, len(courses), CATALOG_PAGE_SIZE), 2):
         page_courses = courses[start:start + CATALOG_PAGE_SIZE]
-        # A new listing on an earlier page can shift the cards on this page.
-        last_listing_date = max(last_listing_date, *(course.get("listedOn") or SITE_STRUCTURE_UPDATED for course in page_courses))
-        slice_date = max(last_listing_date, *(course["updated"] for course in page_courses))
-        urls.append(f"  <url><loc>{ORIGIN}{catalog_page_path(number)}</loc><lastmod>{slice_date}</lastmod></url>")
+        # New cards may also shift page boundaries or add a pagination link.
+        slice_date = max(newest, *(course["updated"] for course in page_courses))
+        path = catalog_page_path(number)
+        urls.append(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{inherited(path, slice_date)}</lastmod></url>")
     last_topic_change = {
         topic_path(topic): max((
             TOPIC_PRESENTATION_UPDATED,
-            *(course["updated"] for course in courses if course["topic"] == key),
+            *(max(course["updated"], course.get("listedOn") or SITE_STRUCTURE_UPDATED)
+              for course in courses if course["topic"] == key),
             *(guide["updated"] for guide in guides if guide["topic"] == key),
             *(case.get("updated", PRACTICE_PUBLISHED) for case in cases if case["topic"] == key),
         ))
         for key, topic in topics.items()
     }
-    instructor_updated = max(INSTRUCTOR_UPDATED, latest_course, newest, last_course_video_change, OFFER_DETAILS_UPDATED)
-    comparison_updated = max(latest_course, newest, COURSE_PRESENTATION_UPDATED)
+    course_change = max(latest_course, newest)
+    instructor_updated = max(INSTRUCTOR_UPDATED, OFFER_DETAILS_UPDATED,
+                             inherited("/dozent/", max(course_change, last_course_video_change)))
+    comparison_updated = max(COURSE_PRESENTATION_UPDATED, inherited(COMPARISON, course_change))
     area_dates = {slug: area.get("updated", AREA_PRESENTATION_UPDATED) for slug, area in areas.items()}
-    topics_updated = max(*last_topic_change.values(), *area_dates.values())
+    topics_updated = max(TOPIC_PRESENTATION_UPDATED,
+                         inherited("/themen/", max(newest, *last_topic_change.values(), *area_dates.values())))
     urls.extend([
         f"  <url><loc>{ORIGIN}/themen/</loc><lastmod>{topics_updated}</lastmod></url>",
         f"  <url><loc>{ORIGIN}/dozent/</loc><lastmod>{instructor_updated}</lastmod></url>",
     ])
-    urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
-                for path, updated in last_topic_change.items())
+    for path, updated in last_topic_change.items():
+        topic_updated = max(TOPIC_PRESENTATION_UPDATED, inherited(path, updated))
+        urls.append(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{topic_updated}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{COMPARISON}</loc><lastmod>{comparison_updated}</lastmod></url>")
     urls.append(f"  <url><loc>{ORIGIN}{LEARNING}</loc><lastmod>{resource_dates[LEARNING]}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{learning_path(way)}</loc><lastmod>{LEARNING_UPDATED}</lastmod></url>"
@@ -3928,15 +3958,16 @@ def generate(courses, topics, portrait, *, resource_dates=None):
                 for slug, updated in area_dates.items())
     practice_dates = {practice_path(case): case.get("updated", case.get("publishedOn", PRACTICE_PUBLISHED))
                       for case in cases}
-    practice_updated = max(resource_dates[PRACTICE], PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED, latest_course,
-                           newest, *practice_dates.values())
+    practice_updated = max(resource_dates[PRACTICE], PRACTICE_PUBLISHED, COURSE_PRESENTATION_UPDATED,
+                           inherited(PRACTICE, max([course_change, *practice_dates.values()])))
     urls.append(f"  <url><loc>{ORIGIN}{PRACTICE}</loc><lastmod>{practice_updated}</lastmod></url>")
     for tool in (*BROWSER_TOOLS, BELEG_TOOL, CSV_TOOL):
         urls.append(f"  <url><loc>{ORIGIN}{tool}</loc><lastmod>{resource_dates[tool]}</lastmod></url>")
     urls.extend(f"  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>"
                 for path, updated in practice_dates.items())
     for course in courses:
-        updated = max(course["updated"], COURSE_PRESENTATION_UPDATED, COURSE_LINKS_UPDATED)
+        updated = max(course["updated"], course.get("listedOn") or SITE_STRUCTURE_UPDATED,
+                      COURSE_PRESENTATION_UPDATED, COURSE_LINKS_UPDATED)
         if course["rating"]:
             updated = max(updated, course["rating"]["checkedOn"])
         entry = f"  <url><loc>{ORIGIN}{course_path(course)}</loc><lastmod>{updated}</lastmod>"
@@ -3960,7 +3991,9 @@ def generate(courses, topics, portrait, *, resource_dates=None):
     urls.append(f'  <url><loc>{ORIGIN}/vorschauen/</loc><lastmod>{video_index_updated}</lastmod></url>')
     urls.extend(f'  <url><loc>{ORIGIN}{path}</loc><lastmod>{updated}</lastmod></url>'
                 for path, updated in (*article_video_dates.items(), *demo_dates.items()))
-    knowledge_updated = max([resource_dates["/artikel/"], *(guide["updated"] for guide in guides)])
+    guide_change = max((guide["updated"] for guide in guides), default=SITE_STRUCTURE_UPDATED)
+    knowledge_updated = max(resource_dates["/artikel/"], inherited("/artikel/", guide_change))
+    outputs["_catalog/uebersichtsstand.json"] = json.dumps(overview_stamps, sort_keys=True, indent=2) + "\n"
     sitemap = re.sub(r"(<loc>" + re.escape(ORIGIN) + r"/artikel/</loc><lastmod>)[0-9-]+",
                      lambda match: match[1] + knowledge_updated, sitemap)
     outputs["sitemap.xml"] = replace_generated(
