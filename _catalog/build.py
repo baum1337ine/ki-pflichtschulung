@@ -3922,6 +3922,7 @@ def generate(courses, topics, portrait, *, resource_dates=None):
     last_topic_change = {
         topic_path(topic): max((
             TOPIC_PRESENTATION_UPDATED,
+            topic.get("updated", TOPIC_PRESENTATION_UPDATED),
             *(max(course["updated"], course.get("listedOn") or SITE_STRUCTURE_UPDATED)
               for course in courses if course["topic"] == key),
             *(guide["updated"] for guide in guides if guide["topic"] == key),

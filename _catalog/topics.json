@@ -133,6 +133,14 @@
     "choose": "Datenkompetenz mit KI führt von der Erhebung zur Entscheidung. Der Monatsbericht fokussiert auf wiederkehrende CSV-Auswertungen. Für ungleiche Inventarlisten passt der Listenabgleich, für Weiterverarbeitung mit Feldregeln der JSON-Kurs.",
     "resources": [
       [
+        "Stimmt die Summe im PDF? Die 120 € mit der CSV prüfen",
+        "/praxis/pdf-monatsbericht-anhand-csv-pruefen/#aufgabe"
+      ],
+      [
+        "Warum aus 17 gelieferten Teilen 34 werden – SQL-Join ausprobieren",
+        "/kurse/datenmodelle-mit-dbt-und-duckdb-bauen-und-prufen/#dbt-join"
+      ],
+      [
         "Zwei Datenlisten mit ChatGPT kontrolliert abgleichen",
         "/artikel/datenlisten-mit-chatgpt-abgleichen/"
       ],
@@ -145,7 +153,8 @@
       "datenkompetenz-mit-ki-vom-datenfehler-zur-entscheidung",
       "daten-mit-chatgpt-prufen-von-der-csv-zum-monatsbericht",
       "mit-chatgpt-zwei-datenlisten-abgleichen"
-    ]
+    ],
+    "updated": "2026-12-29"
   },
   "teams": {
     "slug": "ki-im-arbeitsalltag",

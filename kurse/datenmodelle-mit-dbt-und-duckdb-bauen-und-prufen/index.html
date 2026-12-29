@@ -180,6 +180,33 @@ LEFT JOIN lieferstand AS l
 ORDER BY p.auftrag, p.position</code></pre>
     <p>Fehlt L12, bleiben 10 Platten und 0 Winkel. Der <code>LEFT JOIN</code> erhält Position 2. <code>COALESCE</code> setzt die fehlende Menge hier auf null Stück. Ein <code>INNER JOIN</code> ergäbe ebenfalls 10 Stück, würde aber die offene Position verschlucken. Prüfe deshalb auch, ob beide Positionen im Bericht stehen.</p>
   </details>
+  <h3 id="zweiter-auftrag">Gegenprobe mit zwei Aufträgen</h3>
+  <p>Bei W410 allein scheint es zu reichen, die Positionsnummer zu vergleichen. Jetzt kommt Auftrag <strong>W411</strong> dazu. Auf Position 1 stehen zwei weitere Platten. Rechne mit allen vier Lieferzeilen, auch mit L12. Wie viele Platten ordnet der Bericht jedem Auftrag zu, wenn er nur nach der Position sucht?</p>
+  <details>
+    <summary>Meine Rechnung mit der Zuordnung vergleichen</summary>
+    <p>Beide Aufträge haben eine Position 1. Der falsche Join schreibt <strong>jedem</strong> die gleichen 4 + 6 + 2 = 12 Platten zu. Mit den 7 Winkeln ergibt das 12 + 7 + 12 = <strong>31 Stück</strong>.</p>
+    <p>Ordne nach Auftrag und Position zu. Dann bleiben bei W410 genau 10 Platten und 7 Winkel. W411 erhält 2 Platten. Das ergibt <strong>19 Stück</strong>. Der neue Auftrag darf die beiden alten Positionen nicht verändern.</p>
+  </details>
+  <details>
+    <summary>In SQLite nachrechnen und eine Lieferung ändern</summary>
+    <p>Kopiere die Abfrage in SQLite. Prüfe zuerst die drei Zeilen. Ändere dann in den Lieferungen bei W411 die Menge von 2 auf 3. Welche Zeile darf sich ändern?</p>
+    <pre class="sample" data-dbt-gegenprobe><code>WITH positionen(auftrag, position) AS (
+  VALUES ('W410',1), ('W410',2), ('W411',1)
+), lieferungen(auftrag, position, menge) AS (
+  VALUES ('W410',1,4), ('W410',1,6), ('W410',2,7), ('W411',1,2)
+), summen AS (
+  SELECT auftrag, position, SUM(menge) AS stueck
+  FROM lieferungen
+  GROUP BY auftrag, position
+)
+SELECT p.auftrag, p.position, COALESCE(s.stueck,0) AS stueck
+FROM positionen p
+LEFT JOIN summen s
+  ON p.auftrag = s.auftrag AND p.position = s.position
+ORDER BY p.auftrag, p.position;</code></pre>
+    <p>Nur W411 ändert sich. Die Mengen sind jetzt 10, 7 und 3, zusammen 20 Stück.</p>
+    <p>Um den Fehler nachzustellen, setze die Menge wieder auf 2. Ersetze die gesamte Bedingung nach <code>ON</code> durch <code>p.position = s.position</code>. Nun erscheinen fünf statt drei Zeilen. Beide Plattenpositionen bekommen jeweils die Mengen 10 und 2. Mit den 7 Winkeln sind es wieder 31 Stück.</p>
+  </details>
   <p><a class="action-link" href="#kursabschnitt-verknuepfung">So prüfst du Mehrfachtreffer im Kurs mit dbt</a></p>
 </section>
 
