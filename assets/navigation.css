@@ -202,3 +202,71 @@
   .site-header .find-course span { transition: transform .3s cubic-bezier(.2,.75,.3,1); }
   .site-header .find-course:is(:hover, :focus-visible) span { transform: translate(2px,-2px); }
 }
+
+/* Die Signatur gehört zur Fußzeile. Kurswahl und Buchungswege bleiben eigenständig. */
+.site-footer [data-ap-entry="footer"] {
+  display: inline-flex;
+  margin-left: auto;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 44px;
+  gap: .45rem .88rem;
+  padding-bottom: .35rem;
+  color: #c2b6ae;
+  font: 500 .89rem/1.5 var(--display);
+  text-decoration: none;
+}
+.site-footer .footer-inner::after { content: ""; order: 1; flex: 1 0 100%; height: 1px; background: #ebdfce29; }
+.site-footer [data-ap-entry="footer"] { order: 2; margin-top: 0; padding-top: .4rem; }
+.site-footer [data-ap-entry="footer"] img { width: 9.75rem; height: auto; max-width: 100%; opacity: .9; }
+.site-footer [data-ap-entry="footer"]:is(:hover,:focus-visible) { color: var(--chalk); }
+.site-footer [data-ap-entry="footer"]:is(:hover,:focus-visible) img {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px #a93955) drop-shadow(0 0 16px #77324990);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-ap-entry="footer"] img { transition: filter .35s ease, opacity .35s ease; }
+}
+@media (max-width: 40rem) {
+  .site-footer [data-ap-entry="footer"] { margin-left: 0; }
+}
+@media (max-width: 23rem) {
+  .site-footer [data-ap-entry="footer"] { flex-direction: column; align-items: flex-start; }
+}
+main .ap-practice {
+  color: #302124;
+  overflow-wrap: anywhere;
+  border-top: 1px solid #bfa8a0;
+  background: linear-gradient(110deg,#f1e6de88,transparent 62%);
+  padding: clamp(1.25rem,3vw,2.25rem);
+}
+main .ap-practice.ap-wide {
+  display: grid;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  gap: 1.2rem clamp(1rem,4vw,4rem);
+  margin-bottom: clamp(2.2rem,5vw,4rem);
+}
+main .ap-practice .ap-caption {
+  display: block;
+  color: #7a3641;
+  font: 700 .9rem/1.45 var(--display);
+  letter-spacing: .025em;
+}
+main .ap-practice h2 { margin: .55rem 0 0; font-size: clamp(1.47rem,2.6vw,2.1rem); line-height: 1.16; text-wrap: balance; }
+main .ap-practice p { max-width: 62ch; line-height: 1.66; margin: 0; }
+main .ap-practice h2 + p, main .ap-practice p + p { margin-top: 1rem; }
+main .ap-practice a[data-ap-entry] {
+  display: inline-block;
+  color: #732837;
+  font-weight: 700;
+  line-height: 1.55;
+  padding-block: .6rem;
+  text-underline-offset: .24em;
+  text-decoration: underline;
+  text-decoration-color: #ae7276;
+}
+main .ap-practice a[data-ap-entry]:is(:hover,:focus-visible) { text-decoration-color: currentColor; }
+@media (max-width: 46rem) {
+  main .ap-practice.ap-wide { grid-template-columns: minmax(0,1fr); }
+}
+@media print { .site-footer [data-ap-entry="footer"], main .ap-practice { display: none; } }

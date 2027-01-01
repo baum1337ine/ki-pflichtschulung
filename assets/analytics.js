@@ -43,6 +43,7 @@
   const disabled = 'ga-disable-' + id;
   const path = location.pathname.replace(/\/index\.html$/, '/');
   const page = location.origin + path;
+  const arcanumEntries = new Set(['footer', 'dozent', 'chatgpt', 'codex', 'excel', 'vertrieb', 'prozesse']);
   const journey = {
     finder_open: ['open'], finder_result: ['match', 'empty'], compare_open: ['open'],
     learning_open: ['open'], learning_course: ['open'], practice_to_course: ['open', 'after_task'], resource_open: ['open'],
@@ -216,7 +217,7 @@
   panel.hidden = true;
   panel.innerHTML = '<div><h2 id="analytics-heading" tabindex="-1">Optionale Statistik</h2>'
     + '<p>Mit Einwilligung zählen wir Besuche, Kurswahl und Klicks.</p>'
-    + '<details><summary>Details zur Statistik</summary><p>Wir zählen Klicks auf Downloads und auf Udemy. Kampagnen können bis zu 30 Minuten im selben Tab zugeordnet werden. '
+    + '<details><summary>Details zur Statistik</summary><p>Wir zählen Klicks auf Downloads und auf Links zu Udemy und Arcanum Prima. Kampagnen können bis zu 30 Minuten im selben Tab zugeordnet werden. '
     + '<a href="/datenschutz.html#statistik">Datenschutz</a></p></details></div>'
     + '<div class="analytics-actions"><button type="button" value="declined">Ablehnen</button>'
     + '<button type="button" value="accepted">Erlauben</button></div>';
@@ -272,6 +273,19 @@
 
   function recordAction(event) {
     if (!active || (event.type === 'auxclick' && event.button !== 1)) return;
+    const project = event.target.closest('a[data-ap-entry]');
+    if (project) {
+      const position = project.dataset.apEntry;
+      if (!event.isTrusted || event.defaultPrevented || (event.type === 'click' && event.button !== 0)
+          || !arcanumEntries.has(position) || project.origin !== 'https://arcanumprima.com'
+          || project.username || project.password) return;
+      const params = new URLSearchParams(project.search);
+      if (params.size !== 3 || params.get('utm_source') !== 'radar' || params.get('utm_medium') !== 'other'
+          || !/^AP-[A-F0-9]{10}$/.test(params.get('utm_campaign'))) return;
+      // Report only a known placement. The shared campaign code belongs to the destination.
+      gtag('event', 'arcanum_click', {cta_position: position, transport_type: 'beacon'});
+      return;
+    }
     const link = event.target.closest('a[data-udemy-course][data-cta-position]');
     if (!link) {
       const sample = event.target.closest('a[data-practice-course][data-practice-position]');
